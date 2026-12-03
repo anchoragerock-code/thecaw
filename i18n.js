@@ -147,12 +147,12 @@ sr:{
 
 /* topic chips, kicker lines, Coming up kinds */
 const LBL={
-ru:{animals:'ЖИВОТНЫЕ',nature:'ПРИРОДА',technology:'ТЕХНИКА',space:'КОСМОС',dinosaurs:'ДИНОЗАВРЫ И ДРЕВНОСТИ',sports:'СПОРТ',kid_heroes:'ДЕТИ-ГЕРОИ',arts:'ИСКУССТВО И МУЗЫКА',food:'ЕДА',ocean:'ОКЕАН',records:'РЕКОРДЫ И КУРЬЁЗЫ',invention:'ИЗОБРЕТЕНИЯ',good_news:'ДОБРЫЕ НОВОСТИ',birthday:'ДЕНЬ РОЖДЕНИЯ',game:'ИГРА',movie:'КИНО',album:'МУЗЫКА',book:'КНИГА',app:'ПРИЛОЖЕНИЕ',recipe:'РЕЦЕПТ',joke:'ЗАГАДКИ',story:'СКАЗКА',prank:'РОЗЫГРЫШ',on_this_day:'В ЭТОТ ДЕНЬ',other:'НОВОСТИ'},
-sr:{animals:'ŽIVOTINJE',nature:'PRIRODA',technology:'TEHNIKA',space:'SVEMIR',dinosaurs:'DINOSAURUSI I DREVNI SVET',sports:'SPORT',kid_heroes:'DECA HEROJI',arts:'UMETNOST I MUZIKA',food:'HRANA',ocean:'OKEAN',records:'REKORDI I KURIOZITETI',invention:'IZUMI',good_news:'LEPE VESTI',birthday:'ROĐENDAN',game:'IGRA',movie:'FILM',album:'MUZIKA',book:'KNJIGA',app:'APLIKACIJA',recipe:'RECEPT',joke:'ZAGONETKE',story:'BAJKA',prank:'ŠALA',on_this_day:'NA DANAŠNJI DAN',other:'VESTI'}};
+ru:{animals:'ЖИВОТНЫЕ',nature:'ПРИРОДА',technology:'ТЕХНИКА',space:'КОСМОС',dinosaurs:'ДИНОЗАВРЫ И ДРЕВНОСТИ',sports:'СПОРТ',kid_heroes:'ДЕТИ-ГЕРОИ',arts:'ИСКУССТВО И МУЗЫКА',food:'ЕДА',ocean:'ОКЕАН',records:'РЕКОРДЫ И КУРЬЁЗЫ',invention:'ИЗОБРЕТЕНИЯ',good_news:'ДОБРЫЕ НОВОСТИ',birthday:'ДЕНЬ РОЖДЕНИЯ',game:'ИГРА',movie:'КИНО',album:'МУЗЫКА',book:'КНИГА',app:'ПРИЛОЖЕНИЕ',recipe:'РЕЦЕПТ',joke:'ЗАГАДКИ',story:'СКАЗКА',prank:'РОЗЫГРЫШИ',on_this_day:'В ЭТОТ ДЕНЬ',other:'НОВОСТИ'},
+sr:{animals:'ŽIVOTINJE',nature:'PRIRODA',technology:'TEHNIKA',space:'SVEMIR',dinosaurs:'DINOSAURUSI I DREVNI SVET',sports:'SPORT',kid_heroes:'DECA HEROJI',arts:'UMETNOST I MUZIKA',food:'HRANA',ocean:'OKEAN',records:'REKORDI I KURIOZITETI',invention:'IZUMI',good_news:'LEPE VESTI',birthday:'ROĐENDAN',game:'IGRA',movie:'FILM',album:'MUZIKA',book:'KNJIGA',app:'APLIKACIJA',recipe:'RECEPT',joke:'ZAGONETKE',story:'BAJKA',prank:'ŠALE',on_this_day:'NA DANAŠNJI DAN',other:'VESTI'}};
 const KICK={
 en:{game:'Game pick!',movie:'Movie pick!',album:'Music pick!',book:'Book pick!',app:'App pick!'},
-ru:{game:'Игра недели!',movie:'Фильм недели!',album:'Музыка недели!',book:'Книга недели!',app:'Приложение недели!',recipe:'Готовим с The Caw!',joke:'Минутка смеха!',story:'Время сказки!',prank:'Розыгрыш недели!',on_this_day:'В этот день!'},
-sr:{game:'Igra nedelje!',movie:'Film nedelje!',album:'Muzika nedelje!',book:'Knjiga nedelje!',app:'Aplikacija nedelje!',recipe:'Kuvaj sa The Caw!',joke:'Pauza za smeh!',story:'Vreme za priču!',prank:'Šala nedelje!',on_this_day:'Na današnji dan!'}};
+ru:{game:'Игра недели!',movie:'Фильм недели!',album:'Музыка недели!',book:'Книга недели!',app:'Приложение недели!',recipe:'Готовим с The Caw!',joke:'Минутка смеха!',story:'Время сказки!',prank:'Лучшие розыгрыши мира',on_this_day:'В этот день!'},
+sr:{game:'Igra nedelje!',movie:'Film nedelje!',album:'Muzika nedelje!',book:'Knjiga nedelje!',app:'Aplikacija nedelje!',recipe:'Kuvaj sa The Caw!',joke:'Pauza za smeh!',story:'Vreme za priču!',prank:'Najbolje šale sveta',on_this_day:'Na današnji dan!'}};
 const CKL={ru:{space:'КОСМОС',nature:'ПРИРОДА',sports:'СПОРТ',culture:'КУЛЬТУРА',holiday:'ПРАЗДНИК',science:'НАУКА',other:'СОБЫТИЕ'},
 sr:{space:'SVEMIR',nature:'PRIRODA',sports:'SPORT',culture:'KULTURA',holiday:'PRAZNIK',science:'NAUKA',other:'DOGAĐAJ'}};
 

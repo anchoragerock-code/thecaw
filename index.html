@@ -690,7 +690,7 @@ const T={
  recipe:{l:'RECIPE',bg:'#E8590C',fg:'#fff',k:'Cook with The Caw!'},
  joke:{l:'JOKES',bg:'#F4C20D',fg:'#14132B',k:'Giggle break!'},
  story:{l:'FUNNY STORY',bg:'#12A4A4',fg:'#fff',k:'Story time!'},
- prank:{l:'PRANK',bg:'#7CB518',fg:'#14132B',k:'Prank of the week!'},
+ prank:{l:'BEST PRANKS',bg:'#7CB518',fg:'#14132B',k:'World\'s Best Pranks'},
  on_this_day:{l:'ON THIS DAY',bg:'#3949AB',fg:'#fff',k:'On this day!'},
  other:{l:'NEWS',bg:'#14132B',fg:'#fff'}
 };
@@ -805,7 +805,7 @@ function renderFeed(D){
     <h3>${esc(s.headline)}</h3>
     <span class="meta">${esc(s.source&&s.source.name)} · ${mins(s)} ${_t('min')}${isRead(s.key)?'<span class="done">'+_t('readTag')+'</span>':''}</span></span></button>`;
    const kick=c.k||(k[0]==='r'?I18.kick(s.t,(c.l.charAt(0)+c.l.slice(1).toLowerCase())+' pick!'):_t('funKick'));
-   const sub=s.t==='on_this_day'?(s.year?_t('inYear',s.year):''):s.t==='recipe'?[s.time,s.serves?_t('serves',s.serves):''].filter(Boolean).join(' · '):s.t==='joke'?_t('jokesN',(s.jokes||[]).length):s.age?_t('age',s.age):'';
+   const sub=s.t==='on_this_day'?(s.year?_t('inYear',s.year):''):s.t==='prank'&&s.year?[s.year,s.where].filter(Boolean).join(' · '):s.t==='recipe'?[s.time,s.serves?_t('serves',s.serves):''].filter(Boolean).join(' · '):s.t==='joke'?_t('jokesN',(s.jokes||[]).length):s.age?_t('age',s.age):'';
    return `<button class="xcard${isRead(s.key)?' read':''}${xi++%2?' tl':' tr'}" data-k="${s.key}" style="--xb:${c.bg};--xf:${c.fg}">
     <span class="xk">${esc(kick)}</span>
     <span class="xrow"><span class="xb"><h3>${esc(String(s.headline).replace(/^(Movie|Book|App|Game|Album|Music) pick:\s*|^On this day:\s*/i,'').replace(/^./,c=>c.toUpperCase()))}</h3>${s.dek?`<span class="xd">${esc(s.dek)}</span>`:''}<span class="xm">${esc(sub)}${isRead(s.key)?' <b>'+_t('doneTag')+'</b>':''}</span></span>
@@ -962,11 +962,12 @@ function funBody(s,c,mark,words,used){
   }else if(s.t==='joke'){
     h+=`<div class="jokes">${L(s.jokes).map(j=>`<div class="joke"><p>${esc(j.q)}</p><button class="btn y reveal">${_t('tellMe')}</button><p class="ans" hidden>${esc(j.a)}</p></div>`).join('')}</div>`;
     if(L(s.body).length)h+=`<div class="txt">${L(s.body).map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
-  }else if(s.t==='prank'){
+  }else if(s.t==='prank'&&(s.rule||L(s.you_need).length)){
     if(s.rule)h+=`<div class="gu"><b>${_t('goldenRule')}</b><span>${esc(s.rule)}</span></div>`;
     if(L(s.you_need).length)h+=`<h2 class="fh">${_t('youNeed')}</h2><ul class="ing">${L(s.you_need).map(x=>`<li><button class="tick" aria-pressed="false">${esc(x)}</button></li>`).join('')}</ul>`;
     h+=`<h2 class="fh">${_t('howTo')}</h2><div class="txt">${L(s.body).map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
   }else{
+    if(s.t==='prank'&&(s.year||s.where))h+=`<div class="facts">${s.year?`<span>📅 ${esc(s.year)}</span>`:''}${s.where?`<span>📍 ${esc(s.where)}</span>`:''}</div>`;
     if(s.t==='on_this_day'&&(s.year||s.date))h+=`<div class="facts"><span>📅 ${esc([s.date&&/^\d{4}-\d\d-\d\d$/.test(s.date)?fmtDate(s.date):s.date,s.year&&!(String(s.date||'').includes(s.year))?s.year:''].filter(Boolean).join(', '))}</span></div>`;
     const bh=L(s.body).map(t=>`<p>${mark(t)}</p>`).join('');
     h+=`${words.length&&used.size?'<p class="whint">'+_t('stuck')+'</p>':''}<div class="txt">${bh}</div><div class="tip" id="tip" hidden role="tooltip"></div>`;
