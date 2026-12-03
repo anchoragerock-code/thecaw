@@ -188,6 +188,16 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .how b{min-width:58px;text-align:center;padding:3px 8px;border:2px solid var(--ink);border-radius:999px;background:var(--sun);font-size:14px}
 .nextb{margin:12px 0 0;padding:10px 12px;border:2px dashed var(--ink);border-radius:14px;font-weight:700;color:var(--ink)}
 .nextb:empty{display:none}
+.letter label{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:13px;font-weight:800;color:var(--muted)}
+.letter input,.letter select,.letter textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:9px 12px}
+.letter textarea{min-height:120px;resize:vertical}
+.letter .lrow{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px}
+.letter .lsafe{margin-top:8px;font-size:13px;font-weight:700;color:#B3263E}
+.letter .lgo{margin-top:12px;width:100%}
+.gate{margin-top:12px;padding:12px;border:2px dashed var(--ink);border-radius:16px;background:#F4EEDF;display:flex;flex-direction:column;gap:8px}
+.gate b{font-family:'Playfair Display',Georgia,serif;font-size:17px}
+.gate .grow{display:flex;gap:8px}
+.gate .grow .btn{flex:1}
 .nextb+p{margin-top:10px}
 .wallet{display:flex;align-items:center;gap:8px;margin-top:10px;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:28px}
 .purse{margin-left:auto;display:flex;align-items:center;gap:6px;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font-weight:800;font-size:18px}
@@ -345,6 +355,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
         <div class="zz"><span id="ecrow"></span><span>z z z</span></div>
         <h2 class="serif" id="endh">That's all for this week!</h2>
         <p id="endp"></p>
+        <button class="btn y" id="toletter"></button>
       </section>
       <div id="pastw" hidden><h2 class="sec serif" data-t="moreIssues">More issues</h2><div class="past pad" id="past"></div></div>
       <p class="note" style="margin-top:20px" data-th="note">The Caw retells every story for kids and links to where the news came from. Photos are free to use, and you'll find who took them under each one. <a href="privacy.html">Privacy</a></p>
@@ -370,6 +381,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
             <div class="panel"><h2 class="serif" data-t="feathersH">Feathers</h2><div class="wallet" id="wallet"></div><ul class="how" data-th="how"><li><b>+5</b>for each story you read and get right</li><li><b>+ more</b>for every badge</li></ul><p class="nextb" id="nextb"></p><p data-t="never">The crow never takes feathers or badges away, even if you miss a week.</p><button class="btn y" data-go="shop" style="margin-top:10px;width:100%" data-t="toShop">Off to the crow shop!</button></div>
       <div class="panel"><h2 class="serif" data-t="badgesH">Badges</h2><p id="bcount"></p><div class="bgrid" id="bgrid"></div></div>
       <div class="panel"><h2 class="serif" data-t="mapH">Globetrotter map</h2><p id="gsub"></p><div id="map"></div><div class="clist" id="clist"></div></div>
+      <div class="panel letter" id="letter"></div>
       <div class="panel inst" id="inst"><h2 class="serif" data-t="instH">Put The Caw on your home screen</h2><p id="insttext"></p><button class="btn y" id="instbtn" style="margin-top:10px;width:100%" hidden data-t="instBtn">Install The Caw</button></div>
       <details class="grown"><summary data-t="grown">For grown-ups</summary>
         <p data-th="grownP">The Caw keeps progress on this device only. There are no accounts, ads or chats, and nothing costs real money. Here's the whole story in our <a href="privacy.html">privacy policy</a>.</p>
@@ -959,6 +971,37 @@ document.addEventListener('click',e=>{
   if(b.dataset.k!==undefined){fromQuiz=!!b.dataset.fq;open(b.dataset.k)}else show(b.dataset.go)
 });
 $('done').onclick=back;
+/* Letters to The Caw: the kid writes, a grown-up passes a small gate and sends it from their own mail app (COPPA) */
+function renderLetter(){
+  const L=st.letter||(st.letter={kind:'idea',name:'',age:'',text:''});
+  const ages=[6,7,8,9,10,11,12,13].map(a=>`<option${String(L.age)===String(a)?' selected':''}>${a}</option>`).join('');
+  $('letter').innerHTML=`<h2 class="serif">${esc(_t('lH'))}</h2><p>${esc(_t('lSub'))}</p>
+   <label>${esc(_t('lKind'))}<select id="lkind">${['idea','answer','hi'].map(k=>`<option value="${k}"${L.kind===k?' selected':''}>${esc(_t(k==='idea'?'lIdea':k==='answer'?'lAnswer':'lHi'))}</option>`).join('')}</select></label>
+   <div class="lrow"><label>${esc(_t('lName'))}<input id="lname" maxlength="20" autocomplete="off" value="${esc(L.name)}"></label><label>${esc(_t('lAge'))}<select id="lage"><option value=""></option>${ages}</select></label></div>
+   <label>${esc(_t('lText'))}<textarea id="ltext" maxlength="1500" placeholder="${esc(_t('lPh'))}">${esc(L.text)}</textarea></label>
+   <p class="lsafe">${esc(_t('lSafe'))}</p>
+   <button class="btn y lgo" id="lask">${esc(_t('lAsk'))}</button><div id="gate"></div>`;
+}
+let gateAns=0;
+function openGate(){
+  const a=12+Math.floor(Math.random()*18),b=12+Math.floor(Math.random()*8);gateAns=a*b;
+  $('gate').innerHTML=`<div class="gate"><b>${esc(_t('gH'))}</b><span>${esc(_t('gQ').replace('{0}',a).replace('{1}',b))}</span><input id="gans" inputmode="numeric" autocomplete="off" style="font:inherit;font-size:18px;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;background:var(--paper)"><small style="color:var(--muted);font-weight:600">${esc(_t('gNote'))}</small><div class="grow"><button class="btn" id="gno">${esc(_t('gNo'))}</button><button class="btn y" id="gok">${esc(_t('gOk'))}</button></div></div>`;
+  $('gans').focus();
+}
+$('letter').addEventListener('input',()=>{const L=st.letter;L.kind=$('lkind').value;L.name=$('lname').value;L.age=$('lage').value;L.text=$('ltext').value;save()});
+$('letter').addEventListener('click',e=>{
+  if(e.target.closest('#lask')){if(!(st.letter.text||'').trim()){toast(_t('lEmpty'));$('ltext').focus();return}openGate();return}
+  if(e.target.closest('#gno')){$('gate').innerHTML='';return}
+  if(e.target.closest('#gok')){
+    if(parseInt($('gans').value,10)!==gateAns){toast(_t('gWrong'));openGate();return}
+    const L=st.letter,kinds={idea:'Story idea',answer:'Quiz answer',hi:'Hello'};
+    const body=`${L.text.trim()}\n\n---\nFrom: ${L.name.trim()||'(no name)'}, age ${L.age||'?'}\nKind: ${kinds[L.kind]||L.kind}\nIssue: ${IS?issueLabel(IS):''}\nApp language: ${I18.LANG}\nSent by a parent or guardian from The Caw app.`;
+    location.href='mailto:hello@thecaw.app?subject='+encodeURIComponent('Letter to The Caw: '+(kinds[L.kind]||'')+' from '+(L.name.trim()||'a reader'))+'&body='+encodeURIComponent(body);
+    st.letter={kind:'idea',name:L.name,age:L.age,text:''};save();renderLetter();toast(_t('lThanks'));return}
+});
+$('toletter').textContent=_t('lEnd');
+$('toletter').onclick=()=>{show('badges');requestAnimationFrame(()=>$('letter').scrollIntoView({block:'start',behavior:'smooth'}))};
+renderLetter();
 /* tap the crow (or the title) in the header to jump back to the top */
 [['mcrow','s-today'],['rcrow','s-read']].forEach(([b,sc])=>{const el=$(b);if(!el)return;el.style.cursor='pointer';el.setAttribute('role','button');el.setAttribute('aria-label',_t('toTop'));el.addEventListener('click',()=>$(sc).scrollTo({top:0,behavior:'smooth'}))});
 {const c=document.querySelector('#s-today .mast .ctr');if(c){c.style.cursor='pointer';c.addEventListener('click',()=>$('s-today').scrollTo({top:0,behavior:'smooth'}))}}
