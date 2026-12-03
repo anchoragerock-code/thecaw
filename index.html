@@ -1368,7 +1368,13 @@ function show(id){
   if(id==='quiz')renderQuiz();if(id==='about')renderAbout();if(id==='radio'&&window.CawRadio)CawRadio.render($('radio'),I18.LANG);if(id==='shop'){pick=null;renderShop(derive())}
   if(id!=='read'&&id!=='quiz'){tab=id;['today','badges','shop','radio','about'].forEach(k=>{const t=$('t-'+k);if(!t)return;if(k===id)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')})}
   $('s-'+id).scrollTop=0;
+  saveView();
 }
+/* remember where the reader is, so if the phone unloads the page we reopen the same story at the same spot */
+const VKEY='caw-view';let svT=0;
+function saveView(){try{const r=!$('s-read').hidden;localStorage.setItem(VKEY,JSON.stringify({v:r?'read':tab,k:r?cur:null,is:IS&&IS.id,tab,y:r?$('s-read').scrollTop:0,t:Date.now()}))}catch(e){}}
+$('s-read').addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(saveView,300)},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveView()});addEventListener('pagehide',saveView);
 
 function photoBlock(s){
   const p=s.photo||{};if(!s.img)return '';
@@ -1625,8 +1631,7 @@ if(!standalone){$('inst').classList.add('on');$('insttext').textContent=ios?_t('
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instbtn').hidden=false});
 $('instbtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('instbtn').hidden=true};
 if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window){try{
-  const had=!!navigator.serviceWorker.controller;let reloaded=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
+    /* Narek 2026-12-04: no auto-reload on controllerchange; it fired when coming back to the app and threw away the open story and the radio. New versions load on the next launch (HTML is network-first). */
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});
 }catch(e){}}
 
@@ -1634,7 +1639,11 @@ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=_t(e.dataset.t));
 $('aa').setAttribute('aria-label',_t('bigger'));$('langs').setAttribute('aria-label',_t('lang'));
 $('langs').innerHTML=I18.LANGS.map(([k,n])=>`<button data-lang="${k}" lang="${k==='sr'?'sr-Latn':k}" aria-pressed="${k===I18.LANG}">${n}</button>`).join('');
 if(!IS){document.querySelector('.phone').innerHTML='<p style="padding:24px">'+_t('noIssue')+'</p>'}
-else{render();show('today')}
+else{render();let r=null;try{r=JSON.parse(localStorage.getItem(VKEY))}catch(e){}
+  if(r&&Date.now()-r.t<6*36e5){const I=ISSUES.find(x=>x.id===r.is);if(I&&I!==IS){IS=I;render()}
+    show(['today','badges','shop','radio','about'].includes(r.tab)&&$('s-'+r.tab)?r.tab:'today');
+    if(r.v==='read'&&r.k){try{open(r.k);const y=r.y||0;requestAnimationFrame(()=>{$('s-read').scrollTop=y;setTimeout(()=>{$('s-read').scrollTop=y},300)})}catch(e){show('today')}}}
+  else show('today')}
 }
 </script>
 </body></html>
