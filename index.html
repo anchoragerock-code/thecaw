@@ -2,12 +2,12 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Caw</title>
-<meta name="description" content="The Caw: a weekly newspaper for kids. 7 good news stories and 3 reviews every Saturday.">
+<title>The Caw</title>
+<meta name="description" content="The Caw: a weekly newspaper for kids with good news, reviews, recipes and jokes every Saturday.">
 <meta name="theme-color" content="#FFF4DC">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Caw">
+<meta name="apple-mobile-web-app-title" content="The Caw">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -143,6 +143,7 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .q button.ok{background:var(--ok);color:#fff}
 .q button.no{background:#D6245F;color:#fff}
 .q small{font-weight:700;color:var(--muted)}
+.q .qread{align-self:flex-start;min-height:40px;padding:6px 16px;text-align:center}
 .qres{border:2px solid var(--ink);background:var(--sun);padding:16px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
 .qres h2{margin:0;font-size:22px}
 /* widgets */
@@ -313,7 +314,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 
 </style>
 <div class="stage">
-  <div class="cap"><b>Caw</b>Детская еженедельная газета. Новый выпуск каждую субботу: 7 новостей и 3 обзора. На телефоне открывается во весь экран.</div>
+  <div class="cap"><b>The Caw</b>Детская еженедельная газета. Новый выпуск каждую субботу: 7 новостей и 3 обзора. На телефоне открывается во весь экран.</div>
   <div class="phone" id="phone">
     <section class="screen" id="s-today" aria-label="This week">
       <header class="mast pad"><span id="mcrow"></span><span class="name">The Caw</span><svg class="holly" viewBox="0 0 34 28" aria-hidden="true"><path d="M4 16c3-1 4-4 3-7 3 1 6 0 7-3 1 3 1 6 3 8-3 1-4 4-3 7-3-1-6 0-7 3-1-3-1-6-3-8z" fill="#1E6B3A" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><path d="M30 16c-3-1-4-4-3-7-3 1-6 0-7-3-1 3-1 6-3 8 3 1 4 4 3 7 3-1 6 0 7 3 1-3 1-6 3-8z" fill="#2E8A4E" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><circle cx="14" cy="18" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="19.5" cy="19.5" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="17" cy="14" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/></svg><span class="cnt"><b id="hcnt">0/10</b>read</span></header>
@@ -333,7 +334,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
         <p id="endp"></p>
       </section>
       <div id="pastw" hidden><h2 class="sec serif">Past issues</h2><div class="past pad" id="past"></div></div>
-      <p class="note" style="margin-top:20px">Caw retells every story for kids and links to where the news came from. Photos are free to use, and you'll find who took them under each one. <a href="privacy.html">Privacy</a></p>
+      <p class="note" style="margin-top:20px">The Caw retells every story for kids and links to where the news came from. Photos are free to use, and you'll find who took them under each one. <a href="privacy.html">Privacy</a></p>
     </section>
 
     <section class="screen" id="s-read" aria-label="Story" hidden>
@@ -357,9 +358,9 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
       <div class="panel"><h2 class="serif">Feathers</h2><p>You get 5 feathers for every story you read and even more for every badge, and you can spend them all in the shop. Missed a week? No problem, the crow never takes feathers or badges away.</p><div class="wallet" id="wallet"></div><button class="btn y" data-go="shop" style="margin-top:10px;width:100%">Off to the crow shop!</button></div>
       <div class="panel"><h2 class="serif">Badges</h2><p id="bcount"></p><div class="bgrid" id="bgrid"></div></div>
       <div class="panel"><h2 class="serif">Globetrotter map</h2><p id="gsub"></p><div id="map"></div><div class="clist" id="clist"></div></div>
-      <div class="panel inst" id="inst"><h2 class="serif">Put Caw on your home screen</h2><p id="insttext"></p><button class="btn y" id="instbtn" style="margin-top:10px;width:100%" hidden>Install Caw</button></div>
+      <div class="panel inst" id="inst"><h2 class="serif">Put The Caw on your home screen</h2><p id="insttext"></p><button class="btn y" id="instbtn" style="margin-top:10px;width:100%" hidden>Install The Caw</button></div>
       <details class="grown"><summary>For grown-ups</summary>
-        <p>Caw keeps progress on this device only. There are no accounts, ads or chats, and nothing costs real money. Here's the whole story in our <a href="privacy.html">privacy policy</a>.</p>
+        <p>The Caw keeps progress on this device only. There are no accounts, ads or chats, and nothing costs real money. Here's the whole story in our <a href="privacy.html">privacy policy</a>.</p>
         <p>Test buttons for this early version</p>
         <div class="demo">
           <button class="btn" data-demo="bonus">Give 50 feathers</button>
@@ -589,7 +590,7 @@ const T={
  album:{l:'MUSIC',bg:'#B8327A',fg:'#fff'},
  book:{l:'BOOK',bg:'#0A63D1',fg:'#fff'},
  app:{l:'APP',bg:'#3E3C55',fg:'#fff'},
- recipe:{l:'RECIPE',bg:'#E8590C',fg:'#fff',k:'Cook with Caw!'},
+ recipe:{l:'RECIPE',bg:'#E8590C',fg:'#fff',k:'Cook with The Caw!'},
  joke:{l:'JOKES',bg:'#F4C20D',fg:'#14132B',k:'Giggle break!'},
  story:{l:'FUNNY STORY',bg:'#12A4A4',fg:'#fff',k:'Story time!'},
  prank:{l:'PRANK',bg:'#7CB518',fg:'#14132B',k:'Prank of the week!'},
@@ -638,7 +639,7 @@ const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){retur
 const $=id=>document.getElementById(id);
 const KEY='caw-app-1';
 const fresh=()=>({read:{},quiz:{},seen:[],own:['quill','classic'],eq:Object.assign({},DEFAULT_EQ),bonus:0,early:false});
-let st=fresh(),cur=null,big=false,tab='today',qa={},slot='hat',pick=null,reached=false;
+let st=fresh(),cur=null,big=false,tab='today',fromQuiz=false,slot='hat',pick=null,reached=false;
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.read)st=Object.assign(fresh(),v)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const readList=(id)=>st.read[id]||(st.read[id]=[]);
@@ -754,14 +755,21 @@ function renderShop(D){
   else{$('picks').textContent='It costs '+it.p+' feathers, so read a few more stories to earn them';b.textContent='Need '+(it.p-D.bal)+' more feathers';b.disabled=true}
 }
 
+/* quiz answers live in saved state, so leaving and coming back can't reset a wrong answer */
+function QS(){st.qa=st.qa||{};return st.qa[IS.id]||(st.qa[IS.id]={a:{},need:[],p:{}})}
+const mix=n=>{const a=[...Array(n).keys()];for(let k=n-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a};
 function renderQuiz(){
   const Q=quizQs(),need=PASS();
   if(!quizOpen()){
     $('qbody').innerHTML=`<div class="qres">${crow(90,derive())}<h2 class="serif">The quiz opens on Saturday</h2><p style="margin:0">Read this week's stories first. On ${fmtDate(IS.date)} the crow will ask ${Q.length} questions about them.</p><button class="btn" id="qearly">Sneak a peek now (test version)</button></div>`;return}
-  const n=Object.keys(qa).length,ok=Q.filter((q,i)=>qa[i]===q.r).length;
+  const S=QS(),qa=S.a;let nw=false;
+  Q.forEach((q,i)=>{if(!S.p[i]||S.p[i].length!==q.a.length){S.p[i]=mix(q.a.length);nw=true}});if(nw)save();
+  const n=Object.keys(qa).length,ok=Q.filter((q,i)=>qa[i]===q.r).length,left=S.need.length;
   $('qbody').innerHTML=`<p class="sub" style="margin:0">${Q.length} questions about this week's stories! Get ${need} right to pass, and there's no timer</p>`+
-   Q.map((q,i)=>`<div class="q"><p>${i+1}. ${esc(q.q)}</p>${q.a.map((a,j)=>{let cl='';if(qa[i]!==undefined){if(j===q.r)cl='ok';else if(j===qa[i])cl='no'}return `<button class="${cl}" data-qa="${i}:${j}"${qa[i]!==undefined?' disabled':''}>${esc(a)}</button>`}).join('')}${qa[i]!==undefined?`<small>${qa[i]===q.r?'Right!':'Not quite.'} It was in story ${q.s+1}.</small>`:''}</div>`).join('')+
-   (n===Q.length?`<div class="qres">${crow(80,derive())}<h2 class="serif">${ok} out of ${Q.length}!</h2><p style="margin:0">${ok>=need?'You passed, and Quiz Crow is super proud of you!':'So close! You need '+need+' right, want to try again?'}</p><button class="btn" id="qagain">${ok>=need?'Play again':'Try again'}</button></div>`:'');
+   Q.map((q,i)=>{const an=qa[i]!==undefined,k='n'+q.s,must=S.need.includes(k);
+    return `<div class="q"><p>${i+1}. ${esc(q.q)}</p>${S.p[i].map(j=>`<button class="${an&&j===qa[i]?(j===q.r?'ok':'no'):''}" data-qa="${i}:${j}"${an?' disabled':''}>${esc(q.a[j])}</button>`).join('')}${an?(qa[i]===q.r?'<small>Right!</small>':`<small>Not quite! The answer is hiding in story ${q.s+1}.</small><button class="btn${must?' y':''} qread" data-k="${k}" data-fq="1">${must?'Read story '+(q.s+1):'✓ Story '+(q.s+1)+' read again'}</button>`):''}</div>`}).join('')+
+   (n===Q.length?`<div class="qres">${crow(80,derive())}<h2 class="serif">${ok} out of ${Q.length}!</h2><p style="margin:0">${ok>=need?'You passed, and Quiz Crow is super proud of you!':left?'So close! Read the stories the crow points to, then you can try those questions again':'Nice reading! Now have another go at the tricky ones'}</p>`+
+     (ok>=need?'<button class="btn" id="qagain">Play again</button>':`<button class="btn" id="qretry"${left?' disabled':''}>${left?'Read '+left+' more '+(left>1?'stories':'story')+' first':'Try the tricky ones again'}</button>`)+'</div>':'');
 }
 
 let toastT;
@@ -807,7 +815,7 @@ function open(k){
    <h1 class="serif">${esc(s.headline)}</h1>
    ${s.dek?`<p class="by" style="font-size:16px;color:var(--ink);font-weight:600">${esc(s.dek)}</p>`:''}
    ${!isN&&(s.age||s.verdict)?`<p class="meta2">${s.age?'Age '+esc(s.age):''}${s.age&&s.verdict?' · ':''}${esc(s.verdict||'')}</p>`:''}
-   ${src.name?`<p class="by">Retold for kids by Caw from <b>${esc(src.name)}</b></p>`:''}
+   ${src.name?`<p class="by">Retold for kids by The Caw from <b>${esc(src.name)}</b></p>`:''}
    ${words.length&&used.size?'<p class="whint">Stuck on a word? Tap the <span class="wh" style="pointer-events:none">dotted ones</span></p>':''}<div class="txt">${bodyHTML}</div><div class="tip" id="tip" hidden role="tooltip"></div>
    ${wh?`<div class="word whelp"><small>WORD HELPER</small>${wh}</div>`:''}
    ${src.url?`<div class="orig"><small>WHERE WE FOUND THIS</small><span class="t">${esc(src.title||src.name)}</span><span class="place">${esc(src.name)}</span>
@@ -841,13 +849,14 @@ function funBody(s,c,mark,words,used){
     const rest=words.filter((w,j)=>!used.has(j));if(rest.length)h+=`<div class="word whelp"><small>WORD HELPER</small>${rest.map(w=>`<p><b>${esc(w.word)}</b>: ${esc(w.meaning)}</p>`).join('')}</div>`;
   }
   const src=s.source||{};
-  h+=`<p class="by">Written for kids by <b>Caw</b></p>`;
+  h+=s.origin?`<p class="by"><b>Where it comes from:</b> ${esc(s.origin)}</p>`:`<p class="by">Written for kids by <b>The Caw</b></p>`;
   if(src.url)h+=`<p class="place">From ${esc(src.name||dom(src.url))} · <a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">see the original ↗</a></p>`;
   return h;
 }
-function back(){render();show(tab)}
+function back(){render();if(fromQuiz){fromQuiz=false;show('quiz');return}show(tab)}
 const nextKey=()=>{const j=IS.order.indexOf(cur);return j>=0&&j<IS.order.length-1?IS.order[j+1]:null};
 function goOn(){
+  if(fromQuiz){back();return}
   const nk=nextKey();
   if(nk)open(nk);
   else{back();if(tab==='today')requestAnimationFrame(()=>$('end').scrollIntoView({block:'center'}))}
@@ -856,6 +865,7 @@ function atEnd(){const r=$('s-read');return r.scrollTop+r.clientHeight>=r.scroll
 let reread=0,rereadT=null;
 function nextState(){
   const b=$('next'),nk=nextKey(),hasCheck=item(cur).crow_check;
+  if(reached&&IS.id&&st.qa&&st.qa[IS.id]){const N=st.qa[IS.id].need,x=N.indexOf(cur);if(x>=0){N.splice(x,1);save()}}
   if(!isRead(cur)&&reread>Date.now()){b.disabled=true;b.textContent='Read the yellow part again';return}
   if(isRead(cur)||reached){b.disabled=false;b.textContent=!isRead(cur)?'I read it!':nk?'Next':'All done';return}
   b.disabled=true;b.textContent='Scroll to the end first';
@@ -894,16 +904,17 @@ $('next').onclick=()=>{
 
 document.addEventListener('click',e=>{
   const qb=e.target.closest('[data-qa]');
-  if(qb){const Q=quizQs();const [i,j]=qb.dataset.qa.split(':').map(Number);qa[i]=j;if(Object.keys(qa).length===Q.length&&Q.filter((q,k)=>qa[k]===q.r).length>=PASS()&&!st.quiz[IS.id]){st.quiz[IS.id]=true;render()}renderQuiz();return}
-  if(e.target.closest('#qagain')){qa={};renderQuiz();$('s-quiz').scrollTop=0;return}
-  if(e.target.closest('#qearly')){st.early=true;save();qa={};renderQuiz();render();return}
+  if(qb){const Q=quizQs(),S=QS(),qa=S.a;const [i,j]=qb.dataset.qa.split(':').map(Number);if(qa[i]!==undefined||!Q[i])return;qa[i]=j;if(j!==Q[i].r){const k='n'+Q[i].s;if(!S.need.includes(k))S.need.push(k)}save();if(Object.keys(qa).length===Q.length&&Q.filter((q,k)=>qa[k]===q.r).length>=PASS()&&!st.quiz[IS.id]){st.quiz[IS.id]=true;render()}renderQuiz();return}
+  if(e.target.closest('#qagain')){st.qa[IS.id]={a:{},need:[],p:{}};save();renderQuiz();$('s-quiz').scrollTop=0;return}
+  const rt=e.target.closest('#qretry');if(rt){const Q=quizQs(),S=QS();if(S.need.length)return;Q.forEach((q,i)=>{if(S.a[i]!==undefined&&S.a[i]!==q.r){delete S.a[i];delete S.p[i]}});save();renderQuiz();$('s-quiz').scrollTop=0;return}
+  if(e.target.closest('#qearly')){st.early=true;save();renderQuiz();render();return}
   if(e.target.closest('[data-back]')){back();return}
   const iss=e.target.closest('[data-issue]');if(iss){IS=ISSUES.find(I=>I.id===iss.dataset.issue)||ISSUES[0];render();show('today');return}
   const sl=e.target.closest('[data-slot]');if(sl){slot=sl.dataset.slot;pick=null;renderShop(derive());return}
   const itb=e.target.closest('[data-item]');if(itb){pick=itb.dataset.item;renderShop(derive());return}
   if(e.target.closest('[data-demo="bonus"]')){st.bonus+=50;render();toast('+50 feathers (test)');return}
   const b=e.target.closest('[data-k],[data-go]');if(!b)return;
-  if(b.dataset.k!==undefined)open(b.dataset.k);else{if(b.dataset.go==='quiz')qa={};show(b.dataset.go)}
+  if(b.dataset.k!==undefined){fromQuiz=!!b.dataset.fq;open(b.dataset.k)}else show(b.dataset.go)
 });
 $('done').onclick=back;
 $('rbody').addEventListener('click',e=>{
@@ -927,13 +938,13 @@ $('buy').onclick=()=>{const it=ITEMS.find(x=>x.id===pick);if(!it)return;const a=
   else if(a==='off'){st.eq[it.slot]=DEFAULT_EQ[it.slot];render()}};
 $('aa').onclick=()=>{big=!big;$('phone').classList.toggle('big',big)};
 $('d-read').onclick=()=>{st.read[IS.id]=IS.news.map(s=>s.key).concat(IS.reviews.map(s=>s.key));render();toast('This week marked as read (test)')};
-$('d-reset').onclick=()=>{st=fresh();qa={};render();show('badges')};
+$('d-reset').onclick=()=>{st=fresh();render();show('badges')};
 
 /* Home screen install */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
 let deferred=null;
-if(!standalone){$('inst').classList.add('on');$('insttext').textContent=ios?'In Safari, tap Share and then "Add to Home Screen", and Caw will open like a real app':'In Chrome, tap the three dots and then "Install app" or "Add to Home screen"'}
+if(!standalone){$('inst').classList.add('on');$('insttext').textContent=ios?'In Safari, tap Share and then "Add to Home Screen", and The Caw will open like a real app':'In Chrome, tap the three dots and then "Install app" or "Add to Home screen"'}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instbtn').hidden=false});
 $('instbtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('instbtn').hidden=true};
 if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window){try{
