@@ -1,0 +1,24 @@
+// Caw service worker: keeps the app and this week's issue readable offline.
+const CACHE = 'caw-20261202234946';
+const FILES = ["./", "index.html", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "issues/2026-W49/photos/s01.jpg", "issues/2026-W49/photos/s02.jpg", "issues/2026-W49/photos/s03.jpg", "issues/2026-W49/photos/s04.jpg", "issues/2026-W49/photos/s05.jpg", "issues/2026-W49/photos/s06.jpg", "issues/2026-W49/photos/s07.jpg", "issues/2026-W49/photos/s08.jpg", "issues/2026-W49/photos/s09.jpg", "issues/2026-W49/photos/s10.jpg", "issues/2026-W49/photos/r01.jpg", "issues/2026-W49/photos/r02.jpg", "issues/2026-W49/photos/r03.jpg", "issues/2026-W49/photos/r04.jpg", "issues/2026-W49/photos/r05.jpg", "issues/2026-W50/photos/s01.jpg", "issues/2026-W50/photos/s02.jpg", "issues/2026-W50/photos/s03.jpg", "issues/2026-W50/photos/s04.jpg", "issues/2026-W50/photos/s05.jpg", "issues/2026-W50/photos/s06.jpg", "issues/2026-W50/photos/s07.jpg", "issues/2026-W50/photos/s08.jpg", "issues/2026-W50/photos/s09.jpg", "issues/2026-W50/photos/s10.jpg", "issues/2026-W50/photos/r01.jpg", "issues/2026-W50/photos/r02.jpg", "issues/2026-W50/photos/r03.jpg", "issues/2026-W50/photos/r04.jpg", "issues/2026-W50/photos/r05.jpg"];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET') return;
+  // data.js: network first, so a new issue shows up as soon as it is online
+  if (u.origin === location.origin && u.pathname.endsWith('/data.js')) {
+    e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
+    return;
+  }
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {
+    if (res.ok && (u.origin === location.origin || u.hostname.endsWith('gstatic.com') || u.hostname.endsWith('googleapis.com'))) {
+      const c = res.clone(); caches.open(CACHE).then(x => x.put(e.request, c));
+    }
+    return res;
+  })));
+});
