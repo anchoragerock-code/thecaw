@@ -535,6 +535,7 @@ const ITEMS=[
  {id:'bg_rome',slot:'bg',n:'Rome',p:35},
  {id:'bg_sydney',slot:'bg',n:'Sydney',p:35},
  {id:'bg_ararat',slot:'bg',n:'Mount Ararat',p:35},
+ {id:'bg_belgrade',slot:'bg',n:'Belgrade',p:35},
  {id:'oak',slot:'tree',n:'Big oak',p:15},
  {id:'pine',slot:'tree',n:'Tall pine',p:15},
  {id:'birch',slot:'tree',n:'Birch',p:20},
@@ -933,7 +934,44 @@ const ararat=BGG(g('as','#F6B37E','#FBD9B4','#FDF0DC')+g('am','#AE93C0','#7A669A
   `<path d="M8.4 53 C11.6 48.6 15 44.4 18.4 40.4 C21.6 36.4 28.4 36.4 31.6 40.4 C35.4 44.6 39 48.8 42.4 53 C39.6 51.4 37.4 54.2 34.6 52.4 C32 54.6 29 51.6 26.4 53.6 C23.6 51.6 20.6 54.4 18 52.4 C15 54.2 11.6 51.4 8.4 53 Z" fill="#FFFFFF" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/>`+
   `<path d="M28.6 37.8 C30.2 38.6 31 39.4 31.6 40.4 C35.4 44.6 39 48.8 42.4 53 C39.6 51.4 37.4 54.2 34.6 52.4 C34 47 31.6 42 28.6 37.8 Z" fill="#DCD6EA"/>`+
   `<path d="M0 98 Q30 91 60 95 T120 93 V120 H0Z" fill="${U('ag')}" stroke="${OL}" stroke-width="2"/>`+khor);
-window.BG2={bg_paris:paris,bg_egypt:egypt,bg_china:china,bg_nyc:nyc,bg_london:london,bg_japan:japan,bg_rome:rome,bg_sydney:sydney,bg_ararat:ararat};
+/* BELGRADE (Narek 2026-12-03, no St. Sava temple): Kalemegdan wall, the Pobednik on his column, Sahat kula clock tower, Gardos tower across the confluence of the Sava and the Danube */
+const belgrade=(()=>{const W=`stroke="${OL}" stroke-width="1.1" stroke-linejoin="round"`,w=n=>`stroke="${OL}" stroke-width="${n}" stroke-linejoin="round"`,ST='#E6D3AE',SD='#C4AC82',SL='#F3E6CB',MO='#B39A6E';
+ /* stone wall: staggered blocks, coping, merlons, gate, grass at the foot */
+ let blocks='';for(let r=0;r<5;r++){const y=76+r*3.8;blocks+=`<path d="M-2 ${y} H${(45.2+r*.85).toFixed(1)}" stroke="${MO}" stroke-width=".55"/>`;for(let x=(r%2?1.5:4.5);x<44+r;x+=6)blocks+=`<path d="M${x} ${y} v3.8" stroke="${MO}" stroke-width=".55"/>`}
+ const wall=`<path d="M-2 95 V74.6 H44.8 L49.6 95 Z" fill="${ST}" ${W}/>`+blocks+`<path d="M39.6 74.6 H44.8 L49.6 95 H42.2 Z" fill="${SD}" opacity=".75"/>`+
+  `<path d="M-2 74.6 H44.8 V76.4 H-2 Z" fill="${SD}" ${w(1)}/>`+
+  [0,5,10,15,20,25,30,35,40].map(x=>`<path d="M${x} 74.6 V71 H${x+3} V74.6" fill="${ST}" ${w(1)}/><path d="M${x+2.1} 71.4 V74.4" stroke="${SD}" stroke-width=".7"/>`).join('')+
+  `<path d="M4.6 95 V87.4 Q8.6 82.4 12.6 87.4 V95 Z" fill="${SD}" ${W}/><path d="M6 95 V88 Q8.6 84.6 11.2 88 V95 Z" fill="#5E4A33"/><path d="M3.6 87.6 Q8.6 81 13.6 87.6" fill="none" stroke="${OL}" stroke-width="1"/>`+
+  `<path d="M-2 95 Q10 92.8 24 94 T50 94.6 V96 H-2 Z" fill="#7DB35A" ${w(.9)}/>`;
+ /* the Victor on his Doric column */
+ const fig=`<g transform="translate(14 26.6) scale(1.5)" fill="url(#bz§)" ${w(.42)}>`+
+  `<path d="M-1.9 -4.8 L-2.3 .3" stroke="#E4E9EC" stroke-width=".55" stroke-linecap="round"/><path d="M-2.6 -4.6 H-1.3" stroke="${OL}" stroke-width=".4" stroke-linecap="round"/>`+
+  `<path d="M-1.6 0 L-1.2 -2.6 L-1.1 -5.2 H1.1 L1.3 -2.6 L1.7 0 H.6 L.35 -2.9 L0 -4.4 L-.35 -2.9 L-.6 0 Z"/>`+
+  `<path d="M-1.2 -5 L-1.5 -8.2 Q-1.6 -8.9 -.8 -9 H.8 Q1.6 -8.9 1.5 -8.2 L1.2 -5 Z"/>`+
+  `<path d="M-1.4 -8.6 L-2.2 -6.2 L-2.1 -4.7 L-1.5 -4.8 L-1.4 -6.1 L-.9 -7.8 Z"/><path d="M1.3 -8.7 L2.6 -7.4 L3.9 -7.7 L3.8 -8.2 L2.8 -8.1 L1.7 -9.1 Z"/>`+
+  `<path d="M-.4 -9 V-9.7 H.4 V-9 Z"/><circle cx="0" cy="-10.6" r="1.05"/>`+
+  `<path d="M4.1 -9.1 Q3.1 -10.6 2.5 -11.6 Q3.9 -11 4.5 -9.6 Z M4.5 -9.4 Q5.4 -11 6.6 -11.4 Q6 -10 4.8 -8.9 Z"/><ellipse cx="4.35" cy="-8.75" rx=".55" ry=".85"/><circle cx="4.45" cy="-9.75" r=".42"/><path d="M4.8 -9.8 l.35 .15 l-.3 .2" fill="#E0B23A" stroke-width=".2"/>`+
+  `<path d="M-.6 -8.4 Q0 -7.6 .5 -6" fill="none" stroke="#8DB8A6" stroke-width=".3"/></g>`;
+ const col=`<path d="M8.4 74.6 V64.6 H19.6 V74.6 Z" fill="${SL}" ${W}/><path d="M16.8 64.6 H19.6 V74.6 H16.8 Z" fill="${SD}" opacity=".55"/><rect x="10.6" y="67" width="6.8" height="5" rx=".6" fill="${SD}" ${w(.7)}/>`+
+  `<path d="M7.8 64.6 H20.2 V62.6 H7.8 Z M9.6 62.6 H18.4 V60.8 H9.6 Z" fill="${ST}" ${w(1)}/>`+
+  `<path d="M11.8 60.8 L12.1 31.4 H15.9 L16.2 60.8 Z" fill="${SL}" ${W}/><path d="M13.3 31.8 L13.2 60.4 M14.7 31.8 L14.8 60.4" stroke="${MO}" stroke-width=".5"/><path d="M15.2 31.4 H15.9 L16.2 60.8 H15.3 Z" fill="${SD}" opacity=".6"/>`+
+  `<path d="M11.6 31.4 Q14 29.4 16.4 31.4 Z" fill="${ST}" ${w(.9)}/><path d="M10.9 29.8 H17.1 V28.4 H10.9 Z" fill="${SL}" ${w(.9)}/><path d="M12.2 28.4 H15.8 V26.6 H12.2 Z" fill="${SD}" ${w(.9)}/>`+fig;
+ /* Sahat kula: stone tower, clock storey, baroque dome and lantern */
+ const q=[53,57,61,65,69].map(y=>`<rect x="28.6" y="${y}" width="1.6" height="2" fill="${SL}"/><rect x="35.8" y="${y+2}" width="1.6" height="2" fill="${SD}"/>`).join('');
+ const kula=`<path d="M28.4 74.6 V51 H37.6 V74.6 Z" fill="#EEE0C2" ${W}/>`+q+`<path d="M35.2 51 H37.6 V74.6 H35.2 Z" fill="${SD}" opacity=".5"/>`+
+  `<path d="M31.4 72 V65.4 Q33 63 34.6 65.4 V72 Z M31.8 59.6 V56 Q33 54.4 34.2 56 V59.6 Z" fill="#6B5539" ${w(.9)}/>`+
+  `<path d="M27.6 51 H38.4 V49.4 H27.6 Z" fill="${SD}" ${w(1)}/><path d="M29 49.4 V43.6 H37 V49.4 Z" fill="#F4EAD2" ${w(1)}/><circle cx="33" cy="46.5" r="2.2" fill="#FFFDF4" ${w(.9)}/><path d="M33 46.5 V45 M33 46.5 L34 47" stroke="${OL}" stroke-width=".55" stroke-linecap="round"/>`+
+  `<path d="M28.4 43.6 H37.6 V42.4 H28.4 Z" fill="${SD}" ${w(.9)}/><path d="M28.9 42.4 C28.9 39 30.8 37.4 33 36.6 C35.2 37.4 37.1 39 37.1 42.4 Z" fill="url(#bd§)" ${w(1)}/><path d="M33 36.6 C35.2 37.4 37.1 39 37.1 42.4 H35.4 C35.3 39.6 34.4 37.8 33 36.6 Z" fill="#2F5A48" opacity=".45"/>`+
+  `<path d="M31.9 36.8 V34.2 H34.1 V36.8 Z" fill="#F4EAD2" ${w(.8)}/><path d="M31.5 34.2 Q33 32 34.5 34.2 Z" fill="#5E8C74" ${w(.8)}/><path d="M33 32.6 V30" stroke="${OL}" stroke-width=".8" stroke-linecap="round"/><circle cx="33" cy="29.6" r=".85" fill="#E8B83A" stroke="${OL}" stroke-width=".55"/>`;
+ const trees=`<path d="M41 75 V70" stroke="#5A3E2A" stroke-width="1.2"/><circle cx="43.4" cy="68.6" r="4.4" fill="#6FA552" ${w(1)}/><circle cx="49.6" cy="71.4" r="4.6" fill="#5E9446" ${w(1)}/><circle cx="42.4" cy="67.4" r="1.6" fill="#8CC46A"/><circle cx="48.6" cy="70" r="1.6" fill="#7AB35A"/>`;
+ const gardos=`<path d="M84 96 Q100 87.6 124 89.6 V100 H84 Z" fill="#8FB36A" ${W}/><path d="M101 91 V75.6 H107 V91 Z" fill="#C9744C" ${W}/><path d="M105.2 75.6 H107 V91 H105.2 Z" fill="#9A4A34" opacity=".5"/><path d="M100.4 75.6 L104 67.6 L107.6 75.6 Z" fill="#9A4A34" ${W}/><path d="M102.8 79.4 v2.6 h2.4 v-2.6 q-1.2 -1.4 -2.4 0z M102.8 84.6 v2.6 h2.4 v-2.6 q-1.2 -1.4 -2.4 0z" fill="#6B3426"/><path d="M104 67.6 V64.8" stroke="${OL}" stroke-width=".8" stroke-linecap="round"/>`+
+  `<path d="M89.6 92.4 h5.4 v3 h-5.4z M110 91.2 h6.4 v4 h-6.4z" fill="#F0D7B6" stroke="${OL}" stroke-width=".7"/><path d="M89.2 92.4 l3.1 -2.4 l3.1 2.4 M109.6 91.2 l3.6 -2.6 l3.6 2.6" fill="#C9744C" stroke="${OL}" stroke-width=".7" stroke-linejoin="round"/>`;
+ return BGG(g('bs','#8FB5E4','#E6CDD6','#FFE4C4')+g('bw','#5B9BD6','#2F6AA6')+g('bv','#80BBAA','#4F8E82')+g('bz','#5E8F7A','#2E5446')+g('bd','#7FAE94','#4E7E66'),
+  `<rect width="120" height="120" fill="${U('bs')}"/><circle cx="76" cy="80" r="12" fill="#FFE2A0" opacity=".6"/><circle cx="76" cy="80" r="8" fill="#FFD27A"/>`+cloud(54,14,1.1)+cloud(92,32,.8,.85)+bird(60,40,1)+bird(70,34,.8)+gardos+
+  `<path d="M-2 95 H124 V122 H-2 Z" fill="${U('bw')}" stroke="${OL}" stroke-width="2"/><path d="M-2 96.6 Q26 98.6 60 108 L60 122 H-2 Z" fill="${U('bv')}" opacity=".85"/><path d="M60 108 Q30 99.6 -2 96.6" fill="none" stroke="#CDEAF5" stroke-width="1" stroke-linecap="round"/>`+
+  `<path d="M70 103 h12 M94 100 h10 M16 106 h10 M30 112 h12" stroke="#CDEAF5" stroke-width="1.2" stroke-linecap="round"/>`+trees+wall+kula+col)})();
+
+window.BG2={bg_paris:paris,bg_egypt:egypt,bg_china:china,bg_nyc:nyc,bg_london:london,bg_japan:japan,bg_rome:rome,bg_sydney:sydney,bg_ararat:ararat,bg_belgrade:belgrade};
 })();
 Object.assign(BG,BG2);
 
