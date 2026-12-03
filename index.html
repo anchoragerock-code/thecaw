@@ -35,6 +35,8 @@ a{color:inherit}
 .crow img,.crow svg{position:absolute;inset:0;width:100%;height:100%}
 /* feed */
 .mast{padding-top:calc(16px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:6px}
+#s-today>.mast{position:sticky;top:0;z-index:5;background:var(--paper);padding-bottom:8px;border-bottom:2px solid transparent;transition:border-color .15s}
+#s-today>.mast.stuck{border-bottom-color:var(--ink)}
 .mast .name{font-family:UnifrakturMaguntia,serif;font-size:38px;line-height:1}
 .cnt{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;font-size:11px;font-weight:700;color:var(--muted);line-height:1.2}
 .cnt b{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:var(--ink)}
@@ -339,7 +341,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
         <h2 class="serif" id="endh">That's all for this week!</h2>
         <p id="endp"></p>
       </section>
-      <div id="pastw" hidden><h2 class="sec serif">Past issues</h2><div class="past pad" id="past"></div></div>
+      <div id="pastw" hidden><h2 class="sec serif">More issues</h2><div class="past pad" id="past"></div></div>
       <p class="note" style="margin-top:20px">The Caw retells every story for kids and links to where the news came from. Photos are free to use, and you'll find who took them under each one. <a href="privacy.html">Privacy</a></p>
     </section>
 
@@ -603,7 +605,7 @@ const ISSUES=(window.CAW_ISSUES||[]).map(raw=>{
   return {fun,order,id:raw.issue,date:raw.date,status:raw.status,number:raw.number,theme:raw.theme,coming:(raw.coming_up||[]).slice().sort((a,b)=>a.date<b.date?-1:1),news:N,reviews:R};
 }).sort((a,b)=>a.id<b.id?1:-1);
 const TODAY=new Date().toISOString().slice(0,10);
-const CURRENT=ISSUES[0]; /* the newest issue is the main one */
+const CURRENT=ISSUES.find(I=>I.status!=='draft')||ISSUES[0]; /* the newest finished issue is the main one; drafts wait in the list */
 let IS=CURRENT;
 const NUMBERED=ISSUES.some(I=>I.number!=null);
 const issueLabel=I=>I.number!=null?'No. '+I.number:NUMBERED?'Trial issue':'No. '+(+String(I.id).split('W')[1]||'');
@@ -700,7 +702,7 @@ function renderFeed(D){
   $('endp').textContent=(full?'You read all '+n+' stories, high five! ':'There\'s nothing after these '+n+', the crow is having a nap. ')+'The crow brings a new issue next Saturday.';
   const others=ISSUES.filter(I=>I!==IS);
   $('pastw').hidden=!others.length;
-  $('past').innerHTML=others.map(I=>`<button data-issue="${I.id}"><span>${I===CURRENT?'This week · ':''}${issueLabel(I)} · ${fmtDate(I.date)}${I.theme==='christmas'?' 🎄':''}</span><span>${(st.read[I.id]||[]).filter(k=>k[0]==='n').length}/${I.news.length}</span></button>`).join('');
+  $('past').innerHTML=others.map(I=>`<button data-issue="${I.id}"><span>${I===CURRENT?'This week · ':I.status==='draft'?'Coming next (draft) · ':''}${issueLabel(I)} · ${fmtDate(I.date)}${I.theme==='christmas'?' 🎄':''}</span><span>${(st.read[I.id]||[]).filter(k=>k[0]==='n').length}/${I.news.length}</span></button>`).join('');
 }
 
 function renderBadges(D){
@@ -878,6 +880,7 @@ function nextState(){
   if(isRead(cur)||reached){b.disabled=false;b.textContent=!isRead(cur)?(document.querySelector('#rbody .hl')?'Got it, ask me again!':'I read it!'):nk?'Next':'All done';return}
   b.disabled=true;b.textContent='Scroll to the end first';
 }
+$('s-today').addEventListener('scroll',e=>{const m=$('s-today').querySelector('.mast');if(m)m.classList.toggle('stuck',e.target.scrollTop>40)},{passive:true});
 $('s-read').addEventListener('scroll',()=>{if(!reached&&atEnd()){reached=true;nextState()}},{passive:true});
 const missList=()=>{st.miss=st.miss||{};return st.miss[IS.id]||(st.miss[IS.id]=[])};
 function markRead(){const l=readList(IS.id);if(!l.includes(cur))l.push(cur)}
