@@ -919,7 +919,11 @@ let deferred=null;
 if(!standalone){$('inst').classList.add('on');$('insttext').textContent=ios?'In Safari, tap the Share button, then "Add to Home Screen". Caw will open like a real app.':'In Chrome, open the menu (three dots), then "Add to Home screen" or "Install app".'}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instbtn').hidden=false});
 $('instbtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('instbtn').hidden=true};
-if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window){try{
+  const had=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});
+}catch(e){}}
 
 if(!IS){document.querySelector('.phone').innerHTML='<p style="padding:24px">No issue yet. The crow is still collecting news.</p>'}
 else{render();show('today')}

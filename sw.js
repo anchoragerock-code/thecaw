@@ -1,5 +1,5 @@
 // Caw service worker: keeps the app and this week's issue readable offline.
-const CACHE = 'caw-20261203012316';
+const CACHE = 'caw-20261203012528';
 const FILES = ["./", "index.html", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "issues/2026-W49/photos/s01.jpg", "issues/2026-W49/photos/s03.jpg", "issues/2026-W49/photos/s05.jpg", "issues/2026-W49/photos/s04.jpg", "issues/2026-W49/photos/s06.jpg", "issues/2026-W49/photos/s07.jpg", "issues/2026-W49/photos/s09.jpg", "issues/2026-W49/photos/s10.jpg", "issues/2026-W49/photos/r03.jpg", "issues/2026-W49/photos/r04.jpg", "issues/2026-W49/photos/r05.jpg", "issues/2026-W49/photos/f01.jpg", "issues/2026-W49/photos/f02.jpg", "issues/2026-W49/photos/f03.jpg", "issues/2026-W49/photos/f04.jpg", "issues/2026-W50/photos/s01.jpg", "issues/2026-W50/photos/s02.jpg", "issues/2026-W50/photos/s03.jpg", "issues/2026-W50/photos/s05.jpg", "issues/2026-W50/photos/s06.jpg", "issues/2026-W50/photos/s11.jpg", "issues/2026-W50/photos/s07.jpg", "issues/2026-W50/photos/s10.jpg", "issues/2026-W50/photos/r03.jpg", "issues/2026-W50/photos/r01.jpg", "issues/2026-W50/photos/r05.jpg", "issues/2026-W50/photos/f01.jpg", "issues/2026-W50/photos/f02.jpg", "issues/2026-W50/photos/f03.jpg", "issues/2026-W50/photos/f04.jpg"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -10,9 +10,9 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
-  // data.js: network first, so a new issue shows up as soon as it is online
-  if (u.origin === location.origin && u.pathname.endsWith('/data.js')) {
-    e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
+  // the page itself and data.js: network first, so updates show up as soon as the phone is online
+  if (u.origin === location.origin && (e.request.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('.html') || u.pathname.endsWith('/data.js') || u.pathname.endsWith('/sw.js'))) {
+    e.respondWith(fetch(e.request,{cache:'no-store'}).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
     return;
   }
   e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {
