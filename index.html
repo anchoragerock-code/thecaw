@@ -26,7 +26,7 @@ a{color:inherit}
 .cap{display:none;max-width:260px;color:var(--cap);font-size:15px}
 .cap b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:1.1;margin-bottom:8px}
 .phone{position:relative;width:100%;height:100%;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
-@media(min-width:760px) and (min-height:700px){.cap{display:block}.phone{width:390px;height:min(844px,calc(100% - 40px));border-radius:44px;box-shadow:0 0 0 10px #14132B,0 30px 60px rgba(0,0,0,.35)}}
+@media(min-width:760px) and (min-height:700px) and (hover:hover) and (pointer:fine){.cap{display:block}.phone{width:390px;height:min(844px,calc(100% - 40px));border-radius:44px;box-shadow:0 0 0 10px #14132B,0 30px 60px rgba(0,0,0,.35)}}
 .screen{flex:1;overflow-y:auto;overscroll-behavior:contain}
 .screen[hidden]{display:none}
 .pad{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
@@ -42,6 +42,9 @@ a{color:inherit}
 @media(max-width:390px){.mast .name{font-size:38px}.phone.xmas .mast .holly{width:26px;height:22px}}
 #s-today>.mast{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:4px;gap:4px}
 #mcrow{margin:-4px 0 -6px -6px}
+#mcrow .cwh{display:flex;align-items:center;justify-content:center}#mcrow .cwh img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;mix-blend-mode:multiply}
+.cow{display:flex;gap:14px;align-items:center;margin-top:14px;padding:12px;border:2px solid var(--ink);border-radius:18px;background:var(--card,#FBEFD0)}.cow[hidden]{display:none}.cow img{width:112px;height:112px;object-fit:contain;border-radius:12px;flex:none;mix-blend-mode:multiply}.cow small{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--muted)}.cow b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:20px;margin:2px 0 6px}.cow .lnk{border:0;background:none;padding:0;font:inherit;font-weight:700;font-size:13px;text-decoration:underline;color:var(--ink);cursor:pointer}
+.lcrow{margin:0;font-size:14px;font-weight:600;background:#FFE9A8;border-radius:12px;padding:10px 12px}
 #bcrow{flex:none}#bcrow .crow{width:clamp(124px,38vw,160px)!important;height:clamp(124px,38vw,160px)!important}
 #s-today>.mast{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}#s-today>.mast .cnt{justify-self:end}#s-today>.mast #mcrow{justify-self:start}#s-today>.mast .ctr{position:relative;flex:none}#s-today>.mast .holly{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:3px}#mcrow .crow{width:clamp(86px,calc(46vw - 72px),116px)!important;height:clamp(86px,calc(46vw - 72px),116px)!important}
 .mast .name{font-family:UnifrakturMaguntia,serif;font-size:46px;line-height:1}
@@ -196,10 +199,11 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .how b{flex:none;white-space:nowrap;line-height:1.3;min-width:58px;text-align:center;padding:3px 8px;border:2px solid var(--ink);border-radius:999px;background:var(--sun);font-size:14px}
 .nextb{margin:12px 0 0;padding:10px 12px;border:2px dashed var(--ink);border-radius:14px;font-weight:700;color:var(--ink)}
 .nextb:empty{display:none}
-.letter label{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:13px;font-weight:800;color:var(--muted)}
+.letter label,.letter .lbl{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:13px;font-weight:800;color:var(--muted)}
 .letter input,.letter select,.letter textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:9px 12px}
 .letter textarea{min-height:120px;resize:vertical}
 .letter .lrow{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px}
+.nick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:2px solid var(--ink);border-radius:14px;padding:9px 12px;background:var(--paper);min-height:46px}.nick b{font-size:17px;overflow-wrap:anywhere}.nick .lnk{border:0;background:none;padding:0;font:inherit;font-weight:700;font-size:13px;text-decoration:underline;color:var(--ink);cursor:pointer}
 .letter .lsafe{margin-top:8px;font-size:13px;font-weight:700;color:#B3263E}
 .letter .lgo{margin-top:12px;width:100%}
 .gate{margin-top:12px;padding:12px;border:2px dashed var(--ink);border-radius:16px;background:#F4EEDF;display:flex;flex-direction:column;gap:8px}
@@ -259,6 +263,21 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .dock{border-radius:28px}
 .stats div:first-child{border-radius:18px 0 0 18px}
 :focus-visible{outline:3px solid #2F3FE0;outline-offset:2px}
+
+/* tablets (Narek 2026-12-03): .phone gets .wide when it is 700px+ wide (tablet, or the installed app on a big screen) */
+.wide .screen{padding-left:max(0px,calc(50% - 490px));padding-right:max(0px,calc(50% - 490px))}
+.wide .pad{padding-left:28px;padding-right:28px}
+.wide #feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.wide #feed>*{margin:0!important}
+.wide .mast .name{font-size:58px}
+.wide #mcrow .crow{width:140px!important;height:140px!important}
+.wide #s-read{padding-left:max(0px,calc(50% - 360px));padding-right:max(0px,calc(50% - 360px))}
+.wide .sgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wide .bgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wide .coming{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.wide .hello{font-size:40px}
+.wide .nav{padding-left:max(8px,calc(50% - 360px));padding-right:max(8px,calc(50% - 360px))}
+@media(min-width:1000px){.wide .sgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.wide .bgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head><body>
 <style>
@@ -355,6 +374,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
       <div class="pad">
         <h1 class="hello serif" id="hello" data-t="hello">Caw caw, the new issue just landed!</h1>
         <p class="sub" id="hsub"></p>
+        <div class="cow" id="cow" hidden></div>
       </div>
       <h2 class="sec serif" id="newsh">This week's 10</h2>
       <div class="list pad" id="feed"></div>
@@ -670,7 +690,7 @@ const ISSUES=(window.CAW_ISSUES||[]).map(I18.applyIssue).map(raw=>{
   if(!order.length){const X=[];const rr=R.map(s=>s.key),ff=fun.map(s=>s.key);while(rr.length||ff.length){if(rr.length)X.push(rr.shift());if(ff.length)X.push(ff.shift())}
     const nk=N.map(s=>s.key),gap=X.length?nk.length/(X.length+1):0;order=[];let xi=0;nk.forEach((k,j)=>{order.push(k);while(xi<X.length&&j+1>=Math.round(gap*(xi+1)))order.push(X[xi++])});while(xi<X.length)order.push(X[xi++])}
   all.forEach(k=>{if(!order.includes(k))order.push(k)});
-  return {lang:raw.lang,fun,order,id:raw.issue,date:raw.date,status:raw.status,number:raw.number,theme:raw.theme,coming:(raw.coming_up||[]).slice().sort((a,b)=>a.date<b.date?-1:1),news:N,reviews:R};
+  return {lang:raw.lang,fun,order,id:raw.issue,date:raw.date,status:raw.status,number:raw.number,theme:raw.theme,cow:raw.crow_of_week&&raw.crow_of_week.local?{src:raw._dir+'/'+raw.crow_of_week.local,by:raw.crow_of_week.by||'',age:raw.crow_of_week.age||''}:null,coming:(raw.coming_up||[]).slice().sort((a,b)=>a.date<b.date?-1:1).slice(0,3),/* Narek 2026-12-03: 3 events per issue */news:N,reviews:R};
 }).sort((a,b)=>a.id<b.id?1:-1);
 const TODAY=new Date().toISOString().slice(0,10);
 const CURRENT=ISSUES.find(I=>I.status!=='draft')||ISSUES[0]; /* the newest finished issue is the main one; drafts wait in the list */
@@ -735,7 +755,8 @@ const PASS=()=>Math.ceil(quizQs().length*0.6);
 
 function renderFeed(D){
   const n=IS.news.length;
-  $('mcrow').innerHTML=crow(116,D,false,true,true);$('qcrow').innerHTML=crow(64,D);$('ecrow').innerHTML=crow(110,D,true);$('rcrow').innerHTML=crow(34,D)+'The Caw';
+  const CW=IS.cow;$('mcrow').innerHTML=CW?`<span class="crow cwh"><img src="${esc(CW.src)}" alt="${esc(_t('cowH'))}"></span>`:crow(116,D,false,true,true);
+  $('cow').hidden=!CW;if(CW)$('cow').innerHTML=`<img src="${esc(CW.src)}" alt=""><div><small>${esc(_t('cowH'))}</small><b>${esc(_t('cowBy',CW.by||'',CW.age||''))}</b><button class="lnk" id="cowsend">${esc(_t('cowSend'))}</button></div>`;$('qcrow').innerHTML=crow(64,D);$('ecrow').innerHTML=crow(110,D,true);$('rcrow').innerHTML=crow(34,D)+'The Caw';
   $('hcnt').textContent=nNews()+'/'+n;
   $('dl-no').textContent=issueLabel(IS);
   $('phone').classList.toggle('xmas',IS.theme==='christmas');
@@ -1001,14 +1022,20 @@ document.addEventListener('click',e=>{
 });
 $('done').onclick=back;
 /* Letters to The Caw: the kid writes, a grown-up passes a small gate and sends it from their own mail app (COPPA) */
+/* Caw nickname (Narek 2026-12-03): kids sign with a nickname built from safe words + a number, never a real name; kept on the device */
+const NICK_A=['Brave','Bright','Clever','Cosmic','Curious','Dashing','Fizzy','Gentle','Giggly','Golden','Happy','Jolly','Lucky','Mighty','Misty','Nimble','Plucky','Quick','Quiet','Shiny','Silly','Snowy','Sparkly','Speedy','Starry','Sunny','Swift','Tiny','Witty','Zippy'];
+const NICK_B=['Acorn','Badger','Beak','Comet','Cloud','Feather','Fern','Gecko','Kite','Koala','Lantern','Maple','Meteor','Moon','Nest','Otter','Owl','Panda','Pebble','Pepper','Puffin','Raven','Rocket','Sparrow','Star','Tiger','Turtle','Walrus','Whale','Wren'];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function newNick(){return rnd(NICK_A)+rnd(NICK_B)+(10+Math.floor(Math.random()*90))}
+function myNick(){if(!st.nick){st.nick=newNick();save()}return st.nick}
 function renderLetter(){
   const L=st.letter||(st.letter={kind:'idea',name:'',age:'',text:''});
   const ages=[6,7,8,9,10,11,12,13].map(a=>`<option${String(L.age)===String(a)?' selected':''}>${a}</option>`).join('');
   $('letter').innerHTML=`<h2 class="serif">${esc(_t('lH'))}</h2><p>${esc(_t('lSub'))}</p>
-   <label>${esc(_t('lKind'))}<select id="lkind">${['idea','answer','hi'].map(k=>`<option value="${k}"${L.kind===k?' selected':''}>${esc(_t(k==='idea'?'lIdea':k==='answer'?'lAnswer':'lHi'))}</option>`).join('')}</select></label>
-   <div class="lrow"><label>${esc(_t('lName'))}<input id="lname" maxlength="20" autocomplete="off" value="${esc(L.name)}"></label><label>${esc(_t('lAge'))}<select id="lage"><option value=""></option>${ages}</select></label></div>
+   <label>${esc(_t('lKind'))}<select id="lkind">${['idea','answer','crow','hi'].map(k=>`<option value="${k}"${L.kind===k?' selected':''}>${esc(_t(k==='idea'?'lIdea':k==='answer'?'lAnswer':k==='crow'?'lCrow':'lHi'))}</option>`).join('')}</select></label>${L.kind==='crow'?`<p class="lcrow">${esc(_t('lCrowHint'))}</p>`:''}
+   <div class="lrow"><div class="lbl">${esc(_t('lName'))}<span class="nick"><b id="lnick">${esc(myNick())}</b><button type="button" class="lnk" id="renick">${esc(_t('lNick'))}</button></span></div><label>${esc(_t('lAge'))}<select id="lage"><option value=""></option>${ages}</select></label></div>
    <label>${esc(_t('lText'))}<textarea id="ltext" maxlength="1500" placeholder="${esc(_t('lPh'))}">${esc(L.text)}</textarea></label>
-   <p class="lsafe">${esc(_t('lSafe'))}</p>
+   <p class="lsafe">${esc(_t('lNickHint'))} ${esc(_t('lSafe'))}</p>
    <button class="btn y lgo" id="lask">${esc(_t('lAsk'))}</button><div id="gate"></div>`;
 }
 let gateAns=0;
@@ -1017,20 +1044,23 @@ function openGate(){
   $('gate').innerHTML=`<div class="gate"><b>${esc(_t('gH'))}</b><span>${esc(_t('gQ').replace('{0}',a).replace('{1}',b))}</span><input id="gans" inputmode="numeric" autocomplete="off" style="font:inherit;font-size:18px;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;background:var(--paper)"><small style="color:var(--muted);font-weight:600">${esc(_t('gNote'))}</small><div class="grow"><button class="btn" id="gno">${esc(_t('gNo'))}</button><button class="btn y" id="gok">${esc(_t('gOk'))}</button></div></div>`;
   $('gans').focus();
 }
-$('letter').addEventListener('input',()=>{const L=st.letter;L.kind=$('lkind').value;L.name=$('lname').value;L.age=$('lage').value;L.text=$('ltext').value;save()});
+$('letter').addEventListener('input',e=>{const L=st.letter,k0=L.kind;L.kind=$('lkind').value;L.age=$('lage').value;L.text=$('ltext').value;save();if(e.target.id==='lkind'&&k0!==L.kind)renderLetter()});
 $('letter').addEventListener('click',e=>{
-  if(e.target.closest('#lask')){if(!(st.letter.text||'').trim()){toast(_t('lEmpty'));$('ltext').focus();return}openGate();return}
+  if(e.target.closest('#lask')){if(st.letter.kind!=='crow'&&!(st.letter.text||'').trim()){toast(_t('lEmpty'));$('ltext').focus();return}openGate();return}
+  if(e.target.closest('#renick')){st.nick=newNick();save();$('lnick').textContent=st.nick;return}
   if(e.target.closest('#gno')){$('gate').innerHTML='';return}
   if(e.target.closest('#gok')){
     if(parseInt($('gans').value,10)!==gateAns){toast(_t('gWrong'));openGate();return}
-    const L=st.letter,kinds={idea:'Story idea',answer:'Quiz answer',hi:'Hello'};
-    const body=`${L.text.trim()}\n\n---\nFrom: ${L.name.trim()||'(no name)'}, age ${L.age||'?'}\nKind: ${kinds[L.kind]||L.kind}\nIssue: ${IS?issueLabel(IS):''}\nApp language: ${I18.LANG}\nSent by a parent or guardian from The Caw app.`;
-    location.href='mailto:hello@thecaw.app?subject='+encodeURIComponent('Letter to The Caw: '+(kinds[L.kind]||'')+' from '+(L.name.trim()||'a reader'))+'&body='+encodeURIComponent(body);
-    st.letter={kind:'idea',name:L.name,age:L.age,text:''};save();renderLetter();toast(_t('lThanks'));return}
+    const L=st.letter,kinds={idea:'Story idea',answer:'Quiz answer',crow:'My crow drawing',hi:'Hello'};
+    const body=`${L.kind==='crow'?'[Grown-up: please attach a photo of the crow drawing. Just the drawing, no faces.]\n\n':''}${L.text.trim()}\n\n---\nFrom: ${myNick()} (Caw nickname), age ${L.age||'?'}\nKind: ${kinds[L.kind]||L.kind}\nIssue: ${IS?issueLabel(IS):''}\nApp language: ${I18.LANG}\nSent by a parent or guardian from The Caw app.`;
+    location.href='mailto:hello@thecaw.app?subject='+encodeURIComponent('Letter to The Caw: '+(kinds[L.kind]||'')+' from '+myNick())+'&body='+encodeURIComponent(body);
+    st.letter={kind:'idea',age:L.age,text:''};save();renderLetter();toast(_t('lThanks'));return}
 });
 $('toletter').textContent=_t('lEnd');
+document.addEventListener('click',e=>{if(e.target.closest('#cowsend')){st.letter=Object.assign(st.letter||{},{kind:'crow'});save();renderLetter();$('toletter').onclick()}});
 $('toletter').onclick=()=>{show('badges');requestAnimationFrame(()=>$('letter').scrollIntoView({block:'start',behavior:'smooth'}))};
 renderLetter();
+{const ph=$('phone'),fit=()=>ph.classList.toggle('wide',ph.clientWidth>=700);fit();addEventListener('resize',fit)}
 /* tap the crow (or the title) in the header to jump back to the top */
 [['mcrow','s-today'],['rcrow','s-read']].forEach(([b,sc])=>{const el=$(b);if(!el)return;el.style.cursor='pointer';el.setAttribute('role','button');el.setAttribute('aria-label',_t('toTop'));el.addEventListener('click',()=>$(sc).scrollTo({top:0,behavior:'smooth'}))});
 {const c=document.querySelector('#s-today .mast .ctr');if(c){c.style.cursor='pointer';c.addEventListener('click',()=>$('s-today').scrollTo({top:0,behavior:'smooth'}))}}
