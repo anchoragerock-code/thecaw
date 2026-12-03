@@ -317,7 +317,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 .phone.xmas .dateline{border-top-color:#C8102E;color:#1E6B3A}
 .phone.xmas .mast .name{color:#C8102E}
 .garland{display:none}
-.phone.xmas .garland{display:block;width:100%;height:34px;margin-top:-4px;overflow:visible}
+.phone.xmas .garland{display:block;width:100%;height:30px;margin-top:-4px;overflow:visible}
 .holly{display:none}
 .phone.xmas .holly{display:inline-block;width:34px;height:28px;flex:none}
 .phone.xmas .hello{color:#1E6B3A}
@@ -331,7 +331,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
   <div class="phone" id="phone">
     <section class="screen" id="s-today" aria-label="This week">
       <header class="mast pad"><span id="mcrow"></span><span class="ctr"><span class="name">The Caw</span><svg class="holly" viewBox="0 0 34 28" aria-hidden="true"><path d="M4 16c3-1 4-4 3-7 3 1 6 0 7-3 1 3 1 6 3 8-3 1-4 4-3 7-3-1-6 0-7 3-1-3-1-6-3-8z" fill="#1E6B3A" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><path d="M30 16c-3-1-4-4-3-7-3 1-6 0-7-3-1 3-1 6-3 8 3 1 4 4 3 7 3-1 6 0 7 3 1-3 1-6 3-8z" fill="#2E8A4E" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><circle cx="14" cy="18" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="19.5" cy="19.5" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="17" cy="14" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/></svg></span><span class="cnt"><b id="hcnt">0/10</b><span data-t="read">read</span></span></header>
-      <svg class="garland" viewBox="0 0 390 34" preserveAspectRatio="none" aria-hidden="true" id="garland"></svg><div class="dateline"><span id="dl-no"></span><span id="dl-date"></span><span id="dl-n"></span></div><div class="langs" id="langs" role="group" aria-label="Language"></div>
+      <svg class="garland" viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true" id="garland"></svg><div class="dateline"><span id="dl-no"></span><span id="dl-date"></span><span id="dl-n"></span></div><div class="langs" id="langs" role="group" aria-label="Language"></div>
       <div class="draft" id="enonly" hidden data-t="enOnly"></div><div class="draft" id="draft" hidden data-t="draft">Psst, this is a draft and a grown-up editor hasn't checked it yet</div>
       <div class="pad">
         <h1 class="hello serif" id="hello" data-t="hello">Caw caw, the new issue just landed!</h1>
@@ -678,7 +678,7 @@ function renderFeed(D){
   $('hcnt').textContent=nNews()+'/'+n;
   $('dl-no').textContent=issueLabel(IS);
   $('phone').classList.toggle('xmas',IS.theme==='christmas');
-  if(IS.theme==='christmas'&&!$('garland').innerHTML){let g='<path d="M0 4 Q48 22 97 4 Q146 22 195 4 Q244 22 292 4 Q341 22 390 4" fill="none" stroke="#1E6B3A" stroke-width="3"/>';const C=['#C8102E','#D9A21B','#1E6B3A','#2F3FE0'];for(let k=0;k<16;k++){const x=12+k*24.4,ph=(x%97.5)/97.5,y=4+18*Math.sin(Math.PI*ph)*0.82;g+=`<ellipse cx="${x}" cy="${y+5}" rx="4" ry="5.5" fill="${C[k%4]}" stroke="#14132B" stroke-width="1.2"/>`}$('garland').innerHTML=g}
+  if(IS.theme==='christmas'&&!$('garland').innerHTML){let g='<path d="M0 4 Q48 22 97 4 Q146 22 195 4 Q244 22 292 4 Q341 22 390 4" fill="none" stroke="#1E6B3A" stroke-width="3"/>';const C=['#C8102E','#D9A21B','#1E6B3A','#2F3FE0'];for(let k=0;k<16;k++){const x=12+k*24.4,t=(x%97.5)/97.5,y=4+36*t*(1-t);g+=`<rect x="${x-2.6}" y="${y-1.2}" width="5.2" height="4.6" rx="1" fill="#3E3C55" stroke="#14132B" stroke-width="1"/><ellipse cx="${x}" cy="${y+8.4}" rx="4" ry="5.5" fill="${C[k%4]}" stroke="#14132B" stroke-width="1.2"/>`}$('garland').innerHTML=g}
   $('dl-date').textContent=fmtDate(IS.date);
   $('dl-n').textContent=_t('storiesN',n);
   $('draft').hidden=IS.status!=='draft';$('enonly').hidden=!(I18.LANG!=='en'&&IS.lang==='en');
