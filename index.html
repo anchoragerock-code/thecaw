@@ -1351,7 +1351,7 @@ function open(k){
    youtube-nocookie.com, related videos off, and when the video ends we swap the player for our own card so YouTube's end screen never shows. */
 const YTID=/^[A-Za-z0-9_-]{11}$/;
 function videoBlock(s){const v=s.video;if(!v||!YTID.test(v.youtube_id||''))return '';
-  return `<div class="vid" data-yt="${v.youtube_id}" data-start="${+v.start||0}"><small>${_t('vidH')}</small><span class="t">${esc(v['title_'+LANG]||v.title||'')}</span>
+  return `<div class="vid" data-yt="${v.youtube_id}" data-start="${+v.start||0}"><small>${_t('vidH')}</small><span class="t">${esc(v['title_'+I18.LANG]||v.title||'')}</span>
   <button class="vplay" type="button"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#E8344F" stroke="#14132B" stroke-width="2.4"/><path d="M18 14.5 L30.5 22 L18 29.5 Z" fill="#fff" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/></svg><span>${_t('vidPlay')}</span></button>
   <span class="place">${esc(_t('vidFrom',v.channel||'YouTube'))}</span></div>`}
 function vidStart(box){const id=box.dataset.yt;if(!YTID.test(id))return;const st=+box.dataset.start||0;
