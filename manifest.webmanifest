@@ -1,7 +1,7 @@
 {
   "name": "The Caw",
   "short_name": "Caw",
-  "description": "A weekly newspaper for kids: 10 good news stories and 5 reviews every Saturday.",
+  "description": "A weekly newspaper for kids: 7 good news stories and 3 reviews every Saturday.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
