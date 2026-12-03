@@ -37,6 +37,8 @@ a{color:inherit}
 .mast{padding-top:calc(16px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:6px}
 #s-today>.mast{position:sticky;top:0;z-index:5;background:var(--paper);padding-bottom:8px;border-bottom:2px solid transparent;transition:border-color .15s}
 #s-today>.mast.stuck{border-bottom-color:var(--ink)}
+.mast .ctr{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap}
+.mast .ctr .holly{position:absolute;left:100%;margin-left:2px}
 .mast .name{font-family:UnifrakturMaguntia,serif;font-size:38px;line-height:1}
 .cnt{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;font-size:11px;font-weight:700;color:var(--muted);line-height:1.2}
 .cnt b{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:var(--ink)}
@@ -325,7 +327,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
   <div class="cap"><b>The Caw</b>Детская еженедельная газета. Новый выпуск каждую субботу: 7 новостей и 3 обзора. На телефоне открывается во весь экран.</div>
   <div class="phone" id="phone">
     <section class="screen" id="s-today" aria-label="This week">
-      <header class="mast pad"><span id="mcrow"></span><span class="name">The Caw</span><svg class="holly" viewBox="0 0 34 28" aria-hidden="true"><path d="M4 16c3-1 4-4 3-7 3 1 6 0 7-3 1 3 1 6 3 8-3 1-4 4-3 7-3-1-6 0-7 3-1-3-1-6-3-8z" fill="#1E6B3A" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><path d="M30 16c-3-1-4-4-3-7-3 1-6 0-7-3-1 3-1 6-3 8 3 1 4 4 3 7 3-1 6 0 7 3 1-3 1-6 3-8z" fill="#2E8A4E" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><circle cx="14" cy="18" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="19.5" cy="19.5" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="17" cy="14" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/></svg><span class="cnt"><b id="hcnt">0/10</b>read</span></header>
+      <header class="mast pad"><span id="mcrow"></span><span class="ctr"><span class="name">The Caw</span><svg class="holly" viewBox="0 0 34 28" aria-hidden="true"><path d="M4 16c3-1 4-4 3-7 3 1 6 0 7-3 1 3 1 6 3 8-3 1-4 4-3 7-3-1-6 0-7 3-1-3-1-6-3-8z" fill="#1E6B3A" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><path d="M30 16c-3-1-4-4-3-7-3 1-6 0-7-3-1 3-1 6-3 8 3 1 4 4 3 7 3-1 6 0 7 3 1-3 1-6 3-8z" fill="#2E8A4E" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><circle cx="14" cy="18" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="19.5" cy="19.5" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="17" cy="14" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/></svg></span><span class="cnt"><b id="hcnt">0/10</b>read</span></header>
       <svg class="garland" viewBox="0 0 390 26" preserveAspectRatio="none" aria-hidden="true" id="garland"></svg><div class="dateline"><span id="dl-no"></span><span id="dl-date"></span><span id="dl-n"></span></div>
       <div class="draft" id="draft" hidden>Psst, this is a draft and a grown-up editor hasn't checked it yet</div>
       <div class="pad">
