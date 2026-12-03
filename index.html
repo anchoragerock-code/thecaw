@@ -247,6 +247,16 @@ details.grown p{margin:8px 0 0;font-size:14px;color:var(--muted)}
 .inst{display:none}
 .inst.on{display:block}
 .whelp p+p{margin-top:4px}
+.coming{display:flex;flex-direction:column;gap:10px}
+.ev{display:flex;gap:12px;padding:12px;border:2px solid var(--ink);border-radius:20px;background:var(--card)}
+.evd{flex:none;width:58px;height:62px;border:2px solid var(--ink);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.evd small{font-size:11px;font-weight:800;letter-spacing:.5px}
+.evd b{font-family:'Playfair Display',Georgia,serif;font-size:22px;margin-top:3px;white-space:nowrap}
+.evb{flex:1;display:flex;flex-direction:column;gap:4px}
+.evb h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:17px;line-height:1.2}
+.evb p{margin:0;font-size:14px;line-height:1.4}
+.evb a{font-size:13px;font-weight:700}
+
 .rbody{position:relative}
 .wh{font:inherit;color:inherit;background:#FFE38A;border:0;border-bottom:2.5px dotted var(--ink);border-radius:4px;padding:0 3px;margin:0 -1px;cursor:pointer}
 .wh[aria-expanded="true"]{background:var(--sun)}
@@ -288,6 +298,7 @@ details.grown p{margin:8px 0 0;font-size:14px;color:var(--muted)}
       <h2 class="sec serif">Reviews</h2>
       <p class="secsub">A game, a film, music, a book and an app we think you'll like.</p>
       <div class="reviews pad" id="reviews"></div>
+      <div id="comingw" hidden><h2 class="sec serif">Coming up</h2><p class="secsub">Things happening around the world soon.</p><div class="coming pad" id="coming"></div></div>
       <button class="quizcard" id="quizcard" data-go="quiz"><span id="qcrow"></span><span><b>Saturday quiz</b><span id="qtext"></span></span></button>
       <section class="end" id="end">
         <div class="zz"><span id="ecrow"></span><span>z z z</span></div>
@@ -534,7 +545,15 @@ function mapSVG(cs){
 const T={
  animals:{l:'ANIMALS',bg:'#0E8A3E',fg:'#fff'},
  nature:{l:'NATURE',bg:'#007A74',fg:'#fff'},
- technology:{l:'SPACE & TECH',bg:'#2F3FE0',fg:'#fff'},
+ technology:{l:'TECH',bg:'#2F3FE0',fg:'#fff'},
+ space:{l:'SPACE',bg:'#1B2A6B',fg:'#fff'},
+ dinosaurs:{l:'DINOS & ANCIENT',bg:'#8A5A00',fg:'#fff'},
+ sports:{l:'SPORTS',bg:'#E35205',fg:'#fff'},
+ kid_heroes:{l:'KID HEROES',bg:'#FFC400',fg:'#14132B'},
+ arts:{l:'ART & MUSIC',bg:'#A0186B',fg:'#fff'},
+ food:{l:'FOOD',bg:'#5C8A00',fg:'#fff'},
+ ocean:{l:'OCEAN',bg:'#0277BD',fg:'#fff'},
+ records:{l:'RECORDS & ODDITIES',bg:'#6A1B9A',fg:'#fff'},
  invention:{l:'INVENTIONS',bg:'#C94A00',fg:'#fff'},
  good_news:{l:'KIND NEWS',bg:'#D6245F',fg:'#fff'},
  birthday:{l:'BORN THIS WEEK',bg:'#FFC400',fg:'#14132B'},
@@ -545,8 +564,10 @@ const T={
  app:{l:'APP',bg:'#3E3C55',fg:'#fff'},
  other:{l:'NEWS',bg:'#14132B',fg:'#fff'}
 };
+const CK={space:{l:'SPACE',bg:'#1B2A6B',fg:'#fff'},nature:{l:'NATURE',bg:'#007A74',fg:'#fff'},sports:{l:'SPORTS',bg:'#E35205',fg:'#fff'},culture:{l:'CULTURE',bg:'#A0186B',fg:'#fff'},holiday:{l:'HOLIDAY',bg:'#C8102E',fg:'#fff'},science:{l:'SCIENCE',bg:'#2F3FE0',fg:'#fff'},other:{l:'EVENT',bg:'#14132B',fg:'#fff'}};
 const OLDKIND={kids_movies:'movie',kids_books:'book',apps:'app',games:'game',music:'album',albums:'album'};
-const NEWS_TOPICS=['animals','nature','technology','invention','good_news'];
+const NEWS_TOPICS=['animals','nature','technology','invention','good_news','space','dinosaurs','sports','kid_heroes','arts','food','ocean','records'];
+const EXPLORER_N=8;
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const ord=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
 const fmtDate=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?d:MONTHS[x.getMonth()]+' '+ord(x.getDate())+', '+x.getFullYear()};
@@ -557,7 +578,7 @@ const ISSUES=(window.CAW_ISSUES||[]).map(raw=>{
   if(!reviews){reviews=news.filter(s=>OLDKIND[s.rubric]).map(s=>Object.assign({kind:OLDKIND[s.rubric]},s));news=news.filter(s=>!OLDKIND[s.rubric])}
   const fix=(s,i,pre)=>Object.assign({},s,{key:pre+i,t:pre==='r'?(T[s.kind]?s.kind:'other'):(T[s.rubric]?s.rubric:'other'),
     country:s.country==='UK'?'United Kingdom':s.country,img:s.photo&&s.photo.local?raw._dir+'/'+s.photo.local:''});
-  return {id:raw.issue,date:raw.date,status:raw.status,number:raw.number,theme:raw.theme,news:news.map((s,i)=>fix(s,i,'n')),reviews:reviews.map((s,i)=>fix(s,i,'r'))};
+  return {id:raw.issue,date:raw.date,status:raw.status,number:raw.number,theme:raw.theme,coming:(raw.coming_up||[]).slice().sort((a,b)=>a.date<b.date?-1:1),news:news.map((s,i)=>fix(s,i,'n')),reviews:reviews.map((s,i)=>fix(s,i,'r'))};
 }).sort((a,b)=>a.id<b.id?1:-1);
 const TODAY=new Date().toISOString().slice(0,10);
 const CURRENT=ISSUES[0]; /* the newest issue is the main one */
@@ -592,7 +613,7 @@ function derive(){
    {id:'nest',n:'Full Nest',r:'Read all 10 news stories of one issue.',v:Math.min(issues,1),m:1,f:10},
    {id:'bookworm',n:'Bookworm Crow',r:'Read 10 whole issues.',v:Math.min(issues,10),m:10,f:30},
    {id:'raven',n:'Wise Old Raven',r:'Read 25 whole issues.',v:Math.min(issues,25),m:25,f:60},
-   {id:'explorer',n:'Explorer',r:'Read a story from every topic: animals, nature, space and tech, inventions, kind news.',v:topics.size,m:NEWS_TOPICS.length,f:15},
+   {id:'explorer',n:'Explorer',r:'Read stories from 8 different topics.',v:Math.min(topics.size,EXPLORER_N),m:EXPLORER_N,f:15},
    {id:'globe',n:'Globetrotter',r:'Read stories from 10 countries.',v:Math.min(countries.size,10),m:10,f:20},
    {id:'hunter',n:'Story Hunter',r:'Read 25 stories or reviews.',v:Math.min(stories,25),m:25,f:20},
    {id:'quiz',n:'Quiz Crow',r:'Pass a Saturday quiz.',v:Object.keys(st.quiz).length?1:0,m:1,f:10}
@@ -634,6 +655,11 @@ function renderFeed(D){
     <span class="body"><span class="row"><span class="chip" style="background:${c.bg};color:${c.fg}">${c.l}</span><span class="place">${esc(s.country)}</span></span>
     <h3>${esc(s.headline)}</h3>
     <span class="meta">${esc(s.source&&s.source.name)} · ${mins(s)} min${isRead(s.key)?'<span class="done">Read</span>':''}</span></span></button>`}).join('');
+
+  $('comingw').hidden=!IS.coming.length;
+  $('coming').innerHTML=IS.coming.map(e=>{const k=CK[e.kind]||CK.other,d=new Date(e.date+'T12:00:00'),d2=e.end?new Date(e.end+'T12:00:00'):null;
+    const day=isNaN(d)?'':d.getDate()+(d2&&!isNaN(d2)&&d2.getDate()!==d.getDate()?'–'+d2.getDate():'');
+    return `<div class="ev"><span class="evd" style="background:${k.bg};color:${k.fg}"><small>${isNaN(d)?'':MONTHS[d.getMonth()].slice(0,3).toUpperCase()}</small><b${day.length>3?' style="font-size:17px"':''}>${day}</b></span><span class="evb"><span class="row"><span class="chip" style="background:${k.bg};color:${k.fg}">${k.l}</span><span class="place">${esc(e.country||'')}</span></span><h3>${esc(e.title)}</h3><p>${esc(e.text||'')}</p>${e.link&&e.link.url?`<a href="${esc(e.link.url)}" target="_blank" rel="noopener">More on ${esc(e.link.name||dom(e.link.url))} ↗</a>`:''}</span></div>`}).join('');
   $('reviews').innerHTML=IS.reviews.map(s=>{const c=T[s.t];return `<button class="rv${isRead(s.key)?' read':''}" data-k="${s.key}" style="background:${c.bg};color:${c.fg}">${s.img?`<img src="${esc(s.img)}" alt="" loading="lazy">`:'<i style="height:84px;display:block;border-bottom:2px solid #14132B"></i>'}<b>${c.l}</b><span>${esc(s.headline.replace(/^(Movie|Book|App|Game|Album|Music) pick:\s*/i,''))}</span><small><em style="font-style:normal">${s.age?'Age '+esc(s.age):''}</em>${isRead(s.key)?'<em style="font-style:normal">Read ✓</em>':''}</small></button>`}).join('');
   const qs=quizQs(),open=quizOpen(),passed=st.quiz[IS.id];
   $('quizcard').classList.toggle('locked',!open);
