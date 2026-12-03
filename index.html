@@ -794,6 +794,8 @@ function show(id){
 
 function photoBlock(s){
   const p=s.photo||{};if(!s.img)return '';
+  if(p.kind==='product_art'){const cr='Image: '+[p.author,p.license].filter(Boolean).map(x=>String(x).replace(/\.$/,'')).join('. ')+'.';
+    return `<figure class="hero"><img src="${esc(s.img)}" alt="${esc(p.caption)}"><figcaption>${esc(p.caption)} ${esc(cr)}${p.page?` <a href="${esc(p.page)}" target="_blank" rel="noopener noreferrer">Official page</a>`:''}</figcaption></figure>`}
   const credit=[p.author&&p.author!=='Unknown'?'Photo: '+p.author:'',p.license].filter(Boolean).join(', ');
   return `<figure class="hero"><img src="${esc(s.img)}" alt="${esc(p.caption)}"><figcaption>${esc(p.caption)} ${p.page?`<a href="${esc(p.page)}" target="_blank" rel="noopener noreferrer">${esc(credit)}</a>`:esc(credit)}</figcaption></figure>`;
 }
