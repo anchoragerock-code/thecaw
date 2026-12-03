@@ -10,6 +10,106 @@
    "license_url": "",
    "source": "https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
    "official": null
+  },
+  {
+   "id": "musopen-morning",
+   "title": "Morning Mood (Edvard Grieg)",
+   "artist": "Musopen",
+   "file": "radio/musopen-morning.mp3",
+   "license": "Public domain",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "davinci-s-carousel-what-have-you-done",
+   "title": "What Have You Done",
+   "artist": "DaVinci's Carousel",
+   "file": "radio/davinci-s-carousel-what-have-you-done.mp3",
+   "license": "Shared by the artist for Caw Radio",
+   "license_url": "",
+   "source": "",
+   "official": "https://www.youtube.com/@davincis_carousel"
+  },
+  {
+   "id": "davinci-s-carousel-tselina",
+   "title": "Tselina",
+   "artist": "DaVinci's Carousel",
+   "file": "radio/davinci-s-carousel-tselina.mp3",
+   "license": "Shared by the artist for Caw Radio",
+   "license_url": "",
+   "source": "",
+   "official": "https://www.youtube.com/@davincis_carousel"
+  },
+  {
+   "id": "davinci-s-carousel-fortune-teller",
+   "title": "Fortune Teller",
+   "artist": "DaVinci's Carousel",
+   "file": "radio/davinci-s-carousel-fortune-teller.mp3",
+   "license": "Shared by the artist for Caw Radio",
+   "license_url": "",
+   "source": "",
+   "official": "https://www.youtube.com/@davincis_carousel"
+  },
+  {
+   "id": "davinci-s-carousel-linda-simon",
+   "title": "Linda & Simon",
+   "artist": "DaVinci's Carousel",
+   "file": "radio/davinci-s-carousel-linda-simon.mp3",
+   "license": "Shared by the artist for Caw Radio",
+   "license_url": "",
+   "source": "",
+   "official": "https://www.youtube.com/@davincis_carousel"
+  },
+  {
+   "id": "davinci-s-carousel-keep-them-coloured",
+   "title": "Keep Them Coloured",
+   "artist": "DaVinci's Carousel",
+   "file": "radio/davinci-s-carousel-keep-them-coloured.mp3",
+   "license": "Shared by the artist for Caw Radio",
+   "license_url": "",
+   "source": "",
+   "official": "https://www.youtube.com/@davincis_carousel"
+  },
+  {
+   "id": "davinci-s-carousel-curtains-closed",
+   "title": "Curtains Closed",
+   "artist": "DaVinci's Carousel",
+   "file": "radio/davinci-s-carousel-curtains-closed.mp3",
+   "license": "Shared by the artist for Caw Radio",
+   "license_url": "",
+   "source": "",
+   "official": "https://www.youtube.com/@davincis_carousel"
+  },
+  {
+   "id": "davinci-s-carousel-silver-surfer",
+   "title": "Silver Surfer",
+   "artist": "DaVinci's Carousel",
+   "file": "radio/davinci-s-carousel-silver-surfer.mp3",
+   "license": "Shared by the artist for Caw Radio",
+   "license_url": "",
+   "source": "",
+   "official": "https://www.youtube.com/@davincis_carousel"
+  },
+  {
+   "id": "davinci-s-carousel-system-in-system",
+   "title": "System in System",
+   "artist": "DaVinci's Carousel",
+   "file": "radio/davinci-s-carousel-system-in-system.mp3",
+   "license": "Shared by the artist for Caw Radio",
+   "license_url": "",
+   "source": "",
+   "official": "https://www.youtube.com/@davincis_carousel"
+  },
+  {
+   "id": "davinci-s-carousel-subway-ride",
+   "title": "Subway Ride",
+   "artist": "DaVinci's Carousel",
+   "file": "radio/davinci-s-carousel-subway-ride.mp3",
+   "license": "Shared by the artist for Caw Radio",
+   "license_url": "",
+   "source": "",
+   "official": "https://www.youtube.com/@davincis_carousel"
   }
  ]
 }
