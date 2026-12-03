@@ -7,17 +7,17 @@
 (function () {
   const T = {
     en: { title: 'Caw Radio', sub: 'Calm music with no words, from classical to jazz and chill beats. Switch it on and keep reading!',
-          on: 'Turn the radio on', off: 'Turn the radio off', skip: 'Skip this song', now: 'Now playing', ready: 'Ready when you are',
+          on: 'Play radio', off: 'Stop radio', skip: 'Next song', prev: 'Previous song', now: 'Now playing', ready: 'Ready when you are',
           music: 'Music', from: 'Where it comes from', official: 'Official page', load: 'Tuning in…',
           err: 'This song didn’t load, so here comes the next one!', pill: 'Radio', stop: 'Stop',
           musicians: 'Are you a grown-up musician? Send us your music', grown: 'For grown-ups' },
     ru: { title: 'Caw Radio', sub: 'Спокойная музыка без слов: классика, джаз и лёгкие биты. Включай и читай дальше!',
-          on: 'Включить радио', off: 'Выключить радио', skip: 'Следующая мелодия', now: 'Сейчас играет', ready: 'Включай, когда захочешь',
+          on: 'Включить', off: 'Выключить', skip: 'Следующая мелодия', prev: 'Предыдущая мелодия', now: 'Сейчас играет', ready: 'Включай, когда захочешь',
           music: 'Музыка', from: 'Откуда это', official: 'Официальная страница', load: 'Настраиваемся…',
           err: 'Эта мелодия не загрузилась, включаем следующую!', pill: 'Радио', stop: 'Стоп',
           musicians: 'Вы взрослый музыкант? Пришлите нам свою музыку', grown: 'Для взрослых' },
     sr: { title: 'Caw Radio', sub: 'Mirna muzika bez reči: klasika, džez i opušteni ritmovi. Uključi je i čitaj dalje!',
-          on: 'Uključi radio', off: 'Isključi radio', skip: 'Sledeća melodija', now: 'Sada svira', ready: 'Spremno kad god poželiš',
+          on: 'Uključi', off: 'Isključi', skip: 'Sledeća melodija', prev: 'Prethodna melodija', now: 'Sada svira', ready: 'Spremno kad god poželiš',
           music: 'Muzika', from: 'Odakle je', official: 'Zvanična stranica', load: 'Podešavamo…',
           err: 'Ova melodija se nije učitala, evo sledeće!', pill: 'Radio', stop: 'Stop',
           musicians: 'Da li ste odrasli muzičar? Pošaljite nam muziku', grown: 'Za odrasle' }
@@ -32,8 +32,11 @@
 .cr .cra{font-weight:700}
 .cr .crbig{justify-self:center;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:14px 24px;font:inherit;font-weight:800;font-size:17px;display:flex;align-items:center;gap:10px;cursor:pointer}
 .cr .crbig svg{width:22px;height:22px;fill:currentColor}
-.cr .crskip{justify-self:center;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:14px;text-decoration:underline;cursor:pointer}
-.cr .crskip[hidden]{display:none}
+.cr .crrow{display:flex;align-items:center;justify-content:center;gap:12px}
+.cr .crside{width:50px;height:50px;flex:none;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.cr .crside svg{width:22px;height:22px;fill:currentColor}
+.cr .crside:disabled{opacity:.35;cursor:default}
+.cr .crbig{padding:14px 18px;white-space:nowrap}
 .cr .crcred{font-size:13px;line-height:1.5}
 .cr .crcred a{color:var(--ink);font-weight:700}
 .cr .crmsg{font-size:13px;font-weight:700;min-height:1em}
@@ -51,11 +54,13 @@
 `;
   const ICON = {
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
-    stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>'
+    stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>',
+    next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l9 6-9 6zM15 6h3v12h-3z"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6l-9 6 9 6zM6 6h3v12H6z"/></svg>'
   };
   /* Full shuffle without repeats. Tracks marked "feature" (DaVinci's Carousel) get every 5th slot,
      and the rest fill the other four, each pool reshuffling only when it runs out. */
-  let tracks = null, curI = -1, slot = 0, recent = [], pools = { f: [], r: [] }, audio = null, root = null, lang = 'en', pill = null;
+  let tracks = null, curI = -1, slot = 0, recent = [], hist = [], hpos = -1, pools = { f: [], r: [] }, audio = null, root = null, lang = 'en', pill = null;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const t = k => (T[lang] || T.en)[k];
   const playing = () => !!(audio && !audio.paused);
@@ -84,6 +89,7 @@
     if (j < 0) j = pools[k].findIndex(i => tracks[i].artist !== prev);
     if (j < 0) j = 0;
     curI = pools[k].splice(j, 1)[0]; slot++;
+    hist.push(curI); if (hist.length > 100) hist.shift(); hpos = hist.length - 1;
     recent.push(tracks[curI].artist); if (recent.length > 4) recent.shift();
   }
   const cur = () => tracks[curI];
@@ -100,6 +106,7 @@
       ms.setActionHandler('pause', () => audio.pause());
       ms.setActionHandler('stop', stop);
       ms.setActionHandler('nexttrack', next);
+      ms.setActionHandler('previoustrack', prev);
     }
     return audio;
   }
@@ -111,8 +118,16 @@
         artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] });
     }
   }
+  /* Next walks forward through songs already heard after going back, then picks new ones;
+     Previous walks back through what played, so the shuffle rules stay intact. */
   function next() {
-    pick();
+    if (hpos < hist.length - 1) curI = hist[++hpos]; else pick();
+    setSrc(); paint(); audio.play().catch(() => {});
+  }
+  function prev() {
+    if (audio && audio.currentTime > 5) { audio.currentTime = 0; audio.play().catch(() => {}); return; }
+    if (hpos <= 0) return;
+    curI = hist[--hpos];
     setSrc(); paint(); audio.play().catch(() => {});
   }
   async function start() {
@@ -142,7 +157,8 @@
     root.querySelector('.cra').textContent = started ? cur().artist : '';
     root.querySelector('.crwave').classList.toggle('on', on);
     const b = root.querySelector('.crbig'); b.innerHTML = (on ? ICON.stop : ICON.play) + (on ? t('off') : t('on'));
-    root.querySelector('.crskip').hidden = !on;
+    root.querySelector('.crprev').disabled = !started || (hpos <= 0 && !(audio && audio.currentTime > 5));
+    root.querySelector('.crnext').disabled = !started;
     const tr = cur();
     root.querySelector('.crcred').innerHTML = !started ? '' :
       `${t('music')}: ${esc(tr.artist)}${tr.license ? ', ' + (tr.license_url ? `<a href="${esc(tr.license_url)}" target="_blank" rel="noopener noreferrer">${esc(tr.license)}</a>` : esc(tr.license)) : ''}<br>` +
@@ -154,11 +170,12 @@
     el.innerHTML = `<div class="cr"><h2>${t('title')}</h2><p class="crsub">${t('sub')}</p>
       <div class="crnow"><small class="crlab">${t('ready')}</small><div class="crwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div><div class="crt">♪</div><div class="cra"></div></div>
-      <button class="crbig">${ICON.play}${t('on')}</button><button class="crskip" hidden>${t('skip')}</button>
+      <div class="crrow"><button class="crside crprev" aria-label="${t('prev')}">${ICON.prev}</button><button class="crbig">${ICON.play}${t('on')}</button><button class="crside crnext" aria-label="${t('skip')}">${ICON.next}</button></div>
       <div class="crmsg" aria-live="polite"></div><div class="crcred"></div></div>
       <p class="crfoot">${t('grown')}: <a href="musicians.html" target="_blank" rel="noopener">${t('musicians')}</a></p></div>`;
     el.querySelector('.crbig').onclick = () => playing() ? stop() : start();
-    el.querySelector('.crskip').onclick = next;
+    el.querySelector('.crnext').onclick = () => { if (tracks) next(); };
+    el.querySelector('.crprev').onclick = prev;
     await load();
     paint();
   }
