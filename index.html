@@ -37,9 +37,11 @@ a{color:inherit}
 .mast{padding-top:calc(16px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:6px}
 #s-today>.mast{position:sticky;top:0;z-index:5;background:var(--paper);padding-bottom:8px;border-bottom:2px solid transparent;transition:border-color .15s}
 #s-today>.mast.stuck{border-bottom-color:var(--ink)}
-.mast .ctr{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap}
-.mast .ctr .holly{position:absolute;left:100%;margin-left:2px}
-@media(max-width:390px){.mast .name{font-size:32px}.mast .ctr{left:53%}.phone.xmas .mast .holly{width:28px;height:23px}}
+.mast .ctr{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;min-width:0}
+.mast .ctr .holly{flex:none}
+@media(max-width:390px){.mast .name{font-size:32px}.phone.xmas .mast .holly{width:26px;height:22px}}
+#s-today>.mast{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:4px;gap:4px}
+#mcrow{margin:-4px 0 -6px -6px}
 .mast .name{font-family:UnifrakturMaguntia,serif;font-size:38px;line-height:1}
 .cnt{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;font-size:11px;font-weight:700;color:var(--muted);line-height:1.2}
 .cnt b{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:var(--ink)}
@@ -730,7 +732,7 @@ const PASS=()=>Math.ceil(quizQs().length*0.6);
 
 function renderFeed(D){
   const n=IS.news.length;
-  $('mcrow').innerHTML=crow(88,D);$('qcrow').innerHTML=crow(64,D);$('ecrow').innerHTML=crow(110,D,true);$('rcrow').innerHTML=crow(34,D)+'The Caw';
+  $('mcrow').innerHTML=crow(116,D);$('qcrow').innerHTML=crow(64,D);$('ecrow').innerHTML=crow(110,D,true);$('rcrow').innerHTML=crow(34,D)+'The Caw';
   $('hcnt').textContent=nNews()+'/'+n;
   $('dl-no').textContent=issueLabel(IS);
   $('phone').classList.toggle('xmas',IS.theme==='christmas');
