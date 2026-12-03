@@ -247,6 +247,16 @@ details.grown p{margin:8px 0 0;font-size:14px;color:var(--muted)}
 .inst{display:none}
 .inst.on{display:block}
 .whelp p+p{margin-top:4px}
+.rbody{position:relative}
+.wh{font:inherit;color:inherit;background:#FFE38A;border:0;border-bottom:2.5px dotted var(--ink);border-radius:4px;padding:0 3px;margin:0 -1px;cursor:pointer}
+.wh[aria-expanded="true"]{background:var(--sun)}
+.whint{margin:0;font-size:14px;font-weight:600;color:var(--muted)}
+.whint .wh{font-size:14px}
+.tip{position:absolute;z-index:3;background:var(--ink);color:#FFF4DC;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;font-size:16px;line-height:1.4}
+.tip[hidden]{display:none}
+.tip b{font-family:'Playfair Display',Georgia,serif;font-size:18px;color:var(--sun)}
+.tip::before{content:'';position:absolute;top:-8px;left:calc(var(--ax,50%) - 8px);border:8px solid transparent;border-top:0;border-bottom-color:var(--ink)}
+
 .meta2{font-size:13px;font-weight:700;color:var(--muted)}
 /* Christmas theme (issue.theme === "christmas") */
 .phone.xmas #s-today{background-color:var(--paper);background-image:radial-gradient(circle at 20px 30px,#fff 0 2px,transparent 3px),radial-gradient(circle at 70px 80px,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 110px 20px,#fff 0 2.5px,transparent 3.5px),radial-gradient(circle at 45px 120px,#fff 0 1.5px,transparent 2.5px);background-size:140px 140px}
@@ -538,7 +548,8 @@ const T={
 const OLDKIND={kids_movies:'movie',kids_books:'book',apps:'app',games:'game',music:'album',albums:'album'};
 const NEWS_TOPICS=['animals','nature','technology','invention','good_news'];
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const fmtDate=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?d:x.getDate()+' '+MONTHS[x.getMonth()]+' '+x.getFullYear()};
+const ord=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+const fmtDate=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?d:MONTHS[x.getMonth()]+' '+ord(x.getDate())+', '+x.getFullYear()};
 
 /* Issues come from data.js (built by build.py from issues/<week>/issue.json). */
 const ISSUES=(window.CAW_ISSUES||[]).map(raw=>{
@@ -702,15 +713,24 @@ function photoBlock(s){
   const credit=[p.author&&p.author!=='Unknown'?'Photo: '+p.author:'',p.license].filter(Boolean).join(', ');
   return `<figure class="hero"><img src="${esc(s.img)}" alt="${esc(p.caption)}"><figcaption>${esc(p.caption)} ${p.page?`<a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(credit)}</a>`:esc(credit)}</figcaption></figure>`;
 }
+let WORDS=[];
+function hideTip(){const t=$('tip');if(t)t.hidden=true;document.querySelectorAll('.wh[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'))}
 function open(k){
   cur=k;const s=item(k),c=T[s.t],src=s.source||{},isN=k[0]==='n',i=+k.slice(1);
-  const wh=(s.word_helper||[]).map(w=>`<p><b>${esc(w.word)}</b>: ${esc(w.meaning)}</p>`).join('');
+  const words=(s.word_helper||[]).filter(w=>w&&w.word),used=new Set();
+  const mark=t=>{let h=esc(t);words.forEach((w,j)=>{if(used.has(j))return;
+    const base=esc(w.word).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),re=new RegExp('(^|[^A-Za-z])('+base+'(?:s|es|ed|d|ing)?)(?![A-Za-z])','i');
+    if(re.test(h)){used.add(j);h=h.replace(re,(m,a,b)=>a+`<button class="wh" data-wh="${j}" aria-expanded="false">${b}</button>`)}});return h};
+  const bodyHTML=(s.body||[]).map(t=>`<p>${mark(t)}</p>`).join('');
+  const rest=words.filter((w,j)=>!used.has(j));
+  const wh=rest.map(w=>`<p><b>${esc(w.word)}</b>: ${esc(w.meaning)}</p>`).join('');
+  WORDS=words;
   $('rbody').innerHTML=photoBlock(s)+`<div class="row"><span class="chip" style="background:${c.bg};color:${c.fg}">${c.l}</span><span class="place">${esc(s.country)} · ${isN?'Story '+(i+1)+' of '+IS.news.length:'Review '+(i+1)+' of '+IS.reviews.length}</span></div>
    <h1 class="serif">${esc(s.headline)}</h1>
    ${s.dek?`<p class="by" style="font-size:16px;color:var(--ink);font-weight:600">${esc(s.dek)}</p>`:''}
    ${!isN&&(s.age||s.verdict)?`<p class="meta2">${s.age?'Age '+esc(s.age):''}${s.age&&s.verdict?' · ':''}${esc(s.verdict||'')}</p>`:''}
    <p class="by">Retold for kids by Caw from <b>${esc(src.name)}</b></p>
-   <div class="txt">${(s.body||[]).map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+   ${words.length&&used.size?'<p class="whint">Tap a <span class="wh" style="pointer-events:none">dotted word</span> to see what it means.</p>':''}<div class="txt">${bodyHTML}</div><div class="tip" id="tip" hidden role="tooltip"></div>
    ${wh?`<div class="word whelp"><small>WORD HELPER</small>${wh}</div>`:''}
    ${src.url?`<div class="orig"><small>WHERE THIS COMES FROM</small><span class="t">${esc(src.title||src.name)}</span><span class="place">${esc(src.name)}</span>
    <a class="open" href="${esc(src.url)}" target="_blank" rel="noopener">Read the original <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
@@ -768,6 +788,19 @@ document.addEventListener('click',e=>{
   if(b.dataset.k!==undefined)open(b.dataset.k);else{if(b.dataset.go==='quiz')qa={};show(b.dataset.go)}
 });
 $('done').onclick=back;
+$('rbody').addEventListener('click',e=>{
+  const b=e.target.closest('.wh[data-wh]');
+  if(!b){if(!e.target.closest('#tip'))hideTip();return}
+  const open1=b.getAttribute('aria-expanded')==='true';hideTip();if(open1)return;
+  const w=WORDS[+b.dataset.wh],t=$('tip'),R=$('rbody');
+  t.innerHTML=`<b>${esc(w.word)}</b><span>${esc(w.meaning)}</span>`;t.hidden=false;b.setAttribute('aria-expanded','true');
+  const rb=R.getBoundingClientRect(),bb=b.getBoundingClientRect();
+  const W=Math.min(300,rb.width-24);t.style.width=W+'px';
+  let left=bb.left-rb.left+bb.width/2-W/2;left=Math.max(12,Math.min(left,rb.width-W-12));
+  t.style.left=left+'px';t.style.top=(bb.bottom-rb.top+8)+'px';
+  t.style.setProperty('--ax',(bb.left-rb.left+bb.width/2-left)+'px');
+});
+$('s-read').addEventListener('scroll',hideTip,{passive:true});
 $('buy').onclick=()=>{const it=ITEMS.find(x=>x.id===pick);if(!it)return;const a=$('buy').dataset.act;
   if(a==='buy'){if(derive().bal<it.p)return;st.own.push(it.id);st.eq[it.slot]=it.id;render();toast('Your crow got: '+it.n+'!')}
   else if(a==='wear'){st.eq[it.slot]=it.id;render()}
