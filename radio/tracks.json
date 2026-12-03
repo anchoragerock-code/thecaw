@@ -22,6 +22,16 @@
    "official": "https://musopen.org/"
   },
   {
+   "id": "kai-engel-05-april",
+   "title": "April",
+   "artist": "Kai Engel",
+   "file": "radio/kai-engel-05-april.mp3",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Kai_Engel_-_05_-_April.ogg",
+   "official": null
+  },
+  {
    "id": "davinci-s-carousel-what-have-you-done",
    "title": "What Have You Done",
    "artist": "DaVinci's Carousel",
@@ -29,7 +39,8 @@
    "license": "Shared by the artist for Caw Radio",
    "license_url": "",
    "source": "",
-   "official": "https://www.youtube.com/@davincis_carousel"
+   "official": "https://www.youtube.com/@davincis_carousel",
+   "feature": true
   },
   {
    "id": "davinci-s-carousel-tselina",
@@ -39,7 +50,8 @@
    "license": "Shared by the artist for Caw Radio",
    "license_url": "",
    "source": "",
-   "official": "https://www.youtube.com/@davincis_carousel"
+   "official": "https://www.youtube.com/@davincis_carousel",
+   "feature": true
   },
   {
    "id": "davinci-s-carousel-fortune-teller",
@@ -49,7 +61,8 @@
    "license": "Shared by the artist for Caw Radio",
    "license_url": "",
    "source": "",
-   "official": "https://www.youtube.com/@davincis_carousel"
+   "official": "https://www.youtube.com/@davincis_carousel",
+   "feature": true
   },
   {
    "id": "davinci-s-carousel-linda-simon",
@@ -59,7 +72,8 @@
    "license": "Shared by the artist for Caw Radio",
    "license_url": "",
    "source": "",
-   "official": "https://www.youtube.com/@davincis_carousel"
+   "official": "https://www.youtube.com/@davincis_carousel",
+   "feature": true
   },
   {
    "id": "davinci-s-carousel-keep-them-coloured",
@@ -69,7 +83,8 @@
    "license": "Shared by the artist for Caw Radio",
    "license_url": "",
    "source": "",
-   "official": "https://www.youtube.com/@davincis_carousel"
+   "official": "https://www.youtube.com/@davincis_carousel",
+   "feature": true
   },
   {
    "id": "davinci-s-carousel-curtains-closed",
@@ -79,7 +94,8 @@
    "license": "Shared by the artist for Caw Radio",
    "license_url": "",
    "source": "",
-   "official": "https://www.youtube.com/@davincis_carousel"
+   "official": "https://www.youtube.com/@davincis_carousel",
+   "feature": true
   },
   {
    "id": "davinci-s-carousel-silver-surfer",
@@ -89,7 +105,8 @@
    "license": "Shared by the artist for Caw Radio",
    "license_url": "",
    "source": "",
-   "official": "https://www.youtube.com/@davincis_carousel"
+   "official": "https://www.youtube.com/@davincis_carousel",
+   "feature": true
   },
   {
    "id": "davinci-s-carousel-system-in-system",
@@ -99,7 +116,8 @@
    "license": "Shared by the artist for Caw Radio",
    "license_url": "",
    "source": "",
-   "official": "https://www.youtube.com/@davincis_carousel"
+   "official": "https://www.youtube.com/@davincis_carousel",
+   "feature": true
   },
   {
    "id": "davinci-s-carousel-subway-ride",
@@ -109,7 +127,8 @@
    "license": "Shared by the artist for Caw Radio",
    "license_url": "",
    "source": "",
-   "official": "https://www.youtube.com/@davincis_carousel"
+   "official": "https://www.youtube.com/@davincis_carousel",
+   "feature": true
   },
   {
    "id": "purrple-cat-beach-resort",
@@ -449,6 +468,46 @@
    "license": "CC0",
    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://archive.org/details/parso-2baabd827af86a852bb54f058dbceba9edc4ec00",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "bach-partita-2-allemanda",
+   "title": "Partita No. 2: Allemanda (J. S. Bach)",
+   "artist": "Musopen",
+   "file": "radio/bach-partita-2-allemanda.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/parso-08d22eb3ecaa461fe4bd46fea54cd2aaf8dc3d86",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "vivaldi-spring-allegro",
+   "title": "The Four Seasons, Spring: Allegro (Vivaldi)",
+   "artist": "Musopen",
+   "file": "radio/vivaldi-spring-allegro.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/parso-19df9720a290ff3dd7678eebf0ac9a400a8406e9",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "handel-suite-hwv-427-allegro",
+   "title": "Suite in F major, HWV 427: Allegro (Handel)",
+   "artist": "Musopen",
+   "file": "radio/handel-suite-hwv-427-allegro.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/parso-2b6275549941525c8bb53d97227ef527699dbc07",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-souvenir-de-paganini",
+   "title": "Souvenir de Paganini (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-souvenir-de-paganini.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/parso-1c3dd0e23ed79b7462b88b2102230214bca123aa",
    "official": "https://musopen.org/"
   }
  ]

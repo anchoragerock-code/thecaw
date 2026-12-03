@@ -53,7 +53,9 @@
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
     stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>'
   };
-  let tracks = null, order = [], pos = 0, audio = null, root = null, lang = 'en', pill = null;
+  /* Full shuffle without repeats. Tracks marked "feature" (DaVinci's Carousel) get every 5th slot,
+     and the rest fill the other four, each pool reshuffling only when it runs out. */
+  let tracks = null, curI = -1, slot = 0, pools = { f: [], r: [] }, audio = null, root = null, lang = 'en', pill = null;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const t = k => (T[lang] || T.en)[k];
   const playing = () => !!(audio && !audio.paused);
@@ -64,9 +66,20 @@
     if (tracks) return;
     const r = await fetch('radio/tracks.json', { cache: 'no-cache' });
     tracks = (await r.json()).tracks;
-    order = shuffle(tracks.length);
+    pick();
   }
-  const cur = () => tracks[order[pos]];
+  function pick() {
+    const want = (slot % 5 === 4) ? 'f' : 'r';
+    const has = k => tracks.some(t => !!t.feature === (k === 'f'));
+    const k = has(want) ? want : (want === 'f' ? 'r' : 'f');
+    if (!pools[k].length) {
+      const ids = tracks.map((t, i) => i).filter(i => !!tracks[i].feature === (k === 'f'));
+      pools[k] = shuffle(ids.length).map(j => ids[j]);
+      if (pools[k].length > 1 && pools[k][0] === curI) pools[k].push(pools[k].shift());
+    }
+    curI = pools[k].shift(); slot++;
+  }
+  const cur = () => tracks[curI];
   function ensureAudio() {
     if (audio) return audio;
     audio = new Audio(); audio.preload = 'none';
@@ -92,8 +105,7 @@
     }
   }
   function next() {
-    pos++;
-    if (pos >= order.length) { const last = order[order.length - 1]; order = shuffle(tracks.length); if (order[0] === last && order.length > 1) order.push(order.shift()); pos = 0; }
+    pick();
     setSrc(); paint(); audio.play().catch(() => {});
   }
   async function start() {
