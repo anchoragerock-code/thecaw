@@ -17,6 +17,7 @@
 :root{color-scheme:light;--paper:#FFF4DC;--card:#FBE9C2;--ink:#14132B;--muted:#4E4B63;--line:#14132B;--sun:#FFC400;--ok:#0E8A3E;--back:#E9DFC6;--cap:#3E3C55}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--back:#15141F;--cap:#C9C6DA}}
 :root[data-theme="dark"]{--back:#15141F;--cap:#C9C6DA}
+html{touch-action:manipulation}button,a,.nav{touch-action:manipulation}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;font-variant-numeric:lining-nums;background:var(--back);font:16px/1.45 'Libre Franklin',Arial,sans-serif;color:var(--ink);overflow:hidden}
@@ -736,11 +737,19 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
 const $=id=>document.getElementById(id);
 const KEY='caw-app-1';
-const fresh=()=>({read:{},quiz:{},seen:[],own:['classic'],eq:Object.assign({},DEFAULT_EQ),bonus:0,early:false});
+const fresh=()=>({read:{},quiz:{},seen:[],own:['classic'],paid:{classic:0},hi:0,eq:Object.assign({},DEFAULT_EQ),bonus:0,early:false});
 let st=fresh(),cur=null,big=false,tab='today',fromQuiz=false,slot='hat',pick=null,reached=false;
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.read)st=Object.assign(fresh(),v)}catch(e){}
 if(st.eq){st.eq.hand=null}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* feathers never vanish (Narek 2026-12-03): remember what each item cost when it was bought, and never let the earned total go down when rules or issues change */
+st.paid=st.paid||{};st.own.forEach(id=>{if(st.paid[id]===undefined){const it=ITEMS.find(i=>i.id===id);st.paid[id]=it?it.p:0}});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+const save=()=>{st.t=Date.now();const j=JSON.stringify(st);try{localStorage.setItem(KEY,j)}catch(e){}idbPut(j)};
+/* backup copy in IndexedDB: if the browser drops localStorage, progress and feathers come back from here */
+function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('caw',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
+let idbT=0;function idbPut(j){clearTimeout(idbT);idbT=setTimeout(()=>idb().then(d=>{d.transaction('kv','readwrite').objectStore('kv').put(j,KEY)}).catch(()=>{}),300)}
+idb().then(d=>{const q=d.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>{try{const v=q.result&&JSON.parse(q.result);if(v&&v.read&&(v.t||0)>(st.t||0)){st=Object.assign(fresh(),v);st.eq&&(st.eq.hand=null);render()}}catch(e){}}}).catch(()=>{});
+addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}});
 const readList=(id)=>st.read[id]||(st.read[id]=[]);
 const isRead=k=>(st.read[IS.id]||[]).includes(k);
 const nNews=()=>(st.read[IS.id]||[]).filter(k=>k[0]==='n').length;
@@ -765,7 +774,9 @@ function derive(){
   B.forEach(b=>{const x=I18.badge(b.id,b.n,b.r);b.n=x[0];b.r=x[1]});
   B.forEach(b=>b.on=b.v>=b.m);
   const got=B.filter(b=>b.on).length,missed=Object.keys(st.miss||{}).reduce((a,id)=>a+(st.miss[id]||[]).filter(k=>(st.read[id]||[]).includes(k)).length,0);
-  const earned=B.filter(b=>b.on).reduce((a,b)=>a+b.f,0)+5*(stories-missed)+QUIZ_F*Object.keys(st.quiz).length+st.bonus,spent=ITEMS.filter(it=>st.own.includes(it.id)).reduce((a,it)=>a+it.p,0);
+  const earnedNow=B.filter(b=>b.on).reduce((a,b)=>a+b.f,0)+5*(stories-missed)+QUIZ_F*Object.keys(st.quiz).length+st.bonus;
+  let earned=earnedNow;if(earnedNow>(st.hi||0)){st.hi=earnedNow;save()}else earned=st.hi;
+  const spent=st.own.reduce((a,id)=>a+(st.paid&&st.paid[id]!==undefined?st.paid[id]:((ITEMS.find(i=>i.id===id)||{}).p||0)),0);
   return {issues,stories,topics,countries,B,got,earned,spent,bal:earned-spent};
 }
 
@@ -835,7 +846,7 @@ function renderFeed(D){
 }
 
 let pastF='all';
-const opened=I=>(st.read[I.id]||[]).length>0||I===IS||(st.seen||[]).includes(I.id);
+const opened=I=>(st.read[I.id]||[]).length>0||I===IS||(st.opened||[]).includes(I.id);
 function cover(I,j){const r=(st.read[I.id]||[]).filter(k=>k[0]==='n').length,n=I.news.length,top=I.news[0]||{},tag=I===IS?_t('pastNow'):I===CURRENT?_t('pastThis').replace(/ · $/,''):I.status==='draft'?_t('pastDraft').replace(/ · $/,''):'';
     return `<button class="cover${I===IS?' now':''}${r>=n&&n?' done':''}" data-issue="${I.id}" style="--tilt:${j%2?.8:-.8}deg"><span class="cmast">The Caw</span><span class="cline"><b>${esc(issueLabel(I))}</b><span>${esc(fmtDate(I.date))}</span></span>${top.img?`<span class="cimg"><img src="${esc(top.img)}" alt="" loading="lazy"></span>`:''}<span class="chead">${esc(top.headline||'')}</span><span class="cfoot">${tag?`<i>${esc(tag)}</i>`:''}<span class="cbar"><span style="width:${n?Math.round(100*r/n):0}%"></span></span><small>${r}/${n}</small></span>${!opened(I)?`<span class="cnew">${esc(_t('pfNewTag'))}</span>`:''}${r>=n&&n?`<span class="cstamp">${esc(_t('pastDone'))}</span>`:''}${I.theme==='christmas'?'<span class="ctree">🎄</span>':''}</button>`}
 function renderBadges(D){
@@ -1056,7 +1067,7 @@ document.addEventListener('click',e=>{
   const rt=e.target.closest('#qretry');if(rt){const Q=quizQs(),S=QS();if(S.need.length)return;Q.forEach((q,i)=>{if(S.a[i]!==undefined&&S.a[i]!==q.r){delete S.a[i];delete S.p[i]}});save();renderQuiz();$('s-quiz').scrollTop=0;return}
   if(e.target.closest('#qearly')){st.early=true;save();renderQuiz();render();return}
   if(e.target.closest('[data-back]')){back();return}
-  const iss=e.target.closest('[data-issue]');if(iss){IS=ISSUES.find(I=>I.id===iss.dataset.issue)||ISSUES[0];st.seen=st.seen||[];if(!st.seen.includes(IS.id)){st.seen.push(IS.id);save()}render();show('today');const rd=st.read[IS.id]||[],nx=IS.order.find(k=>k[0]==='n'&&!rd.includes(k));requestAnimationFrame(()=>{const el=rd.length&&nx&&$('feed').querySelector(`[data-k="${nx}"]`);if(el)el.scrollIntoView({block:'center'});else $('s-today').scrollTo({top:0})});return}
+  const iss=e.target.closest('[data-issue]');if(iss){IS=ISSUES.find(I=>I.id===iss.dataset.issue)||ISSUES[0];st.opened=st.opened||[];if(!st.opened.includes(IS.id)){st.opened.push(IS.id);save()}render();show('today');const rd=st.read[IS.id]||[],nx=IS.order.find(k=>k[0]==='n'&&!rd.includes(k));requestAnimationFrame(()=>{const el=rd.length&&nx&&$('feed').querySelector(`[data-k="${nx}"]`);if(el)el.scrollIntoView({block:'center'});else $('s-today').scrollTo({top:0})});return}
   const pf=e.target.closest('[data-pf]');if(pf){pastF=pf.dataset.pf;$('past').scrollLeft=0;render();return}
   const sl=e.target.closest('[data-slot]');if(sl){slot=sl.dataset.slot;pick=null;renderShop(derive());return}
   const itb=e.target.closest('[data-item]');if(itb){pick=itb.dataset.item;renderShop(derive());return}
@@ -1127,7 +1138,7 @@ $('rbody').addEventListener('click',e=>{
 });
 $('s-read').addEventListener('scroll',hideTip,{passive:true});
 $('buy').onclick=()=>{const it=ITEMS.find(x=>x.id===pick);if(!it)return;const a=$('buy').dataset.act;
-  if(a==='buy'){if(derive().bal<it.p)return;st.own.push(it.id);st.eq=withItem(st.eq,it);render();toast(_t('lookingGood',I18.item(it.id,it.n)))}
+  if(a==='buy'){if(derive().bal<it.p)return;st.own.push(it.id);st.paid=st.paid||{};st.paid[it.id]=it.p;st.eq=withItem(st.eq,it);render();toast(_t('lookingGood',I18.item(it.id,it.n)))}
   else if(a==='wear'){st.eq=withItem(st.eq,it);render()}
   else if(a==='off'){st.eq[it.slot]=DEFAULT_EQ[it.slot];render()}};
 $('aa').onclick=()=>{big=!big;$('phone').classList.toggle('big',big)};
