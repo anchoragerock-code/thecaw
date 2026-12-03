@@ -588,7 +588,7 @@ function crowSVG(eq,o){
   const neck=NECK[eq.neck]?`<g transform="translate(13 -1)">${NECK[eq.neck]}</g>`:'';
   const hand=HAND[eq.hand]?`<g transform="translate(15 -2)">${HAND[eq.hand]}</g>`:'';
   const behind=eq.hand==='balloon'||eq.hand==='telescope';
-  return `<svg viewBox="0 0 120 120" aria-hidden="true">${o.bg&&BG[eq.bg]?BG[eq.bg]:''}${TREE[eq.tree]||''}<g transform="translate(3 1) scale(.95)">${NC.stack}${behind?hand:''}<path d="${NCLEGS}" fill="none" stroke="${OL}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="${NCLEGS}" fill="none" stroke="#E8A33A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${under}${body}${eyes}${beak}${neck}${behind?'':hand}${hat}${COS?(typeof COS.svg==='function'?COS.svg():COS.svg):''}</g></svg>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${o.bg&&BG[eq.bg]?BG[eq.bg]:''}${TREE[eq.tree]||''}${o.flip?`<g transform="translate(3 1) scale(.95)">${NC.stack}</g><g transform="translate(120 0) scale(-1 1)">`:''}<g transform="translate(3 1) scale(.95)">${o.flip?'':NC.stack}${behind?hand:''}<path d="${NCLEGS}" fill="none" stroke="${OL}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="${NCLEGS}" fill="none" stroke="#E8A33A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${under}${body}${eyes}${beak}${neck}${behind?'':hand}${hat}${COS?(typeof COS.svg==='function'?COS.svg():COS.svg):''}</g>${o.flip?'</g>':''}</svg>`;
 }
 const ICON={
  first:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/>',
@@ -716,7 +716,7 @@ function derive(){
   return {issues,stories,topics,countries,B,got,earned,spent,bal:earned-spent};
 }
 
-function crow(size,o,sleep){const eq=IS&&IS.theme==='christmas'&&!st.eq.hat&&!st.eq.costume?Object.assign({},st.eq,{hat:'santa'}):st.eq;return `<span class="crow" style="width:${size}px;height:${size}px">${crowSVG(eq,{sleep,bg:size>=90})}</span>`}
+function crow(size,o,sleep,nobg,flip){const eq=IS&&IS.theme==='christmas'&&!st.eq.hat&&!st.eq.costume?Object.assign({},st.eq,{hat:'santa'}):st.eq;return `<span class="crow" style="width:${size}px;height:${size}px">${crowSVG(eq,{sleep,flip,bg:size>=90&&!nobg})}</span>`}
 const FI='<svg class="fi" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2C5 8 4 18 9 26l3 4 3-4c5-8 4-18-3-24z" fill="#2F3FE0" stroke="#14132B" stroke-width="1.8"/><path d="M12 6v24M12 12l-4-3M12 17l-5-3M12 12l4-3M12 17l5-3" stroke="#14132B" stroke-width="1.3" fill="none"/></svg>';
 const mins=s=>Math.max(1,Math.round((s.body||[]).join(' ').split(/\s+/).length/100));
 
@@ -732,7 +732,7 @@ const PASS=()=>Math.ceil(quizQs().length*0.6);
 
 function renderFeed(D){
   const n=IS.news.length;
-  $('mcrow').innerHTML=crow(116,D);$('qcrow').innerHTML=crow(64,D);$('ecrow').innerHTML=crow(110,D,true);$('rcrow').innerHTML=crow(34,D)+'The Caw';
+  $('mcrow').innerHTML=crow(116,D,false,true,true);$('qcrow').innerHTML=crow(64,D);$('ecrow').innerHTML=crow(110,D,true);$('rcrow').innerHTML=crow(34,D)+'The Caw';
   $('hcnt').textContent=nNews()+'/'+n;
   $('dl-no').textContent=issueLabel(IS);
   $('phone').classList.toggle('xmas',IS.theme==='christmas');
