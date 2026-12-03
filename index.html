@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Libre+Franklin:wght@400;600;700;800&family=UnifrakturMaguntia&family=Gochi+Hand&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light;--paper:#FFF4DC;--card:#FBE9C2;--ink:#14132B;--muted:#4E4B63;--line:#14132B;--sun:#FFC400;--ok:#0E8A3E;--back:#E9DFC6;--cap:#3E3C55}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--back:#15141F;--cap:#C9C6DA}}
@@ -244,6 +244,7 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 details.grown{margin:16px 18px 24px;padding:12px 14px;border:2px dashed var(--ink);border-radius:20px;background:#F4EEDF}
 details.grown summary{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:17px;cursor:pointer}
 details.grown p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+details.grown a,.note a{color:var(--ink);font-weight:700}
 .inst{display:none}
 .inst.on{display:block}
 .whelp p+p{margin-top:4px}
@@ -332,7 +333,7 @@ details.grown p{margin:8px 0 0;font-size:14px;color:var(--muted)}
         <p id="endp"></p>
       </section>
       <div id="pastw" hidden><h2 class="sec serif">Past issues</h2><div class="past pad" id="past"></div></div>
-      <p class="note" style="margin-top:20px">Caw retells every story for kids and links to where the news came from. Photos are free to use, and you'll find who took them under each one.</p>
+      <p class="note" style="margin-top:20px">Caw retells every story for kids and links to where the news came from. Photos are free to use, and you'll find who took them under each one. <a href="privacy.html">Privacy</a></p>
     </section>
 
     <section class="screen" id="s-read" aria-label="Story" hidden>
@@ -358,7 +359,7 @@ details.grown p{margin:8px 0 0;font-size:14px;color:var(--muted)}
       <div class="panel"><h2 class="serif">Globetrotter map</h2><p id="gsub"></p><div id="map"></div><div class="clist" id="clist"></div></div>
       <div class="panel inst" id="inst"><h2 class="serif">Put Caw on your home screen</h2><p id="insttext"></p><button class="btn y" id="instbtn" style="margin-top:10px;width:100%" hidden>Install Caw</button></div>
       <details class="grown"><summary>For grown-ups</summary>
-        <p>Caw keeps progress on this device only. There are no accounts, ads or chats, and nothing costs real money.</p>
+        <p>Caw keeps progress on this device only. There are no accounts, ads or chats, and nothing costs real money. Here's the whole story in our <a href="privacy.html">privacy policy</a>.</p>
         <p>Test buttons for this early version</p>
         <div class="demo">
           <button class="btn" data-demo="bonus">Give 50 feathers</button>
@@ -709,7 +710,7 @@ function renderFeed(D){
   $('comingw').hidden=!IS.coming.length;
   $('coming').innerHTML=IS.coming.map(e=>{const k=CK[e.kind]||CK.other,d=new Date(e.date+'T12:00:00'),d2=e.end?new Date(e.end+'T12:00:00'):null;
     const day=isNaN(d)?'':d.getDate()+(d2&&!isNaN(d2)&&d2.getDate()!==d.getDate()?'–'+d2.getDate():'');
-    return `<div class="ev"><span class="evd" style="background:${k.bg};color:${k.fg}"><small>${isNaN(d)?'':MONTHS[d.getMonth()].slice(0,3).toUpperCase()}</small><b${day.length>3?' style="font-size:17px"':''}>${day}</b></span><span class="evb"><span class="row"><span class="chip" style="background:${k.bg};color:${k.fg}">${k.l}</span><span class="place">${esc(e.country||'')}</span></span><h3>${esc(e.title)}</h3><p>${esc(e.text||'')}</p>${e.link&&e.link.url?`<a href="${esc(e.link.url)}" target="_blank" rel="noopener">More on ${esc(e.link.name||dom(e.link.url))} ↗</a>`:''}</span></div>`}).join('');
+    return `<div class="ev"><span class="evd" style="background:${k.bg};color:${k.fg}"><small>${isNaN(d)?'':MONTHS[d.getMonth()].slice(0,3).toUpperCase()}</small><b${day.length>3?' style="font-size:17px"':''}>${day}</b></span><span class="evb"><span class="row"><span class="chip" style="background:${k.bg};color:${k.fg}">${k.l}</span><span class="place">${esc(e.country||'')}</span></span><h3>${esc(e.title)}</h3><p>${esc(e.text||'')}</p>${e.link&&e.link.url?`<a href="${esc(e.link.url)}" target="_blank" rel="noopener noreferrer">More on ${esc(e.link.name||dom(e.link.url))} ↗</a>`:''}</span></div>`}).join('');
   const qs=quizQs(),open=quizOpen(),passed=st.quiz[IS.id];
   $('quizcard').classList.toggle('locked',!open);
   $('qtext').textContent=passed?'You crushed this week\'s quiz! Want another go?':open?qs.length+' questions about this week\'s stories, and there\'s no timer':'It opens on Saturday, so read the stories first and you\'ll ace it!';
@@ -786,12 +787,12 @@ function show(id){
 function photoBlock(s){
   const p=s.photo||{};if(!s.img)return '';
   const credit=[p.author&&p.author!=='Unknown'?'Photo: '+p.author:'',p.license].filter(Boolean).join(', ');
-  return `<figure class="hero"><img src="${esc(s.img)}" alt="${esc(p.caption)}"><figcaption>${esc(p.caption)} ${p.page?`<a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(credit)}</a>`:esc(credit)}</figcaption></figure>`;
+  return `<figure class="hero"><img src="${esc(s.img)}" alt="${esc(p.caption)}"><figcaption>${esc(p.caption)} ${p.page?`<a href="${esc(p.page)}" target="_blank" rel="noopener noreferrer">${esc(credit)}</a>`:esc(credit)}</figcaption></figure>`;
 }
 let WORDS=[];
 function hideTip(){const t=$('tip');if(t)t.hidden=true;document.querySelectorAll('.wh[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'))}
 function open(k){
-  cur=k;const s=item(k),c=T[s.t],src=s.source||{},isN=k[0]==='n',i=+k.slice(1);
+  cur=k;reread=0;const s=item(k),c=T[s.t],src=s.source||{},isN=k[0]==='n',i=+k.slice(1);
   const words=(s.word_helper||[]).filter(w=>w&&w.word),used=new Set();
   const mark=t=>{let h=esc(t);words.forEach((w,j)=>{if(used.has(j))return;
     const base=esc(w.word).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),re=new RegExp('(^|[^A-Za-z])('+base+'(?:s|es|ed|d|ing)?)(?![A-Za-z])','i');
@@ -810,7 +811,7 @@ function open(k){
    ${words.length&&used.size?'<p class="whint">Stuck on a word? Tap the <span class="wh" style="pointer-events:none">dotted ones</span></p>':''}<div class="txt">${bodyHTML}</div><div class="tip" id="tip" hidden role="tooltip"></div>
    ${wh?`<div class="word whelp"><small>WORD HELPER</small>${wh}</div>`:''}
    ${src.url?`<div class="orig"><small>WHERE WE FOUND THIS</small><span class="t">${esc(src.title||src.name)}</span><span class="place">${esc(src.name)}</span>
-   <a class="open" href="${esc(src.url)}" target="_blank" rel="noopener">See the original <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+   <a class="open" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">See the original <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
    <span class="place">Opens on ${esc(dom(src.url))}.</span></div>`:''}`;
   show('read');
   reached=false;$('sheet').hidden=true;requestAnimationFrame(()=>{if(atEnd())reached=true;nextState()});
@@ -841,7 +842,7 @@ function funBody(s,c,mark,words,used){
   }
   const src=s.source||{};
   h+=`<p class="by">Written for kids by <b>Caw</b></p>`;
-  if(src.url)h+=`<p class="place">From ${esc(src.name||dom(src.url))} · <a href="${esc(src.url)}" target="_blank" rel="noopener">see the original ↗</a></p>`;
+  if(src.url)h+=`<p class="place">From ${esc(src.name||dom(src.url))} · <a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">see the original ↗</a></p>`;
   return h;
 }
 function back(){render();show(tab)}
@@ -852,28 +853,39 @@ function goOn(){
   else{back();if(tab==='today')requestAnimationFrame(()=>$('end').scrollIntoView({block:'center'}))}
 }
 function atEnd(){const r=$('s-read');return r.scrollTop+r.clientHeight>=r.scrollHeight-60}
+let reread=0,rereadT=null;
 function nextState(){
   const b=$('next'),nk=nextKey(),hasCheck=item(cur).crow_check;
+  if(!isRead(cur)&&reread>Date.now()){b.disabled=true;b.textContent='Read the yellow part again';return}
   if(isRead(cur)||reached){b.disabled=false;b.textContent=!isRead(cur)?'I read it!':nk?'Next':'All done';return}
   b.disabled=true;b.textContent='Scroll to the end first';
 }
 $('s-read').addEventListener('scroll',()=>{if(!reached&&atEnd()){reached=true;nextState()}},{passive:true});
 function markRead(){const l=readList(IS.id);if(!l.includes(cur))l.push(cur)}
-function ask(wrong){
+function ask(){
   const c=item(cur).crow_check,sh=$('sheet');
+  // options come in a new order every time, so a wrong answer can't be skipped by trying the next button
+  const ord=c.options.map((a,j)=>j).sort(()=>Math.random()-.5);
   sh.innerHTML=`<div class="shc">${crow(56)}<div><small>CROW CHECK</small><p id="ckq">${esc(c.q)}</p></div></div>
-   ${c.options.map((a,j)=>`<button class="ck${wrong===j?' no':''}" data-ck="${j}"${wrong===j?' disabled':''}>${esc(a)}</button>`).join('')}
-   ${wrong!==undefined?'<span class="ckhint">Oops, not quite! Peek at the yellow part and have another go.</span><button class="btn" data-ck="look">Show me where</button>':'<span class="ckhint">Get it right for 5 feathers, and take all the time you need</span>'}`;
+   ${ord.map(j=>`<button class="ck" data-ck="${j}">${esc(c.options[j])}</button>`).join('')}
+   <span class="ckhint">Get it right for 5 feathers, and take all the time you need</span>`;
   sh.hidden=false;
 }
 $('sheet').addEventListener('click',e=>{
   const b=e.target.closest('[data-ck]');if(!b)return;
   const c=item(cur).crow_check,para=()=>$('rbody').querySelectorAll('.txt p')[c.para||0];
-  if(b.dataset.ck==='look'){$('sheet').hidden=true;const p=para();if(p)p.scrollIntoView({block:'center'});return}
+  if(b.disabled)return;
   const j=+b.dataset.ck;
   document.querySelectorAll('#rbody .txt p').forEach(p=>p.classList.remove('hl'));
   if(j===c.answer){b.classList.add('ok');markRead();setTimeout(()=>{$('sheet').hidden=true;toast('Yes! +5 feathers');goOn()},650)}
-  else{const p=para();if(p)p.classList.add('hl');ask(j)}
+  else{
+    // wrong: no second guess, straight back to the yellow part, and a short pause before the next try
+    b.classList.add('no');$('sheet').querySelectorAll('.ck').forEach(x=>x.disabled=true);
+    const p=para(),words=p?p.textContent.split(/\s+/).length:40;
+    reread=Date.now()+Math.min(10000,Math.max(4000,words*120));
+    setTimeout(()=>{$('sheet').hidden=true;if(p){p.classList.add('hl');p.scrollIntoView({block:'center',behavior:'smooth'})}
+      toast('Not quite! The answer is hiding in the yellow part');nextState();
+      clearTimeout(rereadT);rereadT=setTimeout(nextState,reread-Date.now()+50)},600)}
 });
 $('next').onclick=()=>{
   if(!isRead(cur)){if(item(cur).crow_check)ask();else{markRead();toast('+5 feathers');goOn()}return}
