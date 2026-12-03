@@ -91,6 +91,7 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .note{font-size:12px;color:var(--muted);text-align:center;margin:0 18px 20px}
 /* nav */
 .about{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:28px}.about .ahd{display:flex;align-items:center;gap:12px;margin:6px 0 14px}.about h1{font-family:UnifrakturMaguntia,serif;font-weight:400;font-size:34px;margin:0;line-height:1}.about .asub{margin:4px 0 0;color:var(--muted);font-size:15px}
+.about .btn{margin-top:10px;width:100%}.about .asup{background:#FFE9A8}.about .awho{background:#E6F0FF}
 .about section{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:12px 14px;margin:0 0 12px}.about h2{font-family:'Playfair Display',Georgia,serif;font-size:19px;margin:0 0 6px}.about p{margin:0;font-size:15.5px;line-height:1.5}.about a{color:var(--ink);font-weight:700}
 .wide .about{max-width:720px;margin:0 auto}
 .nav{flex:none;background:var(--card);border-top:2px solid var(--ink);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px 8px calc(6px + env(safe-area-inset-bottom,0px))}
@@ -120,6 +121,7 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .word small,.orig small{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.4px}
 .word p{margin:0;font-size:15px}
 .orig{border:2px solid var(--ink);padding:14px;display:flex;flex-direction:column;gap:10px}
+.vid{border:2px solid var(--ink);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;margin:18px 0;background:#FFE3E8}.vid small{font-weight:800;letter-spacing:.06em}.vid .t{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:18px;line-height:1.25}.vid .vplay{display:flex;align-items:center;gap:12px;background:#FFF4DC;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;font-size:17px;color:var(--ink);cursor:pointer;text-align:left}.vframe{position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#14132B}.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .orig .t{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:18px;line-height:1.25}
 .open{height:52px;background:var(--sun);border:2px solid var(--ink);color:var(--ink);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:18px}
 .rnav{position:sticky;bottom:0;background:var(--paper);border-top:2px solid var(--ink);padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px}
@@ -456,6 +458,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
       </details>
     </section>
 
+    <section class="screen" id="s-radio" aria-label="Caw Radio" hidden><div id="radio"></div></section>
     <section class="screen" id="s-about" aria-label="About The Caw" hidden><div class="pad about" id="about"></div></section>
 
     <section class="screen" id="s-shop" aria-label="Crow shop" hidden>
@@ -471,12 +474,13 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
     <nav class="nav" aria-label="Main">
       <button id="t-today" data-go="today"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5" fill="none"/></svg><span data-t="navToday">This week</span></button>
       <button id="t-badges" data-go="badges"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 7 6-3 6 3-2-7"/></svg><span data-t="navCrow">My crow</span></button>
+      <button id="t-radio" data-go="radio"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="3"/><path d="M7 9l10-5" fill="none"/><circle cx="15.5" cy="14.5" r="2.5"/><path d="M6.5 13h4M6.5 16h4" fill="none"/></svg><span data-t="navRadio">Radio</span></button>
       <button id="t-shop" data-go="shop"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none"/></svg><span data-t="navShop">Shop</span></button>
       <button id="t-about" data-go="about"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" fill="none" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="#14132B" stroke="none"/></svg><span data-t="navAbout">About</span></button>
     </nav>
   </div>
 </div>
-<script src="i18n.js"></script><script src="data.js"></script>
+<script src="i18n.js"></script><script src="radio/radio.js"></script><script src="data.js"></script>
 <script>
 {
 const I18=window.CAW_I18N,_t=I18.t;
@@ -1283,15 +1287,29 @@ function render(){
   save();renderFeed(D);renderBadges(D);renderShop(D);
 }
 
+/* Support and collaboration: both open only after a small grown-up check. Set DONATE_URL when the donation page exists. */
+const DONATE_URL='';
+let aboutAns=0,aboutGo=null;
+function aboutGate(go){const A=I18.about(),a=12+Math.floor(Math.random()*18),b=12+Math.floor(Math.random()*8);aboutAns=a*b;aboutGo=go;
+  $('agate-'+go).innerHTML=`<div class="gate"><span>${esc(A.aQ.replace('{0}',a).replace('{1}',b))}</span><input id="aans" inputmode="numeric" autocomplete="off" style="font:inherit;font-size:18px;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;background:var(--paper)"><div class="grow"><button class="btn" id="ano">${esc(A.aNo)}</button><button class="btn y" id="aok">${esc(A.aOk)}</button></div></div>`;$('aans').focus()}
 function renderAbout(){const A=I18.about(),mail='<a href="mailto:hello@thecaw.app">hello@thecaw.app</a>',pv=`<a href="privacy.html">${esc(A.privacy)}</a>`;
-  $('about').innerHTML=`<div class="ahd">${crow(72,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div>`+A.blocks.map(([h,p])=>`<section><h2>${esc(h)}</h2><p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p></section>`).join('')}
+  $('about').innerHTML=`<div class="ahd">${crow(72,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div>`+A.blocks.map(([h,p])=>`<section><h2>${esc(h)}</h2><p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p></section>`).join('')+
+  `<section class="awho"><h2>${A.whoH}</h2><p>${A.whoP}</p></section><section class="asup"><h2>${esc(A.supH)}</h2><p>${esc(A.supP)}</p><button class="btn y" data-agate="don">${esc(A.supBtn)}</button><div id="agate-don"></div></section>`+
+  `<section><h2>${esc(A.colH)}</h2><p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section>`}
+$('about').addEventListener('click',e=>{const A=I18.about();const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
+  if(e.target.closest('#ano')){$('agate-'+aboutGo).innerHTML='';return}
+  if(e.target.closest('#aok')){if(parseInt($('aans').value,10)!==aboutAns){toast(_t('gWrong'));aboutGate(aboutGo);return}
+    const go=aboutGo;$('agate-'+go).innerHTML='';
+    if(go==='don'){if(DONATE_URL)window.open(DONATE_URL,'_blank','noopener');else $('agate-don').innerHTML=`<p class="gate">${esc(A.donSoon).replace('hello@thecaw.app','<a href="mailto:hello@thecaw.app?subject='+encodeURIComponent('Supporting The Caw')+'">hello@thecaw.app</a>')}</p>`}
+    else location.href='mailto:hello@thecaw.app?subject='+encodeURIComponent('Collaboration with The Caw');return}
+});
 function show(id){
   /* story/quiz get a history entry, so the phone's own back gesture returns to the feed */
   const was=!$('s-read').hidden||!$('s-quiz').hidden;if((id==='read'||id==='quiz')&&!was){try{if(!(history.state&&history.state.caw))history.pushState({caw:1},'')}catch(e){}}
-  ['today','read','quiz','badges','shop','about'].forEach(k=>{const e=$('s-'+k);if(e)e.hidden=k!==id});
+  ['today','read','quiz','badges','shop','radio','about'].forEach(k=>{const e=$('s-'+k);if(e)e.hidden=k!==id});
   $('phone').classList.toggle('full',id==='read'||id==='quiz');
-  if(id==='quiz')renderQuiz();if(id==='about')renderAbout();if(id==='shop'){pick=null;renderShop(derive())}
-  if(id!=='read'&&id!=='quiz'){tab=id;['today','badges','shop','about'].forEach(k=>{const t=$('t-'+k);if(!t)return;if(k===id)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')})}
+  if(id==='quiz')renderQuiz();if(id==='about')renderAbout();if(id==='radio'&&window.CawRadio)CawRadio.render($('radio'),I18.LANG);if(id==='shop'){pick=null;renderShop(derive())}
+  if(id!=='read'&&id!=='quiz'){tab=id;['today','badges','shop','radio','about'].forEach(k=>{const t=$('t-'+k);if(!t)return;if(k===id)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')})}
   $('s-'+id).scrollTop=0;
 }
 
@@ -1315,20 +1333,39 @@ function open(k){
   const wh=rest.map(w=>`<p><b>${esc(w.word)}</b>: ${esc(w.meaning)}</p>`).join('');
   WORDS=words;
   $('rbody').classList.toggle('funr',k[0]!=='n');
-  if(k[0]==='f'){$('rbody').innerHTML=photoBlock(s)+funBody(s,c,mark,words,used);show('read');reached=false;$('sheet').hidden=true;requestAnimationFrame(()=>{if(atEnd())reached=true;nextState()});return}
+  if(k[0]==='f'){$('rbody').innerHTML=photoBlock(s)+funBody(s,c,mark,words,used)+videoBlock(s);show('read');reached=false;$('sheet').hidden=true;requestAnimationFrame(()=>{if(atEnd())reached=true;nextState()});return}
   $('rbody').innerHTML=photoBlock(s)+`<div class="row"><span class="chip" style="background:${c.bg};color:${c.fg}">${c.l}</span><span class="place">${esc(I18.country(s.country))} · ${isN?_t('storyOf',i+1,IS.news.length):_t('review')}</span></div>
    <h1 class="serif">${esc(s.headline)}</h1>
    ${s.dek?`<p class="by" style="font-size:16px;color:var(--ink);font-weight:600">${esc(s.dek)}</p>`:''}
    ${!isN&&(s.age||s.verdict)?`<p class="meta2">${s.age?esc(_t('age',s.age)):''}${s.age&&s.verdict?' · ':''}${esc(s.verdict||'')}</p>`:''}
    ${src.name?`<p class="by">${_t('retold',esc(src.name))}</p>`:''}
    ${words.length&&used.size?'<p class="whint">'+_t('stuck')+'</p>':''}<div class="txt">${bodyHTML}</div><div class="tip" id="tip" hidden role="tooltip"></div>
-   ${wh?`<div class="word whelp"><small>${_t('wordHelper')}</small>${wh}</div>`:''}
+   ${wh?`<div class="word whelp"><small>${_t('wordHelper')}</small>${wh}</div>`:''}${videoBlock(s)}
    ${src.url?`<div class="orig"><small>${_t('whereFound')}</small><span class="t">${esc(src.title||src.name)}</span><span class="place">${esc(src.name)}</span>
    <a class="open" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${_t('seeOriginal')} <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
    <span class="place">${esc(_t('opensOn',dom(src.url)))}</span></div>`:''}`;
   show('read');
   reached=false;$('sheet').hidden=true;requestAnimationFrame(()=>{if(atEnd())reached=true;nextState()});
 }
+/* Narek 2026-12-03: stories about creators get a video from the creator's official channel. Nothing loads from YouTube until the reader taps play;
+   youtube-nocookie.com, related videos off, and when the video ends we swap the player for our own card so YouTube's end screen never shows. */
+const YTID=/^[A-Za-z0-9_-]{11}$/;
+function videoBlock(s){const v=s.video;if(!v||!YTID.test(v.youtube_id||''))return '';
+  return `<div class="vid" data-yt="${v.youtube_id}" data-start="${+v.start||0}"><small>${_t('vidH')}</small><span class="t">${esc(v['title_'+LANG]||v.title||'')}</span>
+  <button class="vplay" type="button"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#E8344F" stroke="#14132B" stroke-width="2.4"/><path d="M18 14.5 L30.5 22 L18 29.5 Z" fill="#fff" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/></svg><span>${_t('vidPlay')}</span></button>
+  <span class="place">${esc(_t('vidFrom',v.channel||'YouTube'))}</span></div>`}
+function vidStart(box){const id=box.dataset.yt;if(!YTID.test(id))return;const st=+box.dataset.start||0;
+  const u=`https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1&autoplay=1&iv_load_policy=3&enablejsapi=1${st?'&start='+st:''}${/^https?:/.test(location.origin)?'&origin='+encodeURIComponent(location.origin):''}`;
+  const w=document.createElement('div');w.className='vframe';const f=document.createElement('iframe');f.src=u;f.title=box.querySelector('.t').textContent||'Video';
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(e){}});
+  w.appendChild(f);const b=box.querySelector('.vplay');b.replaceWith(w);box._f=f}
+function vidEnded(box){const w=box.querySelector('.vframe');if(!w)return;const b=document.createElement('button');b.className='vplay';b.type='button';
+  b.innerHTML=`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#FFC400" stroke="#14132B" stroke-width="2.4"/><path d="M14 22a8 8 0 1 0 2.4-5.7M14 13v5h5" fill="none" stroke="#14132B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${_t('vidAgain')}</span>`;w.replaceWith(b)}
+window.addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(x){return}
+  const st=d&&(d.event==='onStateChange'?d.info:d.event==='infoDelivery'&&d.info&&d.info.playerState);if(st!==0)return;
+  document.querySelectorAll('.vid').forEach(b=>{if(b._f&&b._f.contentWindow===e.source)vidEnded(b)})});
+document.addEventListener('click',e=>{const b=e.target.closest('.vid .vplay');if(b)vidStart(b.closest('.vid'))});
 function funBody(s,c,mark,words,used){
   const L=a=>(a||[]).filter(Boolean);
   let h=`<div class="row"><span class="chip" style="background:${c.bg};color:${c.fg}">${c.l}</span>${s.age?`<span class="place">${esc(_t('age',s.age))}</span>`:''}</div>

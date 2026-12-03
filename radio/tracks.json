@@ -1,0 +1,203 @@
+{
+ "updated": "2026-12-03",
+ "tracks": [
+  {
+   "id": "fork-and-spoon-macleod-kevin-isrc-usuan1100226",
+   "title": "Fork and Spoon",
+   "artist": "Kevin MacLeod",
+   "file": "radio/fork-and-spoon-macleod-kevin-isrc-usuan1100226.mp3",
+   "license": "CC BY 3.0 US",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/us/",
+   "source": "https://commons.wikimedia.org/wiki/File:Fork_and_Spoon_(MacLeod,_Kevin)_(ISRC_USUAN1100226).oga",
+   "official": "https://incompetech.com/",
+   "lyrics": false
+  },
+  {
+   "id": "kevin-macleod-call-to-adventure",
+   "title": "Call to Adventure",
+   "artist": "Kevin MacLeod",
+   "file": "radio/kevin-macleod-call-to-adventure.mp3",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Call_to_Adventure.ogg",
+   "official": "https://incompetech.com/",
+   "lyrics": false
+  },
+  {
+   "id": "kevin-macleod-carefree",
+   "title": "Carefree",
+   "artist": "Kevin MacLeod",
+   "file": "radio/kevin-macleod-carefree.mp3",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Carefree.ogg",
+   "official": "https://incompetech.com/",
+   "lyrics": false
+  },
+  {
+   "id": "kevin-macleod-early-riser",
+   "title": "Early Riser",
+   "artist": "Kevin MacLeod",
+   "file": "radio/kevin-macleod-early-riser.mp3",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Early_Riser.ogg",
+   "official": "https://incompetech.com/",
+   "lyrics": false
+  },
+  {
+   "id": "kevin-macleod-enchanted-journey",
+   "title": "Enchanted Journey",
+   "artist": "Kevin MacLeod",
+   "file": "radio/kevin-macleod-enchanted-journey.mp3",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Enchanted_Journey.ogg",
+   "official": "https://incompetech.com/",
+   "lyrics": false
+  },
+  {
+   "id": "kevin-macleod-running-fanfare",
+   "title": "Running Fanfare",
+   "artist": "Kevin MacLeod",
+   "file": "radio/kevin-macleod-running-fanfare.mp3",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Running_Fanfare.ogg",
+   "official": "https://incompetech.com/",
+   "lyrics": false
+  },
+  {
+   "id": "komiku-01-childhood-scene",
+   "title": "Childhood scene",
+   "artist": "Komiku",
+   "file": "radio/komiku-01-childhood-scene.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Komiku_-_01_-_Childhood_scene.ogg",
+   "official": "https://freemusicarchive.org/music/Komiku",
+   "lyrics": false
+  },
+  {
+   "id": "komiku-02-poupis-theme",
+   "title": "Poupis Theme",
+   "artist": "Komiku",
+   "file": "radio/komiku-02-poupis-theme.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Komiku_-_02_-_Poupis_Theme.ogg",
+   "official": "https://freemusicarchive.org/music/Komiku",
+   "lyrics": false
+  },
+  {
+   "id": "komiku-03-mushrooms",
+   "title": "Mushrooms",
+   "artist": "Komiku",
+   "file": "radio/komiku-03-mushrooms.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Komiku_-_03_-_Mushrooms.ogg",
+   "official": "https://freemusicarchive.org/music/Komiku",
+   "lyrics": false
+  },
+  {
+   "id": "komiku-05-surfing",
+   "title": "Surfing",
+   "artist": "Komiku",
+   "file": "radio/komiku-05-surfing.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Komiku_-_05_-_Surfing.ogg",
+   "official": "https://freemusicarchive.org/music/Komiku",
+   "lyrics": false
+  },
+  {
+   "id": "komiku-09-glouglou",
+   "title": "Glouglou",
+   "artist": "Komiku",
+   "file": "radio/komiku-09-glouglou.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Komiku_-_09_-_Glouglou.ogg",
+   "official": "https://freemusicarchive.org/music/Komiku",
+   "lyrics": false
+  },
+  {
+   "id": "komiku-15-cat-city",
+   "title": "Cat City",
+   "artist": "Komiku",
+   "file": "radio/komiku-15-cat-city.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Komiku_-_15_-_Cat_City.ogg",
+   "official": "https://freemusicarchive.org/music/Komiku",
+   "lyrics": false
+  },
+  {
+   "id": "komiku-22-the-adventure",
+   "title": "The adventure",
+   "artist": "Komiku",
+   "file": "radio/komiku-22-the-adventure.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Komiku_-_22_-_The_adventure.ogg",
+   "official": "https://freemusicarchive.org/music/Komiku",
+   "lyrics": false
+  },
+  {
+   "id": "komiku-25-space-bicycle",
+   "title": "Space Bicycle",
+   "artist": "Komiku",
+   "file": "radio/komiku-25-space-bicycle.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Komiku_-_25_-_Space_Bicycle.ogg",
+   "official": "https://freemusicarchive.org/music/Komiku",
+   "lyrics": false
+  },
+  {
+   "id": "komiku-47-the-beach",
+   "title": "The Beach",
+   "artist": "Komiku",
+   "file": "radio/komiku-47-the-beach.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Komiku_-_47_-_The_Beach.ogg",
+   "official": "https://freemusicarchive.org/music/Komiku",
+   "lyrics": false
+  },
+  {
+   "id": "komiku-51-chocolate-valley",
+   "title": "Chocolate Valley",
+   "artist": "Komiku",
+   "file": "radio/komiku-51-chocolate-valley.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Komiku_-_51_-_Chocolate_Valley.ogg",
+   "official": "https://freemusicarchive.org/music/Komiku",
+   "lyrics": false
+  },
+  {
+   "id": "monkeys-spinning-monkeys-by-kevin-macleod",
+   "title": "Monkeys Spinning Monkeys",
+   "artist": "Kevin MacLeod",
+   "file": "radio/monkeys-spinning-monkeys-by-kevin-macleod.mp3",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Monkeys_Spinning_Monkeys_by_Kevin_MacLeod.ogg",
+   "official": "https://incompetech.com/",
+   "lyrics": false
+  },
+  {
+   "id": "sneaky-snitch-by-kevin-macleod",
+   "title": "Sneaky Snitch",
+   "artist": "Kevin MacLeod",
+   "file": "radio/sneaky-snitch-by-kevin-macleod.mp3",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Sneaky_Snitch_by_Kevin_MacLeod.ogg",
+   "official": "https://incompetech.com/",
+   "lyrics": false
+  }
+ ]
+}
