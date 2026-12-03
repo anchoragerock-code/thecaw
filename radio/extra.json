@@ -1,0 +1,481 @@
+[
+ {
+  "id": "davinci-s-carousel-what-have-you-done",
+  "title": "What Have You Done",
+  "artist": "DaVinci's Carousel",
+  "file": "radio/davinci-s-carousel-what-have-you-done.mp3",
+  "license": "Shared by the artist for Caw Radio",
+  "license_url": "",
+  "source": "",
+  "official": "https://www.youtube.com/@davincis_carousel",
+  "feature": true
+ },
+ {
+  "id": "davinci-s-carousel-tselina",
+  "title": "Tselina",
+  "artist": "DaVinci's Carousel",
+  "file": "radio/davinci-s-carousel-tselina.mp3",
+  "license": "Shared by the artist for Caw Radio",
+  "license_url": "",
+  "source": "",
+  "official": "https://www.youtube.com/@davincis_carousel",
+  "feature": true
+ },
+ {
+  "id": "davinci-s-carousel-fortune-teller",
+  "title": "Fortune Teller",
+  "artist": "DaVinci's Carousel",
+  "file": "radio/davinci-s-carousel-fortune-teller.mp3",
+  "license": "Shared by the artist for Caw Radio",
+  "license_url": "",
+  "source": "",
+  "official": "https://www.youtube.com/@davincis_carousel",
+  "feature": true
+ },
+ {
+  "id": "davinci-s-carousel-linda-simon",
+  "title": "Linda & Simon",
+  "artist": "DaVinci's Carousel",
+  "file": "radio/davinci-s-carousel-linda-simon.mp3",
+  "license": "Shared by the artist for Caw Radio",
+  "license_url": "",
+  "source": "",
+  "official": "https://www.youtube.com/@davincis_carousel",
+  "feature": true
+ },
+ {
+  "id": "davinci-s-carousel-keep-them-coloured",
+  "title": "Keep Them Coloured",
+  "artist": "DaVinci's Carousel",
+  "file": "radio/davinci-s-carousel-keep-them-coloured.mp3",
+  "license": "Shared by the artist for Caw Radio",
+  "license_url": "",
+  "source": "",
+  "official": "https://www.youtube.com/@davincis_carousel",
+  "feature": true
+ },
+ {
+  "id": "davinci-s-carousel-curtains-closed",
+  "title": "Curtains Closed",
+  "artist": "DaVinci's Carousel",
+  "file": "radio/davinci-s-carousel-curtains-closed.mp3",
+  "license": "Shared by the artist for Caw Radio",
+  "license_url": "",
+  "source": "",
+  "official": "https://www.youtube.com/@davincis_carousel",
+  "feature": true
+ },
+ {
+  "id": "davinci-s-carousel-silver-surfer",
+  "title": "Silver Surfer",
+  "artist": "DaVinci's Carousel",
+  "file": "radio/davinci-s-carousel-silver-surfer.mp3",
+  "license": "Shared by the artist for Caw Radio",
+  "license_url": "",
+  "source": "",
+  "official": "https://www.youtube.com/@davincis_carousel",
+  "feature": true
+ },
+ {
+  "id": "davinci-s-carousel-system-in-system",
+  "title": "System in System",
+  "artist": "DaVinci's Carousel",
+  "file": "radio/davinci-s-carousel-system-in-system.mp3",
+  "license": "Shared by the artist for Caw Radio",
+  "license_url": "",
+  "source": "",
+  "official": "https://www.youtube.com/@davincis_carousel",
+  "feature": true
+ },
+ {
+  "id": "davinci-s-carousel-subway-ride",
+  "title": "Subway Ride",
+  "artist": "DaVinci's Carousel",
+  "file": "radio/davinci-s-carousel-subway-ride.mp3",
+  "license": "Shared by the artist for Caw Radio",
+  "license_url": "",
+  "source": "",
+  "official": "https://www.youtube.com/@davincis_carousel",
+  "feature": true
+ },
+ {
+  "id": "purrple-cat-beach-resort",
+  "title": "Beach Resort",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-beach-resort.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-just-relax",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-foggy-window",
+  "title": "Foggy Window",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-foggy-window.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-just-relax",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-just-relax",
+  "title": "Just Relax",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-just-relax.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-just-relax",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-look-on-the-bright-side",
+  "title": "Look On The Bright Side",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-look-on-the-bright-side.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-just-relax",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-riding-my-bike-to-the-end-of-the-world",
+  "title": "Riding My Bike to the End of the World",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-riding-my-bike-to-the-end-of-the-world.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-just-relax",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-road-trip",
+  "title": "Road Trip",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-road-trip.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-just-relax",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-cozy-fireplace",
+  "title": "Cozy Fireplace",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-cozy-fireplace.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-snowbound",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-hot-chocolate",
+  "title": "Hot Chocolate",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-hot-chocolate.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-snowbound",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-snow-angels",
+  "title": "Snow Angels",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-snow-angels.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-snowbound",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-sweater-weather",
+  "title": "Sweater Weather",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-sweater-weather.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-snowbound",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-calm-waters",
+  "title": "Calm Waters",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-calm-waters.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-mellow-skies",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-dancing-dandelions",
+  "title": "Dancing Dandelions",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-dancing-dandelions.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-mellow-skies",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-field-of-fireflies",
+  "title": "Field of Fireflies",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-field-of-fireflies.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-mellow-skies",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-gentle-breeze",
+  "title": "Gentle Breeze",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-gentle-breeze.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-mellow-skies",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-going-with-the-flow",
+  "title": "Going With the Flow",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-going-with-the-flow.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-mellow-skies",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-secret-of-the-forest",
+  "title": "Secret of the Forest",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-secret-of-the-forest.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-mellow-skies",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-warm-horizon",
+  "title": "Warm Horizon",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-warm-horizon.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-mellow-skies",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-cloud-watching",
+  "title": "Cloud Watching",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-cloud-watching.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-indigo-dreams",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-saturday-morning",
+  "title": "Saturday Morning",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-saturday-morning.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-indigo-dreams",
+  "official": null
+ },
+ {
+  "id": "purrple-cat-star-bright",
+  "title": "Star Bright",
+  "artist": "Purrple Cat",
+  "file": "radio/purrple-cat-star-bright.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/purrplecat-city-nights",
+  "official": null
+ },
+ {
+  "id": "gurdonark-face",
+  "title": "Face",
+  "artist": "Gurdonark",
+  "file": "radio/gurdonark-face.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/Gurdonark_LeeRosevere_Harmony",
+  "official": null
+ },
+ {
+  "id": "lee-rosevere-blooming-flower",
+  "title": "Blooming Flower",
+  "artist": "Lee Rosevere",
+  "file": "radio/lee-rosevere-blooming-flower.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/Gurdonark_LeeRosevere_Harmony",
+  "official": null
+ },
+ {
+  "id": "gurdonark-cave",
+  "title": "Cave",
+  "artist": "Gurdonark",
+  "file": "radio/gurdonark-cave.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/Gurdonark_LeeRosevere_Harmony",
+  "official": null
+ },
+ {
+  "id": "lee-rosevere-anthropomystery",
+  "title": "Anthropomystery",
+  "artist": "Lee Rosevere",
+  "file": "radio/lee-rosevere-anthropomystery.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/Gurdonark_LeeRosevere_Harmony",
+  "official": null
+ },
+ {
+  "id": "gurdonark-feather",
+  "title": "Feather",
+  "artist": "Gurdonark",
+  "file": "radio/gurdonark-feather.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/Gurdonark_LeeRosevere_Harmony",
+  "official": null
+ },
+ {
+  "id": "lee-rosevere-bunny-needs-a-shave",
+  "title": "Bunny Needs a Shave",
+  "artist": "Lee Rosevere",
+  "file": "radio/lee-rosevere-bunny-needs-a-shave.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/Gurdonark_LeeRosevere_Harmony",
+  "official": null
+ },
+ {
+  "id": "gurdonark-wild-bird",
+  "title": "Wild bird",
+  "artist": "Gurdonark",
+  "file": "radio/gurdonark-wild-bird.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/Gurdonark_LeeRosevere_Harmony",
+  "official": null
+ },
+ {
+  "id": "lee-rosevere-grasping-the-thread",
+  "title": "Grasping the thread",
+  "artist": "Lee Rosevere",
+  "file": "radio/lee-rosevere-grasping-the-thread.mp3",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://archive.org/details/Gurdonark_LeeRosevere_Harmony",
+  "official": null
+ },
+ {
+  "id": "chopin-nocturne-in-g-major-op-37-no-2",
+  "title": "Nocturne in G major, Op. 37 No. 2 (Chopin)",
+  "artist": "Olga Gurevich",
+  "file": "radio/chopin-nocturne-in-g-major-op-37-no-2.mp3",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://archive.org/details/parso-1c53a71e4ef6f47591ab605d801bc3780b27824a",
+  "official": "https://musopen.org/"
+ },
+ {
+  "id": "chopin-waltz-no-19-in-a-minor",
+  "title": "Waltz No. 19 in A minor (Chopin)",
+  "artist": "Aya Higuchi",
+  "file": "radio/chopin-waltz-no-19-in-a-minor.mp3",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://archive.org/details/parso-08e57b88c8badbff300ef033655023e035bbfe2a",
+  "official": "https://musopen.org/"
+ },
+ {
+  "id": "chopin-waltz-in-a-flat-major-op-69-no-1",
+  "title": "Waltz in A-flat major, Op. 69 No. 1 (Chopin)",
+  "artist": "Luke Faulkner",
+  "file": "radio/chopin-waltz-in-a-flat-major-op-69-no-1.mp3",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://archive.org/details/MusopenChopinWaltzOp69no1",
+  "official": "https://musopen.org/"
+ },
+ {
+  "id": "chopin-nocturne-in-c-minor",
+  "title": "Nocturne in C minor (Chopin)",
+  "artist": "Musopen",
+  "file": "radio/chopin-nocturne-in-c-minor.mp3",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://archive.org/details/parso-0376f076666a403745bbb1c79277856a9f5ef9d4",
+  "official": "https://musopen.org/"
+ },
+ {
+  "id": "chopin-grande-valse-brillante-op-18",
+  "title": "Grande Valse Brillante, Op. 18 (Chopin)",
+  "artist": "Musopen",
+  "file": "radio/chopin-grande-valse-brillante-op-18.mp3",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://archive.org/details/parso-1156004eeb5fe19016e5be19e02efbfd0d26d675",
+  "official": "https://musopen.org/"
+ },
+ {
+  "id": "chopin-nocturne-in-f-minor-op-55-no-1",
+  "title": "Nocturne in F minor, Op. 55 No. 1 (Chopin)",
+  "artist": "Musopen",
+  "file": "radio/chopin-nocturne-in-f-minor-op-55-no-1.mp3",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://archive.org/details/parso-2baabd827af86a852bb54f058dbceba9edc4ec00",
+  "official": "https://musopen.org/"
+ },
+ {
+  "id": "bach-partita-2-allemanda",
+  "title": "Partita No. 2: Allemanda (J. S. Bach)",
+  "artist": "Musopen",
+  "file": "radio/bach-partita-2-allemanda.mp3",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://archive.org/details/parso-08d22eb3ecaa461fe4bd46fea54cd2aaf8dc3d86",
+  "official": "https://musopen.org/"
+ },
+ {
+  "id": "vivaldi-spring-allegro",
+  "title": "The Four Seasons, Spring: Allegro (Vivaldi)",
+  "artist": "Musopen",
+  "file": "radio/vivaldi-spring-allegro.mp3",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://archive.org/details/parso-19df9720a290ff3dd7678eebf0ac9a400a8406e9",
+  "official": "https://musopen.org/"
+ },
+ {
+  "id": "handel-suite-hwv-427-allegro",
+  "title": "Suite in F major, HWV 427: Allegro (Handel)",
+  "artist": "Musopen",
+  "file": "radio/handel-suite-hwv-427-allegro.mp3",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://archive.org/details/parso-2b6275549941525c8bb53d97227ef527699dbc07",
+  "official": "https://musopen.org/"
+ },
+ {
+  "id": "chopin-souvenir-de-paganini",
+  "title": "Souvenir de Paganini (Chopin)",
+  "artist": "Musopen",
+  "file": "radio/chopin-souvenir-de-paganini.mp3",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://archive.org/details/parso-1c3dd0e23ed79b7462b88b2102230214bca123aa",
+  "official": "https://musopen.org/"
+ }
+]

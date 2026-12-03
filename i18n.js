@@ -56,7 +56,7 @@ en:{
  readingYellow:'Reading the yellow part…',scrollBack:'Scroll back to the yellow part',backQuiz:'Back to the quiz',gotItAsk:'Got it, ask me again!',iRead:'I read it!',next:'Next',allDone:'All done',scrollEnd:'Scroll to the end first',
  yellowQuiz:'The answer is hiding in the yellow part. Have a read!',yellowCheck:'Not quite! The answer is hiding in the yellow part',crowCheck:'CROW CHECK',
  ckhint:'Get it right the first time for 5 feathers. A wrong answer sends you back to the yellow part',foundIt:'Yes, you found it!',yes5:'Yes! +5 feathers',plus5:'+5 feathers',
- bonusT:'+50 feathers (test)',markedT:'This week marked as read (test)',lookingGood:n=>'Looking good! Your crow got: '+n,
+ bonusT:'+50 feathers (test)',markedT:'This week marked as read (test)',lookingGood:n=>'Looking good! Your crow got: '+n,tookOff:n=>'Your crow took off: '+n,
  instIos:'In Safari, tap Share and then "Add to Home Screen", and The Caw will open like a real app',instAndroid:'In Chrome, tap the three dots and then "Install app" or "Add to Home screen"',
  enOnly:'',trial:'Trial issue',no:n=>'No. '+n
 },
@@ -98,7 +98,7 @@ ru:{
  readingYellow:'Читаем жёлтый кусочек…',scrollBack:'Вернись к жёлтому кусочку',backQuiz:'Назад к викторине',gotItAsk:'Ясно, спроси ещё раз!',iRead:'Прочитано!',next:'Дальше',allDone:'Всё готово',scrollEnd:'Сначала долистай до конца',
  yellowQuiz:'Ответ спрятан в жёлтом кусочке. Почитай!',yellowCheck:'Мимо! Ответ спрятан в жёлтом кусочке',crowCheck:'ВОПРОС ОТ ВОРОНЫ',
  ckhint:'Ответишь правильно с первого раза, получишь 5 перьев. Ошибёшься, и ворона вернёт тебя к жёлтому кусочку',foundIt:'Да, нашлось!',yes5:'Верно! +5 перьев',plus5:'+5 перьев',
- bonusT:'+50 перьев (тест)',markedT:'Неделя отмечена прочитанной (тест)',lookingGood:n=>'Красота! Обновка для вороны: '+n,
+ bonusT:'+50 перьев (тест)',markedT:'Неделя отмечена прочитанной (тест)',lookingGood:n=>'Красота! Обновка для вороны: '+n,tookOff:n=>'Ворона сняла: '+n,
  instIos:'В Safari нажми «Поделиться», а потом «На экран „Домой“», и The Caw будет открываться как настоящее приложение',instAndroid:'В Chrome нажми на три точки, а потом «Установить приложение» или «Добавить на главный экран»',
  enOnly:'Этот выпуск пока есть только на английском',trial:'Пробный выпуск',no:n=>'№ '+n
 },
@@ -140,7 +140,7 @@ sr:{
  readingYellow:'Čitamo žuti deo…',scrollBack:'Vrati se na žuti deo',backQuiz:'Nazad na kviz',gotItAsk:'Jasno, pitaj me ponovo!',iRead:'Pročitano!',next:'Dalje',allDone:'Gotovo',scrollEnd:'Prvo skroluj do kraja',
  yellowQuiz:'Odgovor se krije u žutom delu. Pročitaj ga!',yellowCheck:'Ne baš! Odgovor se krije u žutom delu',crowCheck:'VRANINA PROVERA',
  ckhint:'Tačan odgovor iz prve donosi 5 pera. Pogrešan te vraća na žuti deo',foundIt:'Da, pronađeno!',yes5:'Da! +5 pera',plus5:'+5 pera',
- bonusT:'+50 pera (test)',markedT:'Nedelja označena kao pročitana (test)',lookingGood:n=>'Super izgleda! Vrana je dobila: '+n,
+ bonusT:'+50 pera (test)',markedT:'Nedelja označena kao pročitana (test)',lookingGood:n=>'Super izgleda! Vrana je dobila: '+n,tookOff:n=>'Vrana je skinula: '+n,
  instIos:'U Safariju dodirni „Deli“, pa „Dodaj na početni ekran“, i The Caw će se otvarati kao prava aplikacija',instAndroid:'U Chromu dodirni tri tačkice, pa „Instaliraj aplikaciju“ ili „Dodaj na početni ekran“',
  enOnly:'Ovaj broj je za sada samo na engleskom',trial:'Probni broj',no:n=>'Br. '+n
 }};

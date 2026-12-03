@@ -1612,7 +1612,7 @@ $('s-read').addEventListener('scroll',hideTip,{passive:true});
 $('buy').onclick=()=>{const it=ITEMS.find(x=>x.id===pick);if(!it)return;const a=$('buy').dataset.act;
   if(a==='buy'){if(derive().bal<it.p)return;st.own.push(it.id);st.paid=st.paid||{};st.paid[it.id]=it.p;st.eq=withItem(st.eq,it);render();toast(_t('lookingGood',I18.item(it.id,it.n)))}
   else if(a==='wear'){st.eq=withItem(st.eq,it);render()}
-  else if(a==='off'){st.eq[it.slot]=DEFAULT_EQ[it.slot];render()}};
+  else if(a==='off'){st.eq[it.slot]=DEFAULT_EQ[it.slot];pick=null;render();toast(_t('tookOff',I18.item(it.id,it.n)))}};/* Narek 2026-12-04: after taking off, the big crow showed the item still on (it previews the picked item), so drop the pick */
 $('aa').onclick=()=>{big=!big;$('phone').classList.toggle('big',big)};
 $('d-read').onclick=()=>{st.read[IS.id]=IS.news.map(s=>s.key).concat(IS.reviews.map(s=>s.key));render();toast(_t('markedT'))};
 $('d-reset').onclick=()=>{st=fresh();render();show('badges')};
