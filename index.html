@@ -44,6 +44,8 @@ a{color:inherit}
 #mcrow{margin:-4px 0 -6px -6px}
 #mcrow .cwh{display:flex;align-items:center;justify-content:center}#mcrow .cwh img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;mix-blend-mode:multiply}
 .cow{display:flex;gap:14px;align-items:center;margin-top:14px;padding:12px;border:2px solid var(--ink);border-radius:18px;background:var(--card,#FBEFD0)}.cow[hidden]{display:none}.cow img{width:112px;height:112px;object-fit:contain;border-radius:12px;flex:none;mix-blend-mode:multiply}.cow small{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--muted)}.cow b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:20px;margin:2px 0 6px}.cow .lnk{border:0;background:none;padding:0;font:inherit;font-weight:700;font-size:13px;text-decoration:underline;color:var(--ink);cursor:pointer}
+.cow .crow{flex:none}.cownone{margin:2px 0 6px;font-weight:600;font-size:15px}
+.contest ol{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-weight:600}.contest h3{margin:12px 0 4px;font-size:15px}.contest ul{margin:0;padding-left:20px;font-size:14px;color:var(--muted);font-weight:600}.contest .btn{margin-top:12px;width:100%}
 .lcrow{margin:0;font-size:14px;font-weight:600;background:#FFE9A8;border-radius:12px;padding:10px 12px}
 #bcrow{flex:none}#bcrow .crow{width:clamp(124px,38vw,160px)!important;height:clamp(124px,38vw,160px)!important}
 #s-today>.mast{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}#s-today>.mast .cnt{justify-self:end}#s-today>.mast #mcrow{justify-self:start}#s-today>.mast .ctr{position:relative;flex:none}#s-today>.mast .holly{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:3px}#mcrow .crow{width:clamp(86px,calc(46vw - 72px),116px)!important;height:clamp(86px,calc(46vw - 72px),116px)!important}
@@ -76,6 +78,7 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .quizcard{margin:24px 18px 0;padding:16px;background:#7B2FE0;color:#fff;border:2px solid var(--ink);display:flex;gap:14px;align-items:center;text-align:left;width:calc(100% - 36px)}
 .quizcard b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:20px}
 .quizcard span{font-size:14px}
+.quizcard .qprize{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#FFC400;color:var(--ink);border:2px solid var(--ink);border-radius:50%;width:64px;height:64px;transform:rotate(-8deg);box-shadow:0 0 0 4px rgba(255,196,0,.35)}.quizcard .qprize .fi{width:14px;height:18px}.quizcard .qprize b{font-family:'Playfair Display',Georgia,serif;font-size:20px;line-height:1}.quizcard .qprize.got{opacity:.55}
 .end{margin:30px 18px 28px;padding:24px 20px;background:var(--card);border:2px dashed var(--ink);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .end .zz{display:flex;align-items:flex-start}
 .end .zz span{font-family:'Gochi Hand',cursive;font-size:26px;color:var(--muted)}
@@ -195,6 +198,7 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .dock i{width:60px;height:60px;background:rgba(255,255,255,.45)}
 .dock button{width:60px;height:60px;border:2px solid var(--ink);background:var(--sun);display:flex;align-items:center;justify-content:center;padding:0}
 .how{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.how li.big{background:#7B2FE0;color:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 10px;font-weight:800}.how li.big b{color:var(--ink);font-size:16px}
 .how li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;line-height:1.3;color:var(--ink)}
 .how b{flex:none;white-space:nowrap;line-height:1.3;min-width:58px;text-align:center;padding:3px 8px;border:2px solid var(--ink);border-radius:999px;background:var(--sun);font-size:14px}
 .nextb{margin:12px 0 0;padding:10px 12px;border:2px dashed var(--ink);border-radius:14px;font-weight:700;color:var(--ink)}
@@ -374,12 +378,12 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
       <div class="pad">
         <h1 class="hello serif" id="hello" data-t="hello">Caw caw, the new issue just landed!</h1>
         <p class="sub" id="hsub"></p>
-        <div class="cow" id="cow" hidden></div>
       </div>
       <h2 class="sec serif" id="newsh">This week's 10</h2>
       <div class="list pad" id="feed"></div>
       <div id="comingw" hidden><h2 class="sec serif" data-t="comingH">Coming up</h2><p class="secsub" data-t="comingSub">Cool stuff coming soon around the world, so mark your calendar</p><div class="coming pad" id="coming"></div></div>
-      <button class="quizcard" id="quizcard" data-go="quiz"><span id="qcrow"></span><span><b data-t="quizH">Saturday quiz</b><span id="qtext"></span></span></button>
+      <button class="quizcard" id="quizcard" data-go="quiz"><span id="qcrow"></span><span style="flex:1"><b data-t="quizH">Saturday quiz</b><span id="qtext"></span></span><span class="qprize" id="qprize"></span></button>
+      <div id="cowbox"><h2 class="sec serif" data-t="cowH">Crow of the week</h2><div class="pad"><div class="cow" id="cow"></div></div></div>
       <section class="end" id="end">
         <div class="zz"><span id="ecrow"></span><span>z z z</span></div>
         <h2 class="serif" id="endh">That's all for this week!</h2>
@@ -410,6 +414,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
             <div class="panel"><h2 class="serif" data-t="feathersH">Feathers</h2><div class="wallet" id="wallet"></div><ul class="how" data-th="how"><li><b>+5</b>for each story you read and get right</li><li><b>+ more</b>for every badge</li></ul><p class="nextb" id="nextb"></p><p data-t="never">The crow never takes feathers or badges away, even if you miss a week.</p><button class="btn y" data-go="shop" style="margin-top:10px;width:100%" data-t="toShop">Off to the crow shop!</button></div>
       <div class="panel"><h2 class="serif" data-t="badgesH">Badges</h2><p id="bcount"></p><div class="bgrid" id="bgrid"></div></div>
       <div class="panel"><h2 class="serif" data-t="mapH">Globetrotter map</h2><p id="gsub"></p><div id="map"></div><div class="clist" id="clist"></div></div>
+      <div class="panel contest" id="contest"></div>
       <div class="panel letter" id="letter"></div>
       <div class="panel inst" id="inst"><h2 class="serif" data-t="instH">Put The Caw on your home screen</h2><p id="insttext"></p><button class="btn y" id="instbtn" style="margin-top:10px;width:100%" hidden data-t="instBtn">Install The Caw</button></div>
       <details class="grown"><summary data-t="grown">For grown-ups</summary>
@@ -717,6 +722,7 @@ const isRead=k=>(st.read[IS.id]||[]).includes(k);
 const nNews=()=>(st.read[IS.id]||[]).filter(k=>k[0]==='n').length;
 const isFull=I=>I.news.length>0&&I.news.every(s=>(st.read[I.id]||[]).includes(s.key));
 
+const QUIZ_F=50; /* Narek 2026-12-03: +50 feathers for every Saturday quiz passed */
 function derive(){
   let issues=0,stories=0;const topics=new Set(),countries=new Set();
   ISSUES.forEach(I=>{const r=st.read[I.id]||[];if(isFull(I))issues++;stories+=r.length;
@@ -735,7 +741,7 @@ function derive(){
   B.forEach(b=>{const x=I18.badge(b.id,b.n,b.r);b.n=x[0];b.r=x[1]});
   B.forEach(b=>b.on=b.v>=b.m);
   const got=B.filter(b=>b.on).length,missed=Object.keys(st.miss||{}).reduce((a,id)=>a+(st.miss[id]||[]).filter(k=>(st.read[id]||[]).includes(k)).length,0);
-  const earned=B.filter(b=>b.on).reduce((a,b)=>a+b.f,0)+5*(stories-missed)+st.bonus,spent=ITEMS.filter(it=>st.own.includes(it.id)).reduce((a,it)=>a+it.p,0);
+  const earned=B.filter(b=>b.on).reduce((a,b)=>a+b.f,0)+5*(stories-missed)+QUIZ_F*Object.keys(st.quiz).length+st.bonus,spent=ITEMS.filter(it=>st.own.includes(it.id)).reduce((a,it)=>a+it.p,0);
   return {issues,stories,topics,countries,B,got,earned,spent,bal:earned-spent};
 }
 
@@ -756,7 +762,7 @@ const PASS=()=>Math.ceil(quizQs().length*0.6);
 function renderFeed(D){
   const n=IS.news.length;
   const CW=IS.cow;$('mcrow').innerHTML=CW?`<span class="crow cwh"><img src="${esc(CW.src)}" alt="${esc(_t('cowH'))}"></span>`:crow(116,D,false,true,true);
-  $('cow').hidden=!CW;if(CW)$('cow').innerHTML=`<img src="${esc(CW.src)}" alt=""><div><small>${esc(_t('cowH'))}</small><b>${esc(_t('cowBy',CW.by||'',CW.age||''))}</b><button class="lnk" id="cowsend">${esc(_t('cowSend'))}</button></div>`;$('qcrow').innerHTML=crow(64,D);$('ecrow').innerHTML=crow(110,D,true);$('rcrow').innerHTML=crow(34,D)+'The Caw';
+  $('cow').innerHTML=CW?`<img src="${esc(CW.src)}" alt=""><div><small>${esc(_t('cowH'))}</small><b>${esc(_t('cowBy',CW.by||'',CW.age||''))}</b><button class="lnk" id="cowsend">${esc(_t('cowSend'))}</button> · <button class="lnk" id="cowhow">${esc(_t('cowHow'))}</button></div>`:`${crow(96,D,false,true)}<div><small>${esc(_t('cowH'))}</small><p class="cownone">${esc(_t('cowNone'))}</p><button class="lnk" id="cowsend">${esc(_t('cowSend'))}</button> · <button class="lnk" id="cowhow">${esc(_t('cowHow'))}</button></div>`;$('qcrow').innerHTML=crow(64,D);$('ecrow').innerHTML=crow(110,D,true);$('rcrow').innerHTML=crow(34,D)+'The Caw';
   $('hcnt').textContent=nNews()+'/'+n;
   $('dl-no').textContent=issueLabel(IS);
   $('phone').classList.toggle('xmas',IS.theme==='christmas');
@@ -787,6 +793,7 @@ function renderFeed(D){
     return `<div class="ev"><span class="evd" style="background:${k.bg};color:${k.fg}"><small>${isNaN(d)?'':I18.mon3(d.getMonth())}</small><b${day.length>3?' style="font-size:17px"':''}>${day}</b></span><span class="evb"><span class="row"><span class="chip" style="background:${k.bg};color:${k.fg}">${k.l}</span><span class="place">${esc(I18.country(e.country||''))}</span></span><h3>${esc(e.title)}</h3><p>${esc(e.text||'')}</p>${e.link&&e.link.url?`<a href="${esc(e.link.url)}" target="_blank" rel="noopener noreferrer">${esc(_t('moreOn',e.link.name||dom(e.link.url)))}</a>`:''}</span></div>`}).join('');
   const qs=quizQs(),open=quizOpen(),passed=st.quiz[IS.id];
   $('quizcard').classList.toggle('locked',!open);
+  $('qprize').innerHTML=FI+'<b>+'+QUIZ_F+'</b>';$('qprize').classList.toggle('got',!!passed);$('qprize').setAttribute('aria-label',_t('quizPrize',QUIZ_F));
   $('qtext').textContent=passed?_t('quizPassed'):open?_t('quizOpenTxt',qs.length):_t('quizLocked');
   const full=isFull(IS);
   $('endh').textContent=full?_t('endFull'):_t('endNot');
@@ -848,7 +855,7 @@ function renderQuiz(){
   $('qbody').innerHTML=`<p class="sub" style="margin:0">${esc(_t('quizIntro',Q.length,need))}</p>`+
    Q.map((q,i)=>{const an=qa[i]!==undefined,k='n'+q.s,must=S.need.includes(k);
     return `<div class="q"><p>${i+1}. ${esc(q.q)}</p>${S.p[i].map(j=>`<button class="${an&&j===qa[i]?(j===q.r?'ok':'no'):''}" data-qa="${i}:${j}"${an?' disabled':''}>${esc(q.a[j])}</button>`).join('')}${an?(qa[i]===q.r?'<small>'+_t('right')+'</small>':`<small>${_t('notQuite',q.s+1)}</small><button class="btn${must?' y':''} qread" data-qy="${i}">${must?_t('readStory',q.s+1):_t('storyReadAgain',q.s+1)}</button>`):''}</div>`}).join('')+
-   (n===Q.length?`<div class="qres">${crow(80,derive())}<h2 class="serif">${_t('score',ok,Q.length)}</h2><p style="margin:0">${ok>=need?_t('passed'):left?_t('soClose'):_t('niceReading')}</p>`+
+   (n===Q.length?`<div class="qres">${crow(80,derive())}<h2 class="serif">${_t('score',ok,Q.length)}</h2><p style="margin:0">${ok>=need?_t('passed')+' '+_t('quizPrizeGot',QUIZ_F):left?_t('soClose'):_t('niceReading')}</p>`+
      (ok>=need?'<button class="btn" id="qagain">'+_t('playAgain')+'</button>':`<button class="btn" id="qretry"${left?' disabled':''}>${left?_t('readMoreFirst',left):_t('tryTricky')}</button>`)+'</div>':'');
 }
 
@@ -1058,6 +1065,9 @@ $('letter').addEventListener('click',e=>{
 });
 $('toletter').textContent=_t('lEnd');
 document.addEventListener('click',e=>{if(e.target.closest('#cowsend')){st.letter=Object.assign(st.letter||{},{kind:'crow'});save();renderLetter();$('toletter').onclick()}});
+function renderContest(){$('contest').innerHTML=`<h2 class="serif">${esc(_t('cH'))}</h2><p style="margin:0">${esc(_t('cSub'))}</p><ol><li>${esc(_t('cS1'))}</li><li>${esc(_t('cS2'))}</li><li>${esc(_t('cS3'))}</li></ol><h3 class="serif">${esc(_t('cRulesH'))}</h3><ul><li>${esc(_t('cR1'))}</li><li>${esc(_t('cR2'))}</li><li>${esc(_t('cR3'))}</li></ul><button class="btn y" id="cbtn">${esc(_t('cowSend'))}</button>`}
+renderContest();
+document.addEventListener('click',e=>{if(e.target.closest('#cowhow')){show('badges');requestAnimationFrame(()=>$('contest').scrollIntoView({block:'start',behavior:'smooth'}))}if(e.target.closest('#cbtn')){st.letter=Object.assign(st.letter||{},{kind:'crow'});save();renderLetter();$('letter').scrollIntoView({block:'start',behavior:'smooth'})}});
 $('toletter').onclick=()=>{show('badges');requestAnimationFrame(()=>$('letter').scrollIntoView({block:'start',behavior:'smooth'}))};
 renderLetter();
 {const ph=$('phone'),fit=()=>ph.classList.toggle('wide',ph.clientWidth>=700);fit();addEventListener('resize',fit)}
