@@ -20,7 +20,7 @@ const fe=n=>n+' '+F[LANG](n);
 const S={
 en:{
  hello:'Caw caw, the new issue just landed!',draft:"Psst, this is a draft and a grown-up editor hasn't checked it yet",
- comingH:'Coming up',comingSub:'Cool stuff coming soon around the world, so mark your calendar',quizH:'Saturday quiz',moreIssues:'More issues',
+ comingH:'Coming up',comingSub:'Cool stuff coming soon around the world, so mark your calendar',quizH:'Saturday quiz',moreIssues:'More issues',pastSub:n=>n+' issues on the shelf. Swipe to see older ones',pastNow:'Reading now',pfAll:'All',pfGo:'Keep reading',pfNew:'New',pfNewTag:'NEW',pastDone:'Read!',
  note:'The Caw retells every story for kids and links to where the news came from. Photos are free to use, and you\'ll find who took them under each one. <a href="privacy.html">Privacy</a>',
  read:'read',done:'Done',safe:'Safe 0+',bigger:'Bigger text',lang:'Language',
  myCrow:'My crow',feathersH:'Feathers',how:'<li><b>+5</b>for each story you read and get right</li><li><b>+ more</b>for every badge</li><li class="big"><b>+50</b>for every Saturday quiz you pass</li>',
@@ -62,7 +62,7 @@ en:{
 },
 ru:{
  hello:'Кар-кар! Свежий выпуск уже здесь!',draft:'Тсс, это черновик: взрослый редактор его ещё не проверил',
- comingH:'Скоро в мире',comingSub:'Что интересного скоро будет в мире. Обведи в календаре!',quizH:'Субботняя викторина',moreIssues:'Другие выпуски',
+ comingH:'Скоро в мире',comingSub:'Что интересного скоро будет в мире. Обведи в календаре!',quizH:'Субботняя викторина',moreIssues:'Другие выпуски',pastSub:n=>n+' '+pl(n,'выпуск','выпуска','выпусков')+' на полке. Листай, там старые',pastNow:'Читаешь',pfAll:'Все',pfGo:'Дочитать',pfNew:'Новые',pfNewTag:'НОВЫЙ',pastDone:'Прочитан!',
  note:'Каждую новость The Caw пересказывает специально для детей, а в конце даёт ссылку на оригинал. Все фото свободные, автор подписан под каждым снимком. <a href="privacy.html">Конфиденциальность</a>',
  read:'прочитано',done:'Готово',safe:'0+ для всех',bigger:'Крупнее текст',lang:'Язык',
  myCrow:'Моя ворона',feathersH:'Перья',how:'<li><b>+5</b>за каждую новость, если ответишь правильно</li><li><b>ещё больше</b>за каждый значок</li><li class="big"><b>+50</b>за каждую пройденную субботнюю викторину</li>',
@@ -104,7 +104,7 @@ ru:{
 },
 sr:{
  hello:'Gak-gak, novi broj je upravo sleteo!',draft:'Psst, ovo je nacrt i odrasli urednik ga još nije pregledao',
- comingH:'Uskoro u svetu',comingSub:'Zanimljive stvari koje se uskoro dešavaju širom sveta, pa ih zapiši u kalendar',quizH:'Subotnji kviz',moreIssues:'Još brojeva',
+ comingH:'Uskoro u svetu',comingSub:'Zanimljive stvari koje se uskoro dešavaju širom sveta, pa ih zapiši u kalendar',quizH:'Subotnji kviz',moreIssues:'Još brojeva',pastSub:n=>n+' '+pl(n,'broj','broja','brojeva')+' na polici. Prevuci za starije',pastNow:'Čitaš',pfAll:'Svi',pfGo:'Dočitaj',pfNew:'Novi',pfNewTag:'NOVO',pastDone:'Pročitan!',
  note:'The Caw prepričava svaku vest za decu i vodi te do mesta gde je vest objavljena. Fotografije su slobodne za korišćenje, a ko ih je snimio piše ispod svake. <a href="privacy.html">Privatnost</a>',
  read:'pročitano',done:'Gotovo',safe:'Bezbedno 0+',bigger:'Veća slova',lang:'Jezik',
  myCrow:'Moja vrana',feathersH:'Perje',how:'<li><b>+5</b>za svaku pročitanu priču i tačan odgovor</li><li><b>i još</b>za svaku značku</li><li class="big"><b>+50</b>za svaki položen subotnji kviz</li>',

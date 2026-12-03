@@ -295,6 +295,26 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .draft{margin:10px 18px 0;padding:8px 12px;border:2px dashed var(--ink);border-radius:14px;background:var(--sun);font-size:13px;font-weight:700}
 .secsub{margin:-6px 18px 12px;color:var(--muted);font-size:14px;font-weight:600}
 .quizcard.locked{background:#5A5770}
+.pfil{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pfil button{border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;background:var(--paper);color:var(--ink)}.pfil button[aria-pressed=true]{background:var(--ink);color:#FFF4DC}.pfil b{opacity:.65}
+.cmonth{flex:none;align-self:stretch;writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:14px;color:var(--muted);border-left:2px dashed #CDBF9E;padding-left:6px;text-align:center}
+.cnew{position:absolute;top:-10px;left:-8px;background:#D6245F;color:#fff;font-weight:800;font-size:11px;letter-spacing:.05em;border:2px solid var(--ink);border-radius:999px;padding:2px 8px;transform:rotate(-8deg)}
+.shelf{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;padding:14px 18px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+.shelf::-webkit-scrollbar{display:none}
+.cover{position:relative;flex:none;width:158px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:10px 10px 10px;background:#FFF9EC;border:2px solid var(--ink);border-radius:16px;text-align:left;color:var(--ink);transform:rotate(var(--tilt));box-shadow:5px 5px 0 -2px #F3E2BC,5px 5px 0 0 var(--ink)}
+.cover.now{background:#FFF1C9;outline:3px solid var(--sun);outline-offset:2px}
+.cmast{font-family:UnifrakturMaguntia,serif;font-size:22px;line-height:1;text-align:center;border-bottom:1.5px solid var(--ink);padding-bottom:4px}
+.cline{display:flex;justify-content:space-between;gap:6px;font-size:10px;font-weight:800;border-bottom:1.5px solid var(--ink);padding-bottom:4px;white-space:nowrap}
+.cline span{overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.cimg{display:block;height:78px;border-radius:10px;overflow:hidden;border:1.5px solid var(--ink)}
+.cimg img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.45) sepia(.25) brightness(.96) contrast(.92)}
+.chead{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:14px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:50px}
+.cfoot{display:flex;align-items:center;gap:6px;margin-top:auto;font-size:11px;font-weight:800}
+.cfoot i{font-style:normal;background:var(--ink);color:#FFF4DC;border-radius:999px;padding:2px 7px;font-size:10px;white-space:nowrap}
+.cbar{flex:1;height:7px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.cbar span{display:block;height:100%;background:var(--ok)}
+.cstamp{position:absolute;top:122px;right:-8px;transform:rotate(10deg);background:var(--ok);color:#fff;font-weight:800;font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:3px 9px}
+.ctree{position:absolute;top:-12px;right:-8px;font-size:20px}
+.wide .cover{width:190px}.wide .cstamp{top:140px}.wide .cimg{height:96px}.wide .shelf{padding-left:28px;padding-right:28px}
 .past{display:flex;flex-direction:column;gap:8px}
 .past button{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:2px solid var(--ink);border-radius:16px;background:var(--card);font-weight:700;text-align:left}
 details.grown{margin:16px 18px 24px;padding:12px 14px;border:2px dashed var(--ink);border-radius:20px;background:#F4EEDF}
@@ -390,7 +410,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
         <p id="endp"></p>
         <button class="btn y" id="toletter"></button>
       </section>
-      <div id="pastw" hidden><h2 class="sec serif" data-t="moreIssues">More issues</h2><div class="past pad" id="past"></div></div>
+      <div id="pastw" hidden><h2 class="sec serif" data-t="moreIssues">More issues</h2><p class="secsub" id="pastsub"></p><div class="pfil pad" id="pfil" role="group"></div><div class="shelf" id="past"></div></div>
       <p class="note" style="margin-top:20px" data-th="note">The Caw retells every story for kids and links to where the news came from. Photos are free to use, and you'll find who took them under each one. <a href="privacy.html">Privacy</a></p>
     </section>
 
@@ -804,9 +824,20 @@ function renderFeed(D){
   $('endp').textContent=(full?_t('endPFull',n):_t('endPNot',n))+_t('endNext');
   const others=ISSUES.filter(I=>I!==IS);
   $('pastw').hidden=!others.length;
-  $('past').innerHTML=others.map(I=>`<button data-issue="${I.id}"><span>${I===CURRENT?_t('pastThis'):I.status==='draft'?_t('pastDraft'):''}${issueLabel(I)} · ${fmtDate(I.date)}${I.theme==='christmas'?' 🎄':''}</span><span>${(st.read[I.id]||[]).filter(k=>k[0]==='n').length}/${I.news.length}</span></button>`).join('');
+  $('pastsub').textContent=_t('pastSub',ISSUES.length);
+  const RD=I=>(st.read[I.id]||[]).filter(k=>k[0]==='n').length;
+  const F={all:()=>true,go:I=>RD(I)>0&&RD(I)<I.news.length,new:I=>!opened(I)},cnt={};Object.keys(F).forEach(k=>cnt[k]=ISSUES.filter(F[k]).length);
+  if(!F[pastF]||!cnt[pastF])pastF='all';
+  $('pfil').innerHTML=[['all','pfAll'],['go','pfGo'],['new','pfNew']].filter(([k])=>k==='all'||cnt[k]).map(([k,t])=>`<button data-pf="${k}" aria-pressed="${pastF===k}">${esc(_t(t))} <b>${cnt[k]}</b></button>`).join('');
+  let lastM='';const MF=new Intl.DateTimeFormat(I18.LANG==='sr'?'sr-Latn':I18.LANG,{month:'long',year:'numeric'});
+  $('past').innerHTML=ISSUES.filter(F[pastF]).map((I,j)=>{const m=I.date.slice(0,7),mh=m!==lastM?`<span class="cmonth">${esc(MF.format(new Date(I.date+'T12:00:00')))}</span>`:'';lastM=m;return mh+cover(I,j)}).join('');
+  {const now=$('past').querySelector('.now');if(now&&!$('past').dataset.sc){$('past').dataset.sc=1;requestAnimationFrame(()=>{$('past').scrollLeft=Math.max(0,now.offsetLeft-18)})}}
 }
 
+let pastF='all';
+const opened=I=>(st.read[I.id]||[]).length>0||I===IS||(st.seen||[]).includes(I.id);
+function cover(I,j){const r=(st.read[I.id]||[]).filter(k=>k[0]==='n').length,n=I.news.length,top=I.news[0]||{},tag=I===IS?_t('pastNow'):I===CURRENT?_t('pastThis').replace(/ · $/,''):I.status==='draft'?_t('pastDraft').replace(/ · $/,''):'';
+    return `<button class="cover${I===IS?' now':''}${r>=n&&n?' done':''}" data-issue="${I.id}" style="--tilt:${j%2?.8:-.8}deg"><span class="cmast">The Caw</span><span class="cline"><b>${esc(issueLabel(I))}</b><span>${esc(fmtDate(I.date))}</span></span>${top.img?`<span class="cimg"><img src="${esc(top.img)}" alt="" loading="lazy"></span>`:''}<span class="chead">${esc(top.headline||'')}</span><span class="cfoot">${tag?`<i>${esc(tag)}</i>`:''}<span class="cbar"><span style="width:${n?Math.round(100*r/n):0}%"></span></span><small>${r}/${n}</small></span>${!opened(I)?`<span class="cnew">${esc(_t('pfNewTag'))}</span>`:''}${r>=n&&n?`<span class="cstamp">${esc(_t('pastDone'))}</span>`:''}${I.theme==='christmas'?'<span class="ctree">🎄</span>':''}</button>`}
 function renderBadges(D){
   $('bcrow').innerHTML=crow(150,D);
   $('bsub').textContent=_t('bsub',nNews(),IS.news.length);
@@ -1024,7 +1055,8 @@ document.addEventListener('click',e=>{
   const rt=e.target.closest('#qretry');if(rt){const Q=quizQs(),S=QS();if(S.need.length)return;Q.forEach((q,i)=>{if(S.a[i]!==undefined&&S.a[i]!==q.r){delete S.a[i];delete S.p[i]}});save();renderQuiz();$('s-quiz').scrollTop=0;return}
   if(e.target.closest('#qearly')){st.early=true;save();renderQuiz();render();return}
   if(e.target.closest('[data-back]')){back();return}
-  const iss=e.target.closest('[data-issue]');if(iss){IS=ISSUES.find(I=>I.id===iss.dataset.issue)||ISSUES[0];render();show('today');return}
+  const iss=e.target.closest('[data-issue]');if(iss){IS=ISSUES.find(I=>I.id===iss.dataset.issue)||ISSUES[0];st.seen=st.seen||[];if(!st.seen.includes(IS.id)){st.seen.push(IS.id);save()}render();show('today');const rd=st.read[IS.id]||[],nx=IS.order.find(k=>k[0]==='n'&&!rd.includes(k));requestAnimationFrame(()=>{const el=rd.length&&nx&&$('feed').querySelector(`[data-k="${nx}"]`);if(el)el.scrollIntoView({block:'center'});else $('s-today').scrollTo({top:0})});return}
+  const pf=e.target.closest('[data-pf]');if(pf){pastF=pf.dataset.pf;$('past').scrollLeft=0;render();return}
   const sl=e.target.closest('[data-slot]');if(sl){slot=sl.dataset.slot;pick=null;renderShop(derive());return}
   const itb=e.target.closest('[data-item]');if(itb){pick=itb.dataset.item;renderShop(derive());return}
   if(e.target.closest('[data-demo="bonus"]')){st.bonus+=50;render();toast(_t('bonusT'));return}
