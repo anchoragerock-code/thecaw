@@ -273,7 +273,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 .inst.on{display:block}
 .whelp p+p{margin-top:4px}
 .xcard{display:flex;flex-direction:column;gap:6px;width:100%;padding:14px 16px 16px;background:var(--xb);color:var(--xf);border:2.5px solid var(--ink);border-radius:28px;text-align:left;font-family:'Libre Franklin',Arial,sans-serif}
-.xcard.tl{transform:rotate(-.8deg)}.xcard.tr{transform:rotate(.8deg)}
+.xcard.tl{transform:rotate(-1deg)}.xcard.tr{transform:rotate(1deg)}
 .xcard.read{opacity:.6}
 .xk{font-family:'Gochi Hand',cursive;font-size:24px;line-height:1}
 .xrow{display:flex;gap:12px;align-items:center}
@@ -416,9 +416,14 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 {
 const I18=window.CAW_I18N,_t=I18.t;
 const OL='#14100F';
-const COLORS={classic:['#2B2422','#5A463F'],midnight:['#22306E','#4A5BA8'],forest:['#1E5A3A','#3F8A5E'],plum:['#5A2A6A','#8A559A'],cocoa:['#6A3E22','#9A6A44'],snow:['#ECE6DA','#FFFFFF']};
+const COLORS={classic:['#2B2422','#5A463F'],midnight:['#22306E','#4A5BA8'],forest:['#1E5A3A','#3F8A5E'],plum:['#5A2A6A','#8A559A'],cocoa:['#6A3E22','#9A6A44'],snow:['#ECE6DA','#FFFFFF'],ruby:['#8A1F2E','#B8475A'],ocean:['#14606B','#3A939E'],golden:['#9A6814','#D9A441'],rose:['#A84A6E','#D6809E'],sky:['#2E5E98','#6E9FD4'],mint:['#22806A','#5FC0A6'],slate:['#4A505C','#7A828E']};
 const ITEMS=[
- {id:'quill',slot:'hand',n:'Quill pen',p:0},
+ {id:'detective',slot:'costume',n:'Detective',p:40},
+ {id:'professor',slot:'costume',n:'Wild-haired professor',p:45},
+ {id:'painter',slot:'costume',n:'Surreal painter',p:45},
+ {id:'rocker',slot:'costume',n:'Rock legend',p:50},
+ {id:'pirate',slot:'costume',n:'Pirate captain',p:40},
+ {id:'poet',slot:'costume',n:'Gloomy poet',p:35},
  {id:'classic',slot:'color',n:'Classic black',p:0},
  {id:'beanie',slot:'hat',n:'Cozy beanie',p:10},
  {id:'cap',slot:'hat',n:'Baseball cap',p:15},
@@ -453,18 +458,21 @@ const ITEMS=[
  {id:'bowtie',slot:'neck',n:'Bow tie',p:10},
  {id:'scarf',slot:'neck',n:'Striped scarf',p:15},
  {id:'medal',slot:'neck',n:'Gold medal',p:40},
- {id:'balloon',slot:'hand',n:'Red balloon',p:15},
- {id:'magnifier',slot:'hand',n:'Magnifying glass',p:20},
- {id:'brush',slot:'hand',n:'Paintbrush',p:20},
- {id:'telescope',slot:'hand',n:'Telescope',p:30},
  {id:'midnight',slot:'color',n:'Midnight blue',p:25},
  {id:'forest',slot:'color',n:'Forest green',p:25},
  {id:'cocoa',slot:'color',n:'Cocoa brown',p:25},
  {id:'plum',slot:'color',n:'Plum purple',p:30},
+ {id:'ruby',slot:'color',n:'Ruby red',p:25},
+ {id:'ocean',slot:'color',n:'Ocean teal',p:25},
+ {id:'sky',slot:'color',n:'Sky blue',p:25},
+ {id:'mint',slot:'color',n:'Mint green',p:30},
+ {id:'rose',slot:'color',n:'Rose pink',p:30},
+ {id:'slate',slot:'color',n:'Stormy grey',p:30},
+ {id:'golden',slot:'color',n:'Golden crow',p:60},
  {id:'snow',slot:'color',n:'Snow crow',p:50}
 ];
-const SLOTS=[['hat','Hats'],['eyes','Glasses'],['bg','Backgrounds'],['tree','Trees'],['neck','Neck'],['hand','In wing'],['color','Colours']];
-const DEFAULT_EQ={bg:null,hat:null,eyes:null,tree:null,neck:null,hand:null,color:'classic'};
+const SLOTS=[['hat','Hats'],['eyes','Glasses'],['bg','Backgrounds'],['tree','Trees'],['neck','Neck'],['costume','Costumes'],['color','Colours']];
+const DEFAULT_EQ={costume:null,bg:null,hat:null,eyes:null,tree:null,neck:null,hand:null,color:'classic'};
 const sw=(w)=>`stroke="${OL}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 const HAT={
  santa:`<path d="M49 27 C50 10 68 3 82 9 C90 13 95 22 93 33 C88 24 83 19 78 18 C80 22 80 25 80 27 Z" fill="#C8102E" ${sw(2)}/><path d="M58 14 C64 9 72 8 78 11" fill="none" stroke="#E8475F" stroke-width="2.4" stroke-linecap="round"/><path d="M45 25 Q64 20 83 25 L83 33 Q64 28 45 33 Z" fill="#FFF8EC" ${sw(2)}/><circle cx="93" cy="35" r="5.2" fill="#FFF8EC" ${sw(2)}/>`,
@@ -513,6 +521,15 @@ const BG={
  bg_aurora:BGF('#1E2A44',`<path d="M-4 50 Q20 20 44 40 T92 30 T124 36 L124 52 Q100 46 76 56 T30 58 T-4 66Z" fill="#3FD08A" opacity=".85"/><path d="M-4 30 Q24 8 52 24 T124 14 L124 26 Q96 30 70 36 T20 40 T-4 42Z" fill="#9A6AE8" opacity=".75"/>`+STARS([[10,10,1.4],[60,8,1.2],[100,8,1.4],[30,80,1.2],[90,76,1.2]])+`<path d="M0 100 L18 86 L34 98 L54 82 L74 98 L96 84 L120 96 V120 H0Z" fill="#14132B"/>`),
  bg_space:BGF('#14132B',STARS([[10,12,1.4],[40,8,1.8],[66,20,1.2],[112,10,1.6],[20,50,1.2],[104,62,1.4],[56,70,1.2],[12,92,1.6],[80,100,1.2],[110,104,1.8]],'#FFE38A')+`<circle cx="94" cy="32" r="13" fill="#E8812A" ${sw(2)}/><ellipse cx="94" cy="32" rx="22" ry="5" fill="none" stroke="#FFC400" stroke-width="2.4" transform="rotate(-18 94 32)"/><circle cx="20" cy="28" r="7" fill="#4A5BA8" ${sw(1.8)}/>`)
 };
+/* costumes: famous characters as crows, told by a few clues rather than a portrait */
+const COSTUME={
+ detective:{cap:1,svg:`<path d="M53 31 Q52 13 73 11 Q94 13 93 31 Z" fill="#B98A52" ${sw(2.2)}/><path d="M61 14 L62 30 M72 11 L72 30 M83 13 L82 30 M54 22 Q73 18 92 22" stroke="#7A4A2A" stroke-width="1.5" fill="none"/><path d="M54 29 Q46 30 43 35 Q52 36 59 32 Z" fill="#B98A52" ${sw(2)}/><path d="M91 29 Q99 29 102 34 Q94 35 87 32 Z" fill="#B98A52" ${sw(2)}/><path d="M72 11 q-6-5-9-1 q3 4 9 1 q6-5 9-1 q-3 4-9 1z" fill="#7A4A2A" ${sw(1.4)}/><path d="M50 60 Q46 65 41 67" stroke="${OL}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 60 Q46 65 41 67" stroke="#5A3A2A" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M32 63 h10 v6 q0 5-5 5 q-5 0-5-5z" fill="#7A4A2A" ${sw(1.8)}/><circle cx="35" cy="57" r="2.6" fill="#E8E2D4" ${sw(1)}/><circle cx="31" cy="50" r="3.4" fill="#E8E2D4" ${sw(1)}/>`},
+ professor:{cap:1,svg:()=>blob([[55,27,6],[60,18,6.5],[70,13,7],[81,13,6.5],[90,19,6],[94,28,5],[51,34,4.5]],'#F2EEE4')+`<rect x="95" y="24" width="22" height="15" rx="3" fill="#1E5A3A" ${sw(2)}/><text x="106" y="34.5" text-anchor="middle" font-family="Gochi Hand,cursive" font-size="7" fill="#FFF4DC">E=mc²</text>`},
+ painter:{cap:1,svg:`<path d="M55 25 Q58 11 76 11 Q94 12 91 24 Q73 19 55 25Z" fill="#C8102E" ${sw(2)}/><path d="M76 11 l1-4" ${sw(2.4)}/><path d="M65 49 Q54 50 48 45 Q44 39 49 35 M66 49 Q76 52 82 46 Q86 40 82 36" fill="none" stroke="#FFF4DC" stroke-width="5.4" stroke-linecap="round"/><path d="M65 49 Q54 50 48 45 Q44 39 49 35 M66 49 Q76 52 82 46 Q86 40 82 36" fill="none" stroke="${OL}" stroke-width="2.8" stroke-linecap="round"/><path d="M97 38 Q105 30 113 36 Q115 44 111 50 Q109 58 105 54 Q101 50 99 46 Z" fill="#FFE38A" ${sw(2)}/><path d="M105 40 v5 l3 2" fill="none" ${sw(1.4)}/>`},
+ rocker:{cap:1,svg:`<g transform="translate(9.5 -5) rotate(-8 64 18)">${HAT.crown}</g><path d="M59 50 Q66 45 74 47 Q74 53 67 53 Q61 55 59 50Z" fill="${OL}"/><path d="M98 76 L107 34" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><path d="M98 76 L107 34" stroke="#C9C6DA" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="108" cy="30" rx="5.5" ry="6.5" fill="#4E4B63" ${sw(2)}/><path d="M104 28 h8 M104 32 h8" stroke="#C9C6DA" stroke-width="1"/>`},
+ pirate:{cap:1,svg:`<path d="M48 29 Q55 12 73 15 Q91 12 98 29 Q85 22 73 26 Q61 22 48 29Z" fill="#14132B" ${sw(2)}/><path d="M52 27 Q62 21 73 24 Q84 21 94 27" fill="none" stroke="#FFC400" stroke-width="1.6"/><circle cx="73" cy="19" r="2.6" fill="#FFF4DC"/><path d="M58 30 L90 26" ${sw(1.6)}/><ellipse cx="64.5" cy="35" rx="7.4" ry="8.4" fill="#14132B" ${sw(1.6)}/>`},
+ poet:{cap:0,svg:`<g transform="translate(13 -1)"><path d="M64 60 L52 54 L52 66 Z M64 60 L76 54 L76 66 Z" fill="#6A2A7A" ${sw(2)}/><circle cx="64" cy="60" r="3" fill="#6A2A7A" ${sw(2)}/></g><path d="M60 50 Q66 47 72 48 Q70 51 66 51 Q62 53 60 50Z" fill="${OL}"/><g transform="translate(15 -2)">${HAND.quill}</g>`}
+};
 const TREE={
  oak:TRUNK('#7A4A2A')+blob(CROWN,'#4E9A4A','#7CC26A')+BRANCH,
  pine:TRUNK('#6A3E22')+tri(PINE,'#2F6B45')+BRANCH,
@@ -549,7 +566,8 @@ const NC={"head": "M74 19 C77.00 19.17 81.33 20.17 84 22 C86.67 23.83 88.83 27.0
 const NCPAD=(d,w,c)=>`<path d="${d}" fill="none" stroke="${c||OL}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const NCLEGS='M67 85 Q61 91 55.5 95.2 M79 85 Q82 90 84 95.2 M55.5 95.2 Q51.5 94.6 49.4 96.6 M55.5 95.2 Q53 96 52.4 99 M55.5 95.2 Q59 95.2 60.4 97.6 M84 95.2 Q80 94.6 78 96.6 M84 95.2 Q85.6 96.4 85.6 99 M84 95.2 Q88 95 89.6 97.4';
 function crowSVG(eq,o){
-  eq=Object.assign({},DEFAULT_EQ,eq||{});o=o||{};
+  eq=Object.assign({},DEFAULT_EQ,eq||{});o=o||{};eq.hand=null;
+  const COS=COSTUME[eq.costume];if(COS){eq.hat=COS.cap?'_c':null;eq.eyes=null;eq.neck=null}
   const [C,L]=COLORS[eq.color]||COLORS.classic;
   const snow=eq.color==='snow',sleep=o.sleep,H=eq.hat;
   const under=[NC.farW,NC.tail,NC.wingR,NC.head].map(d=>`<path d="${d}" fill="${OL}" stroke="${OL}" stroke-width="5.2" stroke-linejoin="round"/>`).join('')+(H?'':NCPAD(NC.curl,8));
@@ -563,7 +581,7 @@ function crowSVG(eq,o){
   const neck=NECK[eq.neck]?`<g transform="translate(13 -1)">${NECK[eq.neck]}</g>`:'';
   const hand=HAND[eq.hand]?`<g transform="translate(15 -2)">${HAND[eq.hand]}</g>`:'';
   const behind=eq.hand==='balloon'||eq.hand==='telescope';
-  return `<svg viewBox="0 0 120 120" aria-hidden="true">${o.bg&&BG[eq.bg]?BG[eq.bg]:''}${TREE[eq.tree]||''}<g transform="translate(3 1) scale(.95)">${NC.stack}${behind?hand:''}<path d="${NCLEGS}" fill="none" stroke="${OL}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="${NCLEGS}" fill="none" stroke="#E8A33A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${under}${body}${eyes}${beak}${neck}${behind?'':hand}${hat}</g></svg>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${o.bg&&BG[eq.bg]?BG[eq.bg]:''}${TREE[eq.tree]||''}<g transform="translate(3 1) scale(.95)">${NC.stack}${behind?hand:''}<path d="${NCLEGS}" fill="none" stroke="${OL}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="${NCLEGS}" fill="none" stroke="#E8A33A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${under}${body}${eyes}${beak}${neck}${behind?'':hand}${hat}${COS?(typeof COS.svg==='function'?COS.svg():COS.svg):''}</g></svg>`;
 }
 const ICON={
  first:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/>',
@@ -659,10 +677,10 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
 const $=id=>document.getElementById(id);
 const KEY='caw-app-1';
-const fresh=()=>({read:{},quiz:{},seen:[],own:['quill','classic'],eq:Object.assign({},DEFAULT_EQ),bonus:0,early:false});
+const fresh=()=>({read:{},quiz:{},seen:[],own:['classic'],eq:Object.assign({},DEFAULT_EQ),bonus:0,early:false});
 let st=fresh(),cur=null,big=false,tab='today',fromQuiz=false,slot='hat',pick=null,reached=false;
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.read)st=Object.assign(fresh(),v)}catch(e){}
-if(st.eq&&st.eq.hand==='quill'&&!st.quillPicked){st.eq.hand=null;st.quillPicked=1}
+if(st.eq){st.eq.hand=null}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const readList=(id)=>st.read[id]||(st.read[id]=[]);
 const isRead=k=>(st.read[IS.id]||[]).includes(k);
@@ -691,7 +709,7 @@ function derive(){
   return {issues,stories,topics,countries,B,got,earned,spent,bal:earned-spent};
 }
 
-function crow(size,o,sleep){const eq=IS&&IS.theme==='christmas'&&!st.eq.hat?Object.assign({},st.eq,{hat:'santa'}):st.eq;return `<span class="crow" style="width:${size}px;height:${size}px">${crowSVG(eq,{sleep,bg:size>=90})}</span>`}
+function crow(size,o,sleep){const eq=IS&&IS.theme==='christmas'&&!st.eq.hat&&!st.eq.costume?Object.assign({},st.eq,{hat:'santa'}):st.eq;return `<span class="crow" style="width:${size}px;height:${size}px">${crowSVG(eq,{sleep,bg:size>=90})}</span>`}
 const FI='<svg class="fi" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2C5 8 4 18 9 26l3 4 3-4c5-8 4-18-3-24z" fill="#2F3FE0" stroke="#14132B" stroke-width="1.8"/><path d="M12 6v24M12 12l-4-3M12 17l-5-3M12 12l4-3M12 17l5-3" stroke="#14132B" stroke-width="1.3" fill="none"/></svg>';
 const mins=s=>Math.max(1,Math.round((s.body||[]).join(' ').split(/\s+/).length/100));
 
@@ -718,6 +736,7 @@ function renderFeed(D){
   $('newsh').textContent=_t('newsh',n);
   const xn=IS.reviews.length+IS.fun.length;
   $('hsub').textContent=_t('hsub',n,xn);
+  let xi=0;
   $('feed').innerHTML=IS.order.map((k,pos)=>{const s=item(k),c=T[s.t],i=+k.slice(1);
    if(k[0]==='n')return `<button class="card${isRead(s.key)?' read':''}" data-k="${s.key}">
     <span class="thumb">${s.img?`<img src="${esc(s.img)}" alt="" loading="lazy">`:''}<span class="num" style="background:${c.bg};color:${c.fg}">${i+1}</span></span>
@@ -726,7 +745,7 @@ function renderFeed(D){
     <span class="meta">${esc(s.source&&s.source.name)} · ${mins(s)} ${_t('min')}${isRead(s.key)?'<span class="done">'+_t('readTag')+'</span>':''}</span></span></button>`;
    const kick=c.k||(k[0]==='r'?I18.kick(s.t,(c.l.charAt(0)+c.l.slice(1).toLowerCase())+' pick!'):_t('funKick'));
    const sub=s.t==='on_this_day'?(s.year?_t('inYear',s.year):''):s.t==='recipe'?[s.time,s.serves?_t('serves',s.serves):''].filter(Boolean).join(' · '):s.t==='joke'?_t('jokesN',(s.jokes||[]).length):s.age?_t('age',s.age):'';
-   return `<button class="xcard${isRead(s.key)?' read':''}${pos%2?' tl':' tr'}" data-k="${s.key}" style="--xb:${c.bg};--xf:${c.fg}">
+   return `<button class="xcard${isRead(s.key)?' read':''}${xi++%2?' tl':' tr'}" data-k="${s.key}" style="--xb:${c.bg};--xf:${c.fg}">
     <span class="xk">${esc(kick)}</span>
     <span class="xrow"><span class="xb"><h3>${esc(String(s.headline).replace(/^(Movie|Book|App|Game|Album|Music) pick:\s*|^On this day:\s*/i,'').replace(/^./,c=>c.toUpperCase()))}</h3>${s.dek?`<span class="xd">${esc(s.dek)}</span>`:''}<span class="xm">${esc(sub)}${isRead(s.key)?' <b>'+_t('doneTag')+'</b>':''}</span></span>
     ${s.img?`<span class="xp"><img src="${esc(s.img)}" alt="" loading="lazy"></span>`:''}</span></button>`}).join('');
