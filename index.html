@@ -931,6 +931,9 @@ document.addEventListener('click',e=>{
   if(b.dataset.k!==undefined){fromQuiz=!!b.dataset.fq;open(b.dataset.k)}else show(b.dataset.go)
 });
 $('done').onclick=back;
+/* tap the crow (or the title) in the header to jump back to the top */
+[['mcrow','s-today'],['rcrow','s-read']].forEach(([b,sc])=>{const el=$(b);if(!el)return;el.style.cursor='pointer';el.setAttribute('role','button');el.setAttribute('aria-label','Back to the top');el.addEventListener('click',()=>$(sc).scrollTo({top:0,behavior:'smooth'}))});
+{const c=document.querySelector('#s-today .mast .ctr');if(c){c.style.cursor='pointer';c.addEventListener('click',()=>$('s-today').scrollTo({top:0,behavior:'smooth'}))}}
 $('rbody').addEventListener('click',e=>{
   const rv=e.target.closest('.reveal');if(rv){rv.hidden=true;rv.nextElementSibling.hidden=false;return}
   const tk=e.target.closest('.tick');if(tk){tk.setAttribute('aria-pressed',tk.getAttribute('aria-pressed')==='true'?'false':'true');return}
