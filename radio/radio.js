@@ -55,13 +55,14 @@
   };
   /* Full shuffle without repeats. Tracks marked "feature" (DaVinci's Carousel) get every 5th slot,
      and the rest fill the other four, each pool reshuffling only when it runs out. */
-  let tracks = null, curI = -1, slot = 0, pools = { f: [], r: [] }, audio = null, root = null, lang = 'en', pill = null;
+  let tracks = null, curI = -1, slot = 0, recent = [], pools = { f: [], r: [] }, audio = null, root = null, lang = 'en', pill = null;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const t = k => (T[lang] || T.en)[k];
   const playing = () => !!(audio && !audio.paused);
 
   function css() { if (!document.getElementById('cr-css')) { const s = document.createElement('style'); s.id = 'cr-css'; s.textContent = CSS; document.head.appendChild(s); } }
-  function shuffle(n) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const rnd = n => { try { const u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] % n; } catch (e) { return Math.floor(Math.random() * n); } };
+  function shuffle(n) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   async function load() {
     if (tracks) return;
     const r = await fetch('radio/tracks.json', { cache: 'no-cache' });
@@ -77,7 +78,13 @@
       pools[k] = shuffle(ids.length).map(j => ids[j]);
       if (pools[k].length > 1 && pools[k][0] === curI) pools[k].push(pools[k].shift());
     }
-    curI = pools[k].shift(); slot++;
+    /* hard shuffle: never the same artist twice in a row, and the same artist at most twice in any five songs */
+    const prev = curI >= 0 ? tracks[curI].artist : null;
+    let j = pools[k].findIndex(i => tracks[i].artist !== prev && recent.filter(a => a === tracks[i].artist).length < 2);
+    if (j < 0) j = pools[k].findIndex(i => tracks[i].artist !== prev);
+    if (j < 0) j = 0;
+    curI = pools[k].splice(j, 1)[0]; slot++;
+    recent.push(tracks[curI].artist); if (recent.length > 4) recent.shift();
   }
   const cur = () => tracks[curI];
   function ensureAudio() {
