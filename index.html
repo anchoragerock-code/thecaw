@@ -220,11 +220,11 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .slots{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:4px}
 .slots button{flex:none;min-height:40px;padding:6px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font-weight:800;font-size:14px}
 .slots button[aria-selected="true"]{background:var(--ink);color:#FFF4DC}
-.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .item{border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:6px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
-.item>svg{width:84px;height:84px}
-.item b{font-size:12px;line-height:1.2}
-.item span{font-size:12px;font-weight:800;display:flex;align-items:center;gap:3px}
+.item>svg{width:100%;max-width:170px;height:auto;aspect-ratio:1}
+.item b{font-size:14px;line-height:1.2}
+.item span{font-size:14px;font-weight:800;display:flex;align-items:center;gap:3px}
 .item.sel{outline:3px solid #2F3FE0;outline-offset:1px}
 .item.own span{color:var(--ok)}
 .item.poor span{color:var(--muted)}
