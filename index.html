@@ -592,6 +592,7 @@ const T={
  joke:{l:'JOKES',bg:'#F4C20D',fg:'#14132B',k:'Giggle break!'},
  story:{l:'FUNNY STORY',bg:'#12A4A4',fg:'#fff',k:'Story time!'},
  prank:{l:'PRANK',bg:'#7CB518',fg:'#14132B',k:'Prank of the week!'},
+ on_this_day:{l:'ON THIS DAY',bg:'#3949AB',fg:'#fff',k:'On this day!'},
  other:{l:'NEWS',bg:'#14132B',fg:'#fff'}
 };
 const CK={space:{l:'SPACE',bg:'#1B2A6B',fg:'#fff'},nature:{l:'NATURE',bg:'#007A74',fg:'#fff'},sports:{l:'SPORTS',bg:'#E35205',fg:'#fff'},culture:{l:'CULTURE',bg:'#A0186B',fg:'#fff'},holiday:{l:'HOLIDAY',bg:'#C8102E',fg:'#fff'},science:{l:'SCIENCE',bg:'#2F3FE0',fg:'#fff'},other:{l:'EVENT',bg:'#14132B',fg:'#fff'}};
@@ -608,7 +609,8 @@ const ISSUES=(window.CAW_ISSUES||[]).map(raw=>{
   if(!reviews){reviews=news.filter(s=>OLDKIND[s.rubric]).map(s=>Object.assign({kind:OLDKIND[s.rubric]},s));news=news.filter(s=>!OLDKIND[s.rubric])}
   const fix=(s,i,pre)=>Object.assign({},s,{key:pre+i,t:pre==='r'?(T[s.kind]?s.kind:'other'):(T[s.rubric]?s.rubric:'other'),
     country:s.country==='UK'?'United Kingdom':s.country,img:s.photo&&s.photo.local?raw._dir+'/'+s.photo.local:''});
-  const fun=(raw.fun||[]).map((s,i)=>Object.assign({},s,{key:'f'+i,t:T[s.kind]?s.kind:'story',img:s.photo&&s.photo.local?raw._dir+'/'+s.photo.local:''}));
+  const FA={onthisday:'on_this_day','on-this-day':'on_this_day',jokes:'joke',recipes:'recipe'};
+  const fun=(raw.fun||[]).map((s,i)=>Object.assign({},s,{key:'f'+i,t:T[FA[s.kind]||s.kind]?(FA[s.kind]||s.kind):'story',img:s.photo&&s.photo.local?raw._dir+'/'+s.photo.local:''}));
   const N=news.map((s,i)=>fix(s,i,'n')),R=reviews.map((s,i)=>fix(s,i,'r'));
   const conv=x=>{const m=/^([srf])(\d+)$/.exec(String(x).trim());if(!m)return null;const k=(m[1]==='s'?'n':m[1])+(+m[2]-1);return k};
   let order=(raw.order||[]).map(conv).filter(Boolean);
@@ -698,10 +700,10 @@ function renderFeed(D){
     <h3>${esc(s.headline)}</h3>
     <span class="meta">${esc(s.source&&s.source.name)} · ${mins(s)} min${isRead(s.key)?'<span class="done">Read</span>':''}</span></span></button>`;
    const kick=c.k||(k[0]==='r'?(c.l.charAt(0)+c.l.slice(1).toLowerCase())+' pick!':'Fun page!');
-   const sub=s.t==='recipe'?[s.time,s.serves?'serves '+s.serves:''].filter(Boolean).join(' · '):s.t==='joke'?((s.jokes||[]).length+' jokes'):s.age?'Age '+s.age:'';
+   const sub=s.t==='on_this_day'?(s.year?'In '+s.year:''):s.t==='recipe'?[s.time,s.serves?'serves '+s.serves:''].filter(Boolean).join(' · '):s.t==='joke'?((s.jokes||[]).length+' jokes'):s.age?'Age '+s.age:'';
    return `<button class="xcard${isRead(s.key)?' read':''}${pos%2?' tl':' tr'}" data-k="${s.key}" style="--xb:${c.bg};--xf:${c.fg}">
     <span class="xk">${esc(kick)}</span>
-    <span class="xrow"><span class="xb"><h3>${esc(String(s.headline).replace(/^(Movie|Book|App|Game|Album|Music) pick:\s*/i,''))}</h3>${s.dek?`<span class="xd">${esc(s.dek)}</span>`:''}<span class="xm">${esc(sub)}${isRead(s.key)?' <b>✓ Done</b>':''}</span></span>
+    <span class="xrow"><span class="xb"><h3>${esc(String(s.headline).replace(/^(Movie|Book|App|Game|Album|Music) pick:\s*|^On this day:\s*/i,'').replace(/^./,c=>c.toUpperCase()))}</h3>${s.dek?`<span class="xd">${esc(s.dek)}</span>`:''}<span class="xm">${esc(sub)}${isRead(s.key)?' <b>✓ Done</b>':''}</span></span>
     ${s.img?`<span class="xp"><img src="${esc(s.img)}" alt="" loading="lazy"></span>`:''}</span></button>`}).join('');
 
   $('comingw').hidden=!IS.coming.length;
@@ -799,7 +801,7 @@ function open(k){
   const wh=rest.map(w=>`<p><b>${esc(w.word)}</b>: ${esc(w.meaning)}</p>`).join('');
   WORDS=words;
   $('rbody').classList.toggle('funr',k[0]!=='n');
-  if(k[0]==='f'){$('rbody').innerHTML=photoBlock(s)+funBody(s,c);show('read');reached=false;$('sheet').hidden=true;requestAnimationFrame(()=>{if(atEnd())reached=true;nextState()});return}
+  if(k[0]==='f'){$('rbody').innerHTML=photoBlock(s)+funBody(s,c,mark,words,used);show('read');reached=false;$('sheet').hidden=true;requestAnimationFrame(()=>{if(atEnd())reached=true;nextState()});return}
   $('rbody').innerHTML=photoBlock(s)+`<div class="row"><span class="chip" style="background:${c.bg};color:${c.fg}">${c.l}</span><span class="place">${esc(s.country)} · ${isN?'Story '+(i+1)+' of '+IS.news.length:'Review'}</span></div>
    <h1 class="serif">${esc(s.headline)}</h1>
    ${s.dek?`<p class="by" style="font-size:16px;color:var(--ink);font-weight:600">${esc(s.dek)}</p>`:''}
@@ -813,10 +815,10 @@ function open(k){
   show('read');
   reached=false;$('sheet').hidden=true;requestAnimationFrame(()=>{if(atEnd())reached=true;nextState()});
 }
-function funBody(s,c){
+function funBody(s,c,mark,words,used){
   const L=a=>(a||[]).filter(Boolean);
   let h=`<div class="row"><span class="chip" style="background:${c.bg};color:${c.fg}">${c.l}</span>${s.age?`<span class="place">Age ${esc(s.age)}</span>`:''}</div>
-   <p class="xk2" style="color:${c.bg==='#F4C20D'||c.bg==='#7CB518'?'var(--ink)':c.bg}">${esc(c.k||'')}</p><h1 class="serif">${esc(s.headline)}</h1>${s.dek?`<p class="by" style="font-size:16px;color:var(--ink);font-weight:600">${esc(s.dek)}</p>`:''}`;
+   <p class="xk2" style="color:${c.bg==='#F4C20D'||c.bg==='#7CB518'?'var(--ink)':c.bg}">${esc(c.k||'')}</p><h1 class="serif">${esc(String(s.headline).replace(/^On this day:\s*/i,'').replace(/^./,c=>c.toUpperCase()))}</h1>${s.dek?`<p class="by" style="font-size:16px;color:var(--ink);font-weight:600">${esc(s.dek)}</p>`:''}`;
   if(s.t==='recipe'){
     h+=`<div class="facts">${s.time?`<span>⏱ ${esc(s.time)}</span>`:''}${s.serves?`<span>🍽 Serves ${esc(s.serves)}</span>`:''}</div>`;
     if(s.grown_up)h+=`<div class="gu"><b>Grown-up helper needed</b><span>${esc(s.grown_up===true?'Ask a grown-up to help you.':s.grown_up)}</span></div>`;
@@ -832,7 +834,10 @@ function funBody(s,c){
     if(L(s.you_need).length)h+=`<h2 class="fh">You need</h2><ul class="ing">${L(s.you_need).map(x=>`<li><button class="tick" aria-pressed="false">${esc(x)}</button></li>`).join('')}</ul>`;
     h+=`<h2 class="fh">How to do it</h2><div class="txt">${L(s.body).map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
   }else{
-    h+=`<div class="txt">${L(s.body).map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
+    if(s.t==='on_this_day'&&(s.year||s.date))h+=`<div class="facts"><span>📅 ${esc([s.date&&/^\d{4}-\d\d-\d\d$/.test(s.date)?fmtDate(s.date):s.date,s.year&&!(String(s.date||'').includes(s.year))?s.year:''].filter(Boolean).join(', '))}</span></div>`;
+    const bh=L(s.body).map(t=>`<p>${mark(t)}</p>`).join('');
+    h+=`${words.length&&used.size?'<p class="whint">Tap a <span class="wh" style="pointer-events:none">dotted word</span> to see what it means.</p>':''}<div class="txt">${bh}</div><div class="tip" id="tip" hidden role="tooltip"></div>`;
+    const rest=words.filter((w,j)=>!used.has(j));if(rest.length)h+=`<div class="word whelp"><small>WORD HELPER</small>${rest.map(w=>`<p><b>${esc(w.word)}</b>: ${esc(w.meaning)}</p>`).join('')}</div>`;
   }
   const src=s.source||{};
   h+=`<p class="by">Written for kids by <b>Caw</b></p>`;
