@@ -176,6 +176,12 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .dock{height:88px;background:rgba(255,255,255,.22);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:center}
 .dock i{width:60px;height:60px;background:rgba(255,255,255,.45)}
 .dock button{width:60px;height:60px;border:2px solid var(--ink);background:var(--sun);display:flex;align-items:center;justify-content:center;padding:0}
+.how{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.how li{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.how b{min-width:58px;text-align:center;padding:3px 8px;border:2px solid var(--ink);border-radius:999px;background:var(--sun);font-size:14px}
+.nextb{margin:12px 0 0;padding:10px 12px;border:2px dashed var(--ink);border-radius:14px;font-weight:700;color:var(--ink)}
+.nextb:empty{display:none}
+.nextb+p{margin-top:10px}
 .wallet{display:flex;align-items:center;gap:8px;margin-top:10px;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:28px}
 .purse{margin-left:auto;display:flex;align-items:center;gap:6px;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font-weight:800;font-size:18px}
 .shead{padding-top:calc(18px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px}
@@ -354,8 +360,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 
     <section class="screen" id="s-badges" aria-label="My crow" hidden>
       <div class="bhead pad"><span id="bcrow"></span><div><h1 class="serif">My crow</h1><p id="bsub"></p></div></div>
-      <div class="stats" id="stats"></div>
-      <div class="panel"><h2 class="serif">Feathers</h2><p>You get 5 feathers for every story you read and even more for every badge, and you can spend them all in the shop. Missed a week? No problem, the crow never takes feathers or badges away.</p><div class="wallet" id="wallet"></div><button class="btn y" data-go="shop" style="margin-top:10px;width:100%">Off to the crow shop!</button></div>
+            <div class="panel"><h2 class="serif">Feathers</h2><div class="wallet" id="wallet"></div><ul class="how"><li><b>+5</b>for each story you read and get right</li><li><b>+ more</b>for every badge</li></ul><p class="nextb" id="nextb"></p><p>The crow never takes feathers or badges away, even if you miss a week.</p><button class="btn y" data-go="shop" style="margin-top:10px;width:100%">Off to the crow shop!</button></div>
       <div class="panel"><h2 class="serif">Badges</h2><p id="bcount"></p><div class="bgrid" id="bgrid"></div></div>
       <div class="panel"><h2 class="serif">Globetrotter map</h2><p id="gsub"></p><div id="map"></div><div class="clist" id="clist"></div></div>
       <div class="panel inst" id="inst"><h2 class="serif">Put The Caw on your home screen</h2><p id="insttext"></p><button class="btn y" id="instbtn" style="margin-top:10px;width:100%" hidden>Install The Caw</button></div>
@@ -663,8 +668,8 @@ function derive(){
    {id:'quiz',n:'Quiz Crow',r:'Pass a Saturday quiz',v:Object.keys(st.quiz).length?1:0,m:1,f:10}
   ];
   B.forEach(b=>b.on=b.v>=b.m);
-  const got=B.filter(b=>b.on).length;
-  const earned=B.filter(b=>b.on).reduce((a,b)=>a+b.f,0)+5*stories+st.bonus,spent=ITEMS.filter(it=>st.own.includes(it.id)).reduce((a,it)=>a+it.p,0);
+  const got=B.filter(b=>b.on).length,missed=Object.keys(st.miss||{}).reduce((a,id)=>a+(st.miss[id]||[]).filter(k=>(st.read[id]||[]).includes(k)).length,0);
+  const earned=B.filter(b=>b.on).reduce((a,b)=>a+b.f,0)+5*(stories-missed)+st.bonus,spent=ITEMS.filter(it=>st.own.includes(it.id)).reduce((a,it)=>a+it.p,0);
   return {issues,stories,topics,countries,B,got,earned,spent,bal:earned-spent};
 }
 
@@ -725,14 +730,15 @@ function renderFeed(D){
 
 function renderBadges(D){
   $('bcrow').innerHTML=crow(96,D);
-  $('bsub').textContent=D.got+' of 8 badges · '+nNews()+' of '+IS.news.length+' stories read this week';
-  $('stats').innerHTML=`<div><b>${nNews()}/${IS.news.length}</b><span>read this week</span></div><div><b>${D.issues}</b><span>whole issues</span></div><div><b>${D.bal}</b><span>feathers</span></div>`;
-  $('wallet').innerHTML=FI+D.bal+'<span style="font-family:Libre Franklin,sans-serif;font-size:14px;font-weight:700;color:var(--muted)">feathers to spend · '+D.earned+' earned in total</span>';
+  $('bsub').textContent=nNews()+' of '+IS.news.length+' stories read this week';
+  $('wallet').innerHTML=FI+D.bal+'<span style="font-family:Libre Franklin,sans-serif;font-size:14px;font-weight:700;color:var(--muted)">feathers to spend</span>';
+  const nb=D.B.filter(b=>!b.on).sort((a,b)=>(b.v/b.m)-(a.v/a.m)||a.m-b.m)[0];
+  $('nextb').textContent=nb?'Next badge: '+nb.n+'. '+nb.r+(nb.m>1?' ('+nb.v+' of '+nb.m+')':'')+' for +'+nb.f+' feathers':'';
   $('bcount').textContent=D.got+' of 8 collected, and they\'re yours forever';
   $('bgrid').innerHTML=D.B.map(b=>`<div class="badge${b.on?'':' off'}">
     <span class="ic" style="background:${b.on?'#FFC400':'var(--card)'}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[b.id]}</svg></span>
     <b>${b.n}</b><span>${b.r}</span>
-    <span class="got" style="color:var(--muted)">${b.on?'':'Reward: '}+${b.f} feathers</span>${b.on?`<span class="got">Got it!</span>`:(b.m>1?`<span class="pb"><i style="width:${b.v/b.m*100}%"></i></span><span>${b.v} of ${b.m}</span>`:'<span>Not yet</span>')}</div>`).join('');
+    <span class="got" style="color:var(--muted)">+${b.f} feathers</span>${b.on?`<span class="got">Got it!</span>`:(b.m>1?`<span class="pb"><i style="width:${b.v/b.m*100}%"></i></span><span>${b.v} of ${b.m}</span>`:'<span>Not yet</span>')}</div>`).join('');
   const cs=[...D.countries];
   $('gsub').textContent=cs.length+' of 10 countries so far, and each new country pops a flag on your map';
   $('map').innerHTML=mapSVG(cs);
@@ -757,6 +763,12 @@ function renderShop(D){
 
 /* quiz answers live in saved state, so leaving and coming back can't reset a wrong answer */
 function QS(){st.qa=st.qa||{};return st.qa[IS.id]||(st.qa[IS.id]={a:{},need:[],p:{}})}
+function quizYellow(q){
+  fromQuiz=true;open('n'+q.s);
+  const ps=[...$('rbody').querySelectorAll('.txt p')],ans=String(q.a[q.r]).toLowerCase(),wd=ans.split(/\W+/).filter(w=>w.length>3);
+  let best=ps[0],sc=-1;ps.forEach(p=>{const t=p.textContent.toLowerCase();const v=(t.includes(ans)?100:0)+wd.filter(w=>t.includes(w)).length;if(v>sc){sc=v;best=p}});
+  requestAnimationFrame(()=>toYellow(best,'quiz'));
+}
 const mix=n=>{const a=[...Array(n).keys()];for(let k=n-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a};
 function renderQuiz(){
   const Q=quizQs(),need=PASS();
@@ -767,7 +779,7 @@ function renderQuiz(){
   const n=Object.keys(qa).length,ok=Q.filter((q,i)=>qa[i]===q.r).length,left=S.need.length;
   $('qbody').innerHTML=`<p class="sub" style="margin:0">${Q.length} questions about this week's stories! Get ${need} right to pass, and there's no timer</p>`+
    Q.map((q,i)=>{const an=qa[i]!==undefined,k='n'+q.s,must=S.need.includes(k);
-    return `<div class="q"><p>${i+1}. ${esc(q.q)}</p>${S.p[i].map(j=>`<button class="${an&&j===qa[i]?(j===q.r?'ok':'no'):''}" data-qa="${i}:${j}"${an?' disabled':''}>${esc(q.a[j])}</button>`).join('')}${an?(qa[i]===q.r?'<small>Right!</small>':`<small>Not quite! The answer is hiding in story ${q.s+1}.</small><button class="btn${must?' y':''} qread" data-k="${k}" data-fq="1">${must?'Read story '+(q.s+1):'✓ Story '+(q.s+1)+' read again'}</button>`):''}</div>`}).join('')+
+    return `<div class="q"><p>${i+1}. ${esc(q.q)}</p>${S.p[i].map(j=>`<button class="${an&&j===qa[i]?(j===q.r?'ok':'no'):''}" data-qa="${i}:${j}"${an?' disabled':''}>${esc(q.a[j])}</button>`).join('')}${an?(qa[i]===q.r?'<small>Right!</small>':`<small>Not quite! The answer is hiding in story ${q.s+1}.</small><button class="btn${must?' y':''} qread" data-qy="${i}">${must?'Read story '+(q.s+1):'✓ Story '+(q.s+1)+' read again'}</button>`):''}</div>`}).join('')+
    (n===Q.length?`<div class="qres">${crow(80,derive())}<h2 class="serif">${ok} out of ${Q.length}!</h2><p style="margin:0">${ok>=need?'You passed, and Quiz Crow is super proud of you!':left?'So close! Read the stories the crow points to, then you can try those questions again':'Nice reading! Now have another go at the tricky ones'}</p>`+
      (ok>=need?'<button class="btn" id="qagain">Play again</button>':`<button class="btn" id="qretry"${left?' disabled':''}>${left?'Read '+left+' more '+(left>1?'stories':'story')+' first':'Try the tricky ones again'}</button>`)+'</div>':'');
 }
@@ -802,7 +814,7 @@ function photoBlock(s){
 let WORDS=[];
 function hideTip(){const t=$('tip');if(t)t.hidden=true;document.querySelectorAll('.wh[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'))}
 function open(k){
-  cur=k;reread=0;const s=item(k),c=T[s.t],src=s.source||{},isN=k[0]==='n',i=+k.slice(1);
+  cur=k;yl=null;clearInterval(ylT);const s=item(k),c=T[s.t],src=s.source||{},isN=k[0]==='n',i=+k.slice(1);
   const words=(s.word_helper||[]).filter(w=>w&&w.word),used=new Set();
   const mark=t=>{let h=esc(t);words.forEach((w,j)=>{if(used.has(j))return;
     const base=esc(w.word).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),re=new RegExp('(^|[^A-Za-z])('+base+'(?:s|es|ed|d|ing)?)(?![A-Za-z])','i');
@@ -864,15 +876,35 @@ function goOn(){
   else{back();if(tab==='today')requestAnimationFrame(()=>$('end').scrollIntoView({block:'center'}))}
 }
 function atEnd(){const r=$('s-read');return r.scrollTop+r.clientHeight>=r.scrollHeight-60}
-let reread=0,rereadT=null;
+/* Wrong answer = straight back to the yellow part. The button stays locked until the yellow
+   paragraph has actually been on screen long enough to read it; scrolling away pauses the clock. */
+let yl=null,ylT=null;
+function ylVisible(){const p=yl&&yl.p;if(!p||!p.isConnected)return false;const r=p.getBoundingClientRect(),v=$('s-read').getBoundingClientRect();return r.top<v.bottom-90&&r.bottom>v.top+60}
+function toYellow(p,why){
+  clearInterval(ylT);$('sheet').hidden=true;
+  document.querySelectorAll('#rbody .txt p').forEach(x=>x.classList.remove('hl'));
+  if(!p){yl=null;nextState();return}
+  p.classList.add('hl');p.scrollIntoView({block:'center',behavior:'smooth'});
+  const words=p.textContent.split(/\s+/).length;
+  yl={p,need:Math.min(12000,Math.max(4000,words*150)),seen:0,why};
+  toast(why==='quiz'?'The answer is hiding in the yellow part. Have a read!':'Not quite! The answer is hiding in the yellow part');
+  ylT=setInterval(()=>{if(!yl){clearInterval(ylT);return}
+    if(document.visibilityState==='visible'&&!$('s-read').hidden&&ylVisible())yl.seen+=250;
+    if(yl.seen>=yl.need){const w=yl.why;yl=null;clearInterval(ylT);
+      if(w==='quiz'&&st.qa&&st.qa[IS.id]){const N=st.qa[IS.id].need,x=N.indexOf(cur);if(x>=0){N.splice(x,1);save()}}
+      reached=true}
+    nextState()},250);
+  nextState();
+}
 function nextState(){
   const b=$('next'),nk=nextKey(),hasCheck=item(cur).crow_check;
-  if(reached&&IS.id&&st.qa&&st.qa[IS.id]){const N=st.qa[IS.id].need,x=N.indexOf(cur);if(x>=0){N.splice(x,1);save()}}
-  if(!isRead(cur)&&reread>Date.now()){b.disabled=true;b.textContent='Read the yellow part again';return}
-  if(isRead(cur)||reached){b.disabled=false;b.textContent=!isRead(cur)?'I read it!':nk?'Next':'All done';return}
+  if(yl){b.disabled=true;b.textContent=ylVisible()?'Reading the yellow part…':'Scroll back to the yellow part';return}
+  if(fromQuiz&&(isRead(cur)||reached)){b.disabled=false;b.textContent='Back to the quiz';return}
+  if(isRead(cur)||reached){b.disabled=false;b.textContent=!isRead(cur)?(document.querySelector('#rbody .hl')?'Got it, ask me again!':'I read it!'):nk?'Next':'All done';return}
   b.disabled=true;b.textContent='Scroll to the end first';
 }
 $('s-read').addEventListener('scroll',()=>{if(!reached&&atEnd()){reached=true;nextState()}},{passive:true});
+const missList=()=>{st.miss=st.miss||{};return st.miss[IS.id]||(st.miss[IS.id]=[])};
 function markRead(){const l=readList(IS.id);if(!l.includes(cur))l.push(cur)}
 function ask(){
   const c=item(cur).crow_check,sh=$('sheet');
@@ -880,7 +912,7 @@ function ask(){
   const ord=c.options.map((a,j)=>j).sort(()=>Math.random()-.5);
   sh.innerHTML=`<div class="shc">${crow(56)}<div><small>CROW CHECK</small><p id="ckq">${esc(c.q)}</p></div></div>
    ${ord.map(j=>`<button class="ck" data-ck="${j}">${esc(c.options[j])}</button>`).join('')}
-   <span class="ckhint">Get it right for 5 feathers, and take all the time you need</span>`;
+   <span class="ckhint">Get it right the first time for 5 feathers. A wrong answer sends you back to the yellow part</span>`;
   sh.hidden=false;
 }
 $('sheet').addEventListener('click',e=>{
@@ -889,25 +921,25 @@ $('sheet').addEventListener('click',e=>{
   if(b.disabled)return;
   const j=+b.dataset.ck;
   document.querySelectorAll('#rbody .txt p').forEach(p=>p.classList.remove('hl'));
-  if(j===c.answer){b.classList.add('ok');markRead();setTimeout(()=>{$('sheet').hidden=true;toast('Yes! +5 feathers');goOn()},650)}
+  $('sheet').querySelectorAll('.ck').forEach(x=>x.disabled=true);
+  const missed=missList().includes(cur);
+  if(j===c.answer){b.classList.add('ok');markRead();setTimeout(()=>{$('sheet').hidden=true;toast(missed?'Yes, you found it!':'Yes! +5 feathers');goOn()},650)}
   else{
-    // wrong: no second guess, straight back to the yellow part, and a short pause before the next try
-    b.classList.add('no');$('sheet').querySelectorAll('.ck').forEach(x=>x.disabled=true);
-    const p=para(),words=p?p.textContent.split(/\s+/).length:40;
-    reread=Date.now()+Math.min(10000,Math.max(4000,words*120));
-    setTimeout(()=>{$('sheet').hidden=true;if(p){p.classList.add('hl');p.scrollIntoView({block:'center',behavior:'smooth'})}
-      toast('Not quite! The answer is hiding in the yellow part');nextState();
-      clearTimeout(rereadT);rereadT=setTimeout(nextState,reread-Date.now()+50)},600)}
+    // wrong: no second guess and no feathers for this one, straight back to the yellow part
+    b.classList.add('no');if(!missed){missList().push(cur);save()}
+    setTimeout(()=>toYellow(para(),'check'),450)}
 });
 $('next').onclick=()=>{
+  if(yl)return;
   if(!isRead(cur)){if(item(cur).crow_check)ask();else{markRead();toast('+5 feathers');goOn()}return}
   goOn();
 };
 
 document.addEventListener('click',e=>{
   const qb=e.target.closest('[data-qa]');
-  if(qb){const Q=quizQs(),S=QS(),qa=S.a;const [i,j]=qb.dataset.qa.split(':').map(Number);if(qa[i]!==undefined||!Q[i])return;qa[i]=j;if(j!==Q[i].r){const k='n'+Q[i].s;if(!S.need.includes(k))S.need.push(k)}save();if(Object.keys(qa).length===Q.length&&Q.filter((q,k)=>qa[k]===q.r).length>=PASS()&&!st.quiz[IS.id]){st.quiz[IS.id]=true;render()}renderQuiz();return}
+  if(qb){const Q=quizQs(),S=QS(),qa=S.a;const [i,j]=qb.dataset.qa.split(':').map(Number);if(qa[i]!==undefined||!Q[i])return;qa[i]=j;if(j!==Q[i].r){const k='n'+Q[i].s;if(!S.need.includes(k))S.need.push(k);save();renderQuiz();setTimeout(()=>quizYellow(Q[i]),500);return}save();if(Object.keys(qa).length===Q.length&&Q.filter((q,k)=>qa[k]===q.r).length>=PASS()&&!st.quiz[IS.id]){st.quiz[IS.id]=true;render()}renderQuiz();return}
   if(e.target.closest('#qagain')){st.qa[IS.id]={a:{},need:[],p:{}};save();renderQuiz();$('s-quiz').scrollTop=0;return}
+  const qy=e.target.closest('[data-qy]');if(qy){quizYellow(quizQs()[+qy.dataset.qy]);return}
   const rt=e.target.closest('#qretry');if(rt){const Q=quizQs(),S=QS();if(S.need.length)return;Q.forEach((q,i)=>{if(S.a[i]!==undefined&&S.a[i]!==q.r){delete S.a[i];delete S.p[i]}});save();renderQuiz();$('s-quiz').scrollTop=0;return}
   if(e.target.closest('#qearly')){st.early=true;save();renderQuiz();render();return}
   if(e.target.closest('[data-back]')){back();return}
