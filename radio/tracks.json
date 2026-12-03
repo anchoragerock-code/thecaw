@@ -2,26 +2,14 @@
  "updated": "2026-12-03",
  "tracks": [
   {
-   "id": "kevin-macleod-early-riser",
-   "title": "Early Riser",
-   "artist": "Kevin MacLeod",
-   "file": "radio/kevin-macleod-early-riser.mp3",
-   "license": "CC BY 3.0",
-   "license_url": "https://creativecommons.org/licenses/by/3.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Early_Riser.ogg",
-   "official": "https://incompetech.com/",
-   "lyrics": false
-  },
-  {
-   "id": "kevin-macleod-enchanted-journey",
-   "title": "Enchanted Journey",
-   "artist": "Kevin MacLeod",
-   "file": "radio/kevin-macleod-enchanted-journey.mp3",
-   "license": "CC BY 3.0",
-   "license_url": "https://creativecommons.org/licenses/by/3.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Enchanted_Journey.ogg",
-   "official": "https://incompetech.com/",
-   "lyrics": false
+   "id": "erik-satie-gymnopedies-la-1-ere-lent-et-douloureux",
+   "title": "Gymnopédie No. 1",
+   "artist": "Erik Satie",
+   "file": "radio/erik-satie-gymnopedies-la-1-ere-lent-et-douloureux.mp3",
+   "license": "Public domain",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
+   "official": null
   }
  ]
 }
