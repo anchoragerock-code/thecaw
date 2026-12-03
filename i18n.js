@@ -1,0 +1,209 @@
+/* The Caw in three languages: English (the master), Russian and Serbian (Latin script).
+   Interface strings live here; translated issues come from issues/<week>/i18n/<lang>.json via build.py.
+   Language is chosen on the home screen and remembered on this device (localStorage "caw-lang"). */
+(function(){
+const LANGS=[['en','English'],['ru','Русский'],['sr','Srpski']];
+const KEY='caw-lang';
+function pick(){
+  try{const q=new URLSearchParams(location.search).get('lang');if(q&&LANGS.some(l=>l[0]===q)){try{localStorage.setItem(KEY,q)}catch(e){}return q}}catch(e){}
+  try{const v=localStorage.getItem(KEY);if(v&&LANGS.some(l=>l[0]===v))return v}catch(e){}
+  const n=(navigator.languages||[navigator.language||'en']).map(x=>String(x).toLowerCase());
+  for(const x of n){if(x.startsWith('ru')||x.startsWith('uk')||x.startsWith('be'))return 'ru';if(/^(sr|hr|bs|sh|cnr|me)/.test(x))return 'sr';if(x.startsWith('en'))return 'en'}
+  return 'en';
+}
+const LANG=pick();
+/* plural: en one/other; ru and sr one/few/many (1, 2-4, 5+ with the 11-14 exception) */
+const pl=(n,a,b,c)=>{n=Math.abs(+n||0);if(LANG==='en')return n===1?a:b;const d=n%10,h=n%100;return d===1&&h!==11?a:d>=2&&d<=4&&(h<12||h>14)?b:(c===undefined?b:c)};
+const F={en:n=>pl(n,'feather','feathers'),ru:n=>pl(n,'перо','пера','перьев'),sr:n=>pl(n,'pero','pera','pera')};
+const fe=n=>n+' '+F[LANG](n);
+
+const S={
+en:{
+ hello:'Caw caw, the new issue just landed!',draft:"Psst, this is a draft and a grown-up editor hasn't checked it yet",
+ comingH:'Coming up',comingSub:'Cool stuff coming soon around the world, so mark your calendar',quizH:'Saturday quiz',moreIssues:'More issues',
+ note:'The Caw retells every story for kids and links to where the news came from. Photos are free to use, and you\'ll find who took them under each one. <a href="privacy.html">Privacy</a>',
+ read:'read',done:'Done',safe:'Safe 0+',bigger:'Bigger text',lang:'Language',
+ myCrow:'My crow',feathersH:'Feathers',how:'<li><b>+5</b>for each story you read and get right</li><li><b>+ more</b>for every badge</li>',
+ never:'The crow never takes feathers or badges away, even if you miss a week.',toShop:'Off to the crow shop!',badgesH:'Badges',mapH:'Globetrotter map',
+ instH:'Put The Caw on your home screen',instBtn:'Install The Caw',grown:'For grown-ups',toTop:'Back to the top',
+ grownP:'The Caw keeps progress on this device only. There are no accounts, ads or chats, and nothing costs real money. Here\'s the whole story in our <a href="privacy.html">privacy policy</a>.',
+ testBtns:'Test buttons for this early version',give50:'Give 50 feathers',markRead:'Mark this week as read',startOver:'Start over',
+ shopH:'Crow shop',shopNote:'Feathers come from reading and badges, never from real money',navToday:'This week',navCrow:'My crow',navShop:'Shop',
+ yourCrow:'Your crow',tapAny:'Tap anything below and your crow will try it on',pickFun:'Pick something fun',
+ wearingNow:'Your crow is wearing this right now',already:"It's already yours",wearingIt:'Wearing it',takeOff:'Take it off',wearIt:'Wear it',
+ costsHave:(p,b)=>'It costs '+fe(p)+' and you have '+b,buyFor:p=>'Buy for '+fe(p),costsEarn:p=>'It costs '+fe(p)+', so read a few more stories to earn them',needMore:n=>'Need '+n+' more '+F.en(n),
+ wearing:'Wearing',yours:'Yours',noIssue:'No issue yet because the crow is still out collecting news',
+ storiesN:n=>n+' '+pl(n,'story','stories'),newsh:n=>"This week's "+n+' '+pl(n,'story','stories'),
+ hsub:(n,x)=>n+' news '+pl(n,'story','stories')+(x?' plus '+x+' fun '+pl(x,'page','pages'):'')+', fresh from the crow and ready whenever you are',
+ min:'min',readTag:'Read',doneTag:'✓ Done',funKick:'Fun page!',inYear:y=>'In '+y,serves:s=>'serves '+s,jokesN:n=>n+' '+pl(n,'joke','jokes'),age:a=>'Age '+a,
+ moreOn:n=>'More on '+n+' ↗',quizPassed:"You crushed this week's quiz! Want another go?",quizOpenTxt:n=>n+" questions about this week's stories, and there's no timer",
+ quizLocked:"It opens on Saturday, so read the stories first and you'll ace it!",endFull:'Wow, you read the whole issue!',endNot:"That's all for this week, folks!",
+ endPFull:n=>'You read all '+n+' stories, high five! ',endPNot:n=>"There's nothing after these "+n+', the crow is having a nap. ',endNext:'The crow brings a new issue next Saturday.',
+ pastThis:'This week · ',pastDraft:'Coming next (draft) · ',bsub:(a,b)=>a+' of '+b+' stories read this week',wallet:n=>pl(n,'feather','feathers')+' to spend',
+ nextb:(n,r,v,m,f)=>'Next badge: '+n+'. '+r+(m>1?' ('+v+' of '+m+')':'')+' for +'+fe(f),bcount:n=>n+" of 8 collected, and they're yours forever",
+ plusF:f=>'+'+fe(f),gotIt:'Got it!',vOfM:(v,m)=>v+' of '+m,notYet:'Not yet',gsub:n=>n+' of 10 countries so far, and each new country pops a flag on your map',mapAria:n=>'World map with '+n+' flags',
+ quizClosedH:'The quiz opens on Saturday',quizClosedP:(d,n)=>"Read this week's stories first. On "+d+' the crow will ask '+n+' questions about them.',peek:'Sneak a peek now (test version)',
+ quizIntro:(n,k)=>n+" questions about this week's stories! Get "+k+" right to pass, and there's no timer",right:'Right!',notQuite:k=>'Not quite! The answer is hiding in story '+k+'.',
+ readStory:k=>'Read story '+k,storyReadAgain:k=>'✓ Story '+k+' read again',score:(a,n)=>a+' out of '+n+'!',passed:'You passed, and Quiz Crow is super proud of you!',
+ soClose:'So close! Read the stories the crow points to, then you can try those questions again',niceReading:'Nice reading! Now have another go at the tricky ones',playAgain:'Play again',
+ readMoreFirst:n=>'Read '+n+' more '+pl(n,'story','stories')+' first',tryTricky:'Try the tricky ones again',newBadge:(x,f)=>'Ta-da, a new badge: '+x+'! +'+fe(f),
+ image:'Image: ',officialPage:'Official page',photo:'Photo: ',storyOf:(i,n)=>'Story '+i+' of '+n,review:'Review',retold:n=>'Retold for kids by The Caw from <b>'+n+'</b>',
+ stuck:'Stuck on a word? Tap the <span class="wh" style="pointer-events:none">dotted ones</span>',wordHelper:'WORD HELPER',whereFound:'WHERE WE FOUND THIS',seeOriginal:'See the original',opensOn:d=>'Opens on '+d+'.',
+ grabGrownup:'Grab a grown-up for this part',askGrownup:'Ask a grown-up to help you',contains:'Contains: ',youNeed:'You need',letsCook:"Let's cook",servesF:s=>'Serves '+s,tellMe:'Tell me!',
+ goldenRule:'The golden prank rule',howTo:'How to do it',whereFrom:'Where it comes from:',writtenBy:'Written for kids by <b>The Caw</b>',fromSrc:n=>'From '+n+' · ',seeOrig2:'see the original ↗',
+ readingYellow:'Reading the yellow part…',scrollBack:'Scroll back to the yellow part',backQuiz:'Back to the quiz',gotItAsk:'Got it, ask me again!',iRead:'I read it!',next:'Next',allDone:'All done',scrollEnd:'Scroll to the end first',
+ yellowQuiz:'The answer is hiding in the yellow part. Have a read!',yellowCheck:'Not quite! The answer is hiding in the yellow part',crowCheck:'CROW CHECK',
+ ckhint:'Get it right the first time for 5 feathers. A wrong answer sends you back to the yellow part',foundIt:'Yes, you found it!',yes5:'Yes! +5 feathers',plus5:'+5 feathers',
+ bonusT:'+50 feathers (test)',markedT:'This week marked as read (test)',lookingGood:n=>'Looking good! Your crow got: '+n,
+ instIos:'In Safari, tap Share and then "Add to Home Screen", and The Caw will open like a real app',instAndroid:'In Chrome, tap the three dots and then "Install app" or "Add to Home screen"',
+ enOnly:'',trial:'Trial issue',no:n=>'No. '+n
+},
+ru:{
+ hello:'Кар-кар, свежий выпуск уже прилетел!',draft:'Тсс, это черновик, и взрослый редактор его ещё не проверил',
+ comingH:'Скоро в мире',comingSub:'Интересное, что совсем скоро случится на планете, так что отметь в календаре',quizH:'Субботняя викторина',moreIssues:'Другие выпуски',
+ note:'The Caw пересказывает каждую новость для детей и даёт ссылку туда, откуда она взялась. Фотографии можно свободно использовать, а кто их снял, написано под каждой. <a href="privacy.html">Конфиденциальность</a>',
+ read:'прочитано',done:'Готово',safe:'Безопасно 0+',bigger:'Крупнее текст',lang:'Язык',
+ myCrow:'Моя ворона',feathersH:'Перья',how:'<li><b>+5</b>за каждую прочитанную историю с верным ответом</li><li><b>и ещё</b>за каждый значок</li>',
+ never:'Ворона никогда не забирает перья и значки, даже если пропустить неделю.',toShop:'Вперёд, в вороний магазин!',badgesH:'Значки',mapH:'Карта путешественника',
+ instH:'Поставь The Caw на главный экран',instBtn:'Установить The Caw',grown:'Для взрослых',toTop:'Наверх',
+ grownP:'The Caw хранит прогресс только на этом устройстве. Здесь нет аккаунтов, рекламы и чатов, и ничего не стоит настоящих денег. Всё подробно описано в нашей <a href="privacy.html">политике конфиденциальности</a>.',
+ testBtns:'Тестовые кнопки этой ранней версии',give50:'Дать 50 перьев',markRead:'Отметить неделю прочитанной',startOver:'Начать заново',
+ shopH:'Вороний магазин',shopNote:'Перья дают за чтение и значки, за настоящие деньги их не купить',navToday:'Эта неделя',navCrow:'Моя ворона',navShop:'Магазин',
+ yourCrow:'Твоя ворона',tapAny:'Нажми на любую вещь внизу, и ворона её примерит',pickFun:'Выбери что-нибудь',
+ wearingNow:'Твоя ворона сейчас как раз в этом',already:'Это уже твоё',wearingIt:'Уже надето',takeOff:'Снять',wearIt:'Надеть',
+ costsHave:(p,b)=>'Стоит '+fe(p)+', а у тебя '+b,buyFor:p=>'Купить за '+fe(p),costsEarn:p=>'Стоит '+fe(p)+', так что прочитай ещё пару историй, и они твои',needMore:n=>'Не хватает '+n+' '+pl(n,'пера','перьев','перьев'),
+ wearing:'Надето',yours:'Твоё',noIssue:'Выпуска пока нет: ворона ещё собирает новости',
+ storiesN:n=>n+' '+pl(n,'новость','новости','новостей'),newsh:n=>n+' '+pl(n,'новость','новости','новостей')+' этой недели',
+ hsub:(n,x)=>n+' '+pl(n,'новость','новости','новостей')+(x?' и ещё '+x+' '+pl(x,'весёлая страница','весёлые страницы','весёлых страниц'):'')+': ворона только что всё принесла, читай, когда захочешь',
+ min:'мин',readTag:'Прочитано',doneTag:'✓ Готово',funKick:'Весёлая страница!',inYear:y=>'В '+y+' году',serves:s=>/^\d+$/.test(s)?'на '+s+' '+pl(s,'порцию','порции','порций'):s,jokesN:n=>n+' '+pl(n,'загадка','загадки','загадок'),age:a=>'Возраст '+a,
+ moreOn:n=>'Подробнее на '+n+' (англ.) ↗',quizPassed:'Викторина этой недели пройдена на ура! Сыграешь ещё?',quizOpenTxt:n=>n+' '+pl(n,'вопрос','вопроса','вопросов')+' по новостям недели, и никакого таймера',
+ quizLocked:'Она откроется в субботу, так что сначала прочитай новости, и всё получится!',endFull:'Ух ты, весь выпуск прочитан!',endNot:'На этой неделе всё, друзья!',
+ endPFull:n=>'Все '+n+' '+pl(n,'новость','новости','новостей')+' прочитаны, дай пять! ',endPNot:n=>'Дальше ничего нет, ворона прилегла вздремнуть. ',endNext:'Новый выпуск она принесёт в следующую субботу.',
+ pastThis:'Эта неделя · ',pastDraft:'Скоро (черновик) · ',bsub:(a,b)=>'На этой неделе прочитано '+a+' из '+b,wallet:n=>pl(n,'перо','пера','перьев')+' можно потратить',
+ nextb:(n,r,v,m,f)=>'Следующий значок: '+n+'. '+r+(m>1?' ('+v+' из '+m+')':'')+', за него +'+fe(f),bcount:n=>'Собрано '+n+' из 8, и они твои навсегда',
+ plusF:f=>'+'+fe(f),gotIt:'Есть!',vOfM:(v,m)=>v+' из '+m,notYet:'Пока нет',gsub:n=>n+' из 10 стран, и за каждую новую страну на карте появляется флажок',mapAria:n=>'Карта мира, флажков: '+n,
+ quizClosedH:'Викторина откроется в субботу',quizClosedP:(d,n)=>'Сначала прочитай новости недели. '+d+' ворона задаст по ним '+n+' '+pl(n,'вопрос','вопроса','вопросов')+'.',peek:'Заглянуть сейчас (тестовая версия)',
+ quizIntro:(n,k)=>n+' '+pl(n,'вопрос','вопроса','вопросов')+' по новостям недели! Чтобы пройти, ответь верно на '+k+', и никакого таймера',right:'Верно!',notQuite:k=>'Не совсем! Ответ прячется в новости '+k+'.',
+ readStory:k=>'Прочитать новость '+k,storyReadAgain:k=>'✓ Новость '+k+' перечитана',score:(a,n)=>a+' из '+n+'!',passed:'Пройдено! Ворона-знаток тобой очень гордится!',
+ soClose:'Почти получилось! Перечитай новости, на которые показывает ворона, и попробуй эти вопросы ещё раз',niceReading:'Отлично читаешь! А теперь ещё разок попробуй хитрые вопросы',playAgain:'Сыграть ещё',
+ readMoreFirst:n=>'Сначала перечитай ещё '+n+' '+pl(n,'новость','новости','новостей'),tryTricky:'Ещё раз хитрые вопросы',newBadge:(x,f)=>'Та-дам, новый значок: '+x+'! +'+fe(f),
+ image:'Изображение: ',officialPage:'Официальная страница',photo:'Фото: ',storyOf:(i,n)=>'Новость '+i+' из '+n,review:'Обзор',retold:n=>'The Caw пересказала для детей, источник: <b>'+n+'</b>',
+ stuck:'Непонятное слово? Нажми на <span class="wh" style="pointer-events:none">подчёркнутое точками</span>',wordHelper:'ПОДСКАЗКА К СЛОВАМ',whereFound:'ГДЕ МЫ ЭТО НАШЛИ',seeOriginal:'Открыть оригинал',opensOn:d=>'Откроется сайт '+d+', статья там на английском.',
+ grabGrownup:'Тут позови взрослого',askGrownup:'Попроси взрослого помочь',contains:'Аллергены: ',youNeed:'Понадобится',letsCook:'Готовим!',servesF:s=>/^\d+$/.test(s)?s+' '+pl(s,'порция','порции','порций'):s,tellMe:'Скажи ответ!',
+ goldenRule:'Золотое правило розыгрыша',howTo:'Как разыграть',whereFrom:'Откуда это:',writtenBy:'Написано для детей в <b>The Caw</b>',fromSrc:n=>'Источник: '+n+' · ',seeOrig2:'оригинал ↗',
+ readingYellow:'Читаем жёлтый кусочек…',scrollBack:'Вернись к жёлтому кусочку',backQuiz:'Назад к викторине',gotItAsk:'Понятно, спрашивай снова!',iRead:'Прочитано!',next:'Дальше',allDone:'Всё готово',scrollEnd:'Сначала долистай до конца',
+ yellowQuiz:'Ответ прячется в жёлтом кусочке. Почитай!',yellowCheck:'Не совсем! Ответ прячется в жёлтом кусочке',crowCheck:'ВОРОНЬЯ ПРОВЕРКА',
+ ckhint:'Ответь верно с первого раза и получи 5 перьев. Если ошибёшься, вернёшься к жёлтому кусочку',foundIt:'Да, нашлось!',yes5:'Да! +5 перьев',plus5:'+5 перьев',
+ bonusT:'+50 перьев (тест)',markedT:'Неделя отмечена прочитанной (тест)',lookingGood:n=>'Красота! У вороны обновка: '+n,
+ instIos:'В Safari нажми «Поделиться», а потом «На экран „Домой“», и The Caw будет открываться как настоящее приложение',instAndroid:'В Chrome нажми на три точки, а потом «Установить приложение» или «Добавить на главный экран»',
+ enOnly:'Этот выпуск пока есть только на английском',trial:'Пробный выпуск',no:n=>'№ '+n
+},
+sr:{
+ hello:'Gak-gak, novi broj je upravo sleteo!',draft:'Psst, ovo je nacrt i odrasli urednik ga još nije pregledao',
+ comingH:'Uskoro u svetu',comingSub:'Zanimljive stvari koje se uskoro dešavaju širom sveta, pa ih zapiši u kalendar',quizH:'Subotnji kviz',moreIssues:'Još brojeva',
+ note:'The Caw prepričava svaku vest za decu i vodi te do mesta gde je vest objavljena. Fotografije su slobodne za korišćenje, a ko ih je snimio piše ispod svake. <a href="privacy.html">Privatnost</a>',
+ read:'pročitano',done:'Gotovo',safe:'Bezbedno 0+',bigger:'Veća slova',lang:'Jezik',
+ myCrow:'Moja vrana',feathersH:'Perje',how:'<li><b>+5</b>za svaku pročitanu priču i tačan odgovor</li><li><b>i još</b>za svaku značku</li>',
+ never:'Vrana nikad ne oduzima pera ni značke, čak ni ako preskočiš nedelju.',toShop:'Pravo u prodavnicu za vranu!',badgesH:'Značke',mapH:'Mapa svetskog putnika',
+ instH:'Stavi The Caw na početni ekran',instBtn:'Instaliraj The Caw',grown:'Za odrasle',toTop:'Na vrh',
+ grownP:'The Caw čuva napredak samo na ovom uređaju. Nema naloga, reklama ni ćaskanja, i ništa se ne plaća pravim novcem. Sve detalje pročitajte u našoj <a href="privacy.html">politici privatnosti</a>.',
+ testBtns:'Test dugmad za ovu ranu verziju',give50:'Daj 50 pera',markRead:'Označi ovu nedelju kao pročitanu',startOver:'Počni iz početka',
+ shopH:'Prodavnica za vranu',shopNote:'Pera se dobijaju čitanjem i značkama, nikad za pravi novac',navToday:'Ove nedelje',navCrow:'Moja vrana',navShop:'Prodavnica',
+ yourCrow:'Tvoja vrana',tapAny:'Dodirni bilo šta ispod i vrana će to probati',pickFun:'Izaberi nešto zabavno',
+ wearingNow:'Tvoja vrana ovo baš sada nosi',already:'Ovo je već tvoje',wearingIt:'Već nosi',takeOff:'Skini',wearIt:'Obuci',
+ costsHave:(p,b)=>'Košta '+fe(p)+', a ti imaš '+b,buyFor:p=>'Kupi za '+fe(p),costsEarn:p=>'Košta '+fe(p)+', pa pročitaj još koju priču da ih zaradiš',needMore:n=>'Treba još '+fe(n),
+ wearing:'Nosi',yours:'Tvoje',noIssue:'Još nema broja jer vrana i dalje skuplja vesti',
+ storiesN:n=>n+' '+pl(n,'vest','vesti','vesti'),newsh:n=>n+' '+pl(n,'vest','vesti','vesti')+' ove nedelje',
+ hsub:(n,x)=>n+' '+pl(n,'vest','vesti','vesti')+(x?' i još '+x+' '+pl(x,'zabavna strana','zabavne strane','zabavnih strana'):'')+', sveže od vrane i spremne kad god poželiš',
+ min:'min',readTag:'Pročitano',doneTag:'✓ Gotovo',funKick:'Zabavna strana!',inYear:y=>y+'. godine',serves:s=>/^\d+$/.test(s)?'za '+s+' '+pl(s,'osobu','osobe','osoba'):s,jokesN:n=>n+' '+pl(n,'zagonetka','zagonetke','zagonetki'),age:a=>'Uzrast '+a,
+ moreOn:n=>'Više na '+n+' (na engleskom) ↗',quizPassed:'Kviz ove nedelje je savladan! Još jednom?',quizOpenTxt:n=>n+' '+pl(n,'pitanje','pitanja','pitanja')+' o vestima ove nedelje, bez štoperice',
+ quizLocked:'Otvara se u subotu, pa prvo pročitaj vesti i sve će ići kao podmazano!',endFull:'Ura, ceo broj je pročitan!',endNot:'To je sve za ovu nedelju, drugari!',
+ endPFull:n=>'Pročitano je svih '+n+', daj pet! ',endPNot:n=>'Posle ovih '+n+' nema više ništa, vrana je legla da odspava. ',endNext:'Novi broj vrana donosi sledeće subote.',
+ pastThis:'Ove nedelje · ',pastDraft:'Sledeći (nacrt) · ',bsub:(a,b)=>'Ove nedelje pročitano '+a+' od '+b,wallet:n=>pl(n,'pero','pera','pera')+' za trošenje',
+ nextb:(n,r,v,m,f)=>'Sledeća značka: '+n+'. '+r+(m>1?' ('+v+' od '+m+')':'')+', donosi +'+fe(f),bcount:n=>'Skupljeno '+n+' od 8, i zauvek su tvoje',
+ plusF:f=>'+'+fe(f),gotIt:'Osvojeno!',vOfM:(v,m)=>v+' od '+m,notYet:'Još ne',gsub:n=>n+' od 10 zemalja za sada, a svaka nova zemlja dobija zastavicu na mapi',mapAria:n=>'Mapa sveta, zastavica: '+n,
+ quizClosedH:'Kviz se otvara u subotu',quizClosedP:(d,n)=>'Prvo pročitaj vesti ove nedelje. '+d+' vrana će ti postaviti '+n+' '+pl(n,'pitanje','pitanja','pitanja')+' o njima.',peek:'Zaviri sada (test verzija)',
+ quizIntro:(n,k)=>n+' '+pl(n,'pitanje','pitanja','pitanja')+' o vestima ove nedelje! Tačno odgovori na '+k+' da prođeš, bez štoperice',right:'Tačno!',notQuite:k=>'Ne baš! Odgovor se krije u vesti '+k+'.',
+ readStory:k=>'Pročitaj vest '+k,storyReadAgain:k=>'✓ Vest '+k+' ponovo pročitana',score:(a,n)=>a+' od '+n+'!',passed:'Kviz je položen i Kviz vrana je super ponosna na tebe!',
+ soClose:'Skoro! Pročitaj vesti koje vrana pokazuje, pa onda ponovo probaj ta pitanja',niceReading:'Lepo čitaš! Sad još jednom probaj ona škakljiva',playAgain:'Igraj ponovo',
+ readMoreFirst:n=>'Prvo pročitaj još '+n+' '+pl(n,'vest','vesti','vesti'),tryTricky:'Ponovo škakljiva pitanja',newBadge:(x,f)=>'Ta-da, nova značka: '+x+'! +'+fe(f),
+ image:'Slika: ',officialPage:'Zvanična stranica',photo:'Foto: ',storyOf:(i,n)=>'Vest '+i+' od '+n,review:'Prikaz',retold:n=>'Za decu prepričao The Caw, prema: <b>'+n+'</b>',
+ stuck:'Nepoznata reč? Dodirni one <span class="wh" style="pointer-events:none">podvučene tačkicama</span>',wordHelper:'POMOĆ ZA REČI',whereFound:'GDE SMO OVO NAŠLI',seeOriginal:'Pogledaj original',opensOn:d=>'Otvara se '+d+', članak je na engleskom.',
+ grabGrownup:'Za ovaj deo pozovi odraslog',askGrownup:'Zamoli odraslog da ti pomogne',contains:'Sadrži: ',youNeed:'Treba ti',letsCook:'Kuvamo!',servesF:s=>/^\d+$/.test(s)?'Za '+s+' '+pl(s,'osobu','osobe','osoba'):s,tellMe:'Reci mi!',
+ goldenRule:'Zlatno pravilo šale',howTo:'Kako se izvodi',whereFrom:'Odakle je ovo:',writtenBy:'Za decu napisao <b>The Caw</b>',fromSrc:n=>'Izvor: '+n+' · ',seeOrig2:'original ↗',
+ readingYellow:'Čitamo žuti deo…',scrollBack:'Vrati se na žuti deo',backQuiz:'Nazad na kviz',gotItAsk:'Jasno, pitaj me ponovo!',iRead:'Pročitano!',next:'Dalje',allDone:'Gotovo',scrollEnd:'Prvo skroluj do kraja',
+ yellowQuiz:'Odgovor se krije u žutom delu. Pročitaj ga!',yellowCheck:'Ne baš! Odgovor se krije u žutom delu',crowCheck:'VRANINA PROVERA',
+ ckhint:'Tačan odgovor iz prve donosi 5 pera. Pogrešan te vraća na žuti deo',foundIt:'Da, pronađeno!',yes5:'Da! +5 pera',plus5:'+5 pera',
+ bonusT:'+50 pera (test)',markedT:'Nedelja označena kao pročitana (test)',lookingGood:n=>'Super izgleda! Vrana je dobila: '+n,
+ instIos:'U Safariju dodirni „Deli“, pa „Dodaj na početni ekran“, i The Caw će se otvarati kao prava aplikacija',instAndroid:'U Chromu dodirni tri tačkice, pa „Instaliraj aplikaciju“ ili „Dodaj na početni ekran“',
+ enOnly:'Ovaj broj je za sada samo na engleskom',trial:'Probni broj',no:n=>'Br. '+n
+}};
+
+/* topic chips, kicker lines, Coming up kinds */
+const LBL={
+ru:{animals:'ЖИВОТНЫЕ',nature:'ПРИРОДА',technology:'ТЕХНИКА',space:'КОСМОС',dinosaurs:'ДИНОЗАВРЫ И ДРЕВНОСТИ',sports:'СПОРТ',kid_heroes:'ДЕТИ-ГЕРОИ',arts:'ИСКУССТВО И МУЗЫКА',food:'ЕДА',ocean:'ОКЕАН',records:'РЕКОРДЫ И КУРЬЁЗЫ',invention:'ИЗОБРЕТЕНИЯ',good_news:'ДОБРЫЕ НОВОСТИ',birthday:'ДЕНЬ РОЖДЕНИЯ',game:'ИГРА',movie:'КИНО',album:'МУЗЫКА',book:'КНИГА',app:'ПРИЛОЖЕНИЕ',recipe:'РЕЦЕПТ',joke:'ЗАГАДКИ',story:'СКАЗКА',prank:'РОЗЫГРЫШ',on_this_day:'В ЭТОТ ДЕНЬ',other:'НОВОСТИ'},
+sr:{animals:'ŽIVOTINJE',nature:'PRIRODA',technology:'TEHNIKA',space:'SVEMIR',dinosaurs:'DINOSAURUSI I DREVNI SVET',sports:'SPORT',kid_heroes:'DECA HEROJI',arts:'UMETNOST I MUZIKA',food:'HRANA',ocean:'OKEAN',records:'REKORDI I KURIOZITETI',invention:'IZUMI',good_news:'LEPE VESTI',birthday:'ROĐENDAN',game:'IGRA',movie:'FILM',album:'MUZIKA',book:'KNJIGA',app:'APLIKACIJA',recipe:'RECEPT',joke:'ZAGONETKE',story:'BAJKA',prank:'ŠALA',on_this_day:'NA DANAŠNJI DAN',other:'VESTI'}};
+const KICK={
+en:{game:'Game pick!',movie:'Movie pick!',album:'Music pick!',book:'Book pick!',app:'App pick!'},
+ru:{game:'Игра недели!',movie:'Фильм недели!',album:'Музыка недели!',book:'Книга недели!',app:'Приложение недели!',recipe:'Готовим с The Caw!',joke:'Минутка смеха!',story:'Время сказки!',prank:'Розыгрыш недели!',on_this_day:'В этот день!'},
+sr:{game:'Igra nedelje!',movie:'Film nedelje!',album:'Muzika nedelje!',book:'Knjiga nedelje!',app:'Aplikacija nedelje!',recipe:'Kuvaj sa The Caw!',joke:'Pauza za smeh!',story:'Vreme za priču!',prank:'Šala nedelje!',on_this_day:'Na današnji dan!'}};
+const CKL={ru:{space:'КОСМОС',nature:'ПРИРОДА',sports:'СПОРТ',culture:'КУЛЬТУРА',holiday:'ПРАЗДНИК',science:'НАУКА',other:'СОБЫТИЕ'},
+sr:{space:'SVEMIR',nature:'PRIRODA',sports:'SPORT',culture:'KULTURA',holiday:'PRAZNIK',science:'NAUKA',other:'DOGAĐAJ'}};
+
+const ITEMS={
+ru:{quill:'Гусиное перо',classic:'Классический чёрный',beanie:'Тёплая шапочка',cap:'Бейсболка',party:'Праздничный колпак',santa:'Красный колпак Санты',nightcap:'Ночной колпак со звёздами',tophat:'Цилиндр',grad:'Шапочка выпускника',wizard:'Шляпа волшебника',crown:'Золотая корона',g_round:'Круглые очки',g_square:'Большие умные очки',g_heart:'Очки-сердечки',g_star:'Очки-звёздочки',g_aviator:'Крутые авиаторы',g_3d:'Очки для 3D-кино',oak:'Большой дуб',pine:'Высокая сосна',birch:'Берёза',maple:'Осенний клён',apple:'Яблоня',cherry:'Цветущая вишня',palm:'Пальма',snowfir:'Заснеженная ёлка',bowtie:'Галстук-бабочка',scarf:'Полосатый шарф',medal:'Золотая медаль',balloon:'Красный шарик',magnifier:'Лупа',brush:'Кисточка',telescope:'Телескоп',midnight:'Полночный синий',forest:'Лесной зелёный',cocoa:'Шоколадный',plum:'Сливовый',snow:'Белая ворона'},
+sr:{quill:'Guščije pero',classic:'Klasična crna',beanie:'Topla kapica',cap:'Kačket',party:'Kapa za žurku',santa:'Crvena Deda Mrazova kapa',nightcap:'Noćna kapa sa zvezdicama',tophat:'Cilindar',grad:'Maturantska kapa',wizard:'Čarobnjački šešir',crown:'Zlatna kruna',g_round:'Okrugle naočare',g_square:'Velike pametne naočare',g_heart:'Naočare srca',g_star:'Naočare zvezdice',g_aviator:'Kul pilotske naočare',g_3d:'Naočare za 3D bioskop',oak:'Veliki hrast',pine:'Visoki bor',birch:'Breza',maple:'Jesenji javor',apple:'Jabuka',cherry:'Rascvetala trešnja',palm:'Palma',snowfir:'Snežna jela',bowtie:'Leptir-mašna',scarf:'Prugasti šal',medal:'Zlatna medalja',balloon:'Crveni balon',magnifier:'Lupa',brush:'Četkica',telescope:'Teleskop',midnight:'Ponoćno plava',forest:'Šumsko zelena',cocoa:'Kakao braon',plum:'Ljubičasta šljiva',snow:'Bela vrana'}};
+const SLOTS={ru:{hat:'Шляпы',eyes:'Очки',tree:'Деревья',neck:'На шею',hand:'В крыле',color:'Цвета'},sr:{hat:'Kape',eyes:'Naočare',tree:'Drveće',neck:'Oko vrata',hand:'U krilu',color:'Boje'}};
+const BADGES={
+ru:{first:['Первое «Кар!»','Прочитай свою самую первую историю'],nest:['Полное гнездо','Прочитай все новости одного выпуска'],bookworm:['Ворона-книгоед','Прочитай 10 выпусков целиком, книгоед ты наш!'],raven:['Мудрый старый ворон','Прочитай 25 выпусков целиком и стань суперумным знатоком'],explorer:['Исследователь','Прочитай истории на 8 разных тем'],globe:['Путешественник','Прочитай истории из 10 стран мира'],hunter:['Охотник за историями','Найди 25 историй, обзоров или весёлых страниц'],quiz:['Ворона-знаток','Пройди субботнюю викторину']},
+sr:{first:['Prvi „Gak!“','Pročitaj svoju prvu priču'],nest:['Puno gnezdo','Pročitaj sve vesti iz jednog broja'],bookworm:['Vrana knjigoljubac','Pročitaj 10 celih brojeva, od korica do korica!'],raven:['Mudri stari gavran','Pročitaj 25 celih brojeva i postani pravi mudrac'],explorer:['Istraživač','Pročitaj priče o 8 različitih tema'],globe:['Svetski putnik','Pročitaj priče iz 10 zemalja sveta'],hunter:['Lovac na priče','Ulovi 25 priča, prikaza ili zabavnih strana'],quiz:['Kviz vrana','Položi subotnji kviz']}};
+const COUNTRY={
+ru:{USA:'США','United States':'США','United Kingdom':'Великобритания',Canada:'Канада',Mexico:'Мексика',Brazil:'Бразилия',Bolivia:'Боливия',Peru:'Перу',Argentina:'Аргентина',Chile:'Чили',Colombia:'Колумбия',Ecuador:'Эквадор','Costa Rica':'Коста-Рика',Cuba:'Куба',Greenland:'Гренландия',Iceland:'Исландия',Ireland:'Ирландия',Scotland:'Шотландия',Wales:'Уэльс',England:'Англия',France:'Франция',Germany:'Германия',Italy:'Италия',Spain:'Испания',Portugal:'Португалия',Netherlands:'Нидерланды',Belgium:'Бельгия',Switzerland:'Швейцария',Austria:'Австрия',Denmark:'Дания',Norway:'Норвегия',Sweden:'Швеция',Finland:'Финляндия',Poland:'Польша',Greece:'Греция',Croatia:'Хорватия',Serbia:'Сербия',Ukraine:'Украина',Turkey:'Турция',Egypt:'Египет',Morocco:'Марокко',Ethiopia:'Эфиопия',Kenya:'Кения',Tanzania:'Танзания',Uganda:'Уганда',Rwanda:'Руанда',Nigeria:'Нигерия',Ghana:'Гана','South Africa':'ЮАР',Madagascar:'Мадагаскар',Israel:'Израиль',Jordan:'Иордания','Saudi Arabia':'Саудовская Аравия','United Arab Emirates':'ОАЭ',India:'Индия',Pakistan:'Пакистан',Nepal:'Непал',Bangladesh:'Бангладеш',China:'Китай',Mongolia:'Монголия',Japan:'Япония','South Korea':'Южная Корея',Vietnam:'Вьетнам',Thailand:'Таиланд',Philippines:'Филиппины',Indonesia:'Индонезия',Singapore:'Сингапур',Australia:'Австралия','New Zealand':'Новая Зеландия',Antarctica:'Антарктида',Space:'Космос',Europe:'Европа','Europe (ESA)':'Европа (ЕКА)','French Guiana':'Французская Гвиана',Worldwide:'Весь мир','Serbia, Egypt and more':'Сербия, Египет и другие','Sweden and Norway':'Швеция и Норвегия'},
+sr:{USA:'SAD','United States':'SAD','United Kingdom':'Velika Britanija',Canada:'Kanada',Mexico:'Meksiko',Brazil:'Brazil',Bolivia:'Bolivija',Peru:'Peru',Argentina:'Argentina',Chile:'Čile',Colombia:'Kolumbija',Ecuador:'Ekvador','Costa Rica':'Kostarika',Cuba:'Kuba',Greenland:'Grenland',Iceland:'Island',Ireland:'Irska',Scotland:'Škotska',Wales:'Vels',England:'Engleska',France:'Francuska',Germany:'Nemačka',Italy:'Italija',Spain:'Španija',Portugal:'Portugal',Netherlands:'Holandija',Belgium:'Belgija',Switzerland:'Švajcarska',Austria:'Austrija',Denmark:'Danska',Norway:'Norveška',Sweden:'Švedska',Finland:'Finska',Poland:'Poljska',Greece:'Grčka',Croatia:'Hrvatska',Serbia:'Srbija',Ukraine:'Ukrajina',Turkey:'Turska',Egypt:'Egipat',Morocco:'Maroko',Ethiopia:'Etiopija',Kenya:'Kenija',Tanzania:'Tanzanija',Uganda:'Uganda',Rwanda:'Ruanda',Nigeria:'Nigerija',Ghana:'Gana','South Africa':'Južna Afrika',Madagascar:'Madagaskar',Israel:'Izrael',Jordan:'Jordan','Saudi Arabia':'Saudijska Arabija','United Arab Emirates':'UAE',India:'Indija',Pakistan:'Pakistan',Nepal:'Nepal',Bangladesh:'Bangladeš',China:'Kina',Mongolia:'Mongolija',Japan:'Japan','South Korea':'Južna Koreja',Vietnam:'Vijetnam',Thailand:'Tajland',Philippines:'Filipini',Indonesia:'Indonezija',Singapore:'Singapur',Australia:'Australija','New Zealand':'Novi Zeland',Antarctica:'Antarktik',Space:'Svemir',Europe:'Evropa','Europe (ESA)':'Evropa (ESA)','French Guiana':'Francuska Gvajana',Worldwide:'Ceo svet','Serbia, Egypt and more':'Srbija, Egipat i drugi','Sweden and Norway':'Švedska i Norveška'}};
+
+const MON={en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+ ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+ sr:['januara','februara','marta','aprila','maja','juna','jula','avgusta','septembra','oktobra','novembra','decembra']};
+const MON3={en:['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],ru:['ЯНВ','ФЕВ','МАР','АПР','МАЙ','ИЮН','ИЮЛ','АВГ','СЕН','ОКТ','НОЯ','ДЕК'],sr:['JAN','FEB','MAR','APR','MAJ','JUN','JUL','AVG','SEP','OKT','NOV','DEC']};
+const ordn=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+function fmtDate(d){const x=new Date(d+'T12:00:00');if(isNaN(x))return d;const m=x.getMonth(),day=x.getDate(),y=x.getFullYear();
+  return LANG==='ru'?day+' '+MON.ru[m]+' '+y:LANG==='sr'?day+'. '+MON.sr[m]+' '+y+'.':MON.en[m]+' '+ordn(day)+', '+y}
+
+function t(k,...a){let s=(S[LANG]&&S[LANG][k]!==undefined)?S[LANG][k]:S.en[k];if(typeof s==='function')s=s(...a);return s==null?k:s}
+
+/* apply a translation map {"stories.0.body.2": "...", "fun.2": {...}} to a raw issue (same logic as pipeline/i18n.py) */
+function applyIssue(raw){
+  const tr=raw.i18n&&raw.i18n[LANG];
+  const out=Object.assign({},raw);delete out.i18n;
+  out.lang=LANG==='en'||tr?LANG:'en';
+  if(!tr)return out;
+  const d=JSON.parse(JSON.stringify(out));
+  Object.keys(tr).filter(p=>p[0]!=='_').sort((a,b)=>a.split('.').length-b.split('.').length).forEach(p=>{
+    const ks=p.split('.');let n=d;
+    for(let i=0;i<ks.length-1;i++){const k=Array.isArray(n)?+ks[i]:ks[i];if(n[k]==null)n[k]={};n=n[k]}
+    const last=ks[ks.length-1];n[Array.isArray(n)?+last:last]=tr[p]});
+  return d;
+}
+/* word helper matching: English keeps its suffixes; Russian and Serbian change word endings a lot,
+   so a long word matches by its stem (all but the last 2 letters) plus any ending */
+function wordRe(word,escRe){
+  if(LANG==='en')return new RegExp('(^|[^A-Za-z])('+escRe(word)+'(?:s|es|ed|d|ing)?)(?![A-Za-z])','i');
+  const w=String(word),st=w.length>5?w.slice(0,-2):w;
+  return new RegExp('(^|[^\\p{L}])('+escRe(st)+'\\p{L}{0,'+(w.length>5?5:2)+'})(?!\\p{L})','iu');
+}
+
+window.CAW_I18N={LANG,LANGS,t,pl,fmtDate,applyIssue,wordRe,
+  label:(k,en)=>(LBL[LANG]&&LBL[LANG][k])||en,
+  kick:(k,en)=>(KICK[LANG]&&KICK[LANG][k])||en,
+  ck:(k,en)=>(CKL[LANG]&&CKL[LANG][k])||en,
+  item:(id,en)=>(ITEMS[LANG]&&ITEMS[LANG][id])||en,
+  slot:(k,en)=>(SLOTS[LANG]&&SLOTS[LANG][k])||en,
+  badge:(id,en,r)=>(BADGES[LANG]&&BADGES[LANG][id])||[en,r],
+  country:c=>(COUNTRY[LANG]&&COUNTRY[LANG][c])||c,
+  mon3:m=>MON3[LANG][m],
+  set(l){try{localStorage.setItem(KEY,l)}catch(e){}
+    try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.delete('lang');location.replace(u.href);return}}catch(e){}
+    location.reload()}
+};
+document.documentElement.lang=LANG==='sr'?'sr-Latn':LANG;
+})();

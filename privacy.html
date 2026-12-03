@@ -27,10 +27,16 @@ ul{padding-left:22px}
 .box{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:12px 16px;margin:12px 0}
 .small{font-size:14px;color:var(--muted)}
 .legal{border:2px dashed var(--ink);border-radius:18px;padding:10px 16px;margin-top:30px;font-size:14px;color:var(--muted)}
+.langs{display:flex;gap:6px;justify-content:flex-end;margin-bottom:-34px}
+.langs a{font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:4px 10px;background:var(--paper)}
+.langs a[aria-current]{background:var(--ink);color:var(--paper)}
+@media (max-width:420px){.langs{margin-bottom:10px;justify-content:flex-start}}
 </style>
 </head>
 <body>
 <main>
+<nav class="langs" aria-label="Language"><a href="?lang=en" data-l="en" lang="en">English</a><a href="?lang=ru" data-l="ru" lang="ru">Русский</a><a href="?lang=sr" data-l="sr" lang="sr-Latn">Srpski</a></nav>
+<div data-lang="en" lang="en">
 <a class="back" href="./">&larr; Back to The Caw</a>
 <p class="mast">The Caw</p>
 <div class="dateline"><span>Privacy</span><span>Updated December 3rd, 2026</span></div>
@@ -52,7 +58,8 @@ ul{padding-left:22px}
 <p>To remember progress, The Caw saves a small note in the browser's local storage on the phone or tablet. It holds:</p>
 <ul>
 <li>which stories, reviews and fun pages have been read, and which Saturday quizzes were passed,</li>
-<li>feathers, badges and the items bought for the crow in the Shop (feathers are earned by reading and can't be bought with money).</li>
+<li>feathers, badges and the items bought for the crow in the Shop (feathers are earned by reading and can't be bought with money),</li>
+<li>the language picked on the front page: English, Russian or Serbian.</li>
 </ul>
 <p>The Caw also keeps a copy of the app and this week's issue on the device so it opens without internet. None of this leaves the device or reaches us. Because it's needed for the app to work, it isn't a tracking cookie and doesn't need a consent banner.</p>
 <div class="box"><b>To delete it:</b> open <i>My crow</i>, then <i>For grown-ups</i>, and tap <i>Start over</i>. Or clear the site data for thecaw.app in the browser settings, or remove the app from the home screen.</div>
@@ -79,6 +86,119 @@ ul{padding-left:22px}
 
 <p class="legal">This policy describes how The Caw works today. It's written in plain language and isn't legal advice.</p>
 <p class="small" style="margin-top:18px"><a href="./">&larr; Back to The Caw</a></p>
+</div>
+<div data-lang="ru" lang="ru" hidden>
+<a class="back" href="./">&larr; Назад в The Caw</a>
+<p class="mast">The Caw</p>
+<div class="dateline"><span>Конфиденциальность</span><span>Обновлено 3 декабря 2026</span></div>
+
+<section class="kids" aria-labelledby="kids-ru">
+<h2 id="kids-ru">Для ребят: коротко</h2>
+<p>The Caw никогда не спрашивает, как тебя зовут, сколько тебе лет, где ты живёшь и как ты выглядишь. Здесь нет чата, нет рекламы, и никто не подсматривает, куда ты нажимаешь.</p>
+<p>Твои перья, значки и наряды для вороны хранятся только на твоём телефоне или планшете. Мы их не видим, и никто другой тоже.</p>
+<p>Если нажать «Открыть оригинал» или подпись к фото, ты уйдёшь из The Caw на другой сайт. Лучше, чтобы рядом в этот момент был кто-то из взрослых.</p>
+</section>
+
+<h1>Политика конфиденциальности для взрослых</h1>
+<p>The Caw — бесплатная еженедельная газета для детей 7–12 лет. Её делает и ведёт команда <a href="https://thecaw.app">thecaw.app</a>. Мы устроили её так, чтобы ей не нужно было ничего знать о ребёнке, который её читает, и на этой странице подробно объясняем, что это значит.</p>
+
+<h2>Что мы собираем</h2>
+<p>Ничего. В The Caw нет аккаунтов, регистрации, форм, чата, рекламы, аналитики, пикселей слежения и cookie. Мы не спрашиваем имя, почту, возраст, фото, голос или местоположение, и у приложения просто нет способа отправить нам то, что оно хранит.</p>
+
+<h2>Что остаётся на устройстве</h2>
+<p>Чтобы помнить прогресс, The Caw сохраняет небольшую запись в локальном хранилище браузера на телефоне или планшете. В ней:</p>
+<ul>
+<li>какие новости, обзоры и весёлые страницы уже прочитаны и какие субботние викторины пройдены,</li>
+<li>перья, значки и вещи, купленные для вороны в Магазине (перья зарабатываются чтением, за деньги их купить нельзя),</li>
+<li>язык, выбранный на главной: английский, русский или сербский.</li>
+</ul>
+<p>Ещё The Caw хранит на устройстве копию приложения и выпуска этой недели, чтобы он открывался без интернета. Ничего из этого не покидает устройство и к нам не попадает. Поскольку всё это нужно для работы приложения, это не следящие cookie, и баннер с согласием не требуется.</p>
+<div class="box"><b>Как удалить:</b> откройте <i>Моя ворона</i>, затем <i>Для взрослых</i> и нажмите <i>Начать заново</i>. Или очистите данные сайта thecaw.app в настройках браузера, или удалите приложение с главного экрана.</div>
+
+<h2>Наш хостинг</h2>
+<p>Сайт работает на GitHub Pages, которым управляет компания GitHub, Inc. Как и любой веб-сервер, GitHub может записывать IP-адрес посетителя ради безопасности, например чтобы отражать атаки. Мы эти записи не получаем и не используем. Подробнее в <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">заявлении GitHub о конфиденциальности</a> (на английском).</p>
+<p>Шрифты, картинки и тексты загружаются с самого thecaw.app, так что при открытии The Caw никакие другие компании не получают запросов.</p>
+
+<h2>Ссылки на другие сайты</h2>
+<p>У каждой новости указано, откуда она взята, а у каждого фото — кто его снял. Эти ссылки открываются, только если ребёнок сам на них нажмёт, и ведут на сайты, которые мы выбрали как безопасные для детей: NASA, Science News Explores, Time for Kids, Wikimedia Commons и другие. Сами статьи там на английском. У этих сайтов свои правила конфиденциальности, и мы ими не управляем. Мы не сообщаем им, кто читатель.</p>
+
+<h2>Законы о защите детских данных</h2>
+<p>The Caw сделан для детей, поэтому мы соблюдаем самые строгие известные нам правила самым простым способом: не собираем персональные данные.</p>
+<ul>
+<li><b>COPPA (США).</b> Мы не собираем персональные данные детей до 13 лет, так что родителям не на что давать согласие и нечего проверять.</li>
+<li><b>GDPR (ЕС и Великобритания) и сербский Закон о защите персональных данных.</b> Мы не обрабатываем персональные данные читателей. Прогресс не покидает устройство, а единственные персональные данные рядом с The Caw — это IP-адрес, который хостинг может записывать ради безопасности.</li>
+</ul>
+
+<h2>Ваши права и вопросы</h2>
+<p>Вы всегда можете спросить, что мы о вас храним (ответ: о читателях ничего), а прогресс на устройстве можете удалить сами, как описано выше. С вопросами и тревогами пишите на <a href="mailto:hello@thecaw.app">hello@thecaw.app</a>. Если вы в Сербии или ЕС и наш ответ вас не устроил, можно пожаловаться в местный орган по защите данных. В Сербии это <a href="https://www.poverenik.rs/en/" target="_blank" rel="noopener noreferrer">Уполномоченный по информации, имеющей общественное значение, и защите персональных данных</a>.</p>
+
+<h2>Если что-то изменится</h2>
+<p>Если в The Caw когда-нибудь появится что-то, что собирает информацию, например аккаунты или выбор любимых тем на сервере, мы обновим эту страницу до запуска и ничего не будем собирать у ребёнка без разрешения родителей.</p>
+
+<p class="legal">Эта политика описывает, как The Caw работает сегодня. Она написана простым языком и не является юридической консультацией. Если переводы расходятся, главной считается английская версия.</p>
+<p class="small" style="margin-top:18px"><a href="./">&larr; Назад в The Caw</a></p>
+</div>
+<div data-lang="sr" lang="sr-Latn" hidden>
+<a class="back" href="./">&larr; Nazad u The Caw</a>
+<p class="mast">The Caw</p>
+<div class="dateline"><span>Privatnost</span><span>Ažurirano 3. decembra 2026.</span></div>
+
+<section class="kids" aria-labelledby="kids-sr">
+<h2 id="kids-sr">Za decu: ukratko</h2>
+<p>The Caw te nikad ne pita kako se zoveš, koliko imaš godina, gde živiš ni kako izgledaš. Ovde nema četa, nema reklama i niko ne gleda šta dodiruješ.</p>
+<p>Tvoja pera, značke i odeća za vranu čuvaju se samo na tvom telefonu ili tabletu. Mi ih ne vidimo, a ne vidi ih ni bilo ko drugi.</p>
+<p>Kad dodirneš „Pogledaj original“ ili potpis ispod fotografije, izlaziš iz The Caw i odlaziš na drugi sajt. Zato je dobro da tada pored tebe bude neko odrasli.</p>
+</section>
+
+<h1>Politika privatnosti za odrasle</h1>
+<p>The Caw su besplatne nedeljne novine za decu od 7 do 12 godina, koje pravi i vodi tim sajta <a href="https://thecaw.app">thecaw.app</a>. Napravili smo ih tako da ne moraju ništa da znaju o detetu koje ih čita, a na ovoj stranici tačno objašnjavamo šta to znači.</p>
+
+<h2>Šta prikupljamo</h2>
+<p>Ništa. The Caw nema naloge, registraciju, formulare, čet, reklame, analitiku, piksele za praćenje ni kolačiće. Ne tražimo ime, imejl, uzrast, fotografiju, glas ni lokaciju, a aplikacija nema načina da nam pošalje bilo šta što čuva.</p>
+
+<h2>Šta ostaje na uređaju</h2>
+<p>Da bi pamtio napredak, The Caw čuva malu belešku u lokalnom skladištu pregledača na telefonu ili tabletu. U njoj piše:</p>
+<ul>
+<li>koje vesti, prikazi i zabavne strane su pročitani i koji subotnji kvizovi su rešeni,</li>
+<li>pera, značke i stvari kupljene za vranu u Prodavnici (pera se zarađuju čitanjem i ne mogu se kupiti novcem),</li>
+<li>jezik izabran na naslovnoj strani: engleski, ruski ili srpski.</li>
+</ul>
+<p>The Caw na uređaju čuva i kopiju aplikacije i broja za ovu nedelju, da bi se otvarao i bez interneta. Ništa od toga ne napušta uređaj niti stiže do nas. Pošto je sve to potrebno da bi aplikacija radila, to nisu kolačići za praćenje i nije potreban baner za pristanak.</p>
+<div class="box"><b>Kako da obrišete:</b> otvorite <i>Moja vrana</i>, zatim <i>Za odrasle</i>, i dodirnite <i>Počni iz početka</i>. Možete i da obrišete podatke sajta thecaw.app u podešavanjima pregledača ili da uklonite aplikaciju sa početnog ekrana.</div>
+
+<h2>Naš hosting</h2>
+<p>Sajt radi na servisu GitHub Pages, kojim upravlja kompanija GitHub, Inc. Kao i svaki veb-server, GitHub može da beleži IP adresu posetioca radi bezbednosti, na primer da bi zaustavio napade. Mi te zapise ne dobijamo i ne koristimo. Više možete pročitati u <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub izjavi o privatnosti</a> (na engleskom).</p>
+<p>Fontovi, slike i tekstovi stižu sa samog thecaw.app, pa otvaranje The Caw ne kontaktira nijednu drugu kompaniju.</p>
+
+<h2>Linkovi ka drugim sajtovima</h2>
+<p>Uz svaku vest piše odakle je, a uz svaku fotografiju ko ju je snimio. Ti linkovi se otvaraju samo kad ih dete samo dodirne i vode na sajtove koje smo izabrali kao bezbedne za decu, kao što su NASA, Science News Explores, Time for Kids i Wikimedia Commons. Tekstovi na tim sajtovima su na engleskom. Ti sajtovi imaju svoje politike privatnosti i mi njima ne upravljamo. Ne govorimo im ko je čitalac.</p>
+
+<h2>Zakoni o privatnosti dece</h2>
+<p>The Caw je napravljen za decu, pa poštujemo najstrože propise koje znamo na najjednostavniji način: ne prikupljamo podatke o ličnosti.</p>
+<ul>
+<li><b>COPPA (SAD).</b> Ne prikupljamo podatke o ličnosti dece mlađe od 13 godina, pa roditelji nemaju na šta da daju saglasnost niti šta da proveravaju.</li>
+<li><b>GDPR (EU i Ujedinjeno Kraljevstvo) i Zakon o zaštiti podataka o ličnosti Republike Srbije.</b> Ne obrađujemo podatke o ličnosti čitalaca. Napredak nikad ne napušta uređaj, a jedini podatak o ličnosti u blizini The Caw je IP adresa koju hosting može da beleži radi bezbednosti.</li>
+</ul>
+
+<h2>Vaša prava i pitanja</h2>
+<p>Uvek možete da nas pitate šta čuvamo (odgovor: o čitaocima ništa), a napredak na uređaju možete sami da obrišete, kako je opisano gore. Ako imate pitanje ili brigu, pišite na <a href="mailto:hello@thecaw.app">hello@thecaw.app</a>. Ako ste u Srbiji ili EU i niste zadovoljni našim odgovorom, možete se žaliti svom organu za zaštitu podataka. U Srbiji je to <a href="https://www.poverenik.rs/" target="_blank" rel="noopener noreferrer">Poverenik za informacije od javnog značaja i zaštitu podataka o ličnosti</a>.</p>
+
+<h2>Ako se nešto promeni</h2>
+<p>Ako The Caw ikada doda nešto što prikuplja podatke, na primer naloge ili biranje omiljenih tema na serveru, ažuriraćemo ovu stranicu pre nego što to počne da radi i nećemo ništa prikupljati od deteta bez dozvole roditelja.</p>
+
+<p class="legal">Ova politika opisuje kako The Caw radi danas. Napisana je jednostavnim jezikom i nije pravni savet. Ako se prevodi razlikuju, merodavna je engleska verzija.</p>
+<p class="small" style="margin-top:18px"><a href="./">&larr; Nazad u The Caw</a></p>
+</div>
 </main>
+<script>
+(function(){var L=['en','ru','sr'],q=new URLSearchParams(location.search).get('lang'),s=null;
+try{s=localStorage.getItem('caw-lang')}catch(e){}
+if(L.indexOf(q)>=0){s=q;try{localStorage.setItem('caw-lang',q)}catch(e){}}
+if(L.indexOf(s)<0){var n=(navigator.language||'en').slice(0,2).toLowerCase();s=n==='ru'?'ru':(n==='sr'||n==='hr'||n==='bs'||n==='me')?'sr':'en'}
+document.querySelectorAll('[data-lang]').forEach(function(d){d.hidden=d.dataset.lang!==s});
+document.querySelectorAll('[data-l]').forEach(function(a){if(a.dataset.l===s)a.setAttribute('aria-current','true')});
+document.documentElement.lang=s==='sr'?'sr-Latn':s;
+document.title={en:'The Caw Privacy',ru:'The Caw: конфиденциальность',sr:'The Caw: privatnost'}[s];})();
+</script>
 </body>
 </html>
