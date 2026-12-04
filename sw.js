@@ -1,10 +1,12 @@
 // The Caw service worker: keeps the app and this week's issue readable offline.
-const CACHE = 'caw-20261204190000';
+const CACHE = 'caw-20261204200000';
 const FILES = ["./", "index.html", "i18n.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "privacy.html", "radio/radio.js", "fonts/Caveat-cyrillic.woff2", "fonts/Caveat-latin-ext.woff2", "fonts/Caveat-latin.woff2", "fonts/GochiHand-0.woff2", "fonts/GolosText-cyrillic.woff2", "fonts/LibreFranklin-0.woff2", "fonts/LibreFranklin-1.woff2", "fonts/PlayfairDisplay-0.woff2", "fonts/PlayfairDisplay-1.woff2", "fonts/PlayfairDisplay-cyrillic.woff2", "fonts/UnifrakturMaguntia-0.woff2", "fonts/fonts.css"];
 const PHOTOS = ["issues/2026-W50/photos/s01.jpg", "issues/2026-W50/photos/s02.jpg", "issues/2026-W50/photos/s03.jpg", "issues/2026-W50/photos/s05.jpg", "issues/2026-W50/photos/s06.jpg", "issues/2026-W50/photos/s12.jpg", "issues/2026-W50/photos/s07.jpg", "issues/2026-W50/photos/s10.jpg", "issues/2026-W50/photos/art-game.jpg", "issues/2026-W50/photos/art-movie.jpg", "issues/2026-W50/photos/art-album.jpg", "issues/2026-W50/photos/f02.jpg", "issues/2026-W50/photos/f05.jpg", "issues/2026-W50/photos/f06.jpg", "issues/2026-W50/photos/f04.jpg", "issues/2026-W51/photos/s01.jpg", "issues/2026-W51/photos/s02.jpg", "issues/2026-W51/photos/s03.jpg", "issues/2026-W51/photos/s04.jpg", "issues/2026-W51/photos/s05.jpg", "issues/2026-W51/photos/s06.jpg", "issues/2026-W51/photos/s07.jpg", "issues/2026-W51/photos/s08.jpg", "issues/2026-W51/photos/art-game.jpg", "issues/2026-W51/photos/art-book.jpg", "issues/2026-W51/photos/art-app.jpg", "issues/2026-W51/photos/f01.jpg", "issues/2026-W51/photos/f02.jpg", "issues/2026-W51/photos/f03.jpg", "issues/2026-W51/photos/f04.jpg"]; // photos of the two newest issues; older ones are saved when opened
 self.addEventListener('install', e => {
   // audit 2026-12-04: the app files are required; photos are a bonus, so one missing photo can't stop an update
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() => Promise.all((PHOTOS || []).map(u => c.add(u).catch(() => {}))))).then(() => self.skipWaiting()));
+  // audit 2026-12-04: ask the network itself (cache:'reload'), never the browser's own HTTP cache, so a new build is never made of old copies of its files
+  const fresh = u => new Request(u, { cache: 'reload' });
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(u => fetch(fresh(u)).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return c.put(u, r); }))).then(() => Promise.all((PHOTOS || []).map(u => c.add(u).catch(() => {}))))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'caw-prefs').map(k => caches.delete(k)))).then(() => self.clients.claim()));

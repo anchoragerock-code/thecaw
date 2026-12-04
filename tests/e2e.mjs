@@ -143,5 +143,12 @@ try {
     const p2 = await ctx.newPage(); await p2.goto(BASE, { waitUntil: 'load' }); await p2.waitForTimeout(2500);
     const v = JSON.parse(await ls(p2, 'caw-app-1') || 'null'); check(v && v.bonus === 321, 'language switch: backup in IndexedDB is intact, got ' + (v && v.bonus));
     await ctx.close(); }
+  // 11. push: an "unsubscribe" the server did not get is kept and retried at the next start, then forgotten
+  { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); let status = 500, hits = 0;
+    await ctx.route('https://thecaw-push.thecaw.workers.dev/**', r => { hits++; r.fulfill({ status, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'Content-Type' }, body: 'x' }); });
+    const p = await open(ctx, "if(!localStorage.getItem('__s')){localStorage.setItem('__s','1');localStorage.setItem('caw-push-unsub','https://push.example/abc')}");
+    check(hits >= 1 && (await ls(p, 'caw-push-unsub')) === 'https://push.example/abc', 'push: failed unsubscribe is kept for a retry (calls: ' + hits + ')');
+    status = 200; await p.reload(); await p.waitForTimeout(1500);
+    check((await ls(p, 'caw-push-unsub')) === null, 'push: the retry succeeded and the note is gone'); await ctx.close(); }
 } finally { await browser.close(); server.close(); }
 process.exit(bad ? 1 : 0);
