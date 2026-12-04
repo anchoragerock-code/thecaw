@@ -401,7 +401,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 
 </style>
 <div class="stage">
-  <div class="cap"><b>The Caw</b>Детская еженедельная газета. Новый выпуск каждую субботу: 7 новостей и 3 обзора. На телефоне открывается во весь экран.</div>
+  <div class="cap"><b>The Caw</b>Детская еженедельная газета. Новый выпуск каждую субботу: 8 новостей, 3 обзора и ещё 4 карточки. На телефоне открывается во весь экран.</div>
   <div class="phone" id="phone">
     <section class="screen" id="s-today" aria-label="This week">
       <header class="mast pad"><span id="mcrow"></span><span class="ctr"><span class="name">The Caw</span><svg class="holly" viewBox="0 0 34 28" aria-hidden="true"><path d="M4 16c3-1 4-4 3-7 3 1 6 0 7-3 1 3 1 6 3 8-3 1-4 4-3 7-3-1-6 0-7 3-1-3-1-6-3-8z" fill="#1E6B3A" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><path d="M30 16c-3-1-4-4-3-7-3 1-6 0-7-3-1 3-1 6-3 8 3 1 4 4 3 7 3-1 6 0 7 3 1-3 1-6 3-8z" fill="#2E8A4E" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><circle cx="14" cy="18" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="19.5" cy="19.5" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="17" cy="14" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/></svg></span><span class="cnt"><b id="hcnt">0/10</b><span data-t="read">read</span></span></header>
@@ -1194,7 +1194,7 @@ const $=id=>document.getElementById(id);
 const KEY='caw-app-1';
 const fresh=()=>({read:{},quiz:{},seen:[],own:['classic'],paid:{classic:0},hi:0,eq:Object.assign({},DEFAULT_EQ),bonus:0,early:false});
 let st=fresh(),cur=null,big=false,tab='today',fromQuiz=false,slot='hat',pick=null,reached=false;
-try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.read)st=Object.assign(fresh(),v)}catch(e){}
+let lsOk=false;try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.read){st=Object.assign(fresh(),v);lsOk=true}}catch(e){}
 if(st.eq){st.eq.hand=null}
 /* feathers never vanish (Narek 2026-12-03): remember what each item cost when it was bought, and never let the earned total go down when rules or issues change */
 st.paid=st.paid||{};st.own.forEach(id=>{if(st.paid[id]===undefined){const it=ITEMS.find(i=>i.id===id);st.paid[id]=it?it.p:0}});
@@ -1202,8 +1202,12 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 const save=()=>{st.t=Date.now();const j=JSON.stringify(st);try{localStorage.setItem(KEY,j)}catch(e){}idbPut(j)};
 /* backup copy in IndexedDB: if the browser drops localStorage, progress and feathers come back from here */
 function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('caw',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
-let idbT=0;function idbPut(j){clearTimeout(idbT);idbT=setTimeout(()=>idb().then(d=>{d.transaction('kv','readwrite').objectStore('kv').put(j,KEY)}).catch(()=>{}),300)}
-idb().then(d=>{const q=d.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>{try{const v=q.result&&JSON.parse(q.result);if(v&&v.read&&(v.t||0)>(st.t||0)){st=Object.assign(fresh(),v);st.eq&&(st.eq.hand=null);render()}}catch(e){}}}).catch(()=>{});
+/* audit 2026-12-04: nothing is written to the backup until it has been read, and if local storage came up empty the backup wins
+   (before, the new nickname saved at start-up looked "newer" and the backup was ignored, then overwritten) */
+let idbT=0,idbReady=false,idbWant=null;function idbPut(j){if(!idbReady){idbWant=j;return}clearTimeout(idbT);idbT=setTimeout(()=>idb().then(d=>{d.transaction('kv','readwrite').objectStore('kv').put(j,KEY)}).catch(()=>{}),300)}
+function idbDone(){if(idbReady)return;idbReady=true;if(idbWant){const j=idbWant;idbWant=null;idbPut(j)}}
+setTimeout(idbDone,4000);/* if IndexedDB never answers, keep saving as before */
+idb().then(d=>{const q=d.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>{try{const v=q.result&&JSON.parse(q.result);if(v&&v.read&&(!lsOk||(v.t||0)>(st.t||0))){st=Object.assign(fresh(),v);st.eq&&(st.eq.hand=null);idbWant=null;idbReady=true;save();render()}}catch(e){}idbDone()};q.onerror=idbDone}).catch(idbDone);
 addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}});
 const readList=(id)=>st.read[id]||(st.read[id]=[]);
 const isRead=k=>(st.read[IS.id]||[]).includes(k);
@@ -1211,7 +1215,13 @@ const nNews=()=>(st.read[IS.id]||[]).filter(k=>k[0]==='n').length;
 const isFull=I=>I.news.length>0&&I.news.every(s=>(st.read[I.id]||[]).includes(s.key));
 
 const QUIZ_F=50; /* Narek 2026-12-03: +50 feathers for every Saturday quiz passed */
+/* audit 2026-12-04: a quiz counts as passed whenever every question is answered and the score passes, whatever the last answer was.
+   This also gives the +50 to kids who passed before the fix but ended on a wrong answer. */
+function quizPassed(id){const I=ISSUES.find(x=>x.id===id),S=st.qa&&st.qa[id];if(!I||!S)return false;const Q=quizQs(I);
+  return Q.length>0&&Q.every((q,i)=>S.a[i]!==undefined)&&Q.filter((q,i)=>S.a[i]===q.r).length>=Math.ceil(Q.length*0.6)}
+function quizHeal(){let n=0;Object.keys(st.qa||{}).forEach(id=>{if(!st.quiz[id]&&quizPassed(id)){st.quiz[id]=true;n++}});return n}
 function derive(){
+  quizHeal();
   let issues=0,stories=0;const topics=new Set(),countries=new Set();
   ISSUES.forEach(I=>{const r=st.read[I.id]||[];if(isFull(I))issues++;stories+=r.length;
     r.forEach(k=>{const s=itemOf(I,k);if(!s)return;if(NEWS_TOPICS.includes(s.t))topics.add(s.t);if(s.country&&GEO[s.country])countries.add(s.country)})});
@@ -1240,10 +1250,10 @@ const FI='<svg class="fi" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2C
 const mins=s=>Math.max(1,Math.round((s.body||[]).join(' ').split(/\s+/).length/100));
 
 /* Saturday quiz: 5 questions from this week's news (spread over the issue), pass with 3. */
-function quizQs(){
-  const N=IS.news.filter(s=>s.quiz&&s.quiz.options);if(!N.length)return [];
+function quizQs(I){
+  I=I||IS;const N=I.news.filter(s=>s.quiz&&s.quiz.options);if(!N.length)return [];
   const n=Math.min(5,N.length),out=[];
-  for(let k=0;k<n;k++){const s=N[Math.floor(k*N.length/n)];out.push({q:s.quiz.q,a:s.quiz.options,r:s.quiz.answer,s:IS.news.indexOf(s)})}
+  for(let k=0;k<n;k++){const s=N[Math.floor(k*N.length/n)];out.push({q:s.quiz.q,a:s.quiz.options,r:s.quiz.answer,s:I.news.indexOf(s)})}
   return out;
 }
 const quizOpen=()=>{const d=new Date(IS.date+'T00:00:00');return isNaN(d)||Date.now()>=d.getTime()||st.early};
@@ -1591,7 +1601,7 @@ $('next').onclick=()=>{
 document.addEventListener('click',e=>{
   const lg=e.target.closest('[data-lang]');if(lg){if(lg.dataset.lang!==I18.LANG)I18.set(lg.dataset.lang);return}
   const qb=e.target.closest('[data-qa]');
-  if(qb){const Q=quizQs(),S=QS(),qa=S.a;const [i,j]=qb.dataset.qa.split(':').map(Number);if(qa[i]!==undefined||!Q[i])return;qa[i]=j;if(j!==Q[i].r){const k='n'+Q[i].s;if(!S.need.includes(k))S.need.push(k);save();renderQuiz();setTimeout(()=>quizYellow(Q[i]),500);return}save();if(Object.keys(qa).length===Q.length&&Q.filter((q,k)=>qa[k]===q.r).length>=PASS()&&!st.quiz[IS.id]){st.quiz[IS.id]=true;render()}renderQuiz();return}
+  if(qb){const Q=quizQs(),S=QS(),qa=S.a;const [i,j]=qb.dataset.qa.split(':').map(Number);if(qa[i]!==undefined||!Q[i])return;qa[i]=j;const won=quizHeal()>0;if(j!==Q[i].r){const k='n'+Q[i].s;if(!S.need.includes(k))S.need.push(k);save();if(won)render();renderQuiz();setTimeout(()=>quizYellow(Q[i]),500);return}save();if(won)render();renderQuiz();return}
   if(e.target.closest('#qagain')){st.qa[IS.id]={a:{},need:[],p:{}};save();renderQuiz();$('s-quiz').scrollTop=0;return}
   const qy=e.target.closest('[data-qy]');if(qy){quizYellow(quizQs()[+qy.dataset.qy]);return}
   const rt=e.target.closest('#qretry');if(rt){const Q=quizQs(),S=QS();if(S.need.length)return;Q.forEach((q,i)=>{if(S.a[i]!==undefined&&S.a[i]!==q.r){delete S.a[i];delete S.p[i]}});save();renderQuiz();$('s-quiz').scrollTop=0;return}
@@ -1628,6 +1638,7 @@ function renderLetter(){
    <div class="lrow"><div class="lbl">${esc(_t('lName'))}<span class="nick"><b id="lnick">${esc(myNick())}</b><button type="button" class="lnk" id="renick">${esc(_t('lNick'))}</button></span></div><label>${esc(_t('lAge'))}<select id="lage"><option value=""></option>${ages}</select></label></div>
    <label>${esc(_t('lText'))}<textarea id="ltext" maxlength="1500" placeholder="${esc(_t('lPh'))}">${esc(L.text)}</textarea></label>
    <p class="lsafe">${esc(_t('lNickHint'))} ${esc(_t('lSafe'))}</p>
+   ${L.sent&&(L.text||'').trim()?`<p class="lsafe"><b>${esc(_t('lSentQ'))}</b> <button type="button" class="lnk" id="lclear">${esc(_t('lClear'))}</button></p>`:''}
    <button class="btn y lgo" id="lask">${esc(_t('lAsk'))}</button><div id="gate"></div>`;
 }
 let gateAns=0;
@@ -1636,7 +1647,7 @@ function openGate(){
   $('gate').innerHTML=`<div class="gate"><b>${esc(_t('gH'))}</b><span>${esc(_t('gQ').replace('{0}',a).replace('{1}',b))}</span><input id="gans" inputmode="numeric" autocomplete="off" style="font:inherit;font-size:18px;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;background:var(--paper)"><small style="color:var(--muted);font-weight:600">${esc(_t('gNote'))}</small><div class="grow"><button class="btn" id="gno">${esc(_t('gNo'))}</button><button class="btn y" id="gok">${esc(_t('gOk'))}</button></div></div>`;
   $('gans').focus();
 }
-$('letter').addEventListener('input',e=>{const L=st.letter,k0=L.kind;L.kind=$('lkind').value;L.age=$('lage').value;L.text=$('ltext').value;save();if(e.target.id==='lkind'&&k0!==L.kind)renderLetter()});
+$('letter').addEventListener('input',e=>{const L=st.letter,k0=L.kind;L.kind=$('lkind').value;L.age=$('lage').value;L.text=$('ltext').value;L.sent=false;save();if(e.target.id==='lkind'&&k0!==L.kind)renderLetter()});
 $('letter').addEventListener('click',e=>{
   if(e.target.closest('#lask')){if(st.letter.kind!=='crow'&&!(st.letter.text||'').trim()){toast(_t('lEmpty'));$('ltext').focus();return}openGate();return}
   if(e.target.closest('#renick')){st.nick=newNick();save();$('lnick').textContent=st.nick;return}
@@ -1646,7 +1657,8 @@ $('letter').addEventListener('click',e=>{
     const L=st.letter,kinds={idea:'Story idea',answer:'Quiz answer',crow:'My crow drawing',hi:'Hello'};
     const body=`${L.kind==='crow'?'[Grown-up: please attach a photo of the crow drawing. Just the drawing, no faces.]\n\n':''}${L.text.trim()}\n\n---\nFrom: ${myNick()} (Caw nickname), age ${L.age||'?'}\nKind: ${kinds[L.kind]||L.kind}\nIssue: ${IS?issueLabel(IS):''}\nApp language: ${I18.LANG}\nSent by a parent or guardian from The Caw app.`;
     location.href='mailto:hello@thecaw.app?subject='+encodeURIComponent('Letter to The Caw: '+(kinds[L.kind]||'')+' from '+myNick())+'&body='+encodeURIComponent(body);
-    st.letter={kind:'idea',age:L.age,text:''};save();renderLetter();toast(_t('lThanks'));return}
+    st.letter=Object.assign({},L,{sent:true});save();renderLetter();toast(_t('lThanks'));return}
+  if(e.target.closest('#lclear')){st.letter={kind:'idea',age:st.letter.age,text:''};save();renderLetter();return}
 });
 $('toletter').textContent=_t('lEnd');
 document.addEventListener('click',e=>{if(e.target.closest('#cowsend')){st.letter=Object.assign(st.letter||{},{kind:'crow'});save();renderLetter();$('toletter').onclick()}});
@@ -1678,10 +1690,12 @@ $('s-read').addEventListener('scroll',hideTip,{passive:true});
 $('buy').onclick=()=>{const it=ITEMS.find(x=>x.id===pick);if(!it)return;const a=$('buy').dataset.act;
   if(a==='buy'){if(derive().bal<it.p)return;st.own.push(it.id);st.paid=st.paid||{};st.paid[it.id]=it.p;st.eq=withItem(st.eq,it);render();toast(_t('lookingGood',I18.item(it.id,it.n)))}
   else if(a==='wear'){st.eq=withItem(st.eq,it);render()}
-  else if(a==='off'){st.eq[it.slot]=DEFAULT_EQ[it.slot];pick=null;render();toast(_t('tookOff',I18.item(it.id,it.n)))}};/* Narek 2026-12-04: after taking off, the big crow showed the item still on (it previews the picked item), so drop the pick */
+  else if(a==='off'){st.eq[it.slot]=DEFAULT_EQ[it.slot];pick=null;render();toast(_t('tookOff',I18.item(it.id,it.n)))}save()};/* audit 2026-12-04: save a purchase right away, iOS may close the app without pagehide *//* Narek 2026-12-04: after taking off, the big crow showed the item still on (it previews the picked item), so drop the pick */
 $('aa').onclick=()=>{big=!big;$('phone').classList.toggle('big',big)};
 $('d-read').onclick=()=>{st.read[IS.id]=IS.news.map(s=>s.key).concat(IS.reviews.map(s=>s.key));render();toast(_t('markedT'))};
-$('d-reset').onclick=()=>{st=fresh();render();show('badges')};
+/* audit 2026-12-04: Start over needs a second tap within 5 seconds */
+{let armT=0;$('d-reset').onclick=()=>{const b=$('d-reset');if(!armT){b.textContent=_t('startSure');armT=setTimeout(()=>{armT=0;b.textContent=_t('startOver')},5000);return}
+  clearTimeout(armT);armT=0;b.textContent=_t('startOver');st=fresh();save();render();show('badges')}}
 
 /* Home screen install */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
