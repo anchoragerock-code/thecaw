@@ -484,6 +484,32 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 </div>
 <script src="i18n.js"></script><script src="radio/radio.js"></script><script src="data.js"></script>
 <script>
+/* Narek 2026-12-04: switching language must not reload the page (the radio has to keep playing).
+   We keep a clean copy of the app's markup, track the window/document listeners the app adds while it boots,
+   and on a language change load the new strings, swap in the clean markup and boot the app again. Audio lives in radio.js and is untouched. */
+window.CAW_PRISTINE=document.getElementById('phone').outerHTML;
+(function(){const L=window.CAW_L=[];
+ const wa=window.addEventListener.bind(window),wr=window.removeEventListener.bind(window),da=document.addEventListener.bind(document),dr=document.removeEventListener.bind(document);
+ window.addEventListener=function(t,f,o){if(window.CAW_BOOT)L.push([wr,t,f,o]);return wa(t,f,o)};
+ document.addEventListener=function(t,f,o){if(window.CAW_BOOT)L.push([dr,t,f,o]);return da(t,f,o)};
+ let busy=false;
+ window.CAW_RELANG=function(l){if(busy)return;busy=true;
+  try{if(window.CAW_SAVE)window.CAW_SAVE()}catch(e){}
+  try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.delete('lang');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}
+  const s=document.createElement('script');s.src='i18n.js';
+  s.onerror=()=>location.reload();
+  s.onload=()=>{try{
+    L.splice(0).forEach(([rm,t,f,o])=>{try{rm(t,f,o)}catch(e){}});
+    const ph=document.getElementById('phone'),tmp=document.createElement('div');tmp.innerHTML=window.CAW_PRISTINE;ph.replaceWith(tmp.firstElementChild);
+    const a=document.createElement('script');a.textContent=document.getElementById('appjs').textContent;document.body.appendChild(a);a.remove();
+    if(window.CawRadio&&window.CawRadio.setLang)window.CawRadio.setLang(window.CAW_I18N.LANG);
+   }catch(e){location.reload()}busy=false};
+  document.body.appendChild(s);s.remove();
+ };
+})();
+</script>
+<script id="appjs">
+window.CAW_BOOT=true;
 {
 const I18=window.CAW_I18N,_t=I18.t;
 const OL='#14100F';
@@ -1652,6 +1678,8 @@ else{render();let r=null;try{r=JSON.parse(localStorage.getItem(VKEY))}catch(e){}
     show(['today','badges','shop','radio','about'].includes(r.tab)&&$('s-'+r.tab)?r.tab:'today');
     if(r.v==='read'&&r.k){try{open(r.k);const y=r.y||0;requestAnimationFrame(()=>{$('s-read').scrollTop=y;setTimeout(()=>{$('s-read').scrollTop=y},300)})}catch(e){show('today')}}}
   else show('today')}
+window.CAW_SAVE=()=>{save();saveView()};
 }
+window.CAW_BOOT=false;
 </script>
 </body></html>
