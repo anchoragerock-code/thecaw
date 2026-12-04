@@ -1,5 +1,5 @@
 // The Caw service worker: keeps the app and this week's issue readable offline.
-const CACHE = 'caw-20261204150000';
+const CACHE = 'caw-20261204190000';
 const FILES = ["./", "index.html", "i18n.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "privacy.html", "radio/radio.js", "fonts/Caveat-cyrillic.woff2", "fonts/Caveat-latin-ext.woff2", "fonts/Caveat-latin.woff2", "fonts/GochiHand-0.woff2", "fonts/GolosText-cyrillic.woff2", "fonts/LibreFranklin-0.woff2", "fonts/LibreFranklin-1.woff2", "fonts/PlayfairDisplay-0.woff2", "fonts/PlayfairDisplay-1.woff2", "fonts/PlayfairDisplay-cyrillic.woff2", "fonts/UnifrakturMaguntia-0.woff2", "fonts/fonts.css"];
 const PHOTOS = ["issues/2026-W50/photos/s01.jpg", "issues/2026-W50/photos/s02.jpg", "issues/2026-W50/photos/s03.jpg", "issues/2026-W50/photos/s05.jpg", "issues/2026-W50/photos/s06.jpg", "issues/2026-W50/photos/s12.jpg", "issues/2026-W50/photos/s07.jpg", "issues/2026-W50/photos/s10.jpg", "issues/2026-W50/photos/art-game.jpg", "issues/2026-W50/photos/art-movie.jpg", "issues/2026-W50/photos/art-album.jpg", "issues/2026-W50/photos/f02.jpg", "issues/2026-W50/photos/f05.jpg", "issues/2026-W50/photos/f06.jpg", "issues/2026-W50/photos/f04.jpg", "issues/2026-W51/photos/s01.jpg", "issues/2026-W51/photos/s02.jpg", "issues/2026-W51/photos/s03.jpg", "issues/2026-W51/photos/s04.jpg", "issues/2026-W51/photos/s05.jpg", "issues/2026-W51/photos/s06.jpg", "issues/2026-W51/photos/s07.jpg", "issues/2026-W51/photos/s08.jpg", "issues/2026-W51/photos/art-game.jpg", "issues/2026-W51/photos/art-book.jpg", "issues/2026-W51/photos/art-app.jpg", "issues/2026-W51/photos/f01.jpg", "issues/2026-W51/photos/f02.jpg", "issues/2026-W51/photos/f03.jpg", "issues/2026-W51/photos/f04.jpg"]; // photos of the two newest issues; older ones are saved when opened
 self.addEventListener('install', e => {
@@ -14,6 +14,8 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   // Caw Radio songs stream straight from the network: iOS needs real Range responses, and mp3s are too big to cache
   if (u.origin === location.origin && u.pathname.includes('/radio/') && u.pathname.endsWith('.mp3')) return;
+  // the version question is never cached: the browser asks the network directly (audit 2026-12-04)
+  if (u.origin === location.origin && u.pathname.endsWith('/version.json')) return;
   if (u.origin === location.origin && u.pathname.endsWith('/radio/tracks.json')) { e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); return; }
   // Auto-update (2026-12-04): everything of ours is network-first and revalidated, so a new build can never be hidden behind an old cached copy; the cache is only the offline fallback.
   if (u.origin === location.origin) {

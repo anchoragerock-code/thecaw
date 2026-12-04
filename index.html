@@ -1263,6 +1263,9 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
 const $=id=>document.getElementById(id);
 const KEY='caw-app-1';
+/* The build this page really is. The "version" workflow rewrites this value in the same commit that writes version.json, so the two always match for a fresh page and differ for a page that came from an old cache. */
+const CAW_BUILD='dev';
+const cawVerLabel=()=>({ru:'Версия',sr:'Verzija'}[I18.LANG]||'Version')+' '+CAW_BUILD;
 const fresh=()=>({read:{},quiz:{},seen:[],own:['classic'],paid:{classic:0},hi:0,eq:Object.assign({},DEFAULT_EQ),bonus:0,early:false});
 let st=fresh(),cur=null,big=false,tab='today',fromQuiz=false,slot='hat',pick=null,reached=false;
 /* audit 2026-12-04: a saved note with the wrong shape (damaged storage) is treated as missing, so the app never crashes on it and the IndexedDB copy can take over */
@@ -1524,7 +1527,7 @@ function renderAbout(){const A=I18.about(),mail='<a href="mailto:hello@thecaw.ap
   $('about').innerHTML=`<div class="ahd">${crow(52,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div><div class="ab">`+`<section><h2>${esc(A.blocks[0][0])}</h2>${A.blocks.map(([h,p])=>`<p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p>`).join('')}</section></div>`+
   `<section class="awho"><h2>${A.whoH}</h2><p>${A.whoP}</p>${aboutGal()}</section><section class="asup">${ahd(A.supH,ICO_COIN)}<p>${esc(A.supP)}</p><button class="btn y" data-agate="don">${esc(A.supBtn)}</button><div id="agate-don"></div></section>`+
   (PUSH_URL?`<section id="pushsec" class="psec">${ahd(A.pushH,icoBell(),bellXmas()?'xm':'')}<p>${esc(A.pushP)}</p><p id="pushst" class="meta2"></p><button class="btn y" id="pushbtn" data-agate="push">${esc(A.pushOn)}</button><div id="agate-push"></div></section>`:'')+
-  `<section>${ahd(A.colH,ICO_MAIL)}<p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section><p id="cawver" class="meta2" style="text-align:center;font-size:11px;opacity:.7;margin:18px 0 6px"></p>`;if(typeof CAW_VER!=='undefined')setTimeout(cawVerShow,0)}
+  `<section>${ahd(A.colH,ICO_MAIL)}<p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section><p id="cawver" class="meta2" style="text-align:center;font-size:11px;opacity:.7;margin:18px 0 6px">${esc(cawVerLabel())}</p>`;if(typeof CAW_VER!=='undefined')setTimeout(cawVerShow,0)}
 $('about').addEventListener('click',e=>{const A=I18.about();const ap=e.target.closest('[data-apaper]');if(ap){aboutZoom(+ap.dataset.apaper);return}const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
 });
 /* Narek 2026-12-04: tell readers when the next issue comes. Release weekday lives here. */
@@ -1908,14 +1911,17 @@ if(!standalone){$('inst').classList.add('on');$('insttext').textContent=ios?_t('
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instbtn').hidden=false});
 $('instbtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('instbtn').hidden=true};
 /* Auto-update (2026-12-04): version.json is rewritten on every merge to main (see .github/workflows/version.yml). Each launch and each return to the app compares it with the version this page started with; if it changed, the page reloads once, but never while a story or quiz is open or the radio is playing (it tries again at the next return). */
-let CAW_VER=null;
-async function cawVer(){try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch(e){return null}}
-function cawVerShow(){const el=document.getElementById('cawver');if(el&&CAW_VER)el.textContent=({ru:'Версия',sr:'Verzija'}[I18.LANG]||'Version')+' '+CAW_VER.v}
-async function cawCheck(){const j=await cawVer();if(!j||!j.v)return;if(!CAW_VER){CAW_VER=j;cawVerShow();return}
-  if(j.v===CAW_VER.v)return;
+/* version.json is only ever a question to the network ("is there something newer than the build I am?"); it is not cached and has no time-stamped URL (audit 2026-12-04). */
+async function cawVer(){try{const r=await fetch('version.json',{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch(e){return null}}
+function cawVerShow(){const el=document.getElementById('cawver');if(el)el.textContent=cawVerLabel()}
+async function cawCheck(){if(CAW_BUILD==='dev')return;const j=await cawVer();if(!j||!j.v)return;
+  if(j.v===CAW_BUILD){try{sessionStorage.removeItem('caw-upd')}catch(e){}return}
   const nh=id=>{const e=$(id);return !!e&&!e.hidden};const busy=nh('s-read')||nh('s-quiz')||nh('welcome')||(window.CawRadio&&CawRadio.playing&&CawRadio.playing());
   if(busy)return;
-  let n=0;try{n=+sessionStorage.getItem('caw-upd')||0}catch(e){}if(n>=2)return;try{sessionStorage.setItem('caw-upd',String(n+1));sessionStorage.setItem('caw-skipnews','1');localStorage.removeItem('caw-view')}catch(e){}
+  /* loop guard: at most two reloads per newer version; a still newer version gets its own two tries (the old guard counted every update, so it blocked all updates after the second) */
+  let to='',n=0;try{const m=(sessionStorage.getItem('caw-upd')||'').split('|');to=m[0];n=+m[1]||0}catch(e){}
+  if(to===j.v&&n>=2)return;n=to===j.v?n+1:1;
+  try{sessionStorage.setItem('caw-upd',j.v+'|'+n);sessionStorage.setItem('caw-skipnews','1');localStorage.removeItem('caw-view')}catch(e){}
   try{const rs=await navigator.serviceWorker.getRegistration();if(rs)await rs.update()}catch(e){}
   location.reload()}
 cawCheck();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cawCheck()});
