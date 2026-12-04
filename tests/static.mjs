@@ -36,4 +36,12 @@ const priv = fs.readFileSync('privacy.html', 'utf8');
 const keys = new Set([...(html + fs.readFileSync('radio/radio.js', 'utf8')).matchAll(/(?:localStorage|sessionStorage)\.(?:getItem|setItem|removeItem)\('([\w-]+)'/g)].map(m => m[1]));
 console.log('info storage keys: ' + [...keys].join(', '));
 
+// every page carries a Content-Security-Policy, and index.html allows no host except the push worker and YouTube
+for (const f of ['index.html', 'privacy.html', 'musicians.html']) {
+  const m = /<meta http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(fs.readFileSync(f, 'utf8'));
+  if (!m) { fail(f + ': no Content-Security-Policy'); continue; }
+  const hosts = [...m[1].matchAll(/https?:\/\/[^\s;]+/g)].map(x => x[0]).filter(h => !['https://thecaw-push.thecaw.workers.dev', 'https://www.youtube-nocookie.com'].includes(h));
+  hosts.length ? fail(f + ': CSP allows unexpected hosts ' + hosts.join(', ')) : ok(f + ' has a Content-Security-Policy');
+}
+
 process.exit(bad ? 1 : 0);

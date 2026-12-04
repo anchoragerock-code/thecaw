@@ -150,5 +150,28 @@ try {
     check(hits >= 1 && (await ls(p, 'caw-push-unsub')) === 'https://push.example/abc', 'push: failed unsubscribe is kept for a retry (calls: ' + hits + ')');
     status = 200; await p.reload(); await p.waitForTimeout(1500);
     check((await ls(p, 'caw-push-unsub')) === null, 'push: the retry succeeded and the note is gone'); await ctx.close(); }
+  // 12. Content-Security-Policy: nothing the app needs is blocked (en, ru, sr), and a stranger's script or host is
+  for (const lang of ['en', 'ru', 'sr']) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); const bad2 = [];
+    await ctx.route('https://thecaw-push.thecaw.workers.dev/**', r => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, body: '{}' }));
+    await ctx.route(/youtube/, r => r.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' }));
+    const p = await ctx.newPage();
+    p.on('console', m => { if (/Content Security Policy|violates the following/i.test(m.text())) bad2.push(m.text().slice(0, 140)); });
+    p.on('pageerror', e => bad2.push(String(e)));
+    await p.addInitScript(l => { if (!localStorage.getItem('__s')) { localStorage.setItem('__s', '1'); localStorage.setItem('caw-lang', l); } }, lang);
+    await p.goto(BASE, { waitUntil: 'load' }); await p.waitForTimeout(1500);
+    await p.evaluate(() => { const b = document.querySelector('#welcome .wgo'); if (b) b.click(); }); await p.waitForTimeout(500);
+    for (let i = 0; i < 4; i++) { await p.evaluate(i => { const b = [...document.querySelectorAll('.nav button')][i]; b && b.click(); }, i); await p.waitForTimeout(500); }
+    await p.evaluate(() => document.querySelector('.crbig') && document.querySelector('.crbig').click()); await p.waitForTimeout(1200);
+    await p.evaluate(() => { const b = document.querySelector('.vid .vbtn, .vid button, .vid'); b && b.click(); }); await p.waitForTimeout(500);
+    await p.evaluate(() => { const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ'; document.body.appendChild(f); }); await p.waitForTimeout(600);  // what the tap-to-play video does
+    check(await p.evaluate(() => CAW_I18N.LANG) === lang, 'CSP ' + lang + ': language applied');
+    check(bad2.length === 0, 'CSP ' + lang + ': no violations or errors in the console ' + bad2.join(' | '));
+    await ctx.close(); }
+  { const ctx = await browser.newContext(); const p = await ctx.newPage(); const viol = [];
+    p.on('console', m => { if (/Content Security Policy/i.test(m.text())) viol.push(1); });
+    await p.goto(BASE, { waitUntil: 'load' });
+    await p.evaluate(() => { const s = document.createElement('script'); s.src = 'https://evil.example/x.js'; document.head.appendChild(s); const i = document.createElement('iframe'); i.src = 'https://evil.example/'; document.body.appendChild(i); fetch('https://evil.example/').catch(() => {}); });
+    await p.waitForTimeout(800); check(viol.length >= 3, 'CSP blocks an unknown script, frame and request (' + viol.length + ')'); await ctx.close(); }
 } finally { await browser.close(); server.close(); }
 process.exit(bad ? 1 : 0);
