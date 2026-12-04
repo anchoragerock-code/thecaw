@@ -104,5 +104,27 @@ try {
     await A.waitForTimeout(500); await A.evaluate(() => dispatchEvent(new Event('pagehide')));
     const v = JSON.parse(await ls(A, 'caw-app-1'));
     check(Object.keys(v.read).length === 0 && v.bonus === 0, 'start over wins over an older tab'); await ctx.close(); }
+  // 9. auto-update: a page that is older than version.json reloads (twice at most per newer version); a newer version gets new tries; version.json is asked without a time stamp
+  { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    let ver = 'b2', hits = 0, urls = [];
+    await ctx.route(u => /\/(index\.html)?$/.test(new URL(u).pathname), async r => { hits++; const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace("const CAW_BUILD='dev';", "const CAW_BUILD='b1';") }); });
+    await ctx.route('**/version.json*', r => { urls.push(r.request().url()); r.fulfill({ contentType: 'application/json', body: JSON.stringify({ v: ver }) }); });
+    const p = await open(ctx, seedOnce(seed()));
+    const dismiss = async () => { await p.evaluate(() => { const b = document.querySelector('#welcome .wgo'); if (b) b.click(); }).catch(() => {}); };
+    const poke = async () => { await dismiss(); await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))).catch(() => {}); await p.waitForTimeout(1800); };
+    for (let i = 0; i < 5; i++) await poke();
+    check(hits === 3, 'auto-update reloads exactly twice for one newer version, page loads: ' + hits);
+    ver = 'b3'; for (let i = 0; i < 3; i++) await poke();
+    check(hits >= 4, 'a still newer version is picked up after the limit was used, page loads: ' + hits);
+    check(urls.length > 0 && urls.every(u => !u.includes('?')), 'version.json is asked without a time stamp');
+    await p.evaluate(() => { const b = [...document.querySelectorAll('.nav button')][2]; b && b.click(); }); await p.waitForTimeout(800);
+    const label = await p.evaluate(() => (document.getElementById('cawver') || {}).textContent);
+    check(/b1/.test(label || ''), 'About shows the build this page is, got ' + label);
+    await ctx.close(); }
+  { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); let hits = 0;
+    await ctx.route(u => /\/(index\.html)?$/.test(new URL(u).pathname), async r => { hits++; const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace("const CAW_BUILD='dev';", "const CAW_BUILD='b1';") }); });
+    await ctx.route('**/version.json*', r => r.fulfill({ contentType: 'application/json', body: '{"v":"b1"}' }));
+    const p = await open(ctx, seedOnce(seed())); for (let i = 0; i < 3; i++) { await p.evaluate(() => { const b = document.querySelector('#welcome .wgo'); if (b) b.click(); document.dispatchEvent(new Event('visibilitychange')); }); await p.waitForTimeout(1200); }
+    check(hits === 1, 'no reload when the page is already the newest build, page loads: ' + hits); await ctx.close(); }
 } finally { await browser.close(); server.close(); }
 process.exit(bad ? 1 : 0);
