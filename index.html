@@ -1638,6 +1638,10 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===wind
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=_t(e.dataset.t));document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=_t(e.dataset.th));
 $('aa').setAttribute('aria-label',_t('bigger'));$('langs').setAttribute('aria-label',_t('lang'));
 $('langs').innerHTML=I18.LANGS.map(([k,n])=>`<button data-lang="${k}" lang="${k==='sr'?'sr-Latn':k}" aria-pressed="${k===I18.LANG}">${n}</button>`).join('');
+/* grown-up test gift: #gift=<code> adds feathers on this device only, once. Only the SHA-256 of the code is here. */
+(async()=>{try{const m=/[#&]gift=([A-Za-z0-9]+)/.exec(location.hash);if(!m||!crypto.subtle)return;history.replaceState(history.state,'',location.pathname+location.search);
+  const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(m[1]));const h=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const G={'7ace0fb1b459fa60422bee8eadb1a038c4133ef595e72613e85bc37a1cc3fd6b':100000};if(!G[h])return;st.gifts=st.gifts||[];if(st.gifts.includes(h.slice(0,12)))return;st.gifts.push(h.slice(0,12));st.bonus+=G[h];render();toast('+'+G[h].toLocaleString('ru-RU')+' '+({ru:'перьев',sr:'perca'}[I18.LANG]||'feathers'))}catch(e){}})();
 if(!IS){document.querySelector('.phone').innerHTML='<p style="padding:24px">'+_t('noIssue')+'</p>'}
 else{render();let r=null;try{r=JSON.parse(localStorage.getItem(VKEY))}catch(e){}
   if(r&&Date.now()-r.t<6*36e5){const I=ISSUES.find(x=>x.id===r.is);if(I&&I!==IS){IS=I;render()}
