@@ -1474,8 +1474,8 @@ const RELEASE_DOW=6;
 function nextIssueLine(){const n=new Date();n.setHours(12,0,0,0);const d=(RELEASE_DOW-n.getDay()+7)%7||7;/* on release day the new issue is already out, so count to next week */const x=new Date(n.getTime()+d*864e5);
   const iso=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');return _t('nextIssue',iso,d)}
 /* Push (Narek 2026-12-04): a grown-up turns it on behind the math check. We send the push service's address to our tiny server and nothing else. */
-const PUSH_URL='';/* set to the Cloudflare Worker URL once it is deployed; the section stays hidden until then */
-const VAPID_PUBLIC='BPoC5UIAmAPnxl8lOafrg1Bpi-M4_qefH8AUXW3fA-cjP5ScnUn-DolirnUtiTlbGPjF1AFJAjnfAjOzULggnCc';
+const PUSH_URL='https://thecaw-push.thecaw.workers.dev';/* set to the Cloudflare Worker URL once it is deployed; the section stays hidden until then */
+const VAPID_PUBLIC='BODgQAOMY26uKE_I0_C5D07oxFeK61DRx8XVZwh4iQx6JTe70qyD1qFXPpI9qW5ZAoRVj0y7vuWNeWk8BMRBnrA';
 const b64uBytes=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 async function pushReg(){if(!('serviceWorker' in navigator)||!('PushManager' in window))return null;return navigator.serviceWorker.ready}
 async function pushState(){const A=I18.about();const el=$('pushst'),b=$('pushbtn');if(!el||!b)return;
