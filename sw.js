@@ -15,7 +15,8 @@ self.addEventListener('fetch', e => {
   if (u.origin === location.origin && u.pathname.endsWith('/radio/tracks.json')) { e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); return; }
   // the page itself, data.js and i18n.js (the UI words): network first, so updates show up as soon as the phone is online
   if (u.origin === location.origin && (e.request.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('.html') || u.pathname.endsWith('/data.js') || u.pathname.endsWith('/i18n.js') || u.pathname.endsWith('/radio/radio.js') || u.pathname.endsWith('/sw.js'))) {
-    e.respondWith(fetch(e.request,{cache:'no-store'}).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
+    // audit 2026-12-04: only a good answer replaces the offline copy; on a server error fall back to the copy we have
+    e.respondWith(fetch(e.request,{cache:'no-store'}).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; } return caches.match(e.request).then(m => m || r); }).catch(() => caches.match(e.request)));
     return;
   }
   e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {

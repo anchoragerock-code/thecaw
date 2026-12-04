@@ -9,17 +9,17 @@
     en: { title: 'Caw Radio', sub: 'Calm music with no words, from classical to jazz and chill beats. Switch it on and keep reading!',
           on: 'Play radio', off: 'Stop radio', skip: 'Next song', prev: 'Previous song', now: 'Now playing', ready: 'Ready when you are',
           music: 'Music', from: 'Where it comes from', official: 'Official page', load: 'Tuning in…',
-          err: 'This song didn’t load, so here comes the next one!', pill: 'Radio', stop: 'Stop', cont: 'Continue', paused: 'Paused here',
+          err: 'This song didn’t load, so here comes the next one!', net: 'The radio needs the internet. Turn it on again when you’re back online.', pill: 'Radio', stop: 'Stop', cont: 'Continue', paused: 'Paused here',
           musicians: 'Are you a grown-up musician? Send us your music', grown: 'For grown-ups' },
     ru: { title: 'Caw Radio', sub: 'Спокойная музыка без слов: классика, джаз и лёгкие биты. Включай и читай дальше!',
           on: 'Включить', off: 'Выключить', skip: 'Следующая мелодия', prev: 'Предыдущая мелодия', now: 'Сейчас играет', ready: 'Включай, когда захочешь',
           music: 'Музыка', from: 'Откуда это', official: 'Официальная страница', load: 'Настраиваемся…',
-          err: 'Эта мелодия не загрузилась, включаем следующую!', pill: 'Радио', stop: 'Стоп', cont: 'Продолжить', paused: 'Остановились здесь',
+          err: 'Эта мелодия не загрузилась, включаем следующую!', net: 'Радио нужен интернет. Включи его снова, когда интернет появится.', pill: 'Радио', stop: 'Стоп', cont: 'Продолжить', paused: 'Остановились здесь',
           musicians: 'Вы взрослый музыкант? Пришлите нам свою музыку', grown: 'Для взрослых' },
     sr: { title: 'Caw Radio', sub: 'Mirna muzika bez reči: klasika, džez i opušteni ritmovi. Uključi je i čitaj dalje!',
           on: 'Uključi', off: 'Isključi', skip: 'Sledeća melodija', prev: 'Prethodna melodija', now: 'Sada svira', ready: 'Spremno kad god poželiš',
           music: 'Muzika', from: 'Odakle je', official: 'Zvanična stranica', load: 'Podešavamo…',
-          err: 'Ova melodija se nije učitala, evo sledeće!', pill: 'Radio', stop: 'Stop', cont: 'Nastavi', paused: 'Stali smo ovde',
+          err: 'Ova melodija se nije učitala, evo sledeće!', net: 'Radiju treba internet. Uključi ga ponovo kad internet proradi.', pill: 'Radio', stop: 'Stop', cont: 'Nastavi', paused: 'Stali smo ovde',
           musicians: 'Da li ste odrasli muzičar? Pošaljite nam muziku', grown: 'Za odrasle' }
   };
   const CSS = `
@@ -64,6 +64,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const t = k => (T[lang] || T.en)[k];
   const playing = () => !!(audio && !audio.paused);
+  let errT = 0, errN = 0;
 
   function css() { if (!document.getElementById('cr-css')) { const s = document.createElement('style'); s.id = 'cr-css'; s.textContent = CSS; document.head.appendChild(s); } }
   const rnd = n => { try { const u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] % n; } catch (e) { return Math.floor(Math.random() * n); } };
@@ -113,12 +114,19 @@
     if (audio) return audio;
     audio = new Audio(); audio.preload = 'none';
     audio.addEventListener('ended', () => next());
-    audio.addEventListener('error', () => { if (!audio.src) return; msg(t('err')); setTimeout(next, 1500); });
+    /* audit 2026-12-04: a broken song skips to the next one, but Stop cancels the skip, and after 3 failures in a row
+       (no internet) the radio stops instead of trying forever; the Play button starts it again */
+    audio.addEventListener('error', () => {
+      if (!audio.src || userStop) return;
+      clearTimeout(errT);
+      if (++errN >= 3) { errN = 0; userStop = true; resumable = false; audio.pause(); save(); paint(); msg(t('net')); return; }
+      msg(t('err')); errT = setTimeout(() => { errT = 0; if (!userStop) next(); }, 1500);
+    });
     audio.addEventListener('play', () => { userStop = false; resumable = false; paint(); });
     /* A pause nobody asked for (a call, Siri, iOS suspending the app) keeps the radio "on":
        the Continue button shows, and it tries to carry on when the app comes back. */
     audio.addEventListener('pause', () => { if (!userStop && !audio.ended && audio.src) { resumable = true; save(); } paint(); });
-    audio.addEventListener('playing', () => msg(''));
+    audio.addEventListener('playing', () => { errN = 0; msg(''); });
     if ('mediaSession' in navigator) {
       const ms = navigator.mediaSession;
       ms.setActionHandler('play', () => audio.play());
@@ -151,11 +159,11 @@
   }
   async function start() {
     await load(); ensureAudio();
-    if (!audio.src) { setSrc(); if (resumeAt > 0) { const at = resumeAt; audio.addEventListener('loadedmetadata', () => { try { audio.currentTime = at; } catch (e) {} }, { once: true }); } }
+    if (!audio.src || audio.error) { setSrc(); if (resumeAt > 0) { const at = resumeAt; audio.addEventListener('loadedmetadata', () => { try { audio.currentTime = at; } catch (e) {} }, { once: true }); } }
     resumeAt = 0; resumable = false;
     msg(t('load')); audio.play().then(() => msg('')).catch(() => msg(''));
   }
-  function stop() { userStop = true; resumable = false; if (audio) audio.pause(); save(); }
+  function stop() { clearTimeout(errT); errT = 0; userStop = true; resumable = false; if (audio) audio.pause(); save(); }
   function msg(s) { const m = root && root.querySelector('.crmsg'); if (m) m.textContent = s; }
   function paintPill() {
     css();
