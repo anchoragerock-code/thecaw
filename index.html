@@ -93,6 +93,9 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .about{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:28px}.about .ahd{display:flex;align-items:center;gap:12px;margin:6px 0 14px}.about h1{font-family:UnifrakturMaguntia,serif;font-weight:400;font-size:34px;margin:0;line-height:1}.about .asub{margin:4px 0 0;color:var(--muted);font-size:15px}
 .about .btn{margin-top:10px;width:100%}.about .asup{background:#FFE9A8}.about .awho{background:#E6F0FF}
 .about section{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:12px 14px;margin:0 0 12px}.about h2{font-family:'Playfair Display',Georgia,serif;font-size:19px;margin:0 0 6px}.about p{margin:0;font-size:15.5px;line-height:1.5}.about a{color:var(--ink);font-weight:700}
+.agal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.agal figure{margin:0}.agal button{display:block;width:100%;padding:0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#FBE9C2;cursor:zoom-in;aspect-ratio:3/4}.agal img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.agal figcaption{font-size:12.5px;line-height:1.3;margin-top:5px;color:var(--muted)}
+.albox{position:fixed;inset:0;z-index:90;background:rgba(20,19,43,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:10px}.albox img{max-width:100%;max-height:78vh;border:2px solid var(--ink);border-radius:16px;background:#FBE9C2}.albox p{margin:0;color:#FFF4DC;font-size:15px;text-align:center;max-width:520px}.albox button{border:2px solid var(--ink);background:#FFE9A8;border-radius:999px;padding:8px 22px;font:inherit;font-weight:700}
+.wide .agal{max-width:520px}
 .wide .about{max-width:720px;margin:0 auto}
 .nav{flex:none;background:var(--card);border-top:2px solid var(--ink);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px 8px calc(6px + env(safe-area-inset-bottom,0px))}
 .nav button{border:0;background:none;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:700;color:var(--muted)}
@@ -1410,14 +1413,20 @@ const DONATE_URL='';
 let aboutAns=0,aboutGo=null;
 function aboutGate(go){const A=I18.about(),a=12+Math.floor(Math.random()*18),b=12+Math.floor(Math.random()*8);aboutAns=a*b;aboutGo=go;
   $('agate-'+go).innerHTML=`<div class="gate"><span>${esc(A.aQ.replace('{0}',a).replace('{1}',b))}</span><input id="aans" inputmode="numeric" autocomplete="off" style="font:inherit;font-size:18px;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;background:var(--paper)"><div class="grow"><button class="btn" id="ano">${esc(A.aNo)}</button><button class="btn y" id="aok">${esc(A.aOk)}</button></div></div>`;$('aans').focus()}
+const ABOUT_PAPERS={en:['“Snip-Snap-Snurre” children’s newspaper, 1995, No. 12','“Golovolomok” children’s magazine, 2001, No. 1','“Golovolomok” children’s magazine, 2001, No. 5','Close'],
+ ru:['Детская газета «Снип-Снап-Снурре», 1995, № 12','Детский журнал «Головоломок», 2001, № 1','Детский журнал «Головоломок», 2001, № 5','Закрыть'],
+ sr:['Dečje novine „Snip-Snap-Snurre“, 1995, br. 12','Dečji časopis „Golovolomok“, 2001, br. 1','Dečji časopis „Golovolomok“, 2001, br. 5','Zatvori']};
+const ABOUT_IMGS=['about/snip.jpg','about/gol1.jpg','about/gol5.jpg'];
+function aboutGal(){const c=ABOUT_PAPERS[I18.LANG]||ABOUT_PAPERS.en;return `<div class="agal">`+ABOUT_IMGS.map((u,i)=>`<figure><button type="button" data-apaper="${i}" aria-label="${esc(c[i])}"><img src="${u}" alt="${esc(c[i])}" loading="lazy" decoding="async"></button><figcaption>${esc(c[i])}</figcaption></figure>`).join('')+`</div>`}
+function aboutZoom(i){const c=ABOUT_PAPERS[I18.LANG]||ABOUT_PAPERS.en,d=document.createElement('div');d.className='albox';d.setAttribute('role','dialog');d.innerHTML=`<img src="${ABOUT_IMGS[i]}" alt="${esc(c[i])}"><p>${esc(c[i])}</p><button type="button">${esc(c[3])}</button>`;d.onclick=()=>d.remove();document.body.appendChild(d)}
 function renderAbout(){const A=I18.about(),mail='<a href="mailto:hello@thecaw.app">hello@thecaw.app</a>',pv=`<a href="privacy.html">${esc(A.privacy)}</a>`;
   $('about').innerHTML=`<div class="ahd">${crow(72,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div>`+A.blocks.map(([h,p])=>`<section><h2>${esc(h)}</h2><p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p></section>`).join('')+
-  `<section class="awho"><h2>${A.whoH}</h2><p>${A.whoP}</p></section><section class="asup"><h2>${esc(A.supH)}</h2><p>${esc(A.supP)}</p><button class="btn y" data-agate="don">${esc(A.supBtn)}</button><div id="agate-don"></div></section>`+
+  `<section class="awho"><h2>${A.whoH}</h2><p>${A.whoP}</p>${aboutGal()}</section><section class="asup"><h2>${esc(A.supH)}</h2><p>${esc(A.supP)}</p><button class="btn y" data-agate="don">${esc(A.supBtn)}</button><div id="agate-don"></div></section>`+
   (PUSH_URL?`<section><h2>${esc(A.pushH)}</h2><p>${esc(A.pushP)}</p><p id="pushst" class="meta2"></p><button class="btn y" id="pushbtn" data-agate="push">${esc(A.pushOn)}</button><div id="agate-push"></div></section>`:'')+
   `<section><h2>${esc(A.calH)}</h2><p>${esc(A.calP)}</p><button class="btn" data-agate="cal">${esc(A.calBtn)}</button><div id="agate-cal"></div></section>`+
   `<section><h2>${esc(_t('wAboutH'))}</h2><p>${esc(_t('wAboutP'))}</p><button class="btn" id="wreopen">${esc(_t('wAboutBtn'))}</button></section>`+
   `<section><h2>${esc(A.colH)}</h2><p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section>`}
-$('about').addEventListener('click',e=>{const A=I18.about();if(e.target.closest('#wreopen')){openWelcome(true);return}const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
+$('about').addEventListener('click',e=>{const A=I18.about();if(e.target.closest('#wreopen')){openWelcome(true);return}const ap=e.target.closest('[data-apaper]');if(ap){aboutZoom(+ap.dataset.apaper);return}const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
   if(e.target.closest('#ano')){$('agate-'+aboutGo).innerHTML='';return}
   if(e.target.closest('#aok')){const gv=$('aans').value.trim();if(/[A-Za-z]/.test(gv)||gv.length>=10){giftTry(gv).then(ok=>{if(!ok)toast(_t('gWrong'))});$('agate-'+aboutGo).innerHTML='';return}if(parseInt(gv,10)!==aboutAns){toast(_t('gWrong'));aboutGate(aboutGo);return}
     const go=aboutGo;$('agate-'+go).innerHTML='';
