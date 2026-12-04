@@ -543,10 +543,15 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 @media(max-height:640px){.wel .wcrow{width:100px;height:100px}.wel{gap:10px}}
 </style>
 <script>
-/* Self-heal (2026-12-04): if a mixed old/new cache makes the app crash while it starts, clear the caches (never the service worker itself: unregistering it would delete the push subscription) and reload once instead of leaving a blank screen. */
-(function(){var t0=Date.now();addEventListener('error',function(e){try{if(Date.now()-t0>8000||sessionStorage.getItem('caw-heal'))return;sessionStorage.setItem('caw-heal','1');
- var done=function(){location.reload()};var p=[];if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!=='caw-prefs'}).map(function(x){return caches.delete(x)}))}));
-Promise.all(p).then(done,done)}catch(x){}})})();
+/* Self-heal (2026-12-04, reworked after the second audit): if the app crashes while it starts, fetch fresh copies of the core files straight from the network and put them over the saved ones, then reload once.
+   Nothing is ever deleted, and if the network is not there nothing happens at all, so the last working offline copy always stays. (Never unregister the service worker: that would delete the push subscription.) */
+(function(){var t0=Date.now();addEventListener('error',function(e){try{if(Date.now()-t0>8000||sessionStorage.getItem('caw-heal'))return;
+ if(e&&e.filename&&e.filename.indexOf(location.origin)!==0)return;sessionStorage.setItem('caw-heal','1');
+ if(!navigator.onLine||!window.caches||!window.fetch)return;
+ var core=['index.html','i18n.js','data.js','radio/radio.js'];
+ Promise.all(core.map(function(u){return fetch(u,{cache:'reload'}).then(function(r){if(!r.ok)throw 0;return r})})).then(function(rs){
+  return caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!=='caw-prefs'}).map(function(k){return caches.open(k).then(function(c){
+   return Promise.all(core.map(function(u,i){return c.put(u,rs[i].clone())}).concat([c.put('./',rs[0].clone())]))})}))})}).then(function(){location.reload()},function(){})}catch(x){}})})();
 </script>
 <script src="i18n.js"></script><script src="radio/radio.js"></script><script src="data.js"></script>
 <script>
@@ -1260,7 +1265,10 @@ const $=id=>document.getElementById(id);
 const KEY='caw-app-1';
 const fresh=()=>({read:{},quiz:{},seen:[],own:['classic'],paid:{classic:0},hi:0,eq:Object.assign({},DEFAULT_EQ),bonus:0,early:false});
 let st=fresh(),cur=null,big=false,tab='today',fromQuiz=false,slot='hat',pick=null,reached=false;
-let lsOk=false;try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.read){st=Object.assign(fresh(),v);lsOk=true}}catch(e){}
+/* audit 2026-12-04: a saved note with the wrong shape (damaged storage) is treated as missing, so the app never crashes on it and the IndexedDB copy can take over */
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),isArr=Array.isArray,isNum=x=>x===undefined||(typeof x==='number'&&isFinite(x));
+function sane(v){return isObj(v)&&isObj(v.read)&&Object.values(v.read).every(isArr)&&(v.quiz===undefined||isObj(v.quiz))&&(v.seen===undefined||isArr(v.seen))&&(v.own===undefined||(isArr(v.own)&&v.own.every(x=>typeof x==='string')))&&(v.paid===undefined||isObj(v.paid))&&(v.eq===undefined||isObj(v.eq))&&(v.qa===undefined||isObj(v.qa))&&(v.opened===undefined||isArr(v.opened))&&(v.gifts===undefined||isArr(v.gifts))&&isNum(v.bonus)&&isNum(v.hi)&&isNum(v.t)}
+let lsOk=false;try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(sane(v)){st=Object.assign(fresh(),v);lsOk=true}}catch(e){}
 if(st.eq){st.eq.hand=null}
 /* feathers never vanish (Narek 2026-12-03): remember what each item cost when it was bought, and never let the earned total go down when rules or issues change */
 /* prices changed 2026-12-04 (Narek): costumes got pricier. Anything bought before that without a recorded price is counted at the OLD price, so nobody loses feathers */
@@ -1275,7 +1283,7 @@ function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('caw',1);
 let idbT=0,idbReady=false,idbWant=null;function idbPut(j){if(!idbReady){idbWant=j;return}clearTimeout(idbT);idbT=setTimeout(()=>idb().then(d=>{d.transaction('kv','readwrite').objectStore('kv').put(j,KEY)}).catch(()=>{}),300)}
 function idbDone(){if(idbReady)return;idbReady=true;if(idbWant){const j=idbWant;idbWant=null;idbPut(j)}}
 setTimeout(idbDone,4000);/* if IndexedDB never answers, keep saving as before */
-idb().then(d=>{const q=d.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>{try{const v=q.result&&JSON.parse(q.result);if(v&&v.read&&(!lsOk||(v.t||0)>(st.t||0))){st=Object.assign(fresh(),v);st.eq&&(st.eq.hand=null);idbWant=null;idbReady=true;save();render();if(window.closeWelcomeIfOpen)window.closeWelcomeIfOpen()}}catch(e){}idbDone()};q.onerror=idbDone}).catch(idbDone);
+idb().then(d=>{const q=d.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>{try{const v=q.result&&JSON.parse(q.result);if(sane(v)&&(!lsOk||(v.t||0)>(st.t||0))){st=Object.assign(fresh(),v);st.eq&&(st.eq.hand=null);idbWant=null;idbReady=true;save();render();if(window.closeWelcomeIfOpen)window.closeWelcomeIfOpen()}}catch(e){}idbDone()};q.onerror=idbDone}).catch(idbDone);
 addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}});
 const readList=(id)=>st.read[id]||(st.read[id]=[]);
 const isRead=k=>(st.read[IS.id]||[]).includes(k);
