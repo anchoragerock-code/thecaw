@@ -236,7 +236,7 @@ window.CAW_I18N={LANG,LANGS,t,pl,fmtDate,applyIssue,wordRe,
   badge:(id,en,r)=>(BADGES[LANG]&&BADGES[LANG][id])||[en,r],
   country:c=>(COUNTRY[LANG]&&COUNTRY[LANG][c])||c,
   mon3:m=>MON3[LANG][m],
-  set(l){try{localStorage.setItem(KEY,l)}catch(e){}
+  set(l){try{localStorage.setItem(KEY,l);localStorage.setItem('caw-lang-switch',String(Date.now()))}catch(e){}/* radio.js reads caw-lang-switch to pick the music back up after this reload */
     try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.delete('lang');location.replace(u.href);return}}catch(e){}
     location.reload()}
 };

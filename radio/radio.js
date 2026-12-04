@@ -60,7 +60,7 @@
   };
   /* Full shuffle without repeats. Tracks marked "feature" (DaVinci's Carousel) get every 5th slot,
      and the rest fill the other four, each pool reshuffling only when it runs out. */
-  let tracks = null, curI = -1, slot = 0, recent = [], hist = [], hpos = -1, resumeAt = 0, resumable = false, pools = { f: [], r: [] }, audio = null, root = null, lang = 'en', pill = null;
+  let tracks = null, curI = -1, slot = 0, recent = [], hist = [], hpos = -1, resumeAt = 0, resumable = false, pools = { f: [], r: [] }, audio = null, root = null, lang = (window.CAW_I18N && T[window.CAW_I18N.LANG]) ? window.CAW_I18N.LANG : 'en', pill = null;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const t = k => (T[lang] || T.en)[k];
   const playing = () => !!(audio && !audio.paused);
@@ -200,6 +200,18 @@
     paint();
   }
   document.addEventListener('click', () => setTimeout(() => { if (pill) paintPill(); }, 50), true);
-  if (saved() && saved().on) load().then(paint).catch(() => {});
+  /* After a language switch the page reloads: pick the music straight back up.
+     If the browser blocks sound without a tap (iOS), resume on the first touch or key press. */
+  let sw = 0; try { sw = +localStorage.getItem('caw-lang-switch') || 0; localStorage.removeItem('caw-lang-switch'); } catch (e) {}
+  if (saved() && saved().on) load().then(() => {
+    paint();
+    if (Date.now() - sw > 15000) return;
+    start().then(() => setTimeout(() => {
+      if (playing()) return;
+      resumable = true; const at = audio ? audio.currentTime : 0; paint();
+      const go = e => { if (e.target && e.target.closest && e.target.closest('#crpill,.crbig')) return; document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true); if (!playing()) { if (audio && at) audio.currentTime = at; audio.play().then(() => { resumable = false; paint(); }).catch(() => {}); } };
+      document.addEventListener('pointerdown', go, true); document.addEventListener('keydown', go, true);
+    }, 600));
+  }).catch(() => {});
   window.CawRadio = { render, stop, setLang: l => { lang = l || 'en'; paint(); } };
 })();
