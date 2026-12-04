@@ -60,7 +60,7 @@
   };
   /* Full shuffle without repeats. Tracks marked "feature" (DaVinci's Carousel) get every 5th slot,
      and the rest fill the other four, each pool reshuffling only when it runs out. */
-  let tracks = null, curI = -1, slot = 0, recent = [], hist = [], hpos = -1, resumeAt = 0, resumable = false, pools = { f: [], r: [] }, audio = null, root = null, lang = (window.CAW_I18N && T[window.CAW_I18N.LANG]) ? window.CAW_I18N.LANG : 'en', pill = null;
+  let tracks = null, curI = -1, slot = 0, recent = [], hist = [], hpos = -1, resumeAt = 0, resumable = false, userStop = false, pools = { f: [], r: [] }, audio = null, root = null, lang = (window.CAW_I18N && T[window.CAW_I18N.LANG]) ? window.CAW_I18N.LANG : 'en', pill = null;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const t = k => (T[lang] || T.en)[k];
   const playing = () => !!(audio && !audio.paused);
@@ -86,7 +86,10 @@
   }
   setInterval(() => { if (playing()) save(); }, 5000);
   window.addEventListener('pagehide', save);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') save();
+    else if (resumable && audio && audio.paused && !userStop) audio.play().catch(paint);
+  });
   function pick() {
     const want = (slot % 5 === 4) ? 'f' : 'r';
     const has = k => tracks.some(t => !!t.feature === (k === 'f'));
@@ -111,12 +114,15 @@
     audio = new Audio(); audio.preload = 'none';
     audio.addEventListener('ended', () => next());
     audio.addEventListener('error', () => { if (!audio.src) return; msg(t('err')); setTimeout(next, 1500); });
-    audio.addEventListener('play', paint); audio.addEventListener('pause', paint);
+    audio.addEventListener('play', () => { userStop = false; resumable = false; paint(); });
+    /* A pause nobody asked for (a call, Siri, iOS suspending the app) keeps the radio "on":
+       the Continue button shows, and it tries to carry on when the app comes back. */
+    audio.addEventListener('pause', () => { if (!userStop && !audio.ended && audio.src) { resumable = true; save(); } paint(); });
     audio.addEventListener('playing', () => msg(''));
     if ('mediaSession' in navigator) {
       const ms = navigator.mediaSession;
       ms.setActionHandler('play', () => audio.play());
-      ms.setActionHandler('pause', () => audio.pause());
+      ms.setActionHandler('pause', () => { userStop = true; audio.pause(); });
       ms.setActionHandler('stop', stop);
       ms.setActionHandler('nexttrack', next);
       ms.setActionHandler('previoustrack', prev);
@@ -135,7 +141,7 @@
      Previous walks back through what played, so the shuffle rules stay intact. */
   function next() {
     if (hpos < hist.length - 1) curI = hist[++hpos]; else pick();
-    setSrc(); paint(); audio.play().catch(() => {});
+    userStop = false; setSrc(); paint(); audio.play().catch(() => { resumable = true; paint(); });
   }
   function prev() {
     if (audio && audio.currentTime > 5) { audio.currentTime = 0; audio.play().catch(() => {}); return; }
@@ -149,7 +155,7 @@
     resumeAt = 0; resumable = false;
     msg(t('load')); audio.play().then(() => msg('')).catch(() => msg(''));
   }
-  function stop() { resumable = false; if (audio) audio.pause(); save(); }
+  function stop() { userStop = true; resumable = false; if (audio) audio.pause(); save(); }
   function msg(s) { const m = root && root.querySelector('.crmsg'); if (m) m.textContent = s; }
   function paintPill() {
     css();
