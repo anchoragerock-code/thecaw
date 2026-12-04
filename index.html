@@ -231,6 +231,8 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .stage2{margin:14px 18px 0;padding:12px;border:2px solid var(--ink);border-radius:20px;background:var(--card);display:flex;gap:12px;align-items:center}
 .stage2 #bigcrow{flex:none;width:150px;height:150px}
 .stage2 #bigcrow svg{width:100%;height:100%}
+/* Narek 2026-12-04: the try-on panel with the Buy/Wear button stays pinned at the top while the list scrolls, and shrinks */
+.stage2{position:sticky;top:0;z-index:3;box-shadow:0 -14px 0 0 var(--paper)}.stage2 #bigcrow{transition:width .2s,height .2s}.shopmini .stage2{padding:8px 12px}.shopmini .stage2 #bigcrow{width:84px;height:84px}.shopmini .stage2 #picks{display:none}
 .pick{display:flex;flex-direction:column;gap:6px;flex:1}
 .pick b{font-family:'Playfair Display',Georgia,serif;font-size:20px;line-height:1.15}
 .pick span{font-size:13px;color:var(--muted);font-weight:600}
@@ -1373,6 +1375,7 @@ function show(id){
 /* remember where the reader is, so if the phone unloads the page we reopen the same story at the same spot */
 const VKEY='caw-view';let svT=0;
 function saveView(){try{const r=!$('s-read').hidden;localStorage.setItem(VKEY,JSON.stringify({v:r?'read':tab,k:r?cur:null,is:IS&&IS.id,tab,y:r?$('s-read').scrollTop:0,t:Date.now()}))}catch(e){}}
+$('s-shop').addEventListener('scroll',()=>{$('s-shop').classList.toggle('shopmini',$('s-shop').scrollTop>60)},{passive:true});
 $('s-read').addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(saveView,300)},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveView()});addEventListener('pagehide',saveView);
 
