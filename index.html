@@ -1872,9 +1872,9 @@ function closeNews(){clearTimeout(nwT);const w=$('welcome');if(!w.classList.cont
   if(!nwRestored||fresh_){show('today');$('s-today').scrollTo({top:0})}nwRestored=false}
 /* Launch screen for returning readers (Narek 2026-12-04): shown on every cold start and after 30+ minutes away, never mid-story/quiz or while the radio plays. New readers get the normal welcome instead. */
 function openNews(preview){const w=$('welcome');const isNew=newsSeen()!==IS.id&&!(st.read[IS.id]||[]).length;if(!preview)newsMark();w.classList.add('nws');w.dataset.fresh=isNew?'1':'0';
-  w.innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${crow(150,fresh(),false,true)}</span><span class="nwcaw">${esc(_t('nwCaw'))}</span><h1>${esc(_t('nwH'))}</h1><p class="wtxt">${esc(_t(isNew?'nwTxt':'nwTxt2'))}</p><button type="button" class="wgo" id="nwgo">${esc(_t(isNew?'nwGo':'nwCont'))}</button></div>`;
-  w.hidden=false;w.scrollTop=0;if(!preview)nwT=setTimeout(closeNews,4200)}
-$('welcome').addEventListener('click',e=>{if($('welcome').classList.contains('nws'))closeNews()});
+  w.innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${crow(150,fresh(),false,true)}</span><span class="nwcaw">${esc(_t('nwCaw'))}</span><h1>${esc(_t('nwH'))}</h1><p class="wtxt">${esc(_t(isNew?'nwTxt':'nwTxt2'))}</p><button type="button" class="wgo" id="nwgo">${esc(_t('nwCont'))}</button></div>`;
+  w.hidden=false;w.scrollTop=0;const g=$('nwgo');if(g)g.focus()}
+$('welcome').addEventListener('click',e=>{if(e.target.closest('#nwgo'))closeNews()});
 let nwHiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')nwHiddenAt=Date.now();else if(nwHiddenAt&&Date.now()-nwHiddenAt>30*60*1000&&!needWelcome()&&!newsBusy()){nwHiddenAt=0;nwRestored=false;openNews()}});
 /* Home screen install */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
