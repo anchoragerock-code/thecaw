@@ -235,6 +235,9 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .purse{margin-left:auto;display:flex;align-items:center;gap:6px;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font-weight:800;font-size:18px}
 .shead{padding-top:calc(18px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px}
 .shead h1{margin:0;font-size:28px}
+.seg{display:flex;gap:8px;align-items:center;margin-top:14px}
+.seg button{flex:none;min-height:40px;padding:6px 18px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font-weight:800;font-size:15px}
+.seg button[aria-selected="true"]{background:var(--ink);color:#FFF4DC}
 .stage2{margin:14px 18px 0;padding:12px;border:2px solid var(--ink);border-radius:20px;background:var(--card);display:flex;gap:12px;align-items:center}
 .stage2 #bigcrow{flex:none;width:150px;height:150px}
 .stage2 #bigcrow svg{width:100%;height:100%}
@@ -466,6 +469,8 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 
     <section class="screen" id="s-badges" aria-label="My crow" hidden>
       <div class="bhead pad"><span id="bcrow"></span><div><h1 class="serif" data-t="myCrow">My crow</h1><p class="bnick" id="bnick" translate="no"></p><p id="bsub"></p></div></div>
+      <div class="seg pad" id="bseg" role="tablist"><button role="tab" aria-selected="true" data-sub="crow" data-t="badgesH">Badges</button><button role="tab" aria-selected="false" data-sub="shop" data-t="navShop">Shop</button><span class="purse" id="purse" hidden></span></div>
+      <div id="badgebox">
             <div class="panel"><h2 class="serif" data-t="feathersH">Feathers</h2><div class="wallet" id="wallet"></div><ul class="how" data-th="how"><li><b>+5</b>for each story you read and get right</li><li><b>+ more</b>for every badge</li></ul><p class="nextb" id="nextb"></p><p data-t="never">The crow never takes feathers or badges away, even if you miss a week.</p><button class="btn y" data-go="shop" style="margin-top:10px;width:100%" data-t="toShop">Off to the crow shop!</button></div>
       <div class="panel"><h2 class="serif" data-t="badgesH">Badges</h2><p id="bcount"></p><div class="bgrid" id="bgrid"></div></div>
       <div class="panel"><h2 class="serif" data-t="mapH">Globetrotter map</h2><p id="gsub"></p><div id="map"></div><div class="clist" id="clist"></div></div>
@@ -481,26 +486,25 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
           <button class="btn" id="d-reset" data-t="startOver">Start over</button>
         </div>
       </details>
+      </div>
+      <div id="shopbox" hidden>
+      <div class="stage2"><div id="bigcrow"></div><div class="pick"><b id="pickn">Your crow</b><span id="picks">Tap anything below and your crow will try it on</span><button class="btn y" id="buy" disabled>Pick something fun</button></div></div>
+      <div class="slots pad" id="slots" role="tablist"></div>
+      <div class="sgrid pad" id="sgrid"></div>
+      <p class="note" style="margin-top:16px;padding-bottom:24px" data-t="shopNote">Feathers come from reading and badges, never from real money</p>
+      </div>
     </section>
 
     <section class="screen" id="s-radio" aria-label="Caw Radio" hidden><div id="radio"></div></section>
     <section id="welcome" role="dialog" aria-modal="true" aria-label="The Caw" hidden></section>
     <section class="screen" id="s-about" aria-label="About The Caw" hidden><div class="pad about" id="about"></div></section>
 
-    <section class="screen" id="s-shop" aria-label="Crow shop" hidden>
-      <div class="shead pad"><h1 class="serif" data-t="shopH">Crow shop</h1><span class="purse" id="purse"></span></div>
-      <div class="stage2"><div id="bigcrow"></div><div class="pick"><b id="pickn">Your crow</b><span id="picks">Tap anything below and your crow will try it on</span><button class="btn y" id="buy" disabled>Pick something fun</button></div></div>
-      <div class="slots pad" id="slots" role="tablist"></div>
-      <div class="sgrid pad" id="sgrid"></div>
-      <p class="note" style="margin-top:16px;padding-bottom:24px" data-t="shopNote">Feathers come from reading and badges, never from real money</p>
-    </section>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <nav class="nav" aria-label="Main">
       <button id="t-today" data-go="today"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5" fill="none"/></svg><span data-t="navToday">This week</span></button>
       <button id="t-badges" data-go="badges"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 7 6-3 6 3-2-7"/></svg><span data-t="navCrow">My crow</span></button>
-      <button id="t-shop" data-go="shop"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none"/></svg><span data-t="navShop">Shop</span></button>
       <button id="t-about" data-go="about"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" fill="none" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="#14132B" stroke="none"/></svg><span data-t="navAbout">About</span></button>
       <button id="t-radio" data-go="radio"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="3"/><path d="M7 9l10-5" fill="none"/><circle cx="15.5" cy="14.5" r="2.5"/><path d="M6.5 13h4M6.5 16h4" fill="none"/></svg><span data-t="navRadio">Radio</span></button>
     </nav>
@@ -1472,6 +1476,19 @@ function aboutDo(go){const A=I18.about();
   if(go==='don'){if(DONATE_URL)window.open(DONATE_URL,'_blank','noopener');else $('agate-don').innerHTML=`<p class="gate">${esc(A.donSoon).replace('hello@thecaw.app','<a href="mailto:hello@thecaw.app?subject='+encodeURIComponent('Supporting The Caw')+'">hello@thecaw.app</a>')}</p>`}
   else if(go==='push'){pushOn()}
   else location.href='mailto:hello@thecaw.app?subject='+encodeURIComponent('Collaboration with The Caw')}
+const ABOUT_PAPERS={en:['“Snip-Snap-Snurre” children’s newspaper, 1995, No. 12','“Golovolomok” children’s magazine, 2001, No. 1','“Golovolomok” children’s magazine, 2001, No. 5','Close'],
+ ru:['Детская газета «Снип-Снап-Снурре», 1995, № 12','Детский журнал «Головоломок», 2001, № 1','Детский журнал «Головоломок», 2001, № 5','Закрыть'],
+ sr:['Dečje novine „Snip-Snap-Snurre“, 1995, br. 12','Dečji časopis „Golovolomok“, 2001, br. 1','Dečji časopis „Golovolomok“, 2001, br. 5','Zatvori']};
+const ABOUT_OLD={en:'From the family album',ru:'Из семейного альбома',sr:'Iz porodičnog albuma'};
+const ABOUT_FAM={en:'The family behind The Caw',ru:'Семья, которая делает The Caw',sr:'Porodica koja pravi The Caw'};
+const ABOUT_IMGS=['about/snip.jpg','about/gol1.jpg','about/gol5.jpg'];
+function aboutGal(){const c=ABOUT_PAPERS[I18.LANG]||ABOUT_PAPERS.en,f=ABOUT_FAM[I18.LANG]||ABOUT_FAM.en,o=ABOUT_OLD[I18.LANG]||ABOUT_OLD.en;return `<figure class="afam"><img src="about/family.jpg" alt="${esc(f)}" loading="lazy" decoding="async"><figcaption>${esc(f)}</figcaption></figure><figure class="afam aold"><img src="about/family-old.jpg" alt="${esc(o)}" loading="lazy" decoding="async"><figcaption>${esc(o)}</figcaption></figure><div class="agal">`+ABOUT_IMGS.map((u,i)=>`<figure><button type="button" data-apaper="${i}" aria-label="${esc(c[i])}"><img src="${u}" alt="${esc(c[i])}" loading="lazy" decoding="async"></button><figcaption>${esc(c[i])}</figcaption></figure>`).join('')+`</div>`}
+function aboutZoom(i){const c=ABOUT_PAPERS[I18.LANG]||ABOUT_PAPERS.en,d=document.createElement('div');d.className='albox';d.setAttribute('role','dialog');d.innerHTML=`<img src="${ABOUT_IMGS[i]}" alt="${esc(c[i])}"><p>${esc(c[i])}</p><button type="button">${esc(c[3])}</button>`;d.onclick=()=>d.remove();document.body.appendChild(d)}
+function renderAbout(){const A=I18.about(),mail='<a href="mailto:hello@thecaw.app">hello@thecaw.app</a>',pv=`<a href="privacy.html">${esc(A.privacy)}</a>`;
+  $('about').innerHTML=`<div class="ahd">${crow(72,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div>`+A.blocks.map(([h,p])=>`<section><h2>${esc(h)}</h2><p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p></section>`).join('')+
+  `<section class="awho"><h2>${A.whoH}</h2><p>${A.whoP}</p>${aboutGal()}</section><section class="asup"><h2>${esc(A.supH)}</h2><p>${esc(A.supP)}</p><button class="btn y" data-agate="don">${esc(A.supBtn)}</button><div id="agate-don"></div></section>`+
+  (PUSH_URL?`<section id="pushsec" class="psec"><h2>${esc(A.pushH)}</h2><p>${esc(A.pushP)}</p><p id="pushst" class="meta2"></p><button class="btn y" id="pushbtn" data-agate="push">${esc(A.pushOn)}</button><div id="agate-push"></div></section>`:'')+
+  `<section><h2>${esc(A.colH)}</h2><p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section>`}
 $('about').addEventListener('click',e=>{const A=I18.about();const ap=e.target.closest('[data-apaper]');if(ap){aboutZoom(+ap.dataset.apaper);return}const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
 });
 /* Narek 2026-12-04: tell readers when the next issue comes. Release weekday lives here. */
@@ -1510,20 +1527,23 @@ function bellScroll(){const sc=$('s-about');let stop=false,n=0;const end=()=>{st
 /* the service worker reads the language from here to word the notification; opening the app clears the icon badge */
 try{caches.open('caw-prefs').then(c=>c.put('./__lang',new Response(I18.LANG))).catch(()=>{})}catch(e){}
 try{if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{})}catch(e){}
+let sub='crow';
+function setSub(v){sub=v;const sh=v==='shop';$('badgebox').hidden=sh;$('shopbox').hidden=!sh;$('purse').hidden=!sh;document.querySelectorAll('#bseg [data-sub]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sub===v)));$('s-badges').classList.remove('shopmini');if(sh){pick=null;renderShop(derive())}}
 function show(id){
+  if(id==='shop'){id='badges';setSub('shop')}else if(id==='badges')setSub('crow');
   /* story/quiz get a history entry, so the phone's own back gesture returns to the feed */
   const was=!$('s-read').hidden||!$('s-quiz').hidden;if((id==='read'||id==='quiz')&&!was){try{if(!(history.state&&history.state.caw))history.pushState({caw:1},'')}catch(e){}}
-  ['today','read','quiz','badges','shop','radio','about'].forEach(k=>{const e=$('s-'+k);if(e)e.hidden=k!==id});
+  ['today','read','quiz','badges','radio','about'].forEach(k=>{const e=$('s-'+k);if(e)e.hidden=k!==id});
   $('phone').classList.toggle('full',id==='read'||id==='quiz');
-  if(id==='quiz')renderQuiz();if(id==='about'){renderAbout();pushState()}if(id==='radio'&&window.CawRadio)CawRadio.render($('radio'),I18.LANG);if(id==='shop'){pick=null;renderShop(derive())}
-  if(id!=='read'&&id!=='quiz'){tab=id;['today','badges','shop','radio','about'].forEach(k=>{const t=$('t-'+k);if(!t)return;if(k===id)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')})}
+  if(id==='quiz')renderQuiz();if(id==='about'){renderAbout();pushState()}if(id==='radio'&&window.CawRadio)CawRadio.render($('radio'),I18.LANG);
+  if(id!=='read'&&id!=='quiz'){tab=id;['today','badges','radio','about'].forEach(k=>{const t=$('t-'+k);if(!t)return;if(k===id)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')})}
   $('s-'+id).scrollTop=0;
   saveView();
 }
 /* remember where the reader is, so if the phone unloads the page we reopen the same story at the same spot */
 const VKEY='caw-view';let svT=0;
 function saveView(){try{const r=!$('s-read').hidden;localStorage.setItem(VKEY,JSON.stringify({v:r?'read':tab,k:r?cur:null,is:IS&&IS.id,tab,y:r?$('s-read').scrollTop:0,t:Date.now()}))}catch(e){}}
-$('s-shop').addEventListener('scroll',()=>{$('s-shop').classList.toggle('shopmini',$('s-shop').scrollTop>60)},{passive:true});
+$('s-badges').addEventListener('scroll',()=>{$('s-badges').classList.toggle('shopmini',sub==='shop'&&$('s-badges').scrollTop>60)},{passive:true});
 $('s-read').addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(saveView,300)},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveView()});addEventListener('pagehide',saveView);
 
@@ -1690,6 +1710,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-back]')){goBack();return}
   const iss=e.target.closest('[data-issue]');if(iss){IS=ISSUES.find(I=>I.id===iss.dataset.issue)||ISSUES[0];st.opened=st.opened||[];if(!st.opened.includes(IS.id)){st.opened.push(IS.id);save()}render();show('today');const rd=st.read[IS.id]||[],nx=IS.order.find(k=>k[0]==='n'&&!rd.includes(k));requestAnimationFrame(()=>{const el=rd.length&&nx&&$('feed').querySelector(`[data-k="${nx}"]`);if(el)el.scrollIntoView({block:'center'});else $('s-today').scrollTo({top:0})});return}
   const pf=e.target.closest('[data-pf]');if(pf){pastF=pf.dataset.pf;$('past').scrollLeft=0;render();return}
+  const sb=e.target.closest('[data-sub]');if(sb){setSub(sb.dataset.sub);$('s-badges').scrollTop=0;return}
   const sl=e.target.closest('[data-slot]');if(sl){slot=sl.dataset.slot;pick=null;renderShop(derive());return}
   const itb=e.target.closest('[data-item]');if(itb){pick=itb.dataset.item;renderShop(derive());return}
   if(e.target.closest('[data-demo="bonus"]')){st.bonus+=50;render();toast(_t('bonusT'));return}
@@ -1857,7 +1878,7 @@ giftHash();addEventListener('hashchange',giftHash);
 if(!IS){document.querySelector('.phone').innerHTML='<p style="padding:24px">'+_t('noIssue')+'</p>'}
 else{render();let r=null;try{r=JSON.parse(localStorage.getItem(VKEY))}catch(e){}
   if(r&&Date.now()-r.t<6*36e5){const I=ISSUES.find(x=>x.id===r.is);if(I&&I!==IS){IS=I;render()}
-    show(['today','badges','shop','radio','about'].includes(r.tab)&&$('s-'+r.tab)?r.tab:'today');
+    show(['today','badges','shop','radio','about'].includes(r.tab)?r.tab:'today');
     if(r.v==='read'&&r.k){try{open(r.k);const y=r.y||0;requestAnimationFrame(()=>{$('s-read').scrollTop=y;setTimeout(()=>{$('s-read').scrollTop=y},300)})}catch(e){show('today')}}}
   else show('today');
   if(needWelcome()){openWelcome(false);newsMark()}else if(!(r&&Date.now()-r.t<6*36e5)&&needNews())openNews()}
