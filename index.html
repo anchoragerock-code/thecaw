@@ -1500,7 +1500,7 @@ function renderAbout(){const A=I18.about(),mail='<a href="mailto:hello@thecaw.ap
   $('about').innerHTML=`<div class="ahd">${crow(52,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div><div class="ab">`+`<section><h2>${esc(A.blocks[0][0])}</h2>${A.blocks.map(([h,p])=>`<p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p>`).join('')}</section></div>`+
   `<section class="awho"><h2>${A.whoH}</h2><p>${A.whoP}</p>${aboutGal()}</section><section class="asup">${ahd(A.supH,ICO_COIN)}<p>${esc(A.supP)}</p><button class="btn y" data-agate="don">${esc(A.supBtn)}</button><div id="agate-don"></div></section>`+
   (PUSH_URL?`<section id="pushsec" class="psec">${ahd(A.pushH,icoBell(),bellXmas()?'xm':'')}<p>${esc(A.pushP)}</p><p id="pushst" class="meta2"></p><button class="btn y" id="pushbtn" data-agate="push">${esc(A.pushOn)}</button><div id="agate-push"></div></section>`:'')+
-  `<section>${ahd(A.colH,ICO_MAIL)}<p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section>`}
+  `<section>${ahd(A.colH,ICO_MAIL)}<p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section><p id="cawver" class="meta2" style="text-align:center;font-size:11px;opacity:.7;margin:18px 0 6px"></p>`;if(typeof CAW_VER!=='undefined')setTimeout(cawVerShow,0)}
 $('about').addEventListener('click',e=>{const A=I18.about();const ap=e.target.closest('[data-apaper]');if(ap){aboutZoom(+ap.dataset.apaper);return}const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
 });
 /* Narek 2026-12-04: tell readers when the next issue comes. Release weekday lives here. */
@@ -1874,8 +1874,19 @@ let deferred=null;
 if(!standalone){$('inst').classList.add('on');$('insttext').textContent=ios?_t('instIos'):_t('instAndroid')}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instbtn').hidden=false});
 $('instbtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('instbtn').hidden=true};
+/* Auto-update (2026-12-04): version.json is rewritten on every merge to main (see .github/workflows/version.yml). Each launch and each return to the app compares it with the version this page started with; if it changed, the page reloads once, but never while a story or quiz is open or the radio is playing (it tries again at the next return). */
+let CAW_VER=null;
+async function cawVer(){try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch(e){return null}}
+function cawVerShow(){const el=document.getElementById('cawver');if(el&&CAW_VER)el.textContent=({ru:'Версия',sr:'Verzija'}[I18.LANG]||'Version')+' '+CAW_VER.v}
+async function cawCheck(){const j=await cawVer();if(!j||!j.v)return;if(!CAW_VER){CAW_VER=j;cawVerShow();return}
+  if(j.v===CAW_VER.v)return;
+  const nh=id=>{const e=$(id);return !!e&&!e.hidden};const busy=nh('s-read')||nh('s-quiz')||nh('welcome')||(window.CawRadio&&CawRadio.playing&&CawRadio.playing());
+  if(busy)return;
+  let n=0;try{n=+sessionStorage.getItem('caw-upd')||0}catch(e){}if(n>=2)return;try{sessionStorage.setItem('caw-upd',String(n+1));localStorage.removeItem('caw-view')}catch(e){}
+  try{const rs=await navigator.serviceWorker.getRegistration();if(rs)await rs.update()}catch(e){}
+  location.reload()}
+cawCheck();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cawCheck()});
 if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window){try{
-    /* Narek 2026-12-04: no auto-reload on controllerchange; it fired when coming back to the app and threw away the open story and the radio. New versions load on the next launch (HTML is network-first). */
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});
 }catch(e){}}
 

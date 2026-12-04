@@ -291,5 +291,5 @@
       document.addEventListener('pointerdown', go, true); document.addEventListener('keydown', go, true);
     }, 600));
   }).catch(() => {});
-  window.CawRadio = { render, stop, setLang: l => { lang = l || 'en'; paint(); } };
+  window.CawRadio = { playing, render, stop, setLang: l => { lang = l || 'en'; paint(); } };
 })();
