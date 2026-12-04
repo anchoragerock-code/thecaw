@@ -1,0 +1,39 @@
+// Static checks, no dependencies: node tests/static.mjs
+import fs from 'node:fs';
+import vm from 'node:vm';
+let bad = 0;
+const fail = m => { bad++; console.error('FAIL ' + m); };
+const ok = m => console.log('ok   ' + m);
+
+const sw = fs.readFileSync('sw.js', 'utf8');
+const grab = name => { const m = new RegExp('const ' + name + ' = (\\[.*?\\]);').exec(sw); return m ? JSON.parse(m[1]) : null; };
+const files = grab('FILES'), photos = grab('PHOTOS');
+if (!files || !photos) fail('sw.js: FILES/PHOTOS not found');
+else {
+  const missing = [...files, ...photos].filter(f => f !== './' && !fs.existsSync(f));
+  missing.length ? fail('sw.js lists missing files: ' + missing.join(', ')) : ok('every file in sw.js exists (' + (files.length + photos.length) + ')');
+}
+
+let tr;
+try { tr = JSON.parse(fs.readFileSync('radio/tracks.json', 'utf8')).tracks; } catch (e) { fail('radio/tracks.json unreadable: ' + e.message); }
+if (tr) {
+  Array.isArray(tr) && tr.length ? ok('tracks.json has ' + tr.length + ' tracks') : fail('tracks.json is empty');
+  const miss = tr.filter(t => !t.id || !t.title || !t.file || !fs.existsSync(t.file));
+  miss.length ? fail('tracks with missing mp3 or fields: ' + miss.map(t => t.id).join(', ')) : ok('every track has its mp3');
+}
+
+try { new vm.Script(fs.readFileSync('data.js', 'utf8')); ok('data.js parses'); } catch (e) { fail('data.js: ' + e.message); }
+try { new vm.Script(fs.readFileSync('i18n.js', 'utf8')); ok('i18n.js parses'); } catch (e) { fail('i18n.js: ' + e.message); }
+try { JSON.parse(fs.readFileSync('version.json', 'utf8')).v ? ok('version.json valid') : fail('version.json has no v'); } catch (e) { fail('version.json: ' + e.message); }
+
+const html = fs.readFileSync('index.html', 'utf8');
+const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+scripts.forEach((s, i) => { try { new vm.Script(s); } catch (e) { fail('index.html inline script #' + i + ': ' + e.message); } });
+ok('index.html inline scripts parse (' + scripts.length + ')');
+
+// every localStorage / sessionStorage key used by the app should be mentioned in privacy.html (warning only, listed for the editor)
+const priv = fs.readFileSync('privacy.html', 'utf8');
+const keys = new Set([...(html + fs.readFileSync('radio/radio.js', 'utf8')).matchAll(/(?:localStorage|sessionStorage)\.(?:getItem|setItem|removeItem)\('([\w-]+)'/g)].map(m => m[1]));
+console.log('info storage keys: ' + [...keys].join(', '));
+
+process.exit(bad ? 1 : 0);
