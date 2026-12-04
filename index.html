@@ -1866,13 +1866,16 @@ $('welcome').addEventListener('click',e=>{
 const NKEY='caw-news-seen';
 function newsSeen(){try{return localStorage.getItem(NKEY)}catch(e){return null}}
 function newsMark(){try{localStorage.setItem(NKEY,IS.id)}catch(e){}}
-function needNews(){return !needWelcome()&&newsSeen()!==IS.id&&!(st.read[IS.id]||[]).length}
-let nwT=0;
-function closeNews(){clearTimeout(nwT);const w=$('welcome');if(!w.classList.contains('nws'))return;w.classList.remove('nws');w.hidden=true;w.innerHTML='';show('today');$('s-today').scrollTo({top:0})}
-function openNews(){const w=$('welcome');newsMark();w.classList.add('nws');
-  w.innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${crow(150,fresh(),false,true)}</span><span class="nwcaw">${esc(_t('nwCaw'))}</span><h1>${esc(_t('nwH'))}</h1><p class="wtxt">${esc(_t('nwTxt'))}</p><button type="button" class="wgo" id="nwgo">${esc(_t('nwGo'))}</button></div>`;
-  w.hidden=false;w.scrollTop=0;nwT=setTimeout(closeNews,4200)}
-$('welcome').addEventListener('click',e=>{const c=e.target.closest('button');if(!c)return;if(c.id==='nwgo')closeNews()});
+function newsBusy(){const nh=id=>{const e=$(id);return !!e&&!e.hidden};return nh('s-read')||nh('s-quiz')||nh('welcome')||!!(window.CawRadio&&CawRadio.playing&&CawRadio.playing())}
+let nwT=0,nwRestored=false;
+function closeNews(){clearTimeout(nwT);const w=$('welcome');if(!w.classList.contains('nws'))return;const fresh_=w.dataset.fresh==='1';w.classList.remove('nws');w.hidden=true;w.innerHTML='';
+  if(!nwRestored||fresh_){show('today');$('s-today').scrollTo({top:0})}nwRestored=false}
+/* Launch screen for returning readers (Narek 2026-12-04): shown on every cold start and after 30+ minutes away, never mid-story/quiz or while the radio plays. New readers get the normal welcome instead. */
+function openNews(preview){const w=$('welcome');const isNew=newsSeen()!==IS.id&&!(st.read[IS.id]||[]).length;if(!preview)newsMark();w.classList.add('nws');w.dataset.fresh=isNew?'1':'0';
+  w.innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${crow(150,fresh(),false,true)}</span><span class="nwcaw">${esc(_t('nwCaw'))}</span><h1>${esc(_t('nwH'))}</h1><p class="wtxt">${esc(_t(isNew?'nwTxt':'nwTxt2'))}</p><button type="button" class="wgo" id="nwgo">${esc(_t(isNew?'nwGo':'nwCont'))}</button></div>`;
+  w.hidden=false;w.scrollTop=0;if(!preview)nwT=setTimeout(closeNews,4200)}
+$('welcome').addEventListener('click',e=>{if($('welcome').classList.contains('nws'))closeNews()});
+let nwHiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')nwHiddenAt=Date.now();else if(nwHiddenAt&&Date.now()-nwHiddenAt>30*60*1000&&!needWelcome()&&!newsBusy()){nwHiddenAt=0;nwRestored=false;openNews()}});
 /* Home screen install */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -1888,7 +1891,7 @@ async function cawCheck(){const j=await cawVer();if(!j||!j.v)return;if(!CAW_VER)
   if(j.v===CAW_VER.v)return;
   const nh=id=>{const e=$(id);return !!e&&!e.hidden};const busy=nh('s-read')||nh('s-quiz')||nh('welcome')||(window.CawRadio&&CawRadio.playing&&CawRadio.playing());
   if(busy)return;
-  let n=0;try{n=+sessionStorage.getItem('caw-upd')||0}catch(e){}if(n>=2)return;try{sessionStorage.setItem('caw-upd',String(n+1));localStorage.removeItem('caw-view')}catch(e){}
+  let n=0;try{n=+sessionStorage.getItem('caw-upd')||0}catch(e){}if(n>=2)return;try{sessionStorage.setItem('caw-upd',String(n+1));sessionStorage.setItem('caw-skipnews','1');localStorage.removeItem('caw-view')}catch(e){}
   try{const rs=await navigator.serviceWorker.getRegistration();if(rs)await rs.update()}catch(e){}
   location.reload()}
 cawCheck();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cawCheck()});
@@ -1910,7 +1913,17 @@ else{render();let r=null;try{r=JSON.parse(localStorage.getItem(VKEY))}catch(e){}
     show(['today','badges','shop','radio','about'].includes(r.tab)?r.tab:'today');
     if(r.v==='read'&&r.k){try{open(r.k);const y=r.y||0;requestAnimationFrame(()=>{$('s-read').scrollTop=y;setTimeout(()=>{$('s-read').scrollTop=y},300)})}catch(e){show('today')}}}
   else show('today');
-  if(needWelcome()){openWelcome(false);newsMark()}else if(!(r&&Date.now()-r.t<6*36e5)&&needNews())openNews()}
+  let skipN=false;try{skipN=sessionStorage.getItem('caw-skipnews')==='1';sessionStorage.removeItem('caw-skipnews')}catch(e){}
+  if(needWelcome()){openWelcome(false);newsMark()}else if(!skipN){nwRestored=!!(r&&Date.now()-r.t<6*36e5);openNews()}}
+/* Hidden preview links for grown-ups (Narek 2026-12-04): thecaw.app/#preview=welcome or #preview=news shows that screen once. Nothing is saved or reset: no progress, feathers or seen-flags are touched. */
+function previewHash(){const m=/[#&]preview=(welcome|news)/.exec(location.hash);if(!m||!IS)return;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
+  const w=$('welcome');if(w.classList.contains('nws')){clearTimeout(nwT);w.classList.remove('nws')}
+  nwRestored=false;if(m[1]==='welcome')openWelcome(true);else openNews(true)}
+previewHash();addEventListener('hashchange',previewHash);
+/* Same previews without a link, for the installed app (it has no address bar): tap the version line in About 5 times; it shows the 'news' screen, then the welcome on the next round. */
+{let n=0,t=0,round=0;document.addEventListener('click',e=>{if(!e.target.closest('#cawver'))return;const now=Date.now();if(now-t>3000)n=0;t=now;if(++n<5)return;n=0;
+  const w=$('welcome');if(w.classList.contains('nws')){clearTimeout(nwT);w.classList.remove('nws')}
+  if(round++%2===0)openNews(true);else openWelcome(true)})}
 window.CAW_SAVE=()=>{save();saveView()};
 }
 window.CAW_BOOT=false;
