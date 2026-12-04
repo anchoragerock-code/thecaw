@@ -573,6 +573,7 @@ window.CAW_PRISTINE=document.getElementById('phone').outerHTML;
  let busy=false;
  window.CAW_RELANG=function(l){if(busy)return;busy=true;
   try{if(window.CAW_SAVE)window.CAW_SAVE()}catch(e){}
+  try{if(window.CAW_TEARDOWN)window.CAW_TEARDOWN()}catch(e){}
   try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.delete('lang');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}
   const s=document.createElement('script');s.src='i18n.js';
   s.onerror=()=>location.reload();
@@ -589,6 +590,13 @@ window.CAW_PRISTINE=document.getElementById('phone').outerHTML;
 <script id="appjs">
 window.CAW_BOOT=true;
 {
+/* audit 2026-12-04: every timer the app starts is remembered here, so a language switch (which boots the app again without reloading) can stop the old copy's timers instead of letting them poke the new screen.
+   Only the app's own code sees these two names; the radio keeps its own timers and plays on. */
+let dead=false;const TM=new Set();
+const setTimeout=(f,ms,...a)=>{const id=window.setTimeout((...x)=>{TM.delete(id);if(!dead)f(...x)},ms,...a);TM.add(id);return id};
+const setInterval=(f,ms,...a)=>{const id=window.setInterval((...x)=>{if(!dead)f(...x)},ms,...a);TM.add(id);return id};
+window.CAW_TEARDOWN=()=>{dead=true;TM.forEach(id=>{window.clearTimeout(id);window.clearInterval(id)});TM.clear();
+  if(idbPend||idbWant){const j=idbPend||idbWant;idbPend=idbWant=null;idb().then(d=>{d.transaction('kv','readwrite').objectStore('kv').put(j,KEY)}).catch(()=>{})}};/* the last backup still goes out */
 const I18=window.CAW_I18N,_t=I18.t;
 const OL='#14100F';
 const COLORS={classic:['#2B2422','#5A463F'],midnight:['#22306E','#4A5BA8'],forest:['#1E5A3A','#3F8A5E'],plum:['#5A2A6A','#8A559A'],cocoa:['#6A3E22','#9A6A44'],snow:['#ECE6DA','#FFFFFF'],ruby:['#8A1F2E','#B8475A'],ocean:['#14606B','#3A939E'],golden:['#9A6814','#D9A441'],rose:['#A84A6E','#D6809E'],sky:['#2E5E98','#6E9FD4'],mint:['#22806A','#5FC0A6'],slate:['#4A505C','#7A828E']};
@@ -1307,10 +1315,10 @@ const save=()=>{idbPut(flush(true))};
 function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('caw',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
 /* audit 2026-12-04: nothing is written to the backup until it has been read, and if local storage came up empty the backup wins
    (before, the new nickname saved at start-up looked "newer" and the backup was ignored, then overwritten) */
-let idbT=0,idbReady=false,idbWant=null;function idbPut(j){if(!idbReady){idbWant=j;return}clearTimeout(idbT);idbT=setTimeout(()=>idb().then(d=>{d.transaction('kv','readwrite').objectStore('kv').put(j,KEY)}).catch(()=>{}),300)}
+let idbT=0,idbReady=false,idbWant=null,idbPend=null;function idbPut(j){if(dead)return;if(!idbReady){idbWant=j;return}idbPend=j;clearTimeout(idbT);idbT=setTimeout(()=>{const x=idbPend;idbPend=null;if(x)idb().then(d=>{d.transaction('kv','readwrite').objectStore('kv').put(x,KEY)}).catch(()=>{})},300)}
 function idbDone(){if(idbReady)return;idbReady=true;if(idbWant){const j=idbWant;idbWant=null;idbPut(j)}}
 setTimeout(idbDone,4000);/* if IndexedDB never answers, keep saving as before */
-idb().then(d=>{const q=d.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>{try{const v=q.result&&JSON.parse(q.result);if(sane(v)&&(!lsOk||(v.t||0)>(st.t||0))){st=Object.assign(fresh(),v);st.eq&&(st.eq.hand=null);idbWant=null;idbReady=true;save();render();if(window.closeWelcomeIfOpen)window.closeWelcomeIfOpen()}}catch(e){}idbDone()};q.onerror=idbDone}).catch(idbDone);
+idb().then(d=>{if(dead)return;const q=d.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>{if(dead)return;try{const v=q.result&&JSON.parse(q.result);if(sane(v)&&(!lsOk||(v.t||0)>(st.t||0))){st=Object.assign(fresh(),v);st.eq&&(st.eq.hand=null);idbWant=null;idbReady=true;save();render();if(window.closeWelcomeIfOpen)window.closeWelcomeIfOpen()}}catch(e){}idbDone()};q.onerror=idbDone}).catch(idbDone);
 addEventListener('pagehide',()=>{flush(false)});
 /* another tab saved: fold its progress in and refresh what is on screen (not while a story or quiz is open) */
 function pullOther(){const before=JSON.stringify(st);try{mergeIn(st,readLS())}catch(e){}if(JSON.stringify(st)!==before){const nh=id=>{const e=$(id);return !!e&&!e.hidden};if(!nh('s-read')&&!nh('s-quiz'))render()}}

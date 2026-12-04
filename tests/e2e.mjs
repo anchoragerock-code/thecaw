@@ -107,7 +107,7 @@ try {
   // 9. auto-update: a page that is older than version.json reloads (twice at most per newer version); a newer version gets new tries; version.json is asked without a time stamp
   { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     let ver = 'b2', hits = 0, urls = [];
-    await ctx.route(u => /\/(index\.html)?$/.test(new URL(u).pathname), async r => { hits++; const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace("const CAW_BUILD='dev';", "const CAW_BUILD='b1';") }); });
+    await ctx.route(u => /\/(index\.html)?$/.test(new URL(u).pathname), async r => { hits++; const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace(/const CAW_BUILD='[^']*';/, "const CAW_BUILD='b1';") }); });
     await ctx.route('**/version.json*', r => { urls.push(r.request().url()); r.fulfill({ contentType: 'application/json', body: JSON.stringify({ v: ver }) }); });
     const p = await open(ctx, seedOnce(seed()));
     const dismiss = async () => { await p.evaluate(() => { const b = document.querySelector('#welcome .wgo'); if (b) b.click(); }).catch(() => {}); };
@@ -122,9 +122,26 @@ try {
     check(/b1/.test(label || ''), 'About shows the build this page is, got ' + label);
     await ctx.close(); }
   { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); let hits = 0;
-    await ctx.route(u => /\/(index\.html)?$/.test(new URL(u).pathname), async r => { hits++; const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace("const CAW_BUILD='dev';", "const CAW_BUILD='b1';") }); });
+    await ctx.route(u => /\/(index\.html)?$/.test(new URL(u).pathname), async r => { hits++; const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace(/const CAW_BUILD='[^']*';/, "const CAW_BUILD='b1';") }); });
     await ctx.route('**/version.json*', r => r.fulfill({ contentType: 'application/json', body: '{"v":"b1"}' }));
     const p = await open(ctx, seedOnce(seed())); for (let i = 0; i < 3; i++) { await p.evaluate(() => { const b = document.querySelector('#welcome .wgo'); if (b) b.click(); document.dispatchEvent(new Event('visibilitychange')); }); await p.waitForTimeout(1200); }
     check(hits === 1, 'no reload when the page is already the newest build, page loads: ' + hits); await ctx.close(); }
+  // 10. language switch: no reload, radio keeps playing, no errors from old timers, the latest backup still reaches IndexedDB
+  { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const p = await open(ctx, seedOnce(seed({ bonus: 321 })));
+    await p.evaluate(() => { window.__marker = 1; const b = document.querySelector('#welcome .wgo'); if (b) b.click(); }); await p.waitForTimeout(800);
+    await p.evaluate(() => { const b = [...document.querySelectorAll('.nav button')][3]; b && b.click(); }); await p.waitForTimeout(500);
+    await p.evaluate(() => document.querySelector('.crbig').click()); await p.waitForTimeout(1500);
+    const playing1 = await p.evaluate(() => window.CawRadio.playing());
+    await p.evaluate(() => { const b = document.querySelector('[data-lang="ru"]'); b && b.click(); }); await p.waitForTimeout(2500);
+    const st2 = await p.evaluate(() => ({ marker: window.__marker, playing: window.CawRadio.playing(), lang: window.CAW_I18N.LANG }));
+    check(playing1 && st2.marker === 1 && st2.playing && st2.lang === 'ru', 'language switch: no reload, radio still playing ' + JSON.stringify(st2));
+    await p.waitForTimeout(3000);
+    check(p.errs.length === 0, 'language switch: no script errors ' + p.errs.join('|'));
+    await p.evaluate(() => dispatchEvent(new Event('pagehide'))); await p.waitForTimeout(500); await p.close();
+    const w = await ctx.newPage(); await w.goto(BASE + 'privacy.html'); await w.evaluate(() => localStorage.removeItem('caw-app-1')); await w.close();
+    const p2 = await ctx.newPage(); await p2.goto(BASE, { waitUntil: 'load' }); await p2.waitForTimeout(2500);
+    const v = JSON.parse(await ls(p2, 'caw-app-1') || 'null'); check(v && v.bonus === 321, 'language switch: backup in IndexedDB is intact, got ' + (v && v.bonus));
+    await ctx.close(); }
 } finally { await browser.close(); server.close(); }
 process.exit(bad ? 1 : 0);
