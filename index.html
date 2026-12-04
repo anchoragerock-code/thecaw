@@ -557,15 +557,15 @@ const ITEMS=[
  {id:'grad',slot:'hat',n:'Graduation cap',p:35},
  {id:'wizard',slot:'hat',n:'Wizard hat',p:45},
  {id:'crown',slot:'hat',n:'Golden crown',p:60},
- {id:'f_happy',slot:'face',n:'Happy face',p:15},
- {id:'f_wink',slot:'face',n:'Wink',p:20},
- {id:'f_wow',slot:'face',n:'Wow!',p:20},
- {id:'f_love',slot:'face',n:'Heart eyes',p:25},
- {id:'f_star',slot:'face',n:'Starry eyes',p:30},
- {id:'f_sly',slot:'face',n:'Sly look',p:25},
- {id:'f_angry',slot:'face',n:'Grumpy',p:20},
- {id:'f_think',slot:'face',n:'Thinking',p:20},
- {id:'f_doubt',slot:'face',n:'Not so sure',p:25},
+ {id:'f_happy',slot:'face',n:'Happy face',p:60},
+ {id:'f_wink',slot:'face',n:'Wink',p:80},
+ {id:'f_wow',slot:'face',n:'Wow!',p:80},
+ {id:'f_love',slot:'face',n:'Heart eyes',p:100},
+ {id:'f_star',slot:'face',n:'Starry eyes',p:120},
+ {id:'f_sly',slot:'face',n:'Sly look',p:100},
+ {id:'f_angry',slot:'face',n:'Grumpy',p:80},
+ {id:'f_think',slot:'face',n:'Thinking',p:80},
+ {id:'f_doubt',slot:'face',n:'Not so sure',p:100},
  {id:'g_round',slot:'eyes',n:'Round glasses',p:15},
  {id:'g_square',slot:'eyes',n:'Big smart glasses',p:20},
  {id:'g_heart',slot:'eyes',n:'Heart glasses',p:25},
@@ -1224,7 +1224,7 @@ let lsOk=false;try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v
 if(st.eq){st.eq.hand=null}
 /* feathers never vanish (Narek 2026-12-03): remember what each item cost when it was bought, and never let the earned total go down when rules or issues change */
 /* prices changed 2026-12-04 (Narek): costumes got pricier. Anything bought before that without a recorded price is counted at the OLD price, so nobody loses feathers */
-const OLD_P={'detective':40,'professor':45,'painter':45,'rocker':50,'pirate':40,'poet':35,'photographer':80};
+const OLD_P={'detective':40,'professor':45,'painter':45,'rocker':50,'pirate':40,'poet':35,'photographer':80,'f_happy':15,'f_wink':20,'f_wow':20,'f_angry':20,'f_think':20,'f_sly':25,'f_doubt':25,'f_love':25,'f_star':30};
 st.paid=st.paid||{};st.own.forEach(id=>{if(st.paid[id]===undefined){const it=ITEMS.find(i=>i.id===id);st.paid[id]=OLD_P[id]!==undefined?OLD_P[id]:(it?it.p:0)}});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const save=()=>{st.t=Date.now();const j=JSON.stringify(st);try{localStorage.setItem(KEY,j)}catch(e){}idbPut(j)};
