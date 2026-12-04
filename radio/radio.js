@@ -10,17 +10,17 @@
           on: 'Play radio', off: 'Stop radio', skip: 'Next song', prev: 'Previous song', now: 'Now playing', ready: 'Ready when you are',
           music: 'Music', from: 'Where it comes from', official: 'Official page', load: 'Tuning in…',
           err: 'This song didn’t load, so here comes the next one!', net: 'The radio needs the internet. Turn it on again when you’re back online.', pill: 'Radio', stop: 'Stop', cont: 'Continue', paused: 'Paused here',
-          musicians: 'Are you a grown-up musician? Send us your music', grown: 'For grown-ups', vol: 'Volume', air: 'On air' },
+          musicians: 'Are you a grown-up musician? Send us your music', grown: 'For grown-ups', air: 'On air' },
     ru: { title: 'Caw Radio', sub: 'Спокойная музыка без слов: классика, джаз и лёгкие биты. Включай и читай дальше!',
           on: 'Включить', off: 'Выключить', skip: 'Следующая мелодия', prev: 'Предыдущая мелодия', now: 'Сейчас играет', ready: 'Включай, когда захочешь',
           music: 'Музыка', from: 'Откуда это', official: 'Официальная страница', load: 'Настраиваемся…',
           err: 'Эта мелодия не загрузилась, включаем следующую!', net: 'Радио нужен интернет. Включи его снова, когда интернет появится.', pill: 'Радио', stop: 'Стоп', cont: 'Продолжить', paused: 'Остановились здесь',
-          musicians: 'Вы взрослый музыкант? Пришлите нам свою музыку', grown: 'Для взрослых', vol: 'Громкость', air: 'В эфире' },
+          musicians: 'Вы взрослый музыкант? Пришлите нам свою музыку', grown: 'Для взрослых', air: 'В эфире' },
     sr: { title: 'Caw Radio', sub: 'Mirna muzika bez reči: klasika, džez i opušteni ritmovi. Uključi je i čitaj dalje!',
           on: 'Uključi', off: 'Isključi', skip: 'Sledeća melodija', prev: 'Prethodna melodija', now: 'Sada svira', ready: 'Spremno kad god poželiš',
           music: 'Muzika', from: 'Odakle je', official: 'Zvanična stranica', load: 'Podešavamo…',
           err: 'Ova melodija se nije učitala, evo sledeće!', net: 'Radiju treba internet. Uključi ga ponovo kad internet proradi.', pill: 'Radio', stop: 'Stop', cont: 'Nastavi', paused: 'Stali smo ovde',
-          musicians: 'Da li ste odrasli muzičar? Pošaljite nam muziku', grown: 'Za odrasle', vol: 'Jačina zvuka', air: 'U etru' }
+          musicians: 'Da li ste odrasli muzičar? Pošaljite nam muziku', grown: 'Za odrasle', air: 'U etru' }
   };
   const CSS = `
 .cr{padding:16px;max-width:720px;margin:0 auto}
@@ -41,12 +41,12 @@
 .cr .rair{display:flex;align-items:center;gap:6px;font-weight:800;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#4a2a10}
 .cr .rlamp{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8672a,#5e3210);box-shadow:inset 0 0 0 1.5px rgba(40,20,5,.55),0 1px 0 rgba(255,226,170,.4)}
 .cr .crnow.on .rlamp{background:radial-gradient(circle at 35% 30%,#FFF1A8,#FFB300 60%,#E07B00);box-shadow:inset 0 0 0 1.5px rgba(120,60,0,.5),0 0 10px 3px rgba(255,179,0,.75)}
-.cr .rmain{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;align-items:stretch}
+.cr .rmain{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:stretch}
 .cr .rgrille{min-height:150px;border-radius:22px;background:repeating-linear-gradient(45deg,rgba(90,52,20,.55) 0 1.4px,transparent 1.4px 5px),repeating-linear-gradient(-45deg,rgba(90,52,20,.55) 0 1.4px,transparent 1.4px 5px),#DDBC7C;
  box-shadow:inset 0 5px 10px rgba(50,25,5,.55),inset 0 -2px 4px rgba(50,25,5,.25),0 1px 0 rgba(255,232,180,.55)}
-.cr .rright{display:grid;grid-template-rows:1fr auto;gap:10px;min-width:0}
+.cr .rright{display:grid;min-width:0}
 .cr .rbezel{padding:5px;border-radius:20px;background:linear-gradient(145deg,#EDE3C8,#9C9278 55%,#D8CDB0);box-shadow:0 2px 4px rgba(50,25,5,.4)}
-.cr .rdial{height:100%;box-sizing:border-box;border-radius:15px;padding:8px 8px 9px;text-align:center;display:grid;align-content:center;gap:3px;background:linear-gradient(#5A3A1C,#3A2410);color:#A18B63;box-shadow:inset 0 3px 8px rgba(0,0,0,.6);transition:background .6s,color .6s}
+.cr .rbezel{display:grid}.cr .rdial{height:100%;box-sizing:border-box;border-radius:15px;padding:8px 8px 9px;text-align:center;display:grid;align-content:center;gap:3px;background:linear-gradient(#5A3A1C,#3A2410);color:#A18B63;box-shadow:inset 0 3px 8px rgba(0,0,0,.6);transition:background .6s,color .6s}
 .cr .crnow.on .rdial{background:radial-gradient(ellipse at 50% 35%,#FFF0B0,#FFD560 70%,#F2B53A);color:var(--ink)}
 .cr .rdial small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:9px}
 .cr .rnums{display:flex;justify-content:space-between;font:700 8px/1 'Libre Franklin',Arial,sans-serif;padding:0 3px}
@@ -59,12 +59,6 @@
 .cr .crwave.on i{animation:crw 1s ease-in-out infinite}
 .cr .crwave i:nth-child(2){animation-delay:.2s}.cr .crwave i:nth-child(3){animation-delay:.4s}.cr .crwave i:nth-child(4){animation-delay:.6s}.cr .crwave i:nth-child(5){animation-delay:.8s}
 @keyframes crw{0%,100%{height:3px}50%{height:10px}}
-.cr .rknobcol{display:flex;align-items:center;justify-content:center;gap:10px}
-.cr .rknobcol span{font-weight:800;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#3A2210;text-shadow:0 1px 0 rgba(255,226,170,.55);line-height:1.1;max-width:70px}
-.cr .crknob{width:58px;height:58px;border-radius:50%;cursor:grab;touch-action:none;position:relative;flex:none;transform:rotate(var(--r,60deg));
- background:radial-gradient(circle,#F6EBCB 0 36%,#BDB296 37% 42%,transparent 43%),repeating-conic-gradient(#DAD1BB 0 7deg,#8B8269 7deg 14deg);box-shadow:0 4px 6px rgba(40,20,5,.5),0 0 0 2px rgba(50,35,15,.55)}
-.cr .crknob::after{content:'';position:absolute;left:50%;top:8px;width:5px;height:15px;margin-left:-2.5px;border-radius:3px;background:#3A2210}
-.cr .crknob:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .cr .rkeys{display:grid;grid-template-columns:1fr 2.1fr 1fr;gap:8px;padding:7px;border-radius:22px;background:#4A2D16;box-shadow:inset 0 3px 7px rgba(0,0,0,.6),0 1px 0 rgba(255,232,180,.45)}
 .cr .rkeys button{height:46px;border:0;border-radius:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font:800 16px/1 'Libre Franklin',Arial,sans-serif;color:#3A2210;white-space:nowrap;
  background:linear-gradient(#F7E8BC,#DDC283);box-shadow:0 4px 0 #8C6733,0 6px 7px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s,box-shadow .08s}
@@ -114,13 +108,7 @@
     if (i >= 0) { curI = i; hist = [i]; hpos = 0; slot = sv.slot || 1; resumeAt = sv.t || 0; resumable = !!sv.on; recent = [tracks[i].artist]; }
     else pick();
   }
-  const KEY = 'caw-radio-1', VKEY = 'caw-radio-vol';
-  let vol = 0.8; try { const v = parseFloat(localStorage.getItem(VKEY)); if (v >= 0 && v <= 1) vol = v; } catch (e) {}
-  function setVol(v) {
-    vol = Math.max(0, Math.min(1, v)); if (audio) audio.volume = vol;
-    try { localStorage.setItem(VKEY, String(vol)); } catch (e) {}
-    const k = root && root.querySelector('.crknob'); if (k) { k.style.setProperty('--r', (-135 + vol * 270) + 'deg'); k.setAttribute('aria-valuenow', Math.round(vol * 100)); }
-  }
+  const KEY = 'caw-radio-1';
   function saved() { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && Date.now() - v.at < 12 * 3600e3 ? v : null; } catch (e) { return null; } }
   function save() {
     if (!tracks || curI < 0) return;
@@ -153,7 +141,7 @@
   const cur = () => tracks[curI];
   function ensureAudio() {
     if (audio) return audio;
-    audio = new Audio(); audio.preload = 'none'; audio.volume = vol;
+    audio = new Audio(); audio.preload = 'none';
     audio.addEventListener('ended', () => next());
     /* audit 2026-12-04: a broken song skips to the next one, but Stop cancels the skip, and after 3 failures in a row
        (no internet) the radio stops instead of trying forever; the Play button starts it again */
@@ -257,20 +245,13 @@
             <div class="rright"><div class="rbezel"><div class="rdial"><small class="crlab">${t('ready')}</small>
               <div class="rnums" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div><div class="rscale" aria-hidden="true"><b></b></div>
               <div><div class="crt">♪</div><div class="cra"></div></div><div class="crwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
-              <div class="rknobcol"><div class="crknob" role="slider" tabindex="0" aria-label="${t('vol')}" aria-valuemin="0" aria-valuemax="100"></div><span>${t('vol')}</span></div></div></div>
+            </div></div>
           <div class="rkeys"><button class="crprev" aria-label="${t('prev')}">${ICON.prev}</button><button class="crbig">${ICON.play}${t('on')}</button><button class="crnext" aria-label="${t('skip')}">${ICON.next}</button></div>
         </div>
         <div class="rfeet" aria-hidden="true"><i></i><i></i></div>
       </div>
       <div class="crinfo"><div class="crmsg" aria-live="polite"></div><div class="crcred"></div></div>
       <p class="crfoot">${t('grown')}: <a href="musicians.html" target="_blank" rel="noopener">${t('musicians')}</a></p></div>`;
-    const kn = el.querySelector('.crknob'); setVol(vol);
-    kn.addEventListener('keydown', e => { const d = { ArrowUp: .1, ArrowRight: .1, ArrowDown: -.1, ArrowLeft: -.1, PageUp: .2, PageDown: -.2 }[e.key]; if (d) { e.preventDefault(); setVol(vol + d); } else if (e.key === 'Home') { e.preventDefault(); setVol(0); } else if (e.key === 'End') { e.preventDefault(); setVol(1); } });
-    kn.addEventListener('pointerdown', e => { e.preventDefault(); kn.setPointerCapture(e.pointerId); const y0 = e.clientY, x0 = e.clientX, v0 = vol;
-      const mv = m => setVol(v0 + ((y0 - m.clientY) + (m.clientX - x0)) / 140);
-      const up = () => { kn.removeEventListener('pointermove', mv); kn.removeEventListener('pointerup', up); kn.removeEventListener('pointercancel', up); };
-      kn.addEventListener('pointermove', mv); kn.addEventListener('pointerup', up); kn.addEventListener('pointercancel', up); });
-    kn.addEventListener('wheel', e => { e.preventDefault(); setVol(vol + (e.deltaY < 0 ? .05 : -.05)); }, { passive: false });
     el.querySelector('.crbig').onclick = () => playing() ? stop() : start();
     el.querySelector('.crnext').onclick = () => { if (tracks) next(); };
     el.querySelector('.crprev').onclick = prev;
