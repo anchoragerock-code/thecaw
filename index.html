@@ -1476,9 +1476,8 @@ function renderAbout(){const A=I18.about(),mail='<a href="mailto:hello@thecaw.ap
   $('about').innerHTML=`<div class="ahd">${crow(72,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div>`+A.blocks.map(([h,p])=>`<section><h2>${esc(h)}</h2><p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p></section>`).join('')+
   `<section class="awho"><h2>${A.whoH}</h2><p>${A.whoP}</p>${aboutGal()}</section><section class="asup"><h2>${esc(A.supH)}</h2><p>${esc(A.supP)}</p><button class="btn y" data-agate="don">${esc(A.supBtn)}</button><div id="agate-don"></div></section>`+
   (PUSH_URL?`<section id="pushsec" class="psec"><h2>${esc(A.pushH)}</h2><p>${esc(A.pushP)}</p><p id="pushst" class="meta2"></p><button class="btn y" id="pushbtn" data-agate="push">${esc(A.pushOn)}</button><div id="agate-push"></div></section>`:'')+
-  `<section><h2>${esc(_t('wAboutH'))}</h2><p>${esc(_t('wAboutP'))}</p><button class="btn" id="wreopen">${esc(_t('wAboutBtn'))}</button></section>`+
   `<section><h2>${esc(A.colH)}</h2><p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section>`}
-$('about').addEventListener('click',e=>{const A=I18.about();if(e.target.closest('#wreopen')){openWelcome(true);return}const ap=e.target.closest('[data-apaper]');if(ap){aboutZoom(+ap.dataset.apaper);return}const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
+$('about').addEventListener('click',e=>{const A=I18.about();const ap=e.target.closest('[data-apaper]');if(ap){aboutZoom(+ap.dataset.apaper);return}const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
   if(e.target.closest('#ano')){$('agate-'+aboutGo).innerHTML='';return}
   if(e.target.closest('#aok')){const gv=$('aans').value.trim();if(/[A-Za-z]/.test(gv)||gv.length>=10){giftTry(gv).then(ok=>{if(!ok)toast(_t('gWrong'))});$('agate-'+aboutGo).innerHTML='';return}if(parseInt(gv,10)!==aboutAns){toast(_t('gWrong'));aboutGate(aboutGo);return}
     const go=aboutGo;$('agate-'+go).innerHTML='';
