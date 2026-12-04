@@ -100,8 +100,13 @@
   function shuffle(n) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   async function load() {
     if (tracks) return;
+    /* audit 2026-12-04: a missing, broken or empty list must not crash the radio; it just says it can't play now and tries again next time */
     const r = await fetch('radio/tracks.json', { cache: 'no-cache' });
-    tracks = (await r.json()).tracks;
+    if (!r.ok) throw new Error('tracks.json ' + r.status);
+    const j = await r.json();
+    const list = Array.isArray(j && j.tracks) ? j.tracks.filter(x => x && x.id && x.file) : [];
+    if (!list.length) throw new Error('tracks.json is empty');
+    tracks = list;
     /* If the phone unloaded the app while the radio played, come back to the same song and spot:
        browsers won't start sound by themselves, so we offer a "Continue" button instead. */
     const sv = saved(), i = sv ? tracks.findIndex(t => t.id === sv.id) : -1;
@@ -187,7 +192,8 @@
     setSrc(); paint(); audio.play().catch(() => {});
   }
   async function start() {
-    await load(); ensureAudio();
+    try { await load(); } catch (e) { msg(t('net')); return; }
+    ensureAudio();
     if (!audio.src || audio.error) { setSrc(); if (resumeAt > 0) { const at = resumeAt; audio.addEventListener('loadedmetadata', () => { try { audio.currentTime = at; } catch (e) {} }, { once: true }); } }
     resumeAt = 0; resumable = false;
     msg(t('load')); audio.play().then(() => msg('')).catch(() => msg(''));
@@ -255,7 +261,7 @@
     el.querySelector('.crbig').onclick = () => playing() ? stop() : start();
     el.querySelector('.crnext').onclick = () => { if (tracks) next(); };
     el.querySelector('.crprev').onclick = prev;
-    await load();
+    try { await load(); } catch (e) { msg(t('net')); }
     paint();
   }
   document.addEventListener('click', () => setTimeout(() => { if (pill) paintPill(); }, 50), true);

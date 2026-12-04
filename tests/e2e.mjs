@@ -47,9 +47,43 @@ try {
     const p2 = await ctx.newPage(); await p2.goto(BASE, { waitUntil: 'load' }); await p2.waitForTimeout(2500);
     const v = JSON.parse(await ls(p2, 'caw-app-1') || 'null'); check(v && v.bonus === 4242, 'IndexedDB backup restores progress, got ' + (v && v.bonus)); await ctx.close(); }
 
-  // 4. radio: empty tracks.json must not break the app
+  // 4. radio: empty / broken / missing tracks.json must not throw, and Play says why
+  for (const [name, fulfil] of [['empty', r => r.fulfill({ contentType: 'application/json', body: '{"tracks":[]}' })], ['broken', r => r.fulfill({ contentType: 'application/json', body: '{nope' })], ['missing', r => r.fulfill({ status: 404, body: 'no' })]]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await ctx.route('**/radio/tracks.json', fulfil);
+    const p = await open(ctx, seedOnce(seed()));
+    await p.evaluate(() => { const b = [...document.querySelectorAll('.nav button,.nav [data-tab]')].find(x => /radio|радио/i.test(x.textContent)); if (b) b.click(); });
+    await p.waitForTimeout(600);
+    await p.evaluate(() => { const b = document.querySelector('.crbig'); if (b) b.click(); }); await p.waitForTimeout(600);
+    check(p.errs.length === 0, name + ' tracks.json: no script errors ' + p.errs.join('|'));
+    await ctx.close();
+  }
+
+  // 5. damaged saved data: wrong shape in localStorage must not blank the app
   { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    await ctx.route('**/radio/tracks.json', r => r.fulfill({ contentType: 'application/json', body: '{"tracks":[]}' }));
-    const p = await open(ctx); check(p.errs.length === 0, 'empty tracks.json: no script errors ' + p.errs.join('|')); await ctx.close(); }
+    const p = await open(ctx, seedOnce('{"read":"oops","own":5,"bonus":"x"}'));
+    const shown = await p.evaluate(() => !!document.querySelector('.nav') && document.body.innerText.length > 100);
+    check(p.errs.length === 0 && shown, 'damaged localStorage: app still starts ' + p.errs.join('|')); await ctx.close(); }
+  // 5b. ... and the IndexedDB copy takes over
+  { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const p = await open(ctx, seedOnce(seed({ bonus: 3131 }))); await p.waitForTimeout(1500);
+    await p.evaluate(() => dispatchEvent(new Event('pagehide'))); await p.waitForTimeout(800); await p.close();
+    const w = await ctx.newPage(); await w.goto(BASE + 'privacy.html'); await w.evaluate(() => localStorage.setItem('caw-app-1', '{"read":[1],"own":"x"}')); await w.close();
+    const p2 = await ctx.newPage(); await p2.goto(BASE, { waitUntil: 'load' }); await p2.waitForTimeout(2500);
+    const v = JSON.parse(await ls(p2, 'caw-app-1') || 'null'); check(v && v.bonus === 3131, 'damaged localStorage: IndexedDB copy restored, got ' + (v && v.bonus)); await ctx.close(); }
+
+  // 6. self-heal never deletes the saved offline copy (offline = nothing happens; online = files are replaced, not deleted)
+  for (const offline of [true, false]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const p = await open(ctx);
+    await p.evaluate(async () => { const c = await caches.open('caw-test'); await c.put('index.html', new Response('OLD')); });
+    if (offline) await ctx.setOffline(true);
+    await p.evaluate(() => window.dispatchEvent(new ErrorEvent('error', { message: 'boom' })));
+    await p.waitForTimeout(1500);
+    const keys = await p.evaluate(async () => (await caches.keys()).includes('caw-test'));
+    check(keys, 'self-heal keeps the cache (' + (offline ? 'offline' : 'online') + ')');
+    if (!offline) { const t = await p.evaluate(async () => { const r = await (await caches.open('caw-test')).match('index.html'); return r ? (await r.text()).length : 0 }); check(t > 1000, 'self-heal refreshed index.html in the cache'); }
+    await ctx.close();
+  }
 } finally { await browser.close(); server.close(); }
 process.exit(bad ? 1 : 0);
