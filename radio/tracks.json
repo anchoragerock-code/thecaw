@@ -22,6 +22,26 @@
    "official": "https://musopen.org/"
   },
   {
+   "id": "grieg-peer-gynt-suite-no-1-op-46-iii-anitra-s-dance-musopen",
+   "title": "Anitra's Dance (Edvard Grieg)",
+   "artist": "Musopen Symphony",
+   "file": "radio/grieg-peer-gynt-suite-no-1-op-46-iii-anitra-s-dance-musopen.mp3",
+   "license": "Public domain",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_III._Anitra%27s_Dance_(Musopen_Symphony).flac",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "kai-engel-02-september",
+   "title": "September",
+   "artist": "Kai Engel",
+   "file": "radio/kai-engel-02-september.mp3",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Kai_Engel_-_02_-_September.ogg",
+   "official": null
+  },
+  {
    "id": "kai-engel-05-april",
    "title": "April",
    "artist": "Kai Engel",
