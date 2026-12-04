@@ -223,6 +223,7 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .letter .lsafe{margin-top:8px;font-size:13px;font-weight:700;color:#B3263E}
 .letter .lgo{margin-top:12px;width:100%}
 .gate{margin-top:12px;padding:12px;border:2px dashed var(--ink);border-radius:16px;background:#F4EEDF;display:flex;flex-direction:column;gap:8px}
+.gnote{margin:14px 0 0;padding:12px 14px;border:2px solid var(--ink);border-radius:16px;background:#FFF4DC;font-weight:600;line-height:1.45;animation:gnin .3s ease-out}.gnote a{font-weight:800;color:var(--ink);overflow-wrap:anywhere}@keyframes gnin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.gnote{animation:none}}
 .gate b{font-family:'Playfair Display',Georgia,serif;font-size:17px}
 .gate .grow{display:flex;gap:8px}
 .gate .grow .btn{flex:1}
@@ -1480,7 +1481,7 @@ let aboutGo=null;
 function aboutGate(go){const A=I18.about();aboutGo=go;
   holdGate($('agate-'+go),{head:'',okLabel:A.aOk,onOk:()=>aboutDo(go)})}
 function aboutDo(go){const A=I18.about();
-  if(go==='don'){if(DONATE_URL)window.open(DONATE_URL,'_blank','noopener');else $('agate-don').innerHTML=`<p class="gate">${esc(A.donSoon).replace('hello@thecaw.app','<a href="mailto:hello@thecaw.app?subject='+encodeURIComponent('Supporting The Caw')+'">hello@thecaw.app</a>')}</p>`}
+  if(go==='don'){if(DONATE_URL)window.open(DONATE_URL,'_blank','noopener');else $('agate-don').innerHTML=`<p class="gnote">${esc(A.donSoon).replace('hello@thecaw.app','<a href="mailto:hello@thecaw.app?subject='+encodeURIComponent('Supporting The Caw')+'">hello@thecaw.app</a>')}</p>`}
   else if(go==='push'){pushOn()}
   else location.href='mailto:hello@thecaw.app?subject='+encodeURIComponent('Collaboration with The Caw')}
 const ABOUT_PAPERS={en:['“Snip-Snap-Snurre” children’s newspaper, 1995, No. 12','“Golovolomok” children’s magazine, 2001, No. 1','“Golovolomok” children’s magazine, 2001, No. 5','Close'],
@@ -1515,7 +1516,7 @@ async function pushState(){const A=I18.about();const el=$('pushst'),b=$('pushbtn
   try{const r=await pushReg();const sub=r&&await r.pushManager.getSubscription();
     if(sub){el.textContent=A.pushIsOn;b.textContent=A.pushOff;b.className='btn';b.removeAttribute('data-agate');b.onclick=pushOff}
     else{el.textContent='';b.textContent=A.pushOn;b.className='btn y';b.setAttribute('data-agate','push');b.onclick=null}}catch(e){}}
-async function pushOn(){const A=I18.about(),box=$('agate-push');const say=t=>{if(box)box.innerHTML=`<p class="gate">${esc(t)}</p>`};
+async function pushOn(){const A=I18.about(),box=$('agate-push');const say=t=>{if(box)box.innerHTML=`<p class="gnote">${esc(t)}</p>`};
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(!('PushManager' in window)||!('Notification' in window)){say(ios&&!standalone?A.pushHome:A.pushNo);return}
   try{const p=await Notification.requestPermission();if(p!=='granted'){say(A.pushDenied);return}
