@@ -1574,17 +1574,22 @@ async function pushOn(){const A=I18.about(),box=$('agate-push');const say=t=>{if
   try{const p=await Notification.requestPermission();if(p!=='granted'){say(A.pushDenied);return}
     const r=await pushReg();let sub=await r.pushManager.getSubscription();
     if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uBytes(VAPID_PUBLIC)});
+    /* audit 2026-12-04: remember the wish first; if the server can't be reached now, the app retries the registration the next time it opens */
+    try{localStorage.setItem('caw-push-want','1');localStorage.removeItem('caw-push-unsub')}catch(e){}
     const res=await fetch(PUSH_URL+'/sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON()})});
-    if(!res.ok)throw 0;try{localStorage.setItem('caw-push-want','1')}catch(e){}toast(A.pushDone);pushState();bellRefresh()}catch(e){say(A.pushErr)}}
+    if(!res.ok)throw 0;toast(A.pushDone);pushState();bellRefresh()}catch(e){say(A.pushErr)}}
+/* tells the server to forget an address; true when the server answered ok. If it can't be reached the address is kept on this device (caw-push-unsub) and the call is repeated at the next start. */
+async function pushUnsubSend(ep){try{const r=await fetch(PUSH_URL+'/unsub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:ep})});return r.ok}catch(e){return false}}
+async function pushRetryUnsub(){try{const ep=localStorage.getItem('caw-push-unsub');if(!ep||!PUSH_URL)return;if(await pushUnsubSend(ep))localStorage.removeItem('caw-push-unsub')}catch(e){}}
 async function pushOff(){const A=I18.about();try{const r=await pushReg();const sub=r&&await r.pushManager.getSubscription();
-  try{localStorage.removeItem('caw-push-want')}catch(e){}if(sub){fetch(PUSH_URL+'/unsub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}
+  try{localStorage.removeItem('caw-push-want')}catch(e){}if(sub){const ep=sub.endpoint;const ok=await pushUnsubSend(ep);if(!ok){try{localStorage.setItem('caw-push-unsub',ep)}catch(e){}}await sub.unsubscribe()}
   toast(A.pushOffDone)}catch(e){}pushState();bellRefresh()}
 /* If notifications were on but the browser lost the subscription (iOS can drop it), quietly make a new one while permission is still granted; also re-announce an existing one to our server. */
 async function pushRestore(){try{if(!PUSH_URL||localStorage.getItem('caw-push-want')!=='1'||!('Notification' in window)||Notification.permission!=='granted')return;
   const r=await pushReg();if(!r)return;let sub=await r.pushManager.getSubscription();
   if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uBytes(VAPID_PUBLIC)});
   await fetch(PUSH_URL+'/sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON()})});bellRefresh()}catch(e){}}
-pushRestore();
+pushRestore();pushRetryUnsub();
 /* Bell in the masthead (Narek 2026-12-04): Christmas bell until January 7th, then the plain one. It takes grown-ups to the Notifications card in About, where the hold check stays. */
 function bellXmas(){const n=new Date(),m=n.getMonth()+1,d=n.getDate();return m===12||(m===1&&d<=7)}
 function bellRefresh(){const b=$('bell');if(!b)return;b.hidden=!PUSH_URL;b.classList.toggle('xm',bellXmas());b.setAttribute('aria-label',I18.about().pushH);
