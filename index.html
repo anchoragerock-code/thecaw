@@ -40,8 +40,8 @@ a{color:inherit}
 #s-today>.mast{position:sticky;top:0;z-index:5;background:var(--paper);padding-bottom:8px;border-bottom:2px solid transparent;transition:border-color .15s}
 #s-today>.mast.stuck{border-bottom-color:var(--ink)}
 .mast .ctr{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;min-width:0}
-.mast .ctr .holly{flex:none}
-@media(max-width:390px){.mast .name{font-size:38px}.phone.xmas .mast .holly{width:26px;height:22px}}
+.mast .ctr .bell{flex:none}
+@media(max-width:390px){.mast .name{font-size:38px}.mast .bell{width:38px;height:38px}}
 #s-today>.mast{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:4px;gap:4px}
 #mcrow{margin:-4px 0 -6px -6px}
 #mcrow .cwh{display:flex;align-items:center;justify-content:center}#mcrow .cwh img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;mix-blend-mode:multiply}
@@ -50,7 +50,7 @@ a{color:inherit}
 .contest ol{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-weight:600}.contest h3{margin:12px 0 4px;font-size:15px}.contest ul{margin:0;padding-left:20px;font-size:14px;color:var(--muted);font-weight:600}.contest .btn{margin-top:12px;width:100%}
 .lcrow{margin:0;font-size:14px;font-weight:600;background:#FFE9A8;border-radius:12px;padding:10px 12px}
 #bcrow{flex:none}#bcrow .crow{width:clamp(124px,38vw,160px)!important;height:clamp(124px,38vw,160px)!important}
-#s-today>.mast{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}#s-today>.mast .cnt{justify-self:end}#s-today>.mast #mcrow{justify-self:start}#s-today>.mast .ctr{position:relative;flex:none}#s-today>.mast .holly{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:3px}#mcrow .crow{width:clamp(86px,calc(46vw - 72px),116px)!important;height:clamp(86px,calc(46vw - 72px),116px)!important}
+#s-today>.mast{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}#s-today>.mast .cnt{justify-self:end}#s-today>.mast #mcrow{justify-self:start}#s-today>.mast .ctr{position:relative;flex:none}#s-today>.mast .bell{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:2px}#mcrow .crow{width:clamp(86px,calc(46vw - 72px),116px)!important;height:clamp(86px,calc(46vw - 72px),116px)!important}
 .mast .name{font-family:UnifrakturMaguntia,serif;font-size:46px;line-height:1}
 .cnt{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;font-size:11px;font-weight:700;color:var(--muted);line-height:1.2}
 .cnt b{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:var(--ink)}
@@ -90,10 +90,11 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .btn.y{background:var(--sun)}
 .note{font-size:12px;color:var(--muted);text-align:center;margin:0 18px 20px}
 /* nav */
-.about{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:28px}.about .ahd{display:flex;align-items:center;gap:12px;margin:6px 0 14px}.about h1{font-family:UnifrakturMaguntia,serif;font-weight:400;font-size:34px;margin:0;line-height:1}.about .asub{margin:4px 0 0;color:var(--muted);font-size:15px}
+.about{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:28px}.about .ahd{display:flex;align-items:center;gap:10px;margin:0 0 10px}.about h1{font-family:UnifrakturMaguntia,serif;font-weight:400;font-size:28px;margin:0;line-height:1}.about .asub{margin:2px 0 0;color:var(--muted);font-size:13px}
 .about .btn{margin-top:10px;width:100%}.about .asup{background:#FFE9A8}.about .awho{background:#E6F0FF}
-.about section{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:12px 14px;margin:0 0 12px}.about h2{font-family:'Playfair Display',Georgia,serif;font-size:19px;margin:0 0 6px}.about p{margin:0;font-size:15.5px;line-height:1.5}.about a{color:var(--ink);font-weight:700}
-.afam{margin:12px auto 0;max-width:300px}.afam img{width:100%;display:block;border:2px solid var(--ink);border-radius:18px;background:#FBE9C2}.afam figcaption{font-size:12.5px;margin-top:5px;color:var(--muted);text-align:center}.agal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.agal figure{margin:0}.agal button{display:block;width:100%;padding:0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#FBE9C2;cursor:zoom-in;aspect-ratio:3/4}.agal img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.agal figcaption{font-size:12.5px;line-height:1.3;margin-top:5px;color:var(--muted)}
+.about section{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:12px 14px;margin:0 0 12px}.about h2{font-family:'Playfair Display',Georgia,serif;font-size:19px;margin:0 0 6px}.about p{margin:0;font-size:14px;line-height:1.38}.about .ab p+p{margin-top:8px}.about .ab section{padding:10px 14px}.about a{color:var(--ink);font-weight:700}
+.about .ahead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}.about .ahead h2{margin:0}.aico{flex:none;width:50px;height:46px;display:block}.aico svg{width:100%;height:100%;display:block;overflow:visible}.aico .bb{fill:#F2C230}.aico .bxm,.aico .bon{display:none}.aico.xm .bb{fill:#D9A21B}.aico.xm .bxm{display:block}
+.afam{margin:12px auto 0;max-width:300px}.afam img{width:100%;display:block;border:2px solid var(--ink);border-radius:18px;background:#FBE9C2}.afam.aold{max-width:420px}.afam figcaption{font-size:12.5px;margin-top:5px;color:var(--muted);text-align:center}.agal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.agal figure{margin:0}.agal button{display:block;width:100%;padding:0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#FBE9C2;cursor:zoom-in;aspect-ratio:3/4}.agal img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.agal figcaption{font-size:12.5px;line-height:1.3;margin-top:5px;color:var(--muted)}
 .albox{position:fixed;inset:0;z-index:90;background:rgba(20,19,43,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:10px}.albox img{max-width:100%;max-height:78vh;border:2px solid var(--ink);border-radius:16px;background:#FBE9C2}.albox p{margin:0;color:#FFF4DC;font-size:15px;text-align:center;max-width:520px}.albox button{border:2px solid var(--ink);background:#FFE9A8;border-radius:999px;padding:8px 22px;font:inherit;font-weight:700}
 .wide .agal{max-width:520px}
 .wide .about{max-width:720px;margin:0 auto}
@@ -134,7 +135,7 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 /* badges */
 .bhead{padding-top:calc(18px + env(safe-area-inset-top,0px));display:flex;gap:14px;align-items:center}
 .bhead h1{margin:0;font-size:28px;line-height:1.1}
-.bhead p{margin:4px 0 0;font-size:14px;color:var(--muted);font-weight:600}
+.bhead .bnick{display:inline-block;margin:6px 0 0;padding:3px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--ink);font-weight:800;font-size:14px;overflow-wrap:anywhere}.bhead p{margin:4px 0 0;font-size:14px;color:var(--muted);font-weight:600}
 .panel{margin:16px 18px 0;padding:14px;background:var(--card);border:2px solid var(--ink)}
 .panel h2{margin:0 0 8px;font-size:18px}
 .panel p{margin:0;font-size:14px;color:var(--muted)}
@@ -222,15 +223,23 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .letter .lsafe{margin-top:8px;font-size:13px;font-weight:700;color:#B3263E}
 .letter .lgo{margin-top:12px;width:100%}
 .gate{margin-top:12px;padding:12px;border:2px dashed var(--ink);border-radius:16px;background:#F4EEDF;display:flex;flex-direction:column;gap:8px}
+.gnote{margin:14px 0 0;padding:12px 14px;border:2px solid var(--ink);border-radius:16px;background:#FFF4DC;font-weight:600;line-height:1.45;animation:gnin .3s ease-out}.gnote a{font-weight:800;color:var(--ink);overflow-wrap:anywhere}@keyframes gnin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.gnote{animation:none}}
 .gate b{font-family:'Playfair Display',Georgia,serif;font-size:17px}
 .gate .grow{display:flex;gap:8px}
 .gate .grow .btn{flex:1}
+.gate small{color:var(--muted);font-weight:600}
+.holdbtn{align-self:center;position:relative;width:96px;height:96px;margin:6px 0;border:0;border-radius:50%;background:var(--sun);padding:0;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font:inherit;font-weight:800;color:var(--ink)}
+.holdbtn svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}.holdbtn .trk{fill:none;stroke:var(--ink);stroke-opacity:.2;stroke-width:7}.holdbtn .arc{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-dasharray:213.6;stroke-dashoffset:213.6}
+.holdbtn i{position:relative;font-style:normal;font-size:13px;line-height:1.1;pointer-events:none}.holdbtn.on{transform:scale(.96)}.holdbtn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .panel .nextb{margin-top:14px}
 .panel .nextb+p{margin-top:10px}
 .wallet{display:flex;align-items:center;gap:8px;margin-top:10px;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:28px}
 .purse{margin-left:auto;display:flex;align-items:center;gap:6px;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font-weight:800;font-size:18px}
 .shead{padding-top:calc(18px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px}
 .shead h1{margin:0;font-size:28px}
+.seg{display:flex;gap:8px;align-items:center;margin-top:14px}
+.seg button{flex:none;min-height:40px;padding:6px 18px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font-weight:800;font-size:15px}
+.seg button[aria-selected="true"]{background:var(--ink);color:#FFF4DC}
 .stage2{margin:14px 18px 0;padding:12px;border:2px solid var(--ink);border-radius:20px;background:var(--card);display:flex;gap:12px;align-items:center}
 .stage2 #bigcrow{flex:none;width:150px;height:150px}
 .stage2 #bigcrow svg{width:100%;height:100%}
@@ -314,6 +323,13 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .xtra.read{opacity:.7}.xtra.locked{background:#3E3C55;color:#FBF3DC;border-color:#FBF3DC}.xtra .xtk{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;margin-bottom:6px}
 .xtra h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:18px}.xtra .xtr{display:flex;gap:12px;align-items:center}.xtra .xtb{flex:1;display:flex;flex-direction:column;gap:4px}.xtra .xd,.xtra .xm{font-size:13px}
 .xtra .xtp{flex:none;width:84px;height:84px;border-radius:14px;overflow:hidden;border:2px solid var(--ink)}.xtra .xtp img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.srch{margin:2px 0 6px}.sbox{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);padding:0 6px 0 14px;min-height:50px}.sbox:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+.sico{flex:none;display:grid;place-items:center}.sbox input{flex:1;min-width:0;border:0;background:none;font:inherit;font-weight:700;font-size:16px;color:var(--ink);padding:12px 0;outline:0;-webkit-appearance:none;appearance:none}.sbox input::placeholder{color:var(--muted);font-weight:600;opacity:1}.sbox input::-webkit-search-cancel-button{display:none}
+.sbox #sclr{flex:none;border:2px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--ink);font-weight:800;font-size:13px;padding:6px 12px;min-height:36px}
+.sres{display:grid;gap:10px;margin-top:10px;padding-bottom:6px}.sres[hidden]{display:none}.scount{font-weight:800;font-size:14px;color:var(--muted)}.snone{border:2px dashed var(--ink);border-radius:14px;padding:14px;font-weight:700;background:var(--card)}
+.shit{display:flex;gap:12px;text-align:left;width:100%;border:2px solid var(--ink);border-radius:14px;background:var(--card);padding:10px;color:var(--ink);font:inherit;align-items:stretch}
+.shit .sth{flex:none;width:76px;min-height:76px;border-radius:10px;overflow:hidden;background:var(--back);border:2px solid var(--ink);align-self:flex-start;aspect-ratio:1}.shit .sth img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.shit .sbd{min-width:0;display:flex;flex-direction:column;gap:5px}.shit .sbd h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:17px;line-height:1.2;overflow-wrap:anywhere}.shit .sbd .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.shit .sm{font-size:12.5px;font-weight:700;color:var(--muted)}.shit mark{background:var(--sun);color:var(--ink);border-radius:4px;padding:0 2px}
 .pfil{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pfil button{border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;background:var(--paper);color:var(--ink)}.pfil button[aria-pressed=true]{background:var(--ink);color:#FFF4DC}.pfil b{opacity:.65}
 .cmonth{flex:none;align-self:stretch;writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:14px;color:var(--muted);border-left:2px dashed #CDBF9E;padding-left:6px;text-align:center}
 .cnew{position:absolute;top:-10px;left:-8px;background:#D6245F;color:#fff;font-weight:800;font-size:11px;letter-spacing:.05em;border:2px solid var(--ink);border-radius:999px;padding:2px 8px;transform:rotate(-8deg)}
@@ -401,8 +417,17 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 .phone.xmas .mast .name{color:#C8102E}
 .garland{display:none}
 .phone.xmas .garland{display:block;width:100%;height:30px;margin-top:-4px;overflow:visible}
-.holly{display:none}
-.phone.xmas .holly{display:inline-block;width:34px;height:28px;flex:none}
+.bell{display:none;width:42px;height:42px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;flex:none}
+.bell:not([hidden]){display:inline-block}
+.bell svg{width:100%;height:100%;display:block;overflow:visible}
+.bell .bb{fill:#F2C230}.bell .bxm,.bell .bon{display:none}
+.bell.xm .bb{fill:#D9A21B}.bell.xm .bxm{display:block}
+.bell.on .bon{display:block}
+.bell:active svg{transform:rotate(-12deg)}
+.bell.ring .bx{transform-origin:20px 5px;animation:bellring 1.2s ease-in-out 1}
+@keyframes bellring{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(9deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.bell.ring .bx{animation:none}}
+.psec.flash{animation:pflash 1.6s ease-out 1}@keyframes pflash{0%{box-shadow:0 0 0 4px #F2C230}100%{box-shadow:0 0 0 4px transparent}}
 .phone.xmas .hello{color:#1E6B3A}
 .phone.xmas .quizcard{background:#C8102E}
 .phone.xmas .end{border-color:#1E6B3A;background:#FBE9C2}
@@ -413,7 +438,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
   <div class="cap"><b>The Caw</b>Детская еженедельная газета. Новый выпуск каждую субботу: 8 новостей, 3 обзора и ещё 4 карточки. На телефоне открывается во весь экран.</div>
   <div class="phone" id="phone">
     <section class="screen" id="s-today" aria-label="This week">
-      <header class="mast pad"><span id="mcrow"></span><span class="ctr"><span class="name">The Caw</span><svg class="holly" viewBox="0 0 34 28" aria-hidden="true"><path d="M4 16c3-1 4-4 3-7 3 1 6 0 7-3 1 3 1 6 3 8-3 1-4 4-3 7-3-1-6 0-7 3-1-3-1-6-3-8z" fill="#1E6B3A" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><path d="M30 16c-3-1-4-4-3-7-3 1-6 0-7-3-1 3-1 6-3 8 3 1 4 4 3 7 3-1 6 0 7 3 1-3 1-6 3-8z" fill="#2E8A4E" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><circle cx="14" cy="18" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="19.5" cy="19.5" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="17" cy="14" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/></svg></span><span class="cnt"><b id="hcnt">0/10</b><span data-t="read">read</span></span></header>
+      <header class="mast pad"><span id="mcrow"></span><span class="ctr"><span class="name">The Caw</span><button type="button" class="bell" id="bell" hidden aria-label="Notifications"><svg viewBox="0 0 40 40" aria-hidden="true"><g class="bx"><circle cx="20" cy="5.2" r="2.4" class="bb" stroke="#14132B" stroke-width="1.8"/><path d="M20 6.8c-5.6 0-8.4 4.4-8.4 9.4 0 5.2-1.5 7.6-3.9 10.2-.6.7-.2 1.8.9 1.8h22.8c1.1 0 1.5-1.1.9-1.8-2.4-2.6-3.9-5-3.9-10.2 0-5-2.8-9.4-8.4-9.4z" class="bb" stroke="#14132B" stroke-width="1.8" stroke-linejoin="round"/><path d="M24.6 8.2c2.2 1.7 3.4 4.4 3.4 8 0 5.2 1.5 7.6 3.9 10.2.3.3.4.6.3.9h-7c1.2-2.4 1.5-5.6 1-9.4-.3-3.4-.9-6.4-1.6-9.7z" fill="#7A4A00" opacity=".22"/><path d="M15.4 11.4c-1.2 1.8-1.7 3.8-1.7 6.2" fill="none" stroke="#FFF4C2" stroke-width="2.2" stroke-linecap="round"/><rect x="6.4" y="26.6" width="27.2" height="4.4" rx="2.2" class="bb" stroke="#14132B" stroke-width="1.8"/><path d="M16.2 32.4c.5 2.6 1.8 3.8 3.8 3.8s3.3-1.2 3.8-3.8z" fill="#8A5A0B" stroke="#14132B" stroke-width="1.6" stroke-linejoin="round"/></g><g class="bxm"><path d="M20 12.6c-3.6-2.8-7-1.6-7.4 1.2-.3 2.2 2 3.2 4.4 2.4l3-1.2 3 1.2c2.4.8 4.7-.2 4.4-2.4-.4-2.8-3.8-4-7.4-1.2z" fill="#C8102E" stroke="#14132B" stroke-width="1.5" stroke-linejoin="round"/><circle cx="20" cy="14.2" r="2.2" fill="#E23A52" stroke="#14132B" stroke-width="1.4"/><path d="M9.6 6.6c2.4-2.4 5.2-1.8 5.8.4-2.4 2-4.6 1.8-5.8-.4z" fill="#2E8A4E" stroke="#14132B" stroke-width="1.3" stroke-linejoin="round"/><path d="M30.4 6.6c-2.4-2.4-5.2-1.8-5.8.4 2.4 2 4.6 1.8 5.8-.4z" fill="#2E8A4E" stroke="#14132B" stroke-width="1.3" stroke-linejoin="round"/></g><circle class="bon" cx="30" cy="9" r="4.2" fill="#2E8A4E" stroke="#14132B" stroke-width="1.5"/></svg></button></span><span class="cnt"><b id="hcnt">0/10</b><span data-t="read">read</span></span></header>
       <svg class="garland" viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true" id="garland"></svg><div class="dateline"><span id="dl-no"></span><span id="dl-date"></span><span id="dl-n"></span></div><div class="langs" id="langs" role="group" aria-label="Language"></div>
       <div class="draft" id="enonly" hidden data-t="enOnly"></div><div class="draft" id="draft" hidden data-t="draft">Psst, this is a draft and a grown-up editor hasn't checked it yet</div>
       <div class="pad">
@@ -432,7 +457,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
         <p id="endp"></p>
         <button class="btn y" id="toletter"></button>
       </section>
-      <div id="pastw" hidden><h2 class="sec serif" data-t="moreIssues">More issues</h2><p class="secsub" id="pastsub"></p><div class="pfil pad" id="pfil" role="group"></div><div class="shelf" id="past"></div></div>
+      <div id="pastw" hidden><h2 class="sec serif" data-t="moreIssues">More issues</h2><p class="secsub" id="pastsub"></p><form class="srch pad" id="srchf" role="search" onsubmit="return false"><label class="sbox"><span class="sico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span><input id="srch" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"><button type="button" id="sclr" hidden></button></label></form><div class="sres pad" id="sres" aria-live="polite" hidden></div><div id="pastlist"><div class="pfil pad" id="pfil" role="group"></div><div class="shelf" id="past"></div></div></div>
       <p class="note" style="margin-top:20px" data-th="note">The Caw retells every story for kids and links to where the news came from. Photos are free to use, and you'll find who took them under each one. <a href="privacy.html">Privacy</a></p>
     </section>
 
@@ -452,7 +477,9 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
     </section>
 
     <section class="screen" id="s-badges" aria-label="My crow" hidden>
-      <div class="bhead pad"><span id="bcrow"></span><div><h1 class="serif" data-t="myCrow">My crow</h1><p id="bsub"></p></div></div>
+      <div class="bhead pad"><span id="bcrow"></span><div><h1 class="serif" data-t="myCrow">My crow</h1><p class="bnick" id="bnick" translate="no"></p><p id="bsub"></p></div></div>
+      <div class="seg pad" id="bseg" role="tablist"><button role="tab" aria-selected="true" data-sub="crow" data-t="badgesH">Badges</button><button role="tab" aria-selected="false" data-sub="shop" data-t="navShop">Shop</button><span class="purse" id="purse" hidden></span></div>
+      <div id="badgebox">
             <div class="panel"><h2 class="serif" data-t="feathersH">Feathers</h2><div class="wallet" id="wallet"></div><ul class="how" data-th="how"><li><b>+5</b>for each story you read and get right</li><li><b>+ more</b>for every badge</li></ul><p class="nextb" id="nextb"></p><p data-t="never">The crow never takes feathers or badges away, even if you miss a week.</p><button class="btn y" data-go="shop" style="margin-top:10px;width:100%" data-t="toShop">Off to the crow shop!</button></div>
       <div class="panel"><h2 class="serif" data-t="badgesH">Badges</h2><p id="bcount"></p><div class="bgrid" id="bgrid"></div></div>
       <div class="panel"><h2 class="serif" data-t="mapH">Globetrotter map</h2><p id="gsub"></p><div id="map"></div><div class="clist" id="clist"></div></div>
@@ -468,28 +495,27 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
           <button class="btn" id="d-reset" data-t="startOver">Start over</button>
         </div>
       </details>
+      </div>
+      <div id="shopbox" hidden>
+      <div class="stage2"><div id="bigcrow"></div><div class="pick"><b id="pickn">Your crow</b><span id="picks">Tap anything below and your crow will try it on</span><button class="btn y" id="buy" disabled>Pick something fun</button></div></div>
+      <div class="slots pad" id="slots" role="tablist"></div>
+      <div class="sgrid pad" id="sgrid"></div>
+      <p class="note" style="margin-top:16px;padding-bottom:24px" data-t="shopNote">Feathers come from reading and badges, never from real money</p>
+      </div>
     </section>
 
     <section class="screen" id="s-radio" aria-label="Caw Radio" hidden><div id="radio"></div></section>
     <section id="welcome" role="dialog" aria-modal="true" aria-label="The Caw" hidden></section>
     <section class="screen" id="s-about" aria-label="About The Caw" hidden><div class="pad about" id="about"></div></section>
 
-    <section class="screen" id="s-shop" aria-label="Crow shop" hidden>
-      <div class="shead pad"><h1 class="serif" data-t="shopH">Crow shop</h1><span class="purse" id="purse"></span></div>
-      <div class="stage2"><div id="bigcrow"></div><div class="pick"><b id="pickn">Your crow</b><span id="picks">Tap anything below and your crow will try it on</span><button class="btn y" id="buy" disabled>Pick something fun</button></div></div>
-      <div class="slots pad" id="slots" role="tablist"></div>
-      <div class="sgrid pad" id="sgrid"></div>
-      <p class="note" style="margin-top:16px;padding-bottom:24px" data-t="shopNote">Feathers come from reading and badges, never from real money</p>
-    </section>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <nav class="nav" aria-label="Main">
       <button id="t-today" data-go="today"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5" fill="none"/></svg><span data-t="navToday">This week</span></button>
       <button id="t-badges" data-go="badges"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 7 6-3 6 3-2-7"/></svg><span data-t="navCrow">My crow</span></button>
-      <button id="t-radio" data-go="radio"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="3"/><path d="M7 9l10-5" fill="none"/><circle cx="15.5" cy="14.5" r="2.5"/><path d="M6.5 13h4M6.5 16h4" fill="none"/></svg><span data-t="navRadio">Radio</span></button>
-      <button id="t-shop" data-go="shop"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none"/></svg><span data-t="navShop">Shop</span></button>
       <button id="t-about" data-go="about"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" fill="none" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="#14132B" stroke="none"/></svg><span data-t="navAbout">About</span></button>
+      <button id="t-radio" data-go="radio"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="3"/><path d="M7 9l10-5" fill="none"/><circle cx="15.5" cy="14.5" r="2.5"/><path d="M6.5 13h4M6.5 16h4" fill="none"/></svg><span data-t="navRadio">Radio</span></button>
     </nav>
   </div>
 </div>
@@ -497,6 +523,14 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 /* Welcome screen (Narek 2026-12-04): first launch only, newspaper look, cream paper */
 #welcome{position:absolute;inset:0;z-index:70;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px))}
 #welcome[hidden]{display:none}
+#welcome.nws .wcrow{transform-origin:50% 92%;animation:nwsway 1.5s ease-in-out infinite}
+#welcome.nws .wel h1,#welcome.nws .wel .wtxt{animation:nwsin .6s ease-out both}#welcome.nws .wel .wtxt{animation-delay:.15s}#welcome.nws .wgo{animation:nwsin .6s ease-out .35s both}
+.nwcaw{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:20px;background:#F2C230;border:2px solid var(--ink);border-radius:18px;padding:3px 14px;animation:nwspop 1.5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes nwsway{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-7px) rotate(2.5deg)}}
+@keyframes nwspop{0%,55%,100%{transform:scale(.9);opacity:.0}65%,90%{transform:scale(1);opacity:1}}
+@keyframes nwsin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#welcome.nws .wcrow,.nwcaw,#welcome.nws .wel h1,#welcome.nws .wel .wtxt,#welcome.nws .wgo{animation:none}.nwcaw{opacity:1;transform:none}}
+
 .wel{width:100%;max-width:460px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .wel .wmast{font-family:UnifrakturMaguntia,serif;font-size:44px;line-height:1;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:8px 0 6px;width:100%}
 .wel .wcrow{width:150px;height:150px;flex:none;display:block}.wel .wcrow .crow{width:100%!important;height:100%!important}
@@ -515,6 +549,17 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 .wel .wgo:focus-visible,.wel button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media(max-height:640px){.wel .wcrow{width:100px;height:100px}.wel{gap:10px}}
 </style>
+<script>
+/* Self-heal (2026-12-04, reworked after the second audit): if the app crashes while it starts, fetch fresh copies of the core files straight from the network and put them over the saved ones, then reload once.
+   Nothing is ever deleted, and if the network is not there nothing happens at all, so the last working offline copy always stays. (Never unregister the service worker: that would delete the push subscription.) */
+(function(){var t0=Date.now();addEventListener('error',function(e){try{if(Date.now()-t0>8000||sessionStorage.getItem('caw-heal'))return;
+ if(e&&e.filename&&e.filename.indexOf(location.origin)!==0)return;sessionStorage.setItem('caw-heal','1');
+ if(!navigator.onLine||!window.caches||!window.fetch)return;
+ var core=['index.html','i18n.js','data.js','radio/radio.js'];
+ Promise.all(core.map(function(u){return fetch(u,{cache:'reload'}).then(function(r){if(!r.ok)throw 0;return r})})).then(function(rs){
+  return caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!=='caw-prefs'}).map(function(k){return caches.open(k).then(function(c){
+   return Promise.all(core.map(function(u,i){return c.put(u,rs[i].clone())}).concat([c.put('./',rs[0].clone())]))})}))})}).then(function(){location.reload()},function(){})}catch(x){}})})();
+</script>
 <script src="i18n.js"></script><script src="radio/radio.js"></script><script src="data.js"></script>
 <script>
 /* Narek 2026-12-04: switching language must not reload the page (the radio has to keep playing).
@@ -548,13 +593,13 @@ const I18=window.CAW_I18N,_t=I18.t;
 const OL='#14100F';
 const COLORS={classic:['#2B2422','#5A463F'],midnight:['#22306E','#4A5BA8'],forest:['#1E5A3A','#3F8A5E'],plum:['#5A2A6A','#8A559A'],cocoa:['#6A3E22','#9A6A44'],snow:['#ECE6DA','#FFFFFF'],ruby:['#8A1F2E','#B8475A'],ocean:['#14606B','#3A939E'],golden:['#9A6814','#D9A441'],rose:['#A84A6E','#D6809E'],sky:['#2E5E98','#6E9FD4'],mint:['#22806A','#5FC0A6'],slate:['#4A505C','#7A828E']};
 const ITEMS=[
- {id:'detective',slot:'costume',n:'Detective',p:40},
- {id:'professor',slot:'costume',n:'Wild-haired professor',p:45},
- {id:'painter',slot:'costume',n:'Surreal painter',p:45},
- {id:'rocker',slot:'costume',n:'Rock legend',p:50},
- {id:'pirate',slot:'costume',n:'Pirate captain',p:40},
- {id:'poet',slot:'costume',n:'Gloomy poet',p:35},
- {id:'photographer',slot:'costume',n:'Press photographer',p:80},
+ {id:'detective',slot:'costume',n:'Detective',p:200},
+ {id:'professor',slot:'costume',n:'Wild-haired professor',p:300},
+ {id:'painter',slot:'costume',n:'Surreal painter',p:300},
+ {id:'rocker',slot:'costume',n:'Rock legend',p:400},
+ {id:'pirate',slot:'costume',n:'Pirate captain',p:200},
+ {id:'poet',slot:'costume',n:'Gloomy poet',p:150},
+ {id:'photographer',slot:'costume',n:'Press photographer',p:500},
  {id:'classic',slot:'color',n:'Classic black',p:0},
  {id:'beanie',slot:'hat',n:'Cozy beanie',p:10,gone:1}, /* taken out of the shop 2026-12-03 (Narek); kids who own it keep it */
  {id:'cap',slot:'hat',n:'Baseball cap',p:15},
@@ -564,15 +609,15 @@ const ITEMS=[
  {id:'grad',slot:'hat',n:'Graduation cap',p:35},
  {id:'wizard',slot:'hat',n:'Wizard hat',p:45},
  {id:'crown',slot:'hat',n:'Golden crown',p:60},
- {id:'f_happy',slot:'face',n:'Happy face',p:15},
- {id:'f_wink',slot:'face',n:'Wink',p:20},
- {id:'f_wow',slot:'face',n:'Wow!',p:20},
- {id:'f_love',slot:'face',n:'Heart eyes',p:25},
- {id:'f_star',slot:'face',n:'Starry eyes',p:30},
- {id:'f_sly',slot:'face',n:'Sly look',p:25},
- {id:'f_angry',slot:'face',n:'Grumpy',p:20},
- {id:'f_think',slot:'face',n:'Thinking',p:20},
- {id:'f_doubt',slot:'face',n:'Not so sure',p:25},
+ {id:'f_happy',slot:'face',n:'Happy face',p:60},
+ {id:'f_wink',slot:'face',n:'Wink',p:80},
+ {id:'f_wow',slot:'face',n:'Wow!',p:80},
+ {id:'f_love',slot:'face',n:'Heart eyes',p:100},
+ {id:'f_star',slot:'face',n:'Starry eyes',p:120},
+ {id:'f_sly',slot:'face',n:'Sly look',p:100},
+ {id:'f_angry',slot:'face',n:'Grumpy',p:80},
+ {id:'f_think',slot:'face',n:'Thinking',p:80},
+ {id:'f_doubt',slot:'face',n:'Not so sure',p:100},
  {id:'g_round',slot:'eyes',n:'Round glasses',p:15},
  {id:'g_square',slot:'eyes',n:'Big smart glasses',p:20},
  {id:'g_heart',slot:'eyes',n:'Heart glasses',p:25},
@@ -1231,10 +1276,15 @@ const $=id=>document.getElementById(id);
 const KEY='caw-app-1';
 const fresh=()=>({read:{},quiz:{},seen:[],own:['classic'],paid:{classic:0},hi:0,eq:Object.assign({},DEFAULT_EQ),bonus:0,early:false});
 let st=fresh(),cur=null,big=false,tab='today',fromQuiz=false,slot='hat',pick=null,reached=false;
-let lsOk=false;try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.read){st=Object.assign(fresh(),v);lsOk=true}}catch(e){}
+/* audit 2026-12-04: a saved note with the wrong shape (damaged storage) is treated as missing, so the app never crashes on it and the IndexedDB copy can take over */
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),isArr=Array.isArray,isNum=x=>x===undefined||(typeof x==='number'&&isFinite(x));
+function sane(v){return isObj(v)&&isObj(v.read)&&Object.values(v.read).every(isArr)&&(v.quiz===undefined||isObj(v.quiz))&&(v.seen===undefined||isArr(v.seen))&&(v.own===undefined||(isArr(v.own)&&v.own.every(x=>typeof x==='string')))&&(v.paid===undefined||isObj(v.paid))&&(v.eq===undefined||isObj(v.eq))&&(v.qa===undefined||isObj(v.qa))&&(v.opened===undefined||isArr(v.opened))&&(v.gifts===undefined||isArr(v.gifts))&&isNum(v.bonus)&&isNum(v.hi)&&isNum(v.t)}
+let lsOk=false;try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(sane(v)){st=Object.assign(fresh(),v);lsOk=true}}catch(e){}
 if(st.eq){st.eq.hand=null}
 /* feathers never vanish (Narek 2026-12-03): remember what each item cost when it was bought, and never let the earned total go down when rules or issues change */
-st.paid=st.paid||{};st.own.forEach(id=>{if(st.paid[id]===undefined){const it=ITEMS.find(i=>i.id===id);st.paid[id]=it?it.p:0}});
+/* prices changed 2026-12-04 (Narek): costumes got pricier. Anything bought before that without a recorded price is counted at the OLD price, so nobody loses feathers */
+const OLD_P={'detective':40,'professor':45,'painter':45,'rocker':50,'pirate':40,'poet':35,'photographer':80,'f_happy':15,'f_wink':20,'f_wow':20,'f_angry':20,'f_think':20,'f_sly':25,'f_doubt':25,'f_love':25,'f_star':30};
+st.paid=st.paid||{};st.own.forEach(id=>{if(st.paid[id]===undefined){const it=ITEMS.find(i=>i.id===id);st.paid[id]=OLD_P[id]!==undefined?OLD_P[id]:(it?it.p:0)}});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const save=()=>{st.t=Date.now();const j=JSON.stringify(st);try{localStorage.setItem(KEY,j)}catch(e){}idbPut(j)};
 /* backup copy in IndexedDB: if the browser drops localStorage, progress and feathers come back from here */
@@ -1244,7 +1294,7 @@ function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('caw',1);
 let idbT=0,idbReady=false,idbWant=null;function idbPut(j){if(!idbReady){idbWant=j;return}clearTimeout(idbT);idbT=setTimeout(()=>idb().then(d=>{d.transaction('kv','readwrite').objectStore('kv').put(j,KEY)}).catch(()=>{}),300)}
 function idbDone(){if(idbReady)return;idbReady=true;if(idbWant){const j=idbWant;idbWant=null;idbPut(j)}}
 setTimeout(idbDone,4000);/* if IndexedDB never answers, keep saving as before */
-idb().then(d=>{const q=d.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>{try{const v=q.result&&JSON.parse(q.result);if(v&&v.read&&(!lsOk||(v.t||0)>(st.t||0))){st=Object.assign(fresh(),v);st.eq&&(st.eq.hand=null);idbWant=null;idbReady=true;save();render();if(window.closeWelcomeIfOpen)window.closeWelcomeIfOpen()}}catch(e){}idbDone()};q.onerror=idbDone}).catch(idbDone);
+idb().then(d=>{const q=d.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>{try{const v=q.result&&JSON.parse(q.result);if(sane(v)&&(!lsOk||(v.t||0)>(st.t||0))){st=Object.assign(fresh(),v);st.eq&&(st.eq.hand=null);idbWant=null;idbReady=true;save();render();if(window.closeWelcomeIfOpen)window.closeWelcomeIfOpen()}}catch(e){}idbDone()};q.onerror=idbDone}).catch(idbDone);
 addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}});
 const readList=(id)=>st.read[id]||(st.read[id]=[]);
 const isRead=k=>(st.read[IS.id]||[]).includes(k);
@@ -1278,7 +1328,7 @@ function derive(){
   const got=B.filter(b=>b.on).length,missed=Object.keys(st.miss||{}).reduce((a,id)=>a+(st.miss[id]||[]).filter(k=>(st.read[id]||[]).includes(k)).length,0);
   const earnedNow=B.filter(b=>b.on).reduce((a,b)=>a+b.f,0)+5*(stories-missed)+QUIZ_F*Object.keys(st.quiz).length+st.bonus;
   let earned=earnedNow;if(earnedNow>(st.hi||0)){st.hi=earnedNow;save()}else earned=st.hi;
-  const spent=st.own.reduce((a,id)=>a+(st.paid&&st.paid[id]!==undefined?st.paid[id]:((ITEMS.find(i=>i.id===id)||{}).p||0)),0);
+  const spent=st.own.reduce((a,id)=>a+(st.paid&&st.paid[id]!==undefined?st.paid[id]:(OLD_P[id]!==undefined?OLD_P[id]:((ITEMS.find(i=>i.id===id)||{}).p||0))),0);
   return {issues,stories,topics,countries,B,got,earned,spent,bal:earned-spent};
 }
 
@@ -1353,13 +1403,38 @@ function renderFeed(D){
   {const now=$('past').querySelector('.now');if(now&&!$('past').dataset.sc){$('past').dataset.sc=1;requestAnimationFrame(()=>{$('past').scrollLeft=Math.max(0,now.offsetLeft-18)})}}
 }
 
+/* Search past issues (Narek 2026-12-04): runs on this device only, over every issue in the language you picked. Nothing is sent anywhere and queries are not saved. */
+const sNorm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/đ/g,'d').normalize('NFD').replace(/[̀-ͯ]/g,'');
+const sToks=s=>sNorm(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+function sStem(w){if(I18.LANG==='en')return w.length>3&&w.endsWith('s')?w.slice(0,-1):w;return w.length>5?w.slice(0,-2):w}
+let SIDX=null;
+function sText(v,out){if(v==null)return;if(typeof v==='string'){if(!/^https?:/.test(v))out.push(v)}else if(Array.isArray(v))v.forEach(x=>sText(x,out));else if(typeof v==='object')Object.keys(v).forEach(k=>{if(!/^(key|t|img|kind|photo|source|link|quiz|crow_check|word_helper|order|lang|local|url)$/.test(k))sText(v[k],out)})}
+function sBuild(){if(SIDX)return SIDX;SIDX=[];ISSUES.forEach(I=>{[['n',I.news],['r',I.reviews],['f',I.fun]].forEach(([p,arr])=>arr.forEach((s,i)=>{const parts=[];sText(s,parts);const wh=(s.word_helper||[]).map(w=>w&&w.word).filter(Boolean);
+  const head=sToks([s.headline,s.dek,s.country,s.title,I18.country&&s.country?I18.country(s.country):''].join(' ')),body=sToks(parts.concat(wh).join(' '));
+  SIDX.push({I,k:p+i,s,head,all:head.concat(body)})}))});return SIDX}
+function sHit(list,q){const st=sStem(q);return list.some(w=>w.startsWith(st))}
+function sSearch(qs){const toks=sToks(qs);if(!toks.length)return [];
+  return sBuild().map(e=>{let sc=0;for(const q of toks){if(sHit(e.head,q))sc+=3;else if(sHit(e.all,q))sc+=1;else return null}return sc?{e,sc}:null}).filter(Boolean).sort((a,b)=>b.sc-a.sc||(a.e.I.id<b.e.I.id?1:a.e.I.id>b.e.I.id?-1:0)||a.e.k.localeCompare(b.e.k)).slice(0,40).map(x=>x.e)}
+function sMark(text,toks){let h=esc(text);toks.forEach(q=>{const st=esc(sStem(q));if(!st||/[<>&;#]/.test(st))return;const re=new RegExp('(^|[^\\p{L}\\p{N}])('+st.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[\\p{L}\\p{N}]*)','iu');h=h.replace(re,(m,a,b)=>a+'<mark>'+b+'</mark>')});return h}
+function renderSearch(){
+  const q=$('srch').value,res=$('sres'),on=sToks(q).length>0;$('sclr').hidden=!q;
+  $('pastlist').hidden=on;res.hidden=!on;if(!on){res.innerHTML='';return}
+  const hits=sSearch(q),toks=sToks(q);
+  res.innerHTML=!hits.length?`<p class="snone">${esc(_t('sNone'))}</p>`:`<p class="scount">${esc(_t('sCount',hits.length))}</p>`+hits.map(({I,k,s})=>{const c=T[s.t]||T.other||{l:'',bg:'#4E4B63',fg:'#fff'};
+    const head=k[0]==='n'?s.headline:String(s.headline||'').replace(/^(Movie|Book|App|Game|Album|Music) pick:\s*|^On this day:\s*/i,'').replace(/^./,x=>x.toUpperCase());
+    return `<button type="button" class="shit" data-sk="${I.id}|${k}"><span class="sth">${s.img?`<img src="${esc(s.img)}" alt="" loading="lazy">`:''}</span><span class="sbd"><span class="row"><span class="chip" style="background:${c.bg};color:${c.fg}">${esc(c.l)}</span></span><h3>${sMark(head,toks)}</h3><span class="sm">${esc(issueLabel(I))} · ${esc(fmtDate(I.date))}</span></span></button>`}).join('')}
+function initSearch(){const i=$('srch');i.placeholder=_t('sPh');i.setAttribute('aria-label',_t('sLbl'));$('sclr').textContent=_t('sClear');
+  i.addEventListener('input',renderSearch);
+  $('sclr').addEventListener('click',()=>{i.value='';renderSearch();i.focus()});
+  $('sres').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(!b)return;const [id,k]=b.dataset.sk.split('|');
+    IS=ISSUES.find(I=>I.id===id)||IS;st.opened=st.opened||[];if(!st.opened.includes(IS.id)){st.opened.push(IS.id);save()}render();fromQuiz=false;open(k)})}
 let pastF='all';
 const opened=I=>(st.read[I.id]||[]).length>0||I===IS||(st.opened||[]).includes(I.id);
 function cover(I,j){const r=(st.read[I.id]||[]).filter(k=>k[0]==='n').length,n=I.news.length,top=I.news[0]||{},tag=I===IS?_t('pastNow'):I===CURRENT?_t('pastThis').replace(/ · $/,''):I.status==='draft'?_t('pastDraft').replace(/ · $/,''):'';
     return `<button class="cover${I===IS?' now':''}${r>=n&&n?' done':''}" data-issue="${I.id}" style="--tilt:${j%2?.8:-.8}deg"><span class="cmast">The Caw</span><span class="cline"><b>${esc(issueLabel(I))}</b><span>${esc(fmtDate(I.date))}</span></span>${top.img?`<span class="cimg"><img src="${esc(top.img)}" alt="" loading="lazy"></span>`:''}<span class="chead">${esc(top.headline||'')}</span><span class="cfoot">${tag?`<i>${esc(tag)}</i>`:''}<span class="cbar"><span style="width:${n?Math.round(100*r/n):0}%"></span></span><small>${r}/${n}</small></span>${!opened(I)?`<span class="cnew">${esc(_t('pfNewTag'))}</span>`:''}${r>=n&&n?`<span class="cstamp">${esc(_t('pastDone'))}</span>`:''}${I.theme==='christmas'?'<span class="ctree">🎄</span>':''}</button>`}
 function renderBadges(D){
   $('bcrow').innerHTML=crow(150,D);
-  $('bsub').textContent=_t('bsub',nNews(),IS.news.length);
+  $('bsub').textContent=_t('bsub',nNews(),IS.news.length);syncNick();
   $('wallet').innerHTML=FI+D.bal+'<span style="font-family:Libre Franklin,sans-serif;font-size:14px;font-weight:700;color:var(--muted)">'+esc(_t('wallet',D.bal))+'</span>';
   const nb=D.B.filter(b=>!b.on).sort((a,b)=>(b.v/b.m)-(a.v/a.m)||a.m-b.m)[0];
   $('nextb').textContent=nb?_t('nextb',nb.n,nb.r,nb.v,nb.m,nb.f):'';
@@ -1427,73 +1502,91 @@ function render(){
 
 /* Support and collaboration: both open only after a small grown-up check. Set DONATE_URL when the donation page exists. */
 const DONATE_URL='';
-let aboutAns=0,aboutGo=null;
-function aboutGate(go){const A=I18.about(),a=12+Math.floor(Math.random()*18),b=12+Math.floor(Math.random()*8);aboutAns=a*b;aboutGo=go;
-  $('agate-'+go).innerHTML=`<div class="gate"><span>${esc(A.aQ.replace('{0}',a).replace('{1}',b))}</span><input id="aans" inputmode="numeric" autocomplete="off" style="font:inherit;font-size:18px;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;background:var(--paper)"><div class="grow"><button class="btn" id="ano">${esc(A.aNo)}</button><button class="btn y" id="aok">${esc(A.aOk)}</button></div></div>`;$('aans').focus()}
+let aboutGo=null;
+function aboutGate(go){const A=I18.about();aboutGo=go;
+  holdGate($('agate-'+go),{head:'',okLabel:A.aOk,onOk:()=>aboutDo(go)})}
+function aboutDo(go){const A=I18.about();
+  if(go==='don'){if(DONATE_URL)window.open(DONATE_URL,'_blank','noopener');else $('agate-don').innerHTML=`<p class="gnote">${esc(A.donSoon).replace('hello@thecaw.app','<a href="mailto:hello@thecaw.app?subject='+encodeURIComponent('Supporting The Caw')+'">hello@thecaw.app</a>')}</p>`}
+  else if(go==='push'){pushOn()}
+  else location.href='mailto:hello@thecaw.app?subject='+encodeURIComponent('Collaboration with The Caw')}
 const ABOUT_PAPERS={en:['“Snip-Snap-Snurre” children’s newspaper, 1995, No. 12','“Golovolomok” children’s magazine, 2001, No. 1','“Golovolomok” children’s magazine, 2001, No. 5','Close'],
  ru:['Детская газета «Снип-Снап-Снурре», 1995, № 12','Детский журнал «Головоломок», 2001, № 1','Детский журнал «Головоломок», 2001, № 5','Закрыть'],
  sr:['Dečje novine „Snip-Snap-Snurre“, 1995, br. 12','Dečji časopis „Golovolomok“, 2001, br. 1','Dečji časopis „Golovolomok“, 2001, br. 5','Zatvori']};
+const ABOUT_OLD={en:'From the family album',ru:'Из семейного альбома',sr:'Iz porodičnog albuma'};
 const ABOUT_FAM={en:'The family behind The Caw',ru:'Семья, которая делает The Caw',sr:'Porodica koja pravi The Caw'};
 const ABOUT_IMGS=['about/snip.jpg','about/gol1.jpg','about/gol5.jpg'];
-function aboutGal(){const c=ABOUT_PAPERS[I18.LANG]||ABOUT_PAPERS.en,f=ABOUT_FAM[I18.LANG]||ABOUT_FAM.en;return `<figure class="afam"><img src="about/family.jpg" alt="${esc(f)}" loading="lazy" decoding="async"><figcaption>${esc(f)}</figcaption></figure><div class="agal">`+ABOUT_IMGS.map((u,i)=>`<figure><button type="button" data-apaper="${i}" aria-label="${esc(c[i])}"><img src="${u}" alt="${esc(c[i])}" loading="lazy" decoding="async"></button><figcaption>${esc(c[i])}</figcaption></figure>`).join('')+`</div>`}
+function aboutGal(){const c=ABOUT_PAPERS[I18.LANG]||ABOUT_PAPERS.en,f=ABOUT_FAM[I18.LANG]||ABOUT_FAM.en,o=ABOUT_OLD[I18.LANG]||ABOUT_OLD.en;return `<figure class="afam"><img src="about/family.jpg" alt="${esc(f)}" loading="lazy" decoding="async"><figcaption>${esc(f)}</figcaption></figure><figure class="afam aold"><img src="about/family-old.jpg" alt="${esc(o)}" loading="lazy" decoding="async"><figcaption>${esc(o)}</figcaption></figure><div class="agal">`+ABOUT_IMGS.map((u,i)=>`<figure><button type="button" data-apaper="${i}" aria-label="${esc(c[i])}"><img src="${u}" alt="${esc(c[i])}" loading="lazy" decoding="async"></button><figcaption>${esc(c[i])}</figcaption></figure>`).join('')+`</div>`}
 function aboutZoom(i){const c=ABOUT_PAPERS[I18.LANG]||ABOUT_PAPERS.en,d=document.createElement('div');d.className='albox';d.setAttribute('role','dialog');d.innerHTML=`<img src="${ABOUT_IMGS[i]}" alt="${esc(c[i])}"><p>${esc(c[i])}</p><button type="button">${esc(c[3])}</button>`;d.onclick=()=>d.remove();document.body.appendChild(d)}
+const ICO_COIN='<svg viewBox="0 0 56 48" aria-hidden="true"><path d="M10 33v6c0 3.9 8 7 18 7s18-3.1 18-7v-6" fill="#D9A21B" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><ellipse cx="28" cy="33" rx="18" ry="7" fill="#F2C230" stroke="#14132B" stroke-width="2"/><path d="M10 24v6c0 3.9 8 7 18 7s18-3.1 18-7v-6" fill="#D9A21B" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><ellipse cx="28" cy="24" rx="18" ry="7" fill="#F2C230" stroke="#14132B" stroke-width="2"/><path d="M10 15v6c0 3.9 8 7 18 7s18-3.1 18-7v-6" fill="#D9A21B" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><ellipse cx="28" cy="15" rx="18" ry="7" fill="#FFD95A" stroke="#14132B" stroke-width="2"/><ellipse cx="28" cy="15" rx="10" ry="3.6" fill="none" stroke="#B9830F" stroke-width="1.8"/></svg>';
+const ICO_MAIL='<svg viewBox="0 0 56 48" aria-hidden="true"><rect x="5" y="9" width="46" height="31" rx="7" fill="#FBE9C2" stroke="#14132B" stroke-width="2"/><path d="M9 14.5l16.2 12.2a4.6 4.6 0 0 0 5.6 0L47 14.5" fill="none" stroke="#14132B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="31" r="4.2" fill="#C8102E" stroke="#14132B" stroke-width="1.8"/></svg>';
+const icoBell=()=>{const b=$('bell'),sv=b&&b.querySelector('svg');return sv?sv.outerHTML:''};
+const ahd=(h,ico,cls)=>`<div class="ahead"><h2>${esc(h)}</h2><span class="aico ${cls||''}" aria-hidden="true">${ico}</span></div>`;
 function renderAbout(){const A=I18.about(),mail='<a href="mailto:hello@thecaw.app">hello@thecaw.app</a>',pv=`<a href="privacy.html">${esc(A.privacy)}</a>`;
-  $('about').innerHTML=`<div class="ahd">${crow(72,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div>`+A.blocks.map(([h,p])=>`<section><h2>${esc(h)}</h2><p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p></section>`).join('')+
-  `<section class="awho"><h2>${A.whoH}</h2><p>${A.whoP}</p>${aboutGal()}</section><section class="asup"><h2>${esc(A.supH)}</h2><p>${esc(A.supP)}</p><button class="btn y" data-agate="don">${esc(A.supBtn)}</button><div id="agate-don"></div></section>`+
-  (PUSH_URL?`<section><h2>${esc(A.pushH)}</h2><p>${esc(A.pushP)}</p><p id="pushst" class="meta2"></p><button class="btn y" id="pushbtn" data-agate="push">${esc(A.pushOn)}</button><div id="agate-push"></div></section>`:'')+
-  `<section><h2>${esc(A.calH)}</h2><p>${esc(A.calP)}</p><button class="btn" data-agate="cal">${esc(A.calBtn)}</button><div id="agate-cal"></div></section>`+
-  `<section><h2>${esc(_t('wAboutH'))}</h2><p>${esc(_t('wAboutP'))}</p><button class="btn" id="wreopen">${esc(_t('wAboutBtn'))}</button></section>`+
-  `<section><h2>${esc(A.colH)}</h2><p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section>`}
-$('about').addEventListener('click',e=>{const A=I18.about();if(e.target.closest('#wreopen')){openWelcome(true);return}const ap=e.target.closest('[data-apaper]');if(ap){aboutZoom(+ap.dataset.apaper);return}const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
-  if(e.target.closest('#ano')){$('agate-'+aboutGo).innerHTML='';return}
-  if(e.target.closest('#aok')){const gv=$('aans').value.trim();if(/[A-Za-z]/.test(gv)||gv.length>=10){giftTry(gv).then(ok=>{if(!ok)toast(_t('gWrong'))});$('agate-'+aboutGo).innerHTML='';return}if(parseInt(gv,10)!==aboutAns){toast(_t('gWrong'));aboutGate(aboutGo);return}
-    const go=aboutGo;$('agate-'+go).innerHTML='';
-    if(go==='don'){if(DONATE_URL)window.open(DONATE_URL,'_blank','noopener');else $('agate-don').innerHTML=`<p class="gate">${esc(A.donSoon).replace('hello@thecaw.app','<a href="mailto:hello@thecaw.app?subject='+encodeURIComponent('Supporting The Caw')+'">hello@thecaw.app</a>')}</p>`}
-    else if(go==='push'){pushOn()}
-    else if(go==='cal'){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);location.href=(ios&&location.protocol==='https:'?'webcal://'+location.host+location.pathname.replace(/[^/]*$/,''):'')+'caw.ics'}
-    else location.href='mailto:hello@thecaw.app?subject='+encodeURIComponent('Collaboration with The Caw');return}
+  $('about').innerHTML=`<div class="ahd">${crow(52,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div><div class="ab">`+`<section><h2>${esc(A.blocks[0][0])}</h2>${A.blocks.map(([h,p])=>`<p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p>`).join('')}</section></div>`+
+  `<section class="awho"><h2>${A.whoH}</h2><p>${A.whoP}</p>${aboutGal()}</section><section class="asup">${ahd(A.supH,ICO_COIN)}<p>${esc(A.supP)}</p><button class="btn y" data-agate="don">${esc(A.supBtn)}</button><div id="agate-don"></div></section>`+
+  (PUSH_URL?`<section id="pushsec" class="psec">${ahd(A.pushH,icoBell(),bellXmas()?'xm':'')}<p>${esc(A.pushP)}</p><p id="pushst" class="meta2"></p><button class="btn y" id="pushbtn" data-agate="push">${esc(A.pushOn)}</button><div id="agate-push"></div></section>`:'')+
+  `<section>${ahd(A.colH,ICO_MAIL)}<p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section><p id="cawver" class="meta2" style="text-align:center;font-size:11px;opacity:.7;margin:18px 0 6px"></p>`;if(typeof CAW_VER!=='undefined')setTimeout(cawVerShow,0)}
+$('about').addEventListener('click',e=>{const A=I18.about();const ap=e.target.closest('[data-apaper]');if(ap){aboutZoom(+ap.dataset.apaper);return}const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
 });
-/* Narek 2026-12-04: tell readers when the next issue comes. Release weekday lives here (and in caw.ics). */
+/* Narek 2026-12-04: tell readers when the next issue comes. Release weekday lives here. */
 const RELEASE_DOW=6;
 function nextIssueLine(){const n=new Date();n.setHours(12,0,0,0);const d=(RELEASE_DOW-n.getDay()+7)%7||7;/* on release day the new issue is already out, so count to next week */const x=new Date(n.getTime()+d*864e5);
   const iso=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');return _t('nextIssue',iso,d)}
-/* Push (Narek 2026-12-04): a grown-up turns it on behind the math check. We send the push service's address to our tiny server and nothing else. */
-const PUSH_URL='';/* set to the Cloudflare Worker URL once it is deployed; the section stays hidden until then */
-const VAPID_PUBLIC='BPoC5UIAmAPnxl8lOafrg1Bpi-M4_qefH8AUXW3fA-cjP5ScnUn-DolirnUtiTlbGPjF1AFJAjnfAjOzULggnCc';
+/* Push (Narek 2026-12-04): a grown-up turns it on behind the hold-the-button check. We send the push service's address to our tiny server and nothing else. */
+const PUSH_URL='https://thecaw-push.thecaw.workers.dev';/* set to the Cloudflare Worker URL once it is deployed; the section stays hidden until then */
+const VAPID_PUBLIC='BODgQAOMY26uKE_I0_C5D07oxFeK61DRx8XVZwh4iQx6JTe70qyD1qFXPpI9qW5ZAoRVj0y7vuWNeWk8BMRBnrA';
 const b64uBytes=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 async function pushReg(){if(!('serviceWorker' in navigator)||!('PushManager' in window))return null;return navigator.serviceWorker.ready}
 async function pushState(){const A=I18.about();const el=$('pushst'),b=$('pushbtn');if(!el||!b)return;
   try{const r=await pushReg();const sub=r&&await r.pushManager.getSubscription();
     if(sub){el.textContent=A.pushIsOn;b.textContent=A.pushOff;b.className='btn';b.removeAttribute('data-agate');b.onclick=pushOff}
     else{el.textContent='';b.textContent=A.pushOn;b.className='btn y';b.setAttribute('data-agate','push');b.onclick=null}}catch(e){}}
-async function pushOn(){const A=I18.about(),box=$('agate-push');const say=t=>{if(box)box.innerHTML=`<p class="gate">${esc(t)}</p>`};
+async function pushOn(){const A=I18.about(),box=$('agate-push');const say=t=>{if(box)box.innerHTML=`<p class="gnote">${esc(t)}</p>`};
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(!('PushManager' in window)||!('Notification' in window)){say(ios&&!standalone?A.pushHome:A.pushNo);return}
   try{const p=await Notification.requestPermission();if(p!=='granted'){say(A.pushDenied);return}
     const r=await pushReg();let sub=await r.pushManager.getSubscription();
     if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uBytes(VAPID_PUBLIC)});
     const res=await fetch(PUSH_URL+'/sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON()})});
-    if(!res.ok)throw 0;toast(A.pushDone);pushState()}catch(e){say(A.pushErr)}}
+    if(!res.ok)throw 0;try{localStorage.setItem('caw-push-want','1')}catch(e){}toast(A.pushDone);pushState();bellRefresh()}catch(e){say(A.pushErr)}}
 async function pushOff(){const A=I18.about();try{const r=await pushReg();const sub=r&&await r.pushManager.getSubscription();
-  if(sub){fetch(PUSH_URL+'/unsub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}
-  toast(A.pushOffDone)}catch(e){}pushState()}
+  try{localStorage.removeItem('caw-push-want')}catch(e){}if(sub){fetch(PUSH_URL+'/unsub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}
+  toast(A.pushOffDone)}catch(e){}pushState();bellRefresh()}
+/* If notifications were on but the browser lost the subscription (iOS can drop it), quietly make a new one while permission is still granted; also re-announce an existing one to our server. */
+async function pushRestore(){try{if(!PUSH_URL||localStorage.getItem('caw-push-want')!=='1'||!('Notification' in window)||Notification.permission!=='granted')return;
+  const r=await pushReg();if(!r)return;let sub=await r.pushManager.getSubscription();
+  if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uBytes(VAPID_PUBLIC)});
+  await fetch(PUSH_URL+'/sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON()})});bellRefresh()}catch(e){}}
+pushRestore();
+/* Bell in the masthead (Narek 2026-12-04): Christmas bell until January 7th, then the plain one. It takes grown-ups to the Notifications card in About, where the hold check stays. */
+function bellXmas(){const n=new Date(),m=n.getMonth()+1,d=n.getDate();return m===12||(m===1&&d<=7)}
+function bellRefresh(){const b=$('bell');if(!b)return;b.hidden=!PUSH_URL;b.classList.toggle('xm',bellXmas());b.setAttribute('aria-label',I18.about().pushH);
+  pushReg().then(r=>r&&r.pushManager.getSubscription()).then(s=>b.classList.toggle('on',!!s)).catch(()=>{})}
+/* About fills in after it opens and its photos load lazily, so one scroll stops short. Keep aiming at the card until the page settles, and give up as soon as the reader touches it. */
+function bellScroll(){const sc=$('s-about');let stop=false,n=0;const end=()=>{stop=true;['wheel','touchstart','keydown'].forEach(t=>sc.removeEventListener(t,end))};['wheel','touchstart','keydown'].forEach(t=>sc.addEventListener(t,end,{passive:true}));
+  const aim=()=>{if(stop)return;const sec=$('pushsec');if(sec){const y=sc.scrollTop+sec.getBoundingClientRect().top-sc.getBoundingClientRect().top-24;if(Math.abs(sc.scrollTop-y)>2)sc.scrollTo({top:Math.max(0,y)})}if(++n<14)setTimeout(aim,150);else end()};aim()}
+{const b=$('bell');if(b)b.addEventListener('click',e=>{e.stopPropagation();b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');show('about');
+  const sec=$('pushsec');if(sec){sec.classList.remove('flash');void sec.offsetWidth;sec.classList.add('flash')}bellScroll();if($('pushbtn')&&$('pushbtn').getAttribute('data-agate')==='push')aboutGate('push')});bellRefresh()}
 /* the service worker reads the language from here to word the notification; opening the app clears the icon badge */
 try{caches.open('caw-prefs').then(c=>c.put('./__lang',new Response(I18.LANG))).catch(()=>{})}catch(e){}
 try{if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{})}catch(e){}
+let sub='crow';
+function setSub(v){sub=v;const sh=v==='shop';$('badgebox').hidden=sh;$('shopbox').hidden=!sh;$('purse').hidden=!sh;document.querySelectorAll('#bseg [data-sub]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sub===v)));$('s-badges').classList.remove('shopmini');if(sh){pick=null;renderShop(derive())}}
 function show(id){
+  if(id==='shop'){id='badges';setSub('shop')}else if(id==='badges')setSub('crow');
   /* story/quiz get a history entry, so the phone's own back gesture returns to the feed */
   const was=!$('s-read').hidden||!$('s-quiz').hidden;if((id==='read'||id==='quiz')&&!was){try{if(!(history.state&&history.state.caw))history.pushState({caw:1},'')}catch(e){}}
-  ['today','read','quiz','badges','shop','radio','about'].forEach(k=>{const e=$('s-'+k);if(e)e.hidden=k!==id});
+  ['today','read','quiz','badges','radio','about'].forEach(k=>{const e=$('s-'+k);if(e)e.hidden=k!==id});
   $('phone').classList.toggle('full',id==='read'||id==='quiz');
-  if(id==='quiz')renderQuiz();if(id==='about'){renderAbout();pushState()}if(id==='radio'&&window.CawRadio)CawRadio.render($('radio'),I18.LANG);if(id==='shop'){pick=null;renderShop(derive())}
-  if(id!=='read'&&id!=='quiz'){tab=id;['today','badges','shop','radio','about'].forEach(k=>{const t=$('t-'+k);if(!t)return;if(k===id)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')})}
+  if(id==='quiz')renderQuiz();if(id==='about'){renderAbout();pushState()}if(id==='radio'&&window.CawRadio)CawRadio.render($('radio'),I18.LANG);
+  if(id!=='read'&&id!=='quiz'){tab=id;['today','badges','radio','about'].forEach(k=>{const t=$('t-'+k);if(!t)return;if(k===id)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')})}
   $('s-'+id).scrollTop=0;
   saveView();
 }
 /* remember where the reader is, so if the phone unloads the page we reopen the same story at the same spot */
 const VKEY='caw-view';let svT=0;
 function saveView(){try{const r=!$('s-read').hidden;localStorage.setItem(VKEY,JSON.stringify({v:r?'read':tab,k:r?cur:null,is:IS&&IS.id,tab,y:r?$('s-read').scrollTop:0,t:Date.now()}))}catch(e){}}
-$('s-shop').addEventListener('scroll',()=>{$('s-shop').classList.toggle('shopmini',$('s-shop').scrollTop>60)},{passive:true});
+$('s-badges').addEventListener('scroll',()=>{$('s-badges').classList.toggle('shopmini',sub==='shop'&&$('s-badges').scrollTop>60)},{passive:true});
 $('s-read').addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(saveView,300)},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveView()});addEventListener('pagehide',saveView);
 
@@ -1660,6 +1753,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-back]')){goBack();return}
   const iss=e.target.closest('[data-issue]');if(iss){IS=ISSUES.find(I=>I.id===iss.dataset.issue)||ISSUES[0];st.opened=st.opened||[];if(!st.opened.includes(IS.id)){st.opened.push(IS.id);save()}render();show('today');const rd=st.read[IS.id]||[],nx=IS.order.find(k=>k[0]==='n'&&!rd.includes(k));requestAnimationFrame(()=>{const el=rd.length&&nx&&$('feed').querySelector(`[data-k="${nx}"]`);if(el)el.scrollIntoView({block:'center'});else $('s-today').scrollTo({top:0})});return}
   const pf=e.target.closest('[data-pf]');if(pf){pastF=pf.dataset.pf;$('past').scrollLeft=0;render();return}
+  const sb=e.target.closest('[data-sub]');if(sb){setSub(sb.dataset.sub);$('s-badges').scrollTop=0;return}
   const sl=e.target.closest('[data-slot]');if(sl){slot=sl.dataset.slot;pick=null;renderShop(derive());return}
   const itb=e.target.closest('[data-item]');if(itb){pick=itb.dataset.item;renderShop(derive());return}
   if(e.target.closest('[data-demo="bonus"]')){st.bonus+=50;render();toast(_t('bonusT'));return}
@@ -1692,23 +1786,39 @@ function renderLetter(){
    ${L.sent&&(L.text||'').trim()?`<p class="lsafe"><b>${esc(_t('lSentQ'))}</b> <button type="button" class="lnk" id="lclear">${esc(_t('lClear'))}</button></p>`:''}
    <button class="btn y lgo" id="lask">${esc(_t('lAsk'))}</button><div id="gate"></div>`;
 }
-let gateAns=0;
-function openGate(){
-  const a=12+Math.floor(Math.random()*18),b=12+Math.floor(Math.random()*8);gateAns=a*b;
-  $('gate').innerHTML=`<div class="gate"><b>${esc(_t('gH'))}</b><span>${esc(_t('gQ').replace('{0}',a).replace('{1}',b))}</span><input id="gans" inputmode="numeric" autocomplete="off" style="font:inherit;font-size:18px;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;background:var(--paper)"><small style="color:var(--muted);font-weight:600">${esc(_t('gNote'))}</small><div class="grow"><button class="btn" id="gno">${esc(_t('gNo'))}</button><button class="btn y" id="gok">${esc(_t('gOk'))}</button></div></div>`;
-  $('gans').focus();
+/* Grown-up check (Narek 2026-12-04): press and hold a button for 3 seconds instead of a math question. A ring fills while holding, letting go early resets it. Mouse, finger and keyboard (hold Space or Enter). When the ring is full the button turns into the real action button, so mail and notification prompts still start from a fresh tap. */
+const HOLD_MS=3000;
+function holdGate(box,o){
+  box.innerHTML=`<div class="gate"><b>${esc(o.head)}</b><span>${esc(_t('hQ'))}</span><button type="button" class="holdbtn" aria-label="${esc(_t('hQ'))}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="trk" cx="40" cy="40" r="34"/><circle class="arc" cx="40" cy="40" r="34"/></svg><i>${esc(_t('hBtn'))}</i></button><small>${esc(_t('hKeys'))}</small>${o.note?`<small>${esc(o.note)}</small>`:''}<span class="sr" role="status" aria-live="polite" style="position:absolute;left:-9999px"></span><div class="grow"><button type="button" class="btn" data-hno>${esc(_t('gNo'))}</button></div></div>`;
+  const g=box.firstElementChild,hb=g.querySelector('.holdbtn'),arc=g.querySelector('.arc'),lab=hb.querySelector('i'),st8=g.querySelector('.sr');
+  let t0=0,raf=0,src=null,done=false;
+  const draw=f=>{arc.style.strokeDashoffset=(213.6*(1-f)).toFixed(1)};
+  const stop=()=>{if(done||!src)return;src=null;cancelAnimationFrame(raf);hb.classList.remove('on');arc.style.transition='stroke-dashoffset .25s';draw(0);lab.textContent=_t('hBtn');st8.textContent=_t('hEarly')};
+  const win=()=>{done=true;cancelAnimationFrame(raf);hb.remove();g.querySelectorAll('small').forEach(x=>{if(x.textContent===_t('hKeys'))x.remove()});g.querySelector('span:not(.sr)').textContent=_t('hDone');
+    const ok=document.createElement('button');ok.type='button';ok.className='btn y';ok.textContent=o.okLabel;g.insertBefore(ok,g.querySelector('.grow'));ok.focus();ok.onclick=()=>{box.innerHTML='';o.onOk()}};
+  const tick=()=>{const f=Math.min(1,(performance.now()-t0)/HOLD_MS);draw(f);if(f>=1){win();return}raf=requestAnimationFrame(tick)};
+  const start=k=>{if(done||src)return;src=k;t0=performance.now();arc.style.transition='none';hb.classList.add('on');lab.textContent=_t('hKeep');st8.textContent=_t('hKeep');raf=requestAnimationFrame(tick)};
+  hb.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();try{hb.setPointerCapture(e.pointerId)}catch(_){}start('p')});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(n=>hb.addEventListener(n,()=>{if(src==='p')stop()}));
+  hb.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)start('k')}});
+  hb.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(src==='k')stop()}});
+  hb.addEventListener('blur',()=>{if(src==='k')stop()});
+  hb.addEventListener('contextmenu',e=>e.preventDefault());hb.addEventListener('click',e=>e.preventDefault());
+  g.querySelector('[data-hno]').onclick=()=>{cancelAnimationFrame(raf);box.innerHTML=''};
+  hb.focus({preventScroll:true});g.scrollIntoView({block:'center',behavior:'smooth'});
 }
+function openGate(){
+  holdGate($('gate'),{head:_t('gH'),note:_t('gNote'),okLabel:_t('gOk'),onOk:sendLetter});
+}
+function sendLetter(){
+  const L=st.letter,kinds={idea:'Story idea',answer:'Quiz answer',crow:'My crow drawing',hi:'Hello'};
+  const body=`${L.kind==='crow'?'[Grown-up: please attach a photo of the crow drawing. Just the drawing, no faces.]\n\n':''}${L.text.trim()}\n\n---\nFrom: ${myNick()} (Caw nickname), age ${L.age||'?'}\nKind: ${kinds[L.kind]||L.kind}\nIssue: ${IS?issueLabel(IS):''}\nApp language: ${I18.LANG}\nSent by a parent or guardian from The Caw app.`;
+  location.href='mailto:hello@thecaw.app?subject='+encodeURIComponent('Letter to The Caw: '+(kinds[L.kind]||'')+' from '+myNick())+'&body='+encodeURIComponent(body);
+  st.letter=Object.assign({},L,{sent:true});save();renderLetter();toast(_t('lThanks'))}
 $('letter').addEventListener('input',e=>{const L=st.letter,k0=L.kind;L.kind=$('lkind').value;L.age=$('lage').value;L.text=$('ltext').value;L.sent=false;save();if(e.target.id==='lkind'&&k0!==L.kind)renderLetter()});
 $('letter').addEventListener('click',e=>{
   if(e.target.closest('#lask')){if(st.letter.kind!=='crow'&&!(st.letter.text||'').trim()){toast(_t('lEmpty'));$('ltext').focus();return}openGate();return}
-  if(e.target.closest('#renick')){st.nick=newNick();save();$('lnick').textContent=st.nick;return}
-  if(e.target.closest('#gno')){$('gate').innerHTML='';return}
-  if(e.target.closest('#gok')){
-    if(parseInt($('gans').value,10)!==gateAns){toast(_t('gWrong'));openGate();return}
-    const L=st.letter,kinds={idea:'Story idea',answer:'Quiz answer',crow:'My crow drawing',hi:'Hello'};
-    const body=`${L.kind==='crow'?'[Grown-up: please attach a photo of the crow drawing. Just the drawing, no faces.]\n\n':''}${L.text.trim()}\n\n---\nFrom: ${myNick()} (Caw nickname), age ${L.age||'?'}\nKind: ${kinds[L.kind]||L.kind}\nIssue: ${IS?issueLabel(IS):''}\nApp language: ${I18.LANG}\nSent by a parent or guardian from The Caw app.`;
-    location.href='mailto:hello@thecaw.app?subject='+encodeURIComponent('Letter to The Caw: '+(kinds[L.kind]||'')+' from '+myNick())+'&body='+encodeURIComponent(body);
-    st.letter=Object.assign({},L,{sent:true});save();renderLetter();toast(_t('lThanks'));return}
+  if(e.target.closest('#renick')){st.nick=newNick();save();syncNick();return}
   if(e.target.closest('#lclear')){st.letter={kind:'idea',age:st.letter.age,text:''};save();renderLetter();return}
 });
 $('toletter').textContent=_t('lEnd');
@@ -1717,7 +1827,7 @@ function renderContest(){$('contest').innerHTML=`<h2 class="serif">${esc(_t('cH'
 renderContest();
 document.addEventListener('click',e=>{if(e.target.closest('#cowhow')){show('badges');requestAnimationFrame(()=>$('contest').scrollIntoView({block:'start',behavior:'smooth'}))}if(e.target.closest('#cbtn')){st.letter=Object.assign(st.letter||{},{kind:'crow'});save();renderLetter();$('letter').scrollIntoView({block:'start',behavior:'smooth'})}});
 $('toletter').onclick=()=>{show('badges');requestAnimationFrame(()=>$('letter').scrollIntoView({block:'start',behavior:'smooth'}))};
-renderLetter();
+renderLetter();initSearch();
 {const ph=$('phone'),fit=()=>ph.classList.toggle('wide',ph.clientWidth>=700);fit();addEventListener('resize',fit)}
 /* tap the crow (or the title) in the header to jump back to the top */
 {const el=$('rcrow');el.style.cursor='pointer';el.setAttribute('role','button');el.setAttribute('aria-label',_t('toFeed'));el.addEventListener('click',()=>goBack())}
@@ -1754,7 +1864,9 @@ const WKEY='caw-welcomed';
 function hasProgress(){return Object.keys(st.read||{}).some(k=>(st.read[k]||[]).length)||(st.bonus||0)>0||(st.own||[]).length>1||Object.keys(st.quiz||{}).length>0}
 function needWelcome(){let w=false;try{w=!!localStorage.getItem(WKEY)}catch(e){}return !w&&!st.welcomed&&!hasProgress()}
 function nickParts(){const m=/^([A-Z][a-z]+)([A-Z][a-z]+)(\d+)$/.exec(myNick());if(m&&NICK_A.includes(m[1])&&NICK_B.includes(m[2]))return [m[1],m[2],m[3]];st.nick=newNick();save();return nickParts()}
-function setNick(a,b,n){st.nick=a+b+n;save()}
+function setNick(a,b,n){st.nick=a+b+n;save();syncNick()}
+/* one place that repaints the nickname everywhere it shows: letter form and My crow (the welcome screen used to leave the old one until restart) */
+function syncNick(){const l=$('lnick');if(l)l.textContent=myNick();const b=$('bnick');if(b)b.textContent=myNick()}
 function renderWelcome(){
   const [a,b,n]=nickParts();
   $('welcome').innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${crow(150,fresh(),false,true)}</span>
@@ -1766,15 +1878,29 @@ function renderWelcome(){
 }
 function openWelcome(replay){renderWelcome();const w=$('welcome');w.hidden=false;w.scrollTop=0;}
 window.closeWelcomeIfOpen=()=>{const w=$('welcome');if(w&&!w.hidden&&(st.welcomed||hasProgress()))closeWelcome(false)};
-function closeWelcome(done){const w=$('welcome');if(!w)return;w.hidden=true;w.innerHTML='';if(done){st.welcomed=true;try{localStorage.setItem(WKEY,'1')}catch(e){}save();show('today')}}
+function closeWelcome(done){const w=$('welcome');if(!w)return;syncNick();w.hidden=true;w.innerHTML='';if(done){st.welcomed=true;try{localStorage.setItem(WKEY,'1')}catch(e){}save();show('today')}}
 $('welcome').addEventListener('click',e=>{
   const c=e.target.closest('button');if(!c)return;
   if(c.id==='wgo'){closeWelcome(true);return}
   const [a,b,n]=nickParts();
   if(c.id==='wna'){setNick(NICK_A[(NICK_A.indexOf(a)+1)%NICK_A.length],b,n);renderWelcome();$('wna').focus();return}
   if(c.id==='wnb'){setNick(a,NICK_B[(NICK_B.indexOf(b)+1)%NICK_B.length],n);renderWelcome();$('wnb').focus();return}
-  if(c.id==='wnr'){st.nick=newNick();save();renderWelcome();$('wnr').focus()}
+  if(c.id==='wnr'){st.nick=newNick();save();syncNick();renderWelcome();$('wnr').focus()}
 });
+/* Returning readers (Narek 2026-12-04): once per new issue, a "there is news for you" screen on open. New readers get the normal welcome, and it counts as seen. */
+const NKEY='caw-news-seen';
+function newsSeen(){try{return localStorage.getItem(NKEY)}catch(e){return null}}
+function newsMark(){try{localStorage.setItem(NKEY,IS.id)}catch(e){}}
+function newsBusy(){const nh=id=>{const e=$(id);return !!e&&!e.hidden};return nh('s-read')||nh('s-quiz')||nh('welcome')||!!(window.CawRadio&&CawRadio.playing&&CawRadio.playing())}
+let nwT=0,nwRestored=false;
+function closeNews(){clearTimeout(nwT);const w=$('welcome');if(!w.classList.contains('nws'))return;const fresh_=w.dataset.fresh==='1';w.classList.remove('nws');w.hidden=true;w.innerHTML='';
+  if(!nwRestored||fresh_){show('today');$('s-today').scrollTo({top:0})}nwRestored=false}
+/* Launch screen for returning readers (Narek 2026-12-04): shown on every cold start and after 30+ minutes away, never mid-story/quiz or while the radio plays. New readers get the normal welcome instead. */
+function openNews(preview){const w=$('welcome');const isNew=newsSeen()!==IS.id&&!(st.read[IS.id]||[]).length;if(!preview)newsMark();w.classList.add('nws');w.dataset.fresh=isNew?'1':'0';
+  w.innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${crow(150,fresh(),false,true)}</span><span class="nwcaw">${esc(_t('nwCaw'))}</span><h1>${esc(_t('nwH'))}</h1><p class="wtxt">${esc(_t(isNew?'nwTxt':'nwTxt2'))}</p><button type="button" class="wgo" id="nwgo">${esc(_t('nwCont'))}</button></div>`;
+  w.hidden=false;w.scrollTop=0;const g=$('nwgo');if(g)g.focus()}
+$('welcome').addEventListener('click',e=>{if(e.target.closest('#nwgo'))closeNews()});
+let nwHiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')nwHiddenAt=Date.now();else if(nwHiddenAt&&Date.now()-nwHiddenAt>30*60*1000&&!needWelcome()&&!newsBusy()){nwHiddenAt=0;nwRestored=false;openNews()}});
 /* Home screen install */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -1782,8 +1908,19 @@ let deferred=null;
 if(!standalone){$('inst').classList.add('on');$('insttext').textContent=ios?_t('instIos'):_t('instAndroid')}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instbtn').hidden=false});
 $('instbtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('instbtn').hidden=true};
+/* Auto-update (2026-12-04): version.json is rewritten on every merge to main (see .github/workflows/version.yml). Each launch and each return to the app compares it with the version this page started with; if it changed, the page reloads once, but never while a story or quiz is open or the radio is playing (it tries again at the next return). */
+let CAW_VER=null;
+async function cawVer(){try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch(e){return null}}
+function cawVerShow(){const el=document.getElementById('cawver');if(el&&CAW_VER)el.textContent=({ru:'Версия',sr:'Verzija'}[I18.LANG]||'Version')+' '+CAW_VER.v}
+async function cawCheck(){const j=await cawVer();if(!j||!j.v)return;if(!CAW_VER){CAW_VER=j;cawVerShow();return}
+  if(j.v===CAW_VER.v)return;
+  const nh=id=>{const e=$(id);return !!e&&!e.hidden};const busy=nh('s-read')||nh('s-quiz')||nh('welcome')||(window.CawRadio&&CawRadio.playing&&CawRadio.playing());
+  if(busy)return;
+  let n=0;try{n=+sessionStorage.getItem('caw-upd')||0}catch(e){}if(n>=2)return;try{sessionStorage.setItem('caw-upd',String(n+1));sessionStorage.setItem('caw-skipnews','1');localStorage.removeItem('caw-view')}catch(e){}
+  try{const rs=await navigator.serviceWorker.getRegistration();if(rs)await rs.update()}catch(e){}
+  location.reload()}
+cawCheck();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cawCheck()});
 if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window){try{
-    /* Narek 2026-12-04: no auto-reload on controllerchange; it fired when coming back to the app and threw away the open story and the radio. New versions load on the next launch (HTML is network-first). */
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});
 }catch(e){}}
 
@@ -1798,10 +1935,20 @@ giftHash();addEventListener('hashchange',giftHash);
 if(!IS){document.querySelector('.phone').innerHTML='<p style="padding:24px">'+_t('noIssue')+'</p>'}
 else{render();let r=null;try{r=JSON.parse(localStorage.getItem(VKEY))}catch(e){}
   if(r&&Date.now()-r.t<6*36e5){const I=ISSUES.find(x=>x.id===r.is);if(I&&I!==IS){IS=I;render()}
-    show(['today','badges','shop','radio','about'].includes(r.tab)&&$('s-'+r.tab)?r.tab:'today');
+    show(['today','badges','shop','radio','about'].includes(r.tab)?r.tab:'today');
     if(r.v==='read'&&r.k){try{open(r.k);const y=r.y||0;requestAnimationFrame(()=>{$('s-read').scrollTop=y;setTimeout(()=>{$('s-read').scrollTop=y},300)})}catch(e){show('today')}}}
   else show('today');
-  if(needWelcome())openWelcome(false)}
+  let skipN=false;try{skipN=sessionStorage.getItem('caw-skipnews')==='1';sessionStorage.removeItem('caw-skipnews')}catch(e){}
+  if(needWelcome()){openWelcome(false);newsMark()}else if(!skipN){nwRestored=!!(r&&Date.now()-r.t<6*36e5);openNews()}}
+/* Hidden preview links for grown-ups (Narek 2026-12-04): thecaw.app/#preview=welcome or #preview=news shows that screen once. Nothing is saved or reset: no progress, feathers or seen-flags are touched. */
+function previewHash(){const m=/[#&]preview=(welcome|news)/.exec(location.hash);if(!m||!IS)return;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
+  const w=$('welcome');if(w.classList.contains('nws')){clearTimeout(nwT);w.classList.remove('nws')}
+  nwRestored=false;if(m[1]==='welcome')openWelcome(true);else openNews(true)}
+previewHash();addEventListener('hashchange',previewHash);
+/* Same previews without a link, for the installed app (it has no address bar): tap the version line in About 5 times; it shows the 'news' screen, then the welcome on the next round. */
+{let n=0,t=0,round=0;document.addEventListener('click',e=>{if(!e.target.closest('#cawver'))return;const now=Date.now();if(now-t>3000)n=0;t=now;if(++n<5)return;n=0;
+  const w=$('welcome');if(w.classList.contains('nws')){clearTimeout(nwT);w.classList.remove('nws')}
+  if(round++%2===0)openNews(true);else openWelcome(true)})}
 window.CAW_SAVE=()=>{save();saveView()};
 }
 window.CAW_BOOT=false;
