@@ -134,7 +134,7 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 /* badges */
 .bhead{padding-top:calc(18px + env(safe-area-inset-top,0px));display:flex;gap:14px;align-items:center}
 .bhead h1{margin:0;font-size:28px;line-height:1.1}
-.bhead p{margin:4px 0 0;font-size:14px;color:var(--muted);font-weight:600}
+.bhead .bnick{display:inline-block;margin:6px 0 0;padding:3px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--ink);font-weight:800;font-size:14px;overflow-wrap:anywhere}.bhead p{margin:4px 0 0;font-size:14px;color:var(--muted);font-weight:600}
 .panel{margin:16px 18px 0;padding:14px;background:var(--card);border:2px solid var(--ink)}
 .panel h2{margin:0 0 8px;font-size:18px}
 .panel p{margin:0;font-size:14px;color:var(--muted)}
@@ -308,6 +308,13 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .draft{margin:10px 18px 0;padding:8px 12px;border:2px dashed var(--ink);border-radius:14px;background:var(--sun);font-size:13px;font-weight:700}
 .secsub{margin:-6px 18px 12px;color:var(--muted);font-size:14px;font-weight:600}
 .quizcard.locked{background:#5A5770}
+.srch{margin:2px 0 6px}.sbox{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);padding:0 6px 0 14px;min-height:50px}.sbox:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+.sico{flex:none;display:grid;place-items:center}.sbox input{flex:1;min-width:0;border:0;background:none;font:inherit;font-weight:700;font-size:16px;color:var(--ink);padding:12px 0;outline:0;-webkit-appearance:none;appearance:none}.sbox input::placeholder{color:var(--muted);font-weight:600;opacity:1}.sbox input::-webkit-search-cancel-button{display:none}
+.sbox #sclr{flex:none;border:2px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--ink);font-weight:800;font-size:13px;padding:6px 12px;min-height:36px}
+.sres{display:grid;gap:10px;margin-top:10px;padding-bottom:6px}.sres[hidden]{display:none}.scount{font-weight:800;font-size:14px;color:var(--muted)}.snone{border:2px dashed var(--ink);border-radius:14px;padding:14px;font-weight:700;background:var(--card)}
+.shit{display:flex;gap:12px;text-align:left;width:100%;border:2px solid var(--ink);border-radius:14px;background:var(--card);padding:10px;color:var(--ink);font:inherit;align-items:stretch}
+.shit .sth{flex:none;width:76px;min-height:76px;border-radius:10px;overflow:hidden;background:var(--back);border:2px solid var(--ink);align-self:flex-start;aspect-ratio:1}.shit .sth img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.shit .sbd{min-width:0;display:flex;flex-direction:column;gap:5px}.shit .sbd h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:17px;line-height:1.2;overflow-wrap:anywhere}.shit .sbd .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.shit .sm{font-size:12.5px;font-weight:700;color:var(--muted)}.shit mark{background:var(--sun);color:var(--ink);border-radius:4px;padding:0 2px}
 .pfil{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pfil button{border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;background:var(--paper);color:var(--ink)}.pfil button[aria-pressed=true]{background:var(--ink);color:#FFF4DC}.pfil b{opacity:.65}
 .cmonth{flex:none;align-self:stretch;writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:14px;color:var(--muted);border-left:2px dashed #CDBF9E;padding-left:6px;text-align:center}
 .cnew{position:absolute;top:-10px;left:-8px;background:#D6245F;color:#fff;font-weight:800;font-size:11px;letter-spacing:.05em;border:2px solid var(--ink);border-radius:999px;padding:2px 8px;transform:rotate(-8deg)}
@@ -425,7 +432,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
         <p id="endp"></p>
         <button class="btn y" id="toletter"></button>
       </section>
-      <div id="pastw" hidden><h2 class="sec serif" data-t="moreIssues">More issues</h2><p class="secsub" id="pastsub"></p><div class="pfil pad" id="pfil" role="group"></div><div class="shelf" id="past"></div></div>
+      <div id="pastw" hidden><h2 class="sec serif" data-t="moreIssues">More issues</h2><p class="secsub" id="pastsub"></p><form class="srch pad" id="srchf" role="search" onsubmit="return false"><label class="sbox"><span class="sico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span><input id="srch" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"><button type="button" id="sclr" hidden></button></label></form><div class="sres pad" id="sres" aria-live="polite" hidden></div><div id="pastlist"><div class="pfil pad" id="pfil" role="group"></div><div class="shelf" id="past"></div></div></div>
       <p class="note" style="margin-top:20px" data-th="note">The Caw retells every story for kids and links to where the news came from. Photos are free to use, and you'll find who took them under each one. <a href="privacy.html">Privacy</a></p>
     </section>
 
@@ -445,7 +452,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
     </section>
 
     <section class="screen" id="s-badges" aria-label="My crow" hidden>
-      <div class="bhead pad"><span id="bcrow"></span><div><h1 class="serif" data-t="myCrow">My crow</h1><p id="bsub"></p></div></div>
+      <div class="bhead pad"><span id="bcrow"></span><div><h1 class="serif" data-t="myCrow">My crow</h1><p class="bnick" id="bnick" translate="no"></p><p id="bsub"></p></div></div>
             <div class="panel"><h2 class="serif" data-t="feathersH">Feathers</h2><div class="wallet" id="wallet"></div><ul class="how" data-th="how"><li><b>+5</b>for each story you read and get right</li><li><b>+ more</b>for every badge</li></ul><p class="nextb" id="nextb"></p><p data-t="never">The crow never takes feathers or badges away, even if you miss a week.</p><button class="btn y" data-go="shop" style="margin-top:10px;width:100%" data-t="toShop">Off to the crow shop!</button></div>
       <div class="panel"><h2 class="serif" data-t="badgesH">Badges</h2><p id="bcount"></p><div class="bgrid" id="bgrid"></div></div>
       <div class="panel"><h2 class="serif" data-t="mapH">Globetrotter map</h2><p id="gsub"></p><div id="map"></div><div class="clist" id="clist"></div></div>
@@ -1338,13 +1345,38 @@ function renderFeed(D){
   {const now=$('past').querySelector('.now');if(now&&!$('past').dataset.sc){$('past').dataset.sc=1;requestAnimationFrame(()=>{$('past').scrollLeft=Math.max(0,now.offsetLeft-18)})}}
 }
 
+/* Search past issues (Narek 2026-12-04): runs on this device only, over every issue in the language you picked. Nothing is sent anywhere and queries are not saved. */
+const sNorm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/đ/g,'d').normalize('NFD').replace(/[̀-ͯ]/g,'');
+const sToks=s=>sNorm(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+function sStem(w){if(I18.LANG==='en')return w.length>3&&w.endsWith('s')?w.slice(0,-1):w;return w.length>5?w.slice(0,-2):w}
+let SIDX=null;
+function sText(v,out){if(v==null)return;if(typeof v==='string'){if(!/^https?:/.test(v))out.push(v)}else if(Array.isArray(v))v.forEach(x=>sText(x,out));else if(typeof v==='object')Object.keys(v).forEach(k=>{if(!/^(key|t|img|kind|photo|source|link|quiz|crow_check|word_helper|order|lang|local|url)$/.test(k))sText(v[k],out)})}
+function sBuild(){if(SIDX)return SIDX;SIDX=[];ISSUES.forEach(I=>{[['n',I.news],['r',I.reviews],['f',I.fun]].forEach(([p,arr])=>arr.forEach((s,i)=>{const parts=[];sText(s,parts);const wh=(s.word_helper||[]).map(w=>w&&w.word).filter(Boolean);
+  const head=sToks([s.headline,s.dek,s.country,s.title,I18.country&&s.country?I18.country(s.country):''].join(' ')),body=sToks(parts.concat(wh).join(' '));
+  SIDX.push({I,k:p+i,s,head,all:head.concat(body)})}))});return SIDX}
+function sHit(list,q){const st=sStem(q);return list.some(w=>w.startsWith(st))}
+function sSearch(qs){const toks=sToks(qs);if(!toks.length)return [];
+  return sBuild().map(e=>{let sc=0;for(const q of toks){if(sHit(e.head,q))sc+=3;else if(sHit(e.all,q))sc+=1;else return null}return sc?{e,sc}:null}).filter(Boolean).sort((a,b)=>b.sc-a.sc||(a.e.I.id<b.e.I.id?1:a.e.I.id>b.e.I.id?-1:0)||a.e.k.localeCompare(b.e.k)).slice(0,40).map(x=>x.e)}
+function sMark(text,toks){let h=esc(text);toks.forEach(q=>{const st=esc(sStem(q));if(!st||/[<>&;#]/.test(st))return;const re=new RegExp('(^|[^\\p{L}\\p{N}])('+st.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[\\p{L}\\p{N}]*)','iu');h=h.replace(re,(m,a,b)=>a+'<mark>'+b+'</mark>')});return h}
+function renderSearch(){
+  const q=$('srch').value,res=$('sres'),on=sToks(q).length>0;$('sclr').hidden=!q;
+  $('pastlist').hidden=on;res.hidden=!on;if(!on){res.innerHTML='';return}
+  const hits=sSearch(q),toks=sToks(q);
+  res.innerHTML=!hits.length?`<p class="snone">${esc(_t('sNone'))}</p>`:`<p class="scount">${esc(_t('sCount',hits.length))}</p>`+hits.map(({I,k,s})=>{const c=T[s.t]||T.other||{l:'',bg:'#4E4B63',fg:'#fff'};
+    const head=k[0]==='n'?s.headline:String(s.headline||'').replace(/^(Movie|Book|App|Game|Album|Music) pick:\s*|^On this day:\s*/i,'').replace(/^./,x=>x.toUpperCase());
+    return `<button type="button" class="shit" data-sk="${I.id}|${k}"><span class="sth">${s.img?`<img src="${esc(s.img)}" alt="" loading="lazy">`:''}</span><span class="sbd"><span class="row"><span class="chip" style="background:${c.bg};color:${c.fg}">${esc(c.l)}</span></span><h3>${sMark(head,toks)}</h3><span class="sm">${esc(issueLabel(I))} · ${esc(fmtDate(I.date))}</span></span></button>`}).join('')}
+function initSearch(){const i=$('srch');i.placeholder=_t('sPh');i.setAttribute('aria-label',_t('sLbl'));$('sclr').textContent=_t('sClear');
+  i.addEventListener('input',renderSearch);
+  $('sclr').addEventListener('click',()=>{i.value='';renderSearch();i.focus()});
+  $('sres').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(!b)return;const [id,k]=b.dataset.sk.split('|');
+    IS=ISSUES.find(I=>I.id===id)||IS;st.opened=st.opened||[];if(!st.opened.includes(IS.id)){st.opened.push(IS.id);save()}render();fromQuiz=false;open(k)})}
 let pastF='all';
 const opened=I=>(st.read[I.id]||[]).length>0||I===IS||(st.opened||[]).includes(I.id);
 function cover(I,j){const r=(st.read[I.id]||[]).filter(k=>k[0]==='n').length,n=I.news.length,top=I.news[0]||{},tag=I===IS?_t('pastNow'):I===CURRENT?_t('pastThis').replace(/ · $/,''):I.status==='draft'?_t('pastDraft').replace(/ · $/,''):'';
     return `<button class="cover${I===IS?' now':''}${r>=n&&n?' done':''}" data-issue="${I.id}" style="--tilt:${j%2?.8:-.8}deg"><span class="cmast">The Caw</span><span class="cline"><b>${esc(issueLabel(I))}</b><span>${esc(fmtDate(I.date))}</span></span>${top.img?`<span class="cimg"><img src="${esc(top.img)}" alt="" loading="lazy"></span>`:''}<span class="chead">${esc(top.headline||'')}</span><span class="cfoot">${tag?`<i>${esc(tag)}</i>`:''}<span class="cbar"><span style="width:${n?Math.round(100*r/n):0}%"></span></span><small>${r}/${n}</small></span>${!opened(I)?`<span class="cnew">${esc(_t('pfNewTag'))}</span>`:''}${r>=n&&n?`<span class="cstamp">${esc(_t('pastDone'))}</span>`:''}${I.theme==='christmas'?'<span class="ctree">🎄</span>':''}</button>`}
 function renderBadges(D){
   $('bcrow').innerHTML=crow(150,D);
-  $('bsub').textContent=_t('bsub',nNews(),IS.news.length);
+  $('bsub').textContent=_t('bsub',nNews(),IS.news.length);syncNick();
   $('wallet').innerHTML=FI+D.bal+'<span style="font-family:Libre Franklin,sans-serif;font-size:14px;font-weight:700;color:var(--muted)">'+esc(_t('wallet',D.bal))+'</span>';
   const nb=D.B.filter(b=>!b.on).sort((a,b)=>(b.v/b.m)-(a.v/a.m)||a.m-b.m)[0];
   $('nextb').textContent=nb?_t('nextb',nb.n,nb.r,nb.v,nb.m,nb.f):'';
@@ -1686,7 +1718,7 @@ function openGate(){
 $('letter').addEventListener('input',e=>{const L=st.letter,k0=L.kind;L.kind=$('lkind').value;L.age=$('lage').value;L.text=$('ltext').value;L.sent=false;save();if(e.target.id==='lkind'&&k0!==L.kind)renderLetter()});
 $('letter').addEventListener('click',e=>{
   if(e.target.closest('#lask')){if(st.letter.kind!=='crow'&&!(st.letter.text||'').trim()){toast(_t('lEmpty'));$('ltext').focus();return}openGate();return}
-  if(e.target.closest('#renick')){st.nick=newNick();save();$('lnick').textContent=st.nick;return}
+  if(e.target.closest('#renick')){st.nick=newNick();save();syncNick();return}
   if(e.target.closest('#gno')){$('gate').innerHTML='';return}
   if(e.target.closest('#gok')){
     if(parseInt($('gans').value,10)!==gateAns){toast(_t('gWrong'));openGate();return}
@@ -1702,7 +1734,7 @@ function renderContest(){$('contest').innerHTML=`<h2 class="serif">${esc(_t('cH'
 renderContest();
 document.addEventListener('click',e=>{if(e.target.closest('#cowhow')){show('badges');requestAnimationFrame(()=>$('contest').scrollIntoView({block:'start',behavior:'smooth'}))}if(e.target.closest('#cbtn')){st.letter=Object.assign(st.letter||{},{kind:'crow'});save();renderLetter();$('letter').scrollIntoView({block:'start',behavior:'smooth'})}});
 $('toletter').onclick=()=>{show('badges');requestAnimationFrame(()=>$('letter').scrollIntoView({block:'start',behavior:'smooth'}))};
-renderLetter();
+renderLetter();initSearch();
 {const ph=$('phone'),fit=()=>ph.classList.toggle('wide',ph.clientWidth>=700);fit();addEventListener('resize',fit)}
 /* tap the crow (or the title) in the header to jump back to the top */
 {const el=$('rcrow');el.style.cursor='pointer';el.setAttribute('role','button');el.setAttribute('aria-label',_t('toFeed'));el.addEventListener('click',()=>goBack())}
@@ -1739,7 +1771,9 @@ const WKEY='caw-welcomed';
 function hasProgress(){return Object.keys(st.read||{}).some(k=>(st.read[k]||[]).length)||(st.bonus||0)>0||(st.own||[]).length>1||Object.keys(st.quiz||{}).length>0}
 function needWelcome(){let w=false;try{w=!!localStorage.getItem(WKEY)}catch(e){}return !w&&!st.welcomed&&!hasProgress()}
 function nickParts(){const m=/^([A-Z][a-z]+)([A-Z][a-z]+)(\d+)$/.exec(myNick());if(m&&NICK_A.includes(m[1])&&NICK_B.includes(m[2]))return [m[1],m[2],m[3]];st.nick=newNick();save();return nickParts()}
-function setNick(a,b,n){st.nick=a+b+n;save()}
+function setNick(a,b,n){st.nick=a+b+n;save();syncNick()}
+/* one place that repaints the nickname everywhere it shows: letter form and My crow (the welcome screen used to leave the old one until restart) */
+function syncNick(){const l=$('lnick');if(l)l.textContent=myNick();const b=$('bnick');if(b)b.textContent=myNick()}
 function renderWelcome(){
   const [a,b,n]=nickParts();
   $('welcome').innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${crow(150,fresh(),false,true)}</span>
@@ -1751,14 +1785,14 @@ function renderWelcome(){
 }
 function openWelcome(replay){renderWelcome();const w=$('welcome');w.hidden=false;w.scrollTop=0;}
 window.closeWelcomeIfOpen=()=>{const w=$('welcome');if(w&&!w.hidden&&(st.welcomed||hasProgress()))closeWelcome(false)};
-function closeWelcome(done){const w=$('welcome');if(!w)return;w.hidden=true;w.innerHTML='';if(done){st.welcomed=true;try{localStorage.setItem(WKEY,'1')}catch(e){}save();show('today')}}
+function closeWelcome(done){const w=$('welcome');if(!w)return;syncNick();w.hidden=true;w.innerHTML='';if(done){st.welcomed=true;try{localStorage.setItem(WKEY,'1')}catch(e){}save();show('today')}}
 $('welcome').addEventListener('click',e=>{
   const c=e.target.closest('button');if(!c)return;
   if(c.id==='wgo'){closeWelcome(true);return}
   const [a,b,n]=nickParts();
   if(c.id==='wna'){setNick(NICK_A[(NICK_A.indexOf(a)+1)%NICK_A.length],b,n);renderWelcome();$('wna').focus();return}
   if(c.id==='wnb'){setNick(a,NICK_B[(NICK_B.indexOf(b)+1)%NICK_B.length],n);renderWelcome();$('wnb').focus();return}
-  if(c.id==='wnr'){st.nick=newNick();save();renderWelcome();$('wnr').focus()}
+  if(c.id==='wnr'){st.nick=newNick();save();syncNick();renderWelcome();$('wnr').focus()}
 });
 /* Home screen install */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
