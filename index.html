@@ -1513,8 +1513,11 @@ async function pushOff(){const A=I18.about();try{const r=await pushReg();const s
 function bellXmas(){const n=new Date(),m=n.getMonth()+1,d=n.getDate();return m===12||(m===1&&d<=7)}
 function bellRefresh(){const b=$('bell');if(!b)return;b.hidden=!PUSH_URL;b.classList.toggle('xm',bellXmas());b.setAttribute('aria-label',I18.about().pushH);
   pushReg().then(r=>r&&r.pushManager.getSubscription()).then(s=>b.classList.toggle('on',!!s)).catch(()=>{})}
+/* About fills in after it opens and its photos load lazily, so one scroll stops short. Keep aiming at the card until the page settles, and give up as soon as the reader touches it. */
+function bellScroll(){const sc=$('s-about');let stop=false,n=0;const end=()=>{stop=true;['wheel','touchstart','keydown'].forEach(t=>sc.removeEventListener(t,end))};['wheel','touchstart','keydown'].forEach(t=>sc.addEventListener(t,end,{passive:true}));
+  const aim=()=>{if(stop)return;const sec=$('pushsec');if(sec){const y=sc.scrollTop+sec.getBoundingClientRect().top-sc.getBoundingClientRect().top-24;if(Math.abs(sc.scrollTop-y)>2)sc.scrollTo({top:Math.max(0,y)})}if(++n<14)setTimeout(aim,150);else end()};aim()}
 {const b=$('bell');if(b)b.addEventListener('click',e=>{e.stopPropagation();b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');show('about');
-  setTimeout(()=>{const sec=$('pushsec');if(!sec)return;sec.scrollIntoView({behavior:'smooth',block:'center'});sec.classList.remove('flash');void sec.offsetWidth;sec.classList.add('flash');if($('pushbtn')&&$('pushbtn').getAttribute('data-agate')==='push')aboutGate('push')},60)});bellRefresh()}
+  const sec=$('pushsec');if(sec){sec.classList.remove('flash');void sec.offsetWidth;sec.classList.add('flash')}bellScroll();if($('pushbtn')&&$('pushbtn').getAttribute('data-agate')==='push')aboutGate('push')});bellRefresh()}
 /* the service worker reads the language from here to word the notification; opening the app clears the icon badge */
 try{caches.open('caw-prefs').then(c=>c.put('./__lang',new Response(I18.LANG))).catch(()=>{})}catch(e){}
 try{if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{})}catch(e){}
