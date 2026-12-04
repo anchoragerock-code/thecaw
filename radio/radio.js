@@ -9,17 +9,17 @@
     en: { title: 'Caw Radio', sub: 'Calm music with no words, from classical to jazz and chill beats. Switch it on and keep reading!',
           on: 'Play radio', off: 'Stop radio', skip: 'Next song', prev: 'Previous song', now: 'Now playing', ready: 'Ready when you are',
           music: 'Music', from: 'Where it comes from', official: 'Official page', load: 'Tuning in…',
-          err: 'This song didn’t load, so here comes the next one!', pill: 'Radio', stop: 'Stop',
+          err: 'This song didn’t load, so here comes the next one!', pill: 'Radio', stop: 'Stop', cont: 'Continue', paused: 'Paused here',
           musicians: 'Are you a grown-up musician? Send us your music', grown: 'For grown-ups' },
     ru: { title: 'Caw Radio', sub: 'Спокойная музыка без слов: классика, джаз и лёгкие биты. Включай и читай дальше!',
           on: 'Включить', off: 'Выключить', skip: 'Следующая мелодия', prev: 'Предыдущая мелодия', now: 'Сейчас играет', ready: 'Включай, когда захочешь',
           music: 'Музыка', from: 'Откуда это', official: 'Официальная страница', load: 'Настраиваемся…',
-          err: 'Эта мелодия не загрузилась, включаем следующую!', pill: 'Радио', stop: 'Стоп',
+          err: 'Эта мелодия не загрузилась, включаем следующую!', pill: 'Радио', stop: 'Стоп', cont: 'Продолжить', paused: 'Остановились здесь',
           musicians: 'Вы взрослый музыкант? Пришлите нам свою музыку', grown: 'Для взрослых' },
     sr: { title: 'Caw Radio', sub: 'Mirna muzika bez reči: klasika, džez i opušteni ritmovi. Uključi je i čitaj dalje!',
           on: 'Uključi', off: 'Isključi', skip: 'Sledeća melodija', prev: 'Prethodna melodija', now: 'Sada svira', ready: 'Spremno kad god poželiš',
           music: 'Muzika', from: 'Odakle je', official: 'Zvanična stranica', load: 'Podešavamo…',
-          err: 'Ova melodija se nije učitala, evo sledeće!', pill: 'Radio', stop: 'Stop',
+          err: 'Ova melodija se nije učitala, evo sledeće!', pill: 'Radio', stop: 'Stop', cont: 'Nastavi', paused: 'Stali smo ovde',
           musicians: 'Da li ste odrasli muzičar? Pošaljite nam muziku', grown: 'Za odrasle' }
   };
   const CSS = `
@@ -60,7 +60,7 @@
   };
   /* Full shuffle without repeats. Tracks marked "feature" (DaVinci's Carousel) get every 5th slot,
      and the rest fill the other four, each pool reshuffling only when it runs out. */
-  let tracks = null, curI = -1, slot = 0, recent = [], hist = [], hpos = -1, pools = { f: [], r: [] }, audio = null, root = null, lang = 'en', pill = null;
+  let tracks = null, curI = -1, slot = 0, recent = [], hist = [], hpos = -1, resumeAt = 0, resumable = false, pools = { f: [], r: [] }, audio = null, root = null, lang = 'en', pill = null;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const t = k => (T[lang] || T.en)[k];
   const playing = () => !!(audio && !audio.paused);
@@ -72,8 +72,21 @@
     if (tracks) return;
     const r = await fetch('radio/tracks.json', { cache: 'no-cache' });
     tracks = (await r.json()).tracks;
-    pick();
+    /* If the phone unloaded the app while the radio played, come back to the same song and spot:
+       browsers won't start sound by themselves, so we offer a "Continue" button instead. */
+    const sv = saved(), i = sv ? tracks.findIndex(t => t.id === sv.id) : -1;
+    if (i >= 0) { curI = i; hist = [i]; hpos = 0; slot = sv.slot || 1; resumeAt = sv.t || 0; resumable = !!sv.on; recent = [tracks[i].artist]; }
+    else pick();
   }
+  const KEY = 'caw-radio-1';
+  function saved() { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && Date.now() - v.at < 12 * 3600e3 ? v : null; } catch (e) { return null; } }
+  function save() {
+    if (!tracks || curI < 0) return;
+    try { localStorage.setItem(KEY, JSON.stringify({ id: tracks[curI].id, t: audio ? Math.floor(audio.currentTime) : resumeAt, on: playing() || resumable, slot, at: Date.now() })); } catch (e) {}
+  }
+  setInterval(() => { if (playing()) save(); }, 5000);
+  window.addEventListener('pagehide', save);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
   function pick() {
     const want = (slot % 5 === 4) ? 'f' : 'r';
     const has = k => tracks.some(t => !!t.feature === (k === 'f'));
@@ -89,7 +102,7 @@
     if (j < 0) j = pools[k].findIndex(i => tracks[i].artist !== prev);
     if (j < 0) j = 0;
     curI = pools[k].splice(j, 1)[0]; slot++;
-    hist.push(curI); if (hist.length > 100) hist.shift(); hpos = hist.length - 1;
+    hist.push(curI); if (hist.length > 100) hist.shift(); hpos = hist.length - 1; resumeAt = 0;
     recent.push(tracks[curI].artist); if (recent.length > 4) recent.shift();
   }
   const cur = () => tracks[curI];
@@ -132,21 +145,27 @@
   }
   async function start() {
     await load(); ensureAudio();
-    if (!audio.src) setSrc();
+    if (!audio.src) { setSrc(); if (resumeAt > 0) { const at = resumeAt; audio.addEventListener('loadedmetadata', () => { try { audio.currentTime = at; } catch (e) {} }, { once: true }); } }
+    resumeAt = 0; resumable = false;
     msg(t('load')); audio.play().then(() => msg('')).catch(() => msg(''));
   }
-  function stop() { if (audio) audio.pause(); }
+  function stop() { resumable = false; if (audio) audio.pause(); save(); }
   function msg(s) { const m = root && root.querySelector('.crmsg'); if (m) m.textContent = s; }
   function paintPill() {
     css();
     if (!pill) {
       pill = document.createElement('div'); pill.id = 'crpill'; pill.hidden = true; pill.setAttribute('role', 'region');
       document.body.appendChild(pill);
-      pill.addEventListener('click', e => { if (e.target.closest('button')) stop(); });
+      pill.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('go')) start(); else stop(); });
     }
     pill.setAttribute('aria-label', t('title'));
+    const onRadio = !!(root && root.isConnected && root.offsetParent !== null);
+    if (!playing() && resumable && tracks && !onRadio) {
+      pill.innerHTML = `<span>♪ ${t('pill')}</span><button class="go" aria-label="${t('cont')}">${ICON.play}${t('cont')}</button>`;
+      pill.hidden = false; return;
+    }
     pill.innerHTML = `<span>♪ ${t('pill')}</span><button aria-label="${t('off')}">${ICON.stop}${t('stop')}</button>`;
-    pill.hidden = !playing() || !!(root && root.isConnected && root.offsetParent !== null);
+    pill.hidden = !playing() || onRadio;
   }
   function paint() {
     paintPill();
@@ -156,7 +175,8 @@
     root.querySelector('.crt').textContent = started ? cur().title : '♪';
     root.querySelector('.cra').textContent = started ? cur().artist : '';
     root.querySelector('.crwave').classList.toggle('on', on);
-    const b = root.querySelector('.crbig'); b.innerHTML = (on ? ICON.stop : ICON.play) + (on ? t('off') : t('on'));
+    const b = root.querySelector('.crbig'); b.innerHTML = (on ? ICON.stop : ICON.play) + (on ? t('off') : resumable ? t('cont') : t('on'));
+    if (resumable && !on) { root.querySelector('.crlab').textContent = t('paused'); root.querySelector('.crt').textContent = cur().title; root.querySelector('.cra').textContent = cur().artist; }
     root.querySelector('.crprev').disabled = !started || (hpos <= 0 && !(audio && audio.currentTime > 5));
     root.querySelector('.crnext').disabled = !started;
     const tr = cur();
@@ -180,5 +200,6 @@
     paint();
   }
   document.addEventListener('click', () => setTimeout(() => { if (pill) paintPill(); }, 50), true);
+  if (saved() && saved().on) load().then(paint).catch(() => {});
   window.CawRadio = { render, stop, setLang: l => { lang = l || 'en'; paint(); } };
 })();
