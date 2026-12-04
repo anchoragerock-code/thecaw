@@ -1275,7 +1275,20 @@ if(st.eq){st.eq.hand=null}
 const OLD_P={'detective':40,'professor':45,'painter':45,'rocker':50,'pirate':40,'poet':35,'photographer':80,'f_happy':15,'f_wink':20,'f_wow':20,'f_angry':20,'f_think':20,'f_sly':25,'f_doubt':25,'f_love':25,'f_star':30};
 st.paid=st.paid||{};st.own.forEach(id=>{if(st.paid[id]===undefined){const it=ITEMS.find(i=>i.id===id);st.paid[id]=OLD_P[id]!==undefined?OLD_P[id]:(it?it.p:0)}});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-const save=()=>{st.t=Date.now();const j=JSON.stringify(st);try{localStorage.setItem(KEY,j)}catch(e){}idbPut(j)};
+/* audit 2026-12-04: two tabs / the home-screen app and the browser share one saved note. Before every write we fold in whatever the other one saved (read items, quizzes, items owned and feathers only ever grow, so they are joined, never overwritten).
+   It works in place so nothing that holds a piece of the state goes stale. "Start over" stamps st.rst; the side with the later stamp wins as a whole. */
+function mergeIn(st,o){if(!sane(o))return;const sr=st.rst||0,or=o.rst||0;
+  if(or>sr){Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,fresh(),o);return}if(sr>or)return;
+  Object.keys(o.read).forEach(id=>{const a=st.read[id]||(st.read[id]=[]);o.read[id].forEach(k=>{if(!a.includes(k))a.push(k)})});
+  Object.keys(o.quiz||{}).forEach(k=>{if(o.quiz[k]&&!st.quiz[k])st.quiz[k]=o.quiz[k]});
+  ['seen','own','opened','gifts'].forEach(f=>{if(!o[f])return;const a=st[f]||(st[f]=[]);o[f].forEach(k=>{if(!a.includes(k))a.push(k)})});
+  st.paid=st.paid||{};Object.keys(o.paid||{}).forEach(id=>{if(st.paid[id]===undefined)st.paid[id]=o.paid[id]});
+  st.hi=Math.max(st.hi||0,o.hi||0);st.bonus=Math.max(st.bonus||0,o.bonus||0);
+  if(o.qa){st.qa=st.qa||{};Object.keys(o.qa).forEach(id=>{const x=o.qa[id];if(!isObj(x)||!isObj(x.a))return;const m=st.qa[id]||(st.qa[id]={a:{},need:[],p:{}});m.a=m.a||{};Object.keys(x.a).forEach(i=>{if(m.a[i]===undefined)m.a[i]=x.a[i]});if(isObj(x.p)){m.p=m.p||{};Object.keys(x.p).forEach(i=>{if(m.p[i]===undefined)m.p[i]=x.p[i]})}})}
+  if(!st.nick&&o.nick)st.nick=o.nick}
+function readLS(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function flush(touch){try{mergeIn(st,readLS())}catch(e){}if(touch)st.t=Date.now();const j=JSON.stringify(st);try{localStorage.setItem(KEY,j)}catch(e){}return j}
+const save=()=>{idbPut(flush(true))};
 /* backup copy in IndexedDB: if the browser drops localStorage, progress and feathers come back from here */
 function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('caw',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
 /* audit 2026-12-04: nothing is written to the backup until it has been read, and if local storage came up empty the backup wins
@@ -1284,7 +1297,10 @@ let idbT=0,idbReady=false,idbWant=null;function idbPut(j){if(!idbReady){idbWant=
 function idbDone(){if(idbReady)return;idbReady=true;if(idbWant){const j=idbWant;idbWant=null;idbPut(j)}}
 setTimeout(idbDone,4000);/* if IndexedDB never answers, keep saving as before */
 idb().then(d=>{const q=d.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>{try{const v=q.result&&JSON.parse(q.result);if(sane(v)&&(!lsOk||(v.t||0)>(st.t||0))){st=Object.assign(fresh(),v);st.eq&&(st.eq.hand=null);idbWant=null;idbReady=true;save();render();if(window.closeWelcomeIfOpen)window.closeWelcomeIfOpen()}}catch(e){}idbDone()};q.onerror=idbDone}).catch(idbDone);
-addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}});
+addEventListener('pagehide',()=>{flush(false)});
+/* another tab saved: fold its progress in and refresh what is on screen (not while a story or quiz is open) */
+function pullOther(){const before=JSON.stringify(st);try{mergeIn(st,readLS())}catch(e){}if(JSON.stringify(st)!==before){const nh=id=>{const e=$(id);return !!e&&!e.hidden};if(!nh('s-read')&&!nh('s-quiz'))render()}}
+addEventListener('storage',e=>{if(e.key===KEY)pullOther()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullOther()});
 const readList=(id)=>st.read[id]||(st.read[id]=[]);
 const isRead=k=>(st.read[IS.id]||[]).includes(k);
 const nNews=()=>(st.read[IS.id]||[]).filter(k=>k[0]==='n').length;
@@ -1839,7 +1855,7 @@ $('aa').onclick=()=>{big=!big;$('phone').classList.toggle('big',big)};
 $('d-read').onclick=()=>{st.read[IS.id]=IS.news.map(s=>s.key).concat(IS.reviews.map(s=>s.key));render();toast(_t('markedT'))};
 /* audit 2026-12-04: Start over needs a second tap within 5 seconds */
 {let armT=0;$('d-reset').onclick=()=>{const b=$('d-reset');if(!armT){b.textContent=_t('startSure');armT=setTimeout(()=>{armT=0;b.textContent=_t('startOver')},5000);return}
-  clearTimeout(armT);armT=0;b.textContent=_t('startOver');st=fresh();save();render();show('badges')}}
+  clearTimeout(armT);armT=0;b.textContent=_t('startOver');st=fresh();st.rst=Date.now();save();render();show('badges')}}
 
 
 /* Welcome screen: shown once, on the very first launch. It never touches progress. A kid who already has progress (or a backup that comes back from IndexedDB) never sees it. */

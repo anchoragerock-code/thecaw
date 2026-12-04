@@ -85,5 +85,24 @@ try {
     if (!offline) { const t = await p.evaluate(async () => { const r = await (await caches.open('caw-test')).match('index.html'); return r ? (await r.text()).length : 0 }); check(t > 1000, 'self-heal refreshed index.html in the cache'); }
     await ctx.close();
   }
+  // 7. two tabs: progress from both is joined, never overwritten
+  { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const A = await open(ctx, seedOnce(seed({ read: { '2026-W50': ['n2'] }, bonus: 100 })));
+    const B = await ctx.newPage(); await B.goto(BASE + 'privacy.html');
+    await B.evaluate(j => localStorage.setItem('caw-app-1', j), seed({ read: { '2026-W50': ['n1'] }, bonus: 500, own: ['classic', 'cap'], paid: { classic: 0, cap: 15 }, t: Date.now() + 5 }));
+    await A.waitForTimeout(500); await A.evaluate(() => dispatchEvent(new Event('pagehide')));
+    const v = JSON.parse(await ls(A, 'caw-app-1'));
+    const r = (v.read['2026-W50'] || []).slice().sort().join(',');
+    check(r === 'n1,n2', 'two tabs: read lists joined, got ' + r);
+    check(v.bonus === 500 && v.own.includes('cap') && v.paid.cap === 15, 'two tabs: feathers and bought items kept');
+    check(A.errs.length === 0, 'two tabs: no script errors ' + A.errs.join('|')); await ctx.close(); }
+  // 8. "Start over" in one tab is not undone by an old tab
+  { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const A = await open(ctx, seedOnce(seed({ read: { '2026-W50': ['n2'] }, bonus: 100 })));
+    const B = await ctx.newPage(); await B.goto(BASE + 'privacy.html');
+    await B.evaluate(j => localStorage.setItem('caw-app-1', j), seed({ read: {}, bonus: 0, rst: Date.now() + 1000 }));
+    await A.waitForTimeout(500); await A.evaluate(() => dispatchEvent(new Event('pagehide')));
+    const v = JSON.parse(await ls(A, 'caw-app-1'));
+    check(Object.keys(v.read).length === 0 && v.bonus === 0, 'start over wins over an older tab'); await ctx.close(); }
 } finally { await browser.close(); server.close(); }
 process.exit(bad ? 1 : 0);
