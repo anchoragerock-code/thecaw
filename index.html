@@ -401,7 +401,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 
 </style>
 <div class="stage">
-  <div class="cap"><b>The Caw</b>Детская еженедельная газета. Новый выпуск каждую субботу: 7 новостей и 3 обзора. На телефоне открывается во весь экран.</div>
+  <div class="cap"><b>The Caw</b>Детская еженедельная газета. Новый выпуск каждую субботу: 8 новостей, 3 обзора и ещё 4 карточки. На телефоне открывается во весь экран.</div>
   <div class="phone" id="phone">
     <section class="screen" id="s-today" aria-label="This week">
       <header class="mast pad"><span id="mcrow"></span><span class="ctr"><span class="name">The Caw</span><svg class="holly" viewBox="0 0 34 28" aria-hidden="true"><path d="M4 16c3-1 4-4 3-7 3 1 6 0 7-3 1 3 1 6 3 8-3 1-4 4-3 7-3-1-6 0-7 3-1-3-1-6-3-8z" fill="#1E6B3A" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><path d="M30 16c-3-1-4-4-3-7-3 1-6 0-7-3-1 3-1 6-3 8 3 1 4 4 3 7 3-1 6 0 7 3 1-3 1-6 3-8z" fill="#2E8A4E" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><circle cx="14" cy="18" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="19.5" cy="19.5" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="17" cy="14" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/></svg></span><span class="cnt"><b id="hcnt">0/10</b><span data-t="read">read</span></span></header>
@@ -1638,6 +1638,7 @@ function renderLetter(){
    <div class="lrow"><div class="lbl">${esc(_t('lName'))}<span class="nick"><b id="lnick">${esc(myNick())}</b><button type="button" class="lnk" id="renick">${esc(_t('lNick'))}</button></span></div><label>${esc(_t('lAge'))}<select id="lage"><option value=""></option>${ages}</select></label></div>
    <label>${esc(_t('lText'))}<textarea id="ltext" maxlength="1500" placeholder="${esc(_t('lPh'))}">${esc(L.text)}</textarea></label>
    <p class="lsafe">${esc(_t('lNickHint'))} ${esc(_t('lSafe'))}</p>
+   ${L.sent&&(L.text||'').trim()?`<p class="lsafe"><b>${esc(_t('lSentQ'))}</b> <button type="button" class="lnk" id="lclear">${esc(_t('lClear'))}</button></p>`:''}
    <button class="btn y lgo" id="lask">${esc(_t('lAsk'))}</button><div id="gate"></div>`;
 }
 let gateAns=0;
@@ -1646,7 +1647,7 @@ function openGate(){
   $('gate').innerHTML=`<div class="gate"><b>${esc(_t('gH'))}</b><span>${esc(_t('gQ').replace('{0}',a).replace('{1}',b))}</span><input id="gans" inputmode="numeric" autocomplete="off" style="font:inherit;font-size:18px;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;background:var(--paper)"><small style="color:var(--muted);font-weight:600">${esc(_t('gNote'))}</small><div class="grow"><button class="btn" id="gno">${esc(_t('gNo'))}</button><button class="btn y" id="gok">${esc(_t('gOk'))}</button></div></div>`;
   $('gans').focus();
 }
-$('letter').addEventListener('input',e=>{const L=st.letter,k0=L.kind;L.kind=$('lkind').value;L.age=$('lage').value;L.text=$('ltext').value;save();if(e.target.id==='lkind'&&k0!==L.kind)renderLetter()});
+$('letter').addEventListener('input',e=>{const L=st.letter,k0=L.kind;L.kind=$('lkind').value;L.age=$('lage').value;L.text=$('ltext').value;L.sent=false;save();if(e.target.id==='lkind'&&k0!==L.kind)renderLetter()});
 $('letter').addEventListener('click',e=>{
   if(e.target.closest('#lask')){if(st.letter.kind!=='crow'&&!(st.letter.text||'').trim()){toast(_t('lEmpty'));$('ltext').focus();return}openGate();return}
   if(e.target.closest('#renick')){st.nick=newNick();save();$('lnick').textContent=st.nick;return}
@@ -1656,7 +1657,8 @@ $('letter').addEventListener('click',e=>{
     const L=st.letter,kinds={idea:'Story idea',answer:'Quiz answer',crow:'My crow drawing',hi:'Hello'};
     const body=`${L.kind==='crow'?'[Grown-up: please attach a photo of the crow drawing. Just the drawing, no faces.]\n\n':''}${L.text.trim()}\n\n---\nFrom: ${myNick()} (Caw nickname), age ${L.age||'?'}\nKind: ${kinds[L.kind]||L.kind}\nIssue: ${IS?issueLabel(IS):''}\nApp language: ${I18.LANG}\nSent by a parent or guardian from The Caw app.`;
     location.href='mailto:hello@thecaw.app?subject='+encodeURIComponent('Letter to The Caw: '+(kinds[L.kind]||'')+' from '+myNick())+'&body='+encodeURIComponent(body);
-    st.letter={kind:'idea',age:L.age,text:''};save();renderLetter();toast(_t('lThanks'));return}
+    st.letter=Object.assign({},L,{sent:true});save();renderLetter();toast(_t('lThanks'));return}
+  if(e.target.closest('#lclear')){st.letter={kind:'idea',age:st.letter.age,text:''};save();renderLetter();return}
 });
 $('toletter').textContent=_t('lEnd');
 document.addEventListener('click',e=>{if(e.target.closest('#cowsend')){st.letter=Object.assign(st.letter||{},{kind:'crow'});save();renderLetter();$('toletter').onclick()}});
@@ -1691,7 +1693,9 @@ $('buy').onclick=()=>{const it=ITEMS.find(x=>x.id===pick);if(!it)return;const a=
   else if(a==='off'){st.eq[it.slot]=DEFAULT_EQ[it.slot];pick=null;render();toast(_t('tookOff',I18.item(it.id,it.n)))}save()};/* audit 2026-12-04: save a purchase right away, iOS may close the app without pagehide *//* Narek 2026-12-04: after taking off, the big crow showed the item still on (it previews the picked item), so drop the pick */
 $('aa').onclick=()=>{big=!big;$('phone').classList.toggle('big',big)};
 $('d-read').onclick=()=>{st.read[IS.id]=IS.news.map(s=>s.key).concat(IS.reviews.map(s=>s.key));render();toast(_t('markedT'))};
-$('d-reset').onclick=()=>{st=fresh();save();render();show('badges')};
+/* audit 2026-12-04: Start over needs a second tap within 5 seconds */
+{let armT=0;$('d-reset').onclick=()=>{const b=$('d-reset');if(!armT){b.textContent=_t('startSure');armT=setTimeout(()=>{armT=0;b.textContent=_t('startOver')},5000);return}
+  clearTimeout(armT);armT=0;b.textContent=_t('startOver');st=fresh();save();render();show('badges')}}
 
 /* Home screen install */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
