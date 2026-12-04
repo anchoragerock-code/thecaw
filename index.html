@@ -543,10 +543,10 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 @media(max-height:640px){.wel .wcrow{width:100px;height:100px}.wel{gap:10px}}
 </style>
 <script>
-/* Self-heal (2026-12-04): if a mixed old/new cache makes the app crash while it starts, clear the caches and reload once instead of leaving a blank screen. */
+/* Self-heal (2026-12-04): if a mixed old/new cache makes the app crash while it starts, clear the caches (never the service worker itself: unregistering it would delete the push subscription) and reload once instead of leaving a blank screen. */
 (function(){var t0=Date.now();addEventListener('error',function(e){try{if(Date.now()-t0>8000||sessionStorage.getItem('caw-heal'))return;sessionStorage.setItem('caw-heal','1');
  var done=function(){location.reload()};var p=[];if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!=='caw-prefs'}).map(function(x){return caches.delete(x)}))}));
- if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));Promise.all(p).then(done,done)}catch(x){}})})();
+Promise.all(p).then(done,done)}catch(x){}})})();
 </script>
 <script src="i18n.js"></script><script src="radio/radio.js"></script><script src="data.js"></script>
 <script>
@@ -1523,10 +1523,16 @@ async function pushOn(){const A=I18.about(),box=$('agate-push');const say=t=>{if
     const r=await pushReg();let sub=await r.pushManager.getSubscription();
     if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uBytes(VAPID_PUBLIC)});
     const res=await fetch(PUSH_URL+'/sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON()})});
-    if(!res.ok)throw 0;toast(A.pushDone);pushState();bellRefresh()}catch(e){say(A.pushErr)}}
+    if(!res.ok)throw 0;try{localStorage.setItem('caw-push-want','1')}catch(e){}toast(A.pushDone);pushState();bellRefresh()}catch(e){say(A.pushErr)}}
 async function pushOff(){const A=I18.about();try{const r=await pushReg();const sub=r&&await r.pushManager.getSubscription();
-  if(sub){fetch(PUSH_URL+'/unsub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}
+  try{localStorage.removeItem('caw-push-want')}catch(e){}if(sub){fetch(PUSH_URL+'/unsub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}
   toast(A.pushOffDone)}catch(e){}pushState();bellRefresh()}
+/* If notifications were on but the browser lost the subscription (iOS can drop it), quietly make a new one while permission is still granted; also re-announce an existing one to our server. */
+async function pushRestore(){try{if(!PUSH_URL||localStorage.getItem('caw-push-want')!=='1'||!('Notification' in window)||Notification.permission!=='granted')return;
+  const r=await pushReg();if(!r)return;let sub=await r.pushManager.getSubscription();
+  if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uBytes(VAPID_PUBLIC)});
+  await fetch(PUSH_URL+'/sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON()})});bellRefresh()}catch(e){}}
+pushRestore();
 /* Bell in the masthead (Narek 2026-12-04): Christmas bell until January 7th, then the plain one. It takes grown-ups to the Notifications card in About, where the hold check stays. */
 function bellXmas(){const n=new Date(),m=n.getMonth()+1,d=n.getDate();return m===12||(m===1&&d<=7)}
 function bellRefresh(){const b=$('bell');if(!b)return;b.hidden=!PUSH_URL;b.classList.toggle('xm',bellXmas());b.setAttribute('aria-label',I18.about().pushH);
