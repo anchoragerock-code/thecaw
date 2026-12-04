@@ -541,13 +541,13 @@ const I18=window.CAW_I18N,_t=I18.t;
 const OL='#14100F';
 const COLORS={classic:['#2B2422','#5A463F'],midnight:['#22306E','#4A5BA8'],forest:['#1E5A3A','#3F8A5E'],plum:['#5A2A6A','#8A559A'],cocoa:['#6A3E22','#9A6A44'],snow:['#ECE6DA','#FFFFFF'],ruby:['#8A1F2E','#B8475A'],ocean:['#14606B','#3A939E'],golden:['#9A6814','#D9A441'],rose:['#A84A6E','#D6809E'],sky:['#2E5E98','#6E9FD4'],mint:['#22806A','#5FC0A6'],slate:['#4A505C','#7A828E']};
 const ITEMS=[
- {id:'detective',slot:'costume',n:'Detective',p:40},
- {id:'professor',slot:'costume',n:'Wild-haired professor',p:45},
- {id:'painter',slot:'costume',n:'Surreal painter',p:45},
- {id:'rocker',slot:'costume',n:'Rock legend',p:50},
- {id:'pirate',slot:'costume',n:'Pirate captain',p:40},
- {id:'poet',slot:'costume',n:'Gloomy poet',p:35},
- {id:'photographer',slot:'costume',n:'Press photographer',p:80},
+ {id:'detective',slot:'costume',n:'Detective',p:200},
+ {id:'professor',slot:'costume',n:'Wild-haired professor',p:300},
+ {id:'painter',slot:'costume',n:'Surreal painter',p:300},
+ {id:'rocker',slot:'costume',n:'Rock legend',p:400},
+ {id:'pirate',slot:'costume',n:'Pirate captain',p:200},
+ {id:'poet',slot:'costume',n:'Gloomy poet',p:150},
+ {id:'photographer',slot:'costume',n:'Press photographer',p:500},
  {id:'classic',slot:'color',n:'Classic black',p:0},
  {id:'beanie',slot:'hat',n:'Cozy beanie',p:10,gone:1}, /* taken out of the shop 2026-12-03 (Narek); kids who own it keep it */
  {id:'cap',slot:'hat',n:'Baseball cap',p:15},
@@ -1223,7 +1223,9 @@ let st=fresh(),cur=null,big=false,tab='today',fromQuiz=false,slot='hat',pick=nul
 let lsOk=false;try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.read){st=Object.assign(fresh(),v);lsOk=true}}catch(e){}
 if(st.eq){st.eq.hand=null}
 /* feathers never vanish (Narek 2026-12-03): remember what each item cost when it was bought, and never let the earned total go down when rules or issues change */
-st.paid=st.paid||{};st.own.forEach(id=>{if(st.paid[id]===undefined){const it=ITEMS.find(i=>i.id===id);st.paid[id]=it?it.p:0}});
+/* prices changed 2026-12-04 (Narek): costumes got pricier. Anything bought before that without a recorded price is counted at the OLD price, so nobody loses feathers */
+const OLD_P={'detective':40,'professor':45,'painter':45,'rocker':50,'pirate':40,'poet':35,'photographer':80};
+st.paid=st.paid||{};st.own.forEach(id=>{if(st.paid[id]===undefined){const it=ITEMS.find(i=>i.id===id);st.paid[id]=OLD_P[id]!==undefined?OLD_P[id]:(it?it.p:0)}});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const save=()=>{st.t=Date.now();const j=JSON.stringify(st);try{localStorage.setItem(KEY,j)}catch(e){}idbPut(j)};
 /* backup copy in IndexedDB: if the browser drops localStorage, progress and feathers come back from here */
@@ -1267,7 +1269,7 @@ function derive(){
   const got=B.filter(b=>b.on).length,missed=Object.keys(st.miss||{}).reduce((a,id)=>a+(st.miss[id]||[]).filter(k=>(st.read[id]||[]).includes(k)).length,0);
   const earnedNow=B.filter(b=>b.on).reduce((a,b)=>a+b.f,0)+5*(stories-missed)+QUIZ_F*Object.keys(st.quiz).length+st.bonus;
   let earned=earnedNow;if(earnedNow>(st.hi||0)){st.hi=earnedNow;save()}else earned=st.hi;
-  const spent=st.own.reduce((a,id)=>a+(st.paid&&st.paid[id]!==undefined?st.paid[id]:((ITEMS.find(i=>i.id===id)||{}).p||0)),0);
+  const spent=st.own.reduce((a,id)=>a+(st.paid&&st.paid[id]!==undefined?st.paid[id]:(OLD_P[id]!==undefined?OLD_P[id]:((ITEMS.find(i=>i.id===id)||{}).p||0))),0);
   return {issues,stories,topics,countries,B,got,earned,spent,bal:earned-spent};
 }
 
