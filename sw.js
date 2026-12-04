@@ -21,7 +21,13 @@ self.addEventListener('fetch', e => {
   if (u.origin === location.origin && u.pathname.endsWith('/radio/tracks.json')) { e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); return; }
   // Auto-update (2026-12-04): everything of ours is network-first and revalidated, so a new build can never be hidden behind an old cached copy; the cache is only the offline fallback.
   if (u.origin === location.origin) {
-    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; } return caches.match(e.request).then(m => m || r); }).catch(() => caches.match(e.request)));
+    // audit 2026-12-04: a link like /?fbclid=... must still open offline (the cache is keyed by exact URL, so for pages we ignore the query),
+    // and on a bad connection ("lie-fi") a page waits at most 5 seconds for the network before the saved copy is used
+    const nav = e.request.mode === 'navigate';
+    const saved = () => caches.match(e.request, { ignoreSearch: nav }).then(m => m || (nav && /(\/|\.html)$/.test(u.pathname) ? caches.match('./') : undefined));
+    const net = fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(nav ? new Request(u.origin + u.pathname) : e.request, c)); return r; } return saved().then(m => m || r); });
+    const slow = nav ? new Promise(ok => setTimeout(() => saved().then(ok), 5000)).then(m => m || net) : null;
+    e.respondWith((slow ? Promise.race([net.catch(() => saved()), slow]) : net).catch(() => saved()).then(r => r || Response.error()));
     return;
   }
   e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {
