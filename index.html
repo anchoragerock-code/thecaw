@@ -1355,7 +1355,7 @@ function renderAbout(){const A=I18.about(),mail='<a href="mailto:hello@thecaw.ap
   `<section><h2>${esc(A.colH)}</h2><p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section>`}
 $('about').addEventListener('click',e=>{const A=I18.about();const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
   if(e.target.closest('#ano')){$('agate-'+aboutGo).innerHTML='';return}
-  if(e.target.closest('#aok')){if(parseInt($('aans').value,10)!==aboutAns){toast(_t('gWrong'));aboutGate(aboutGo);return}
+  if(e.target.closest('#aok')){const gv=$('aans').value.trim();if(/[A-Za-z]/.test(gv)||gv.length>=10){giftTry(gv).then(ok=>{if(!ok)toast(_t('gWrong'))});$('agate-'+aboutGo).innerHTML='';return}if(parseInt(gv,10)!==aboutAns){toast(_t('gWrong'));aboutGate(aboutGo);return}
     const go=aboutGo;$('agate-'+go).innerHTML='';
     if(go==='don'){if(DONATE_URL)window.open(DONATE_URL,'_blank','noopener');else $('agate-don').innerHTML=`<p class="gate">${esc(A.donSoon).replace('hello@thecaw.app','<a href="mailto:hello@thecaw.app?subject='+encodeURIComponent('Supporting The Caw')+'">hello@thecaw.app</a>')}</p>`}
     else location.href='mailto:hello@thecaw.app?subject='+encodeURIComponent('Collaboration with The Caw');return}
@@ -1639,9 +1639,10 @@ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=_t(e.dataset.t));
 $('aa').setAttribute('aria-label',_t('bigger'));$('langs').setAttribute('aria-label',_t('lang'));
 $('langs').innerHTML=I18.LANGS.map(([k,n])=>`<button data-lang="${k}" lang="${k==='sr'?'sr-Latn':k}" aria-pressed="${k===I18.LANG}">${n}</button>`).join('');
 /* grown-up test gift: #gift=<code> adds feathers on this device only, once. Only the SHA-256 of the code is here. */
-(async()=>{try{const m=/[#&]gift=([A-Za-z0-9]+)/.exec(location.hash);if(!m||!crypto.subtle)return;history.replaceState(history.state,'',location.pathname+location.search);
-  const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(m[1]));const h=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  const G={'7ace0fb1b459fa60422bee8eadb1a038c4133ef595e72613e85bc37a1cc3fd6b':100000};if(!G[h])return;st.gifts=st.gifts||[];if(st.gifts.includes(h.slice(0,12)))return;st.gifts.push(h.slice(0,12));st.bonus+=G[h];render();toast('+'+G[h].toLocaleString('ru-RU')+' '+({ru:'перьев',sr:'perca'}[I18.LANG]||'feathers'))}catch(e){}})();
+async function giftTry(code){try{if(!code||!crypto.subtle)return false;const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code.trim()));const h=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const G={'7ace0fb1b459fa60422bee8eadb1a038c4133ef595e72613e85bc37a1cc3fd6b':100000,'0b091bee6683844221f559e791193e05cdb082f1afe827338295278ad4a1f513':100000};if(!G[h])return false;st.gifts=st.gifts||[];if(st.gifts.includes('g100k')){toast('✓');return true}st.gifts.push('g100k');st.bonus+=G[h];render();toast('+'+G[h].toLocaleString('ru-RU')+' '+({ru:'перьев',sr:'perca'}[I18.LANG]||'feathers'));return true}catch(e){return false}}
+function giftHash(){const m=/[#&]gift=([A-Za-z0-9]+)/.exec(location.hash);if(!m)return;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}giftTry(m[1])}
+giftHash();addEventListener('hashchange',giftHash);
 if(!IS){document.querySelector('.phone').innerHTML='<p style="padding:24px">'+_t('noIssue')+'</p>'}
 else{render();let r=null;try{r=JSON.parse(localStorage.getItem(VKEY))}catch(e){}
   if(r&&Date.now()-r.t<6*36e5){const I=ISSUES.find(x=>x.id===r.is);if(I&&I!==IS){IS=I;render()}
