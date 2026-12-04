@@ -79,6 +79,7 @@
 #crpill[hidden]{display:none}
 #crpill button{border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:inherit;font-weight:800;padding:8px 12px;display:flex;align-items:center;gap:6px;cursor:pointer}
 #crpill svg{width:12px;height:12px;fill:currentColor}
+body.crp .screen{padding-bottom:64px}
 @media (prefers-reduced-motion:reduce){.cr .crwave.on i{animation:none;height:7px}.cr .rcrow.on{animation:none}.cr .rscale b{transition:none}.cr .rkeys button{transition:none}}
 `;
   const ICON = {
@@ -205,11 +206,26 @@
     const onRadio = !!(root && root.isConnected && root.offsetParent !== null);
     if (!playing() && resumable && tracks && !onRadio) {
       pill.innerHTML = `<span>♪ ${t('pill')}</span><button class="go" aria-label="${t('cont')}">${ICON.play}${t('cont')}</button>`;
-      pill.hidden = false; return;
+      pill.hidden = false; place(); return;
     }
     pill.innerHTML = `<span>♪ ${t('pill')}</span><button aria-label="${t('off')}">${ICON.stop}${t('stop')}</button>`;
     pill.hidden = !playing() || onRadio;
+    place();
   }
+  /* Sit just above the real bottom menu (its height differs per device); hide on full-screen views (quiz, Crow check, lock) where there is no menu. */
+  function place() {
+    if (!pill) return;
+    const nav = document.querySelector('.nav'), ph = document.querySelector('.phone');
+    const navOn = !!(nav && nav.offsetParent !== null);
+    if (!pill.hidden && !navOn) pill.hidden = true;
+    document.body.classList.toggle('crp', !pill.hidden);
+    if (pill.hidden) return;
+    const r = nav.getBoundingClientRect(), pr = ph ? ph.getBoundingClientRect() : null;
+    pill.style.bottom = Math.max(8, Math.round(innerHeight - r.top + 10)) + 'px';
+    if (pr && pr.width) pill.style.right = Math.max(8, Math.round(innerWidth - pr.right + 12)) + 'px';
+  }
+  addEventListener('resize', place); addEventListener('orientationchange', () => setTimeout(place, 200));
+  if (window.visualViewport) visualViewport.addEventListener('resize', place);
   function paint() {
     paintPill();
     if (!root || !root.isConnected || !root.querySelector('.crnow') || !tracks) return;
