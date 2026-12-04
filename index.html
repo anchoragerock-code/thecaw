@@ -40,8 +40,8 @@ a{color:inherit}
 #s-today>.mast{position:sticky;top:0;z-index:5;background:var(--paper);padding-bottom:8px;border-bottom:2px solid transparent;transition:border-color .15s}
 #s-today>.mast.stuck{border-bottom-color:var(--ink)}
 .mast .ctr{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;min-width:0}
-.mast .ctr .holly{flex:none}
-@media(max-width:390px){.mast .name{font-size:38px}.phone.xmas .mast .holly{width:26px;height:22px}}
+.mast .ctr .bell{flex:none}
+@media(max-width:390px){.mast .name{font-size:38px}.mast .bell{width:38px;height:38px}}
 #s-today>.mast{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:4px;gap:4px}
 #mcrow{margin:-4px 0 -6px -6px}
 #mcrow .cwh{display:flex;align-items:center;justify-content:center}#mcrow .cwh img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;mix-blend-mode:multiply}
@@ -50,7 +50,7 @@ a{color:inherit}
 .contest ol{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-weight:600}.contest h3{margin:12px 0 4px;font-size:15px}.contest ul{margin:0;padding-left:20px;font-size:14px;color:var(--muted);font-weight:600}.contest .btn{margin-top:12px;width:100%}
 .lcrow{margin:0;font-size:14px;font-weight:600;background:#FFE9A8;border-radius:12px;padding:10px 12px}
 #bcrow{flex:none}#bcrow .crow{width:clamp(124px,38vw,160px)!important;height:clamp(124px,38vw,160px)!important}
-#s-today>.mast{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}#s-today>.mast .cnt{justify-self:end}#s-today>.mast #mcrow{justify-self:start}#s-today>.mast .ctr{position:relative;flex:none}#s-today>.mast .holly{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:3px}#mcrow .crow{width:clamp(86px,calc(46vw - 72px),116px)!important;height:clamp(86px,calc(46vw - 72px),116px)!important}
+#s-today>.mast{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}#s-today>.mast .cnt{justify-self:end}#s-today>.mast #mcrow{justify-self:start}#s-today>.mast .ctr{position:relative;flex:none}#s-today>.mast .bell{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:2px}#mcrow .crow{width:clamp(86px,calc(46vw - 72px),116px)!important;height:clamp(86px,calc(46vw - 72px),116px)!important}
 .mast .name{font-family:UnifrakturMaguntia,serif;font-size:46px;line-height:1}
 .cnt{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;font-size:11px;font-weight:700;color:var(--muted);line-height:1.2}
 .cnt b{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:var(--ink)}
@@ -402,8 +402,17 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 .phone.xmas .mast .name{color:#C8102E}
 .garland{display:none}
 .phone.xmas .garland{display:block;width:100%;height:30px;margin-top:-4px;overflow:visible}
-.holly{display:none}
-.phone.xmas .holly{display:inline-block;width:34px;height:28px;flex:none}
+.bell{display:none;width:42px;height:42px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;flex:none}
+.bell:not([hidden]){display:inline-block}
+.bell svg{width:100%;height:100%;display:block;overflow:visible}
+.bell .bb{fill:#F2C230}.bell .bxm,.bell .bon{display:none}
+.bell.xm .bb{fill:#D9A21B}.bell.xm .bxm{display:block}
+.bell.on .bon{display:block}
+.bell:active svg{transform:rotate(-12deg)}
+.bell.ring .bx{transform-origin:20px 5px;animation:bellring 1.2s ease-in-out 1}
+@keyframes bellring{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(9deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.bell.ring .bx{animation:none}}
+.psec.flash{animation:pflash 1.6s ease-out 1}@keyframes pflash{0%{box-shadow:0 0 0 4px #F2C230}100%{box-shadow:0 0 0 4px transparent}}
 .phone.xmas .hello{color:#1E6B3A}
 .phone.xmas .quizcard{background:#C8102E}
 .phone.xmas .end{border-color:#1E6B3A;background:#FBE9C2}
@@ -414,7 +423,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
   <div class="cap"><b>The Caw</b>Детская еженедельная газета. Новый выпуск каждую субботу: 8 новостей, 3 обзора и ещё 4 карточки. На телефоне открывается во весь экран.</div>
   <div class="phone" id="phone">
     <section class="screen" id="s-today" aria-label="This week">
-      <header class="mast pad"><span id="mcrow"></span><span class="ctr"><span class="name">The Caw</span><svg class="holly" viewBox="0 0 34 28" aria-hidden="true"><path d="M4 16c3-1 4-4 3-7 3 1 6 0 7-3 1 3 1 6 3 8-3 1-4 4-3 7-3-1-6 0-7 3-1-3-1-6-3-8z" fill="#1E6B3A" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><path d="M30 16c-3-1-4-4-3-7-3 1-6 0-7-3-1 3-1 6-3 8 3 1 4 4 3 7 3-1 6 0 7 3 1-3 1-6 3-8z" fill="#2E8A4E" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><circle cx="14" cy="18" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="19.5" cy="19.5" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/><circle cx="17" cy="14" r="3.2" fill="#C8102E" stroke="#14132B" stroke-width="1.2"/></svg></span><span class="cnt"><b id="hcnt">0/10</b><span data-t="read">read</span></span></header>
+      <header class="mast pad"><span id="mcrow"></span><span class="ctr"><span class="name">The Caw</span><button type="button" class="bell" id="bell" hidden aria-label="Notifications"><svg viewBox="0 0 40 40" aria-hidden="true"><g class="bx"><path d="M20 5.5c-5.2 0-8.6 4-8.6 9.4 0 6.2-1.4 8.4-3.4 10.8-.7.9-.2 2 .9 2h22.2c1.1 0 1.6-1.1.9-2-2-2.4-3.4-4.6-3.4-10.8 0-5.4-3.4-9.4-8.6-9.4z" class="bb" stroke="#14132B" stroke-width="1.8" stroke-linejoin="round"/><path d="M16.2 31.6c.4 2.2 1.9 3.4 3.8 3.4s3.4-1.2 3.8-3.4" fill="#14132B" stroke="#14132B" stroke-width="1.4" stroke-linejoin="round"/><circle cx="20" cy="5" r="1.8" fill="#14132B"/></g><g class="bxm"><path d="M13 9.6c2.5 1.2 4.4 1.4 7 .4s4.5-1.2 7 .4l-3.2 3.4c-1.5-.8-2.6-.8-3.8-.2-1.8.9-3.9.8-6-.4z" fill="#C8102E" stroke="#14132B" stroke-width="1.5" stroke-linejoin="round"/><path d="M26 8.6c2.6-1.4 5.4-.6 5.8 1.6-2.4 1.8-4.6 1.4-5.8-1.6z" fill="#2E8A4E" stroke="#14132B" stroke-width="1.3" stroke-linejoin="round"/><circle cx="25.6" cy="10.4" r="1.6" fill="#C8102E" stroke="#14132B" stroke-width="1"/></g><circle class="bon" cx="30" cy="9" r="4.2" fill="#2E8A4E" stroke="#14132B" stroke-width="1.5"/></svg></button></span><span class="cnt"><b id="hcnt">0/10</b><span data-t="read">read</span></span></header>
       <svg class="garland" viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true" id="garland"></svg><div class="dateline"><span id="dl-no"></span><span id="dl-date"></span><span id="dl-n"></span></div><div class="langs" id="langs" role="group" aria-label="Language"></div>
       <div class="draft" id="enonly" hidden data-t="enOnly"></div><div class="draft" id="draft" hidden data-t="draft">Psst, this is a draft and a grown-up editor hasn't checked it yet</div>
       <div class="pad">
@@ -497,6 +506,14 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 /* Welcome screen (Narek 2026-12-04): first launch only, newspaper look, cream paper */
 #welcome{position:absolute;inset:0;z-index:70;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px))}
 #welcome[hidden]{display:none}
+#welcome.nws .wcrow{transform-origin:50% 92%;animation:nwsway 1.5s ease-in-out infinite}
+#welcome.nws .wel h1,#welcome.nws .wel .wtxt{animation:nwsin .6s ease-out both}#welcome.nws .wel .wtxt{animation-delay:.15s}#welcome.nws .wgo{animation:nwsin .6s ease-out .35s both}
+.nwcaw{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:20px;background:#F2C230;border:2px solid var(--ink);border-radius:18px;padding:3px 14px;animation:nwspop 1.5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes nwsway{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-7px) rotate(2.5deg)}}
+@keyframes nwspop{0%,55%,100%{transform:scale(.9);opacity:.0}65%,90%{transform:scale(1);opacity:1}}
+@keyframes nwsin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#welcome.nws .wcrow,.nwcaw,#welcome.nws .wel h1,#welcome.nws .wel .wtxt,#welcome.nws .wgo{animation:none}.nwcaw{opacity:1;transform:none}}
+
 .wel{width:100%;max-width:460px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .wel .wmast{font-family:UnifrakturMaguntia,serif;font-size:44px;line-height:1;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:8px 0 6px;width:100%}
 .wel .wcrow{width:150px;height:150px;flex:none;display:block}.wel .wcrow .crow{width:100%!important;height:100%!important}
@@ -1458,7 +1475,7 @@ function aboutZoom(i){const c=ABOUT_PAPERS[I18.LANG]||ABOUT_PAPERS.en,d=document
 function renderAbout(){const A=I18.about(),mail='<a href="mailto:hello@thecaw.app">hello@thecaw.app</a>',pv=`<a href="privacy.html">${esc(A.privacy)}</a>`;
   $('about').innerHTML=`<div class="ahd">${crow(72,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div>`+A.blocks.map(([h,p])=>`<section><h2>${esc(h)}</h2><p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p></section>`).join('')+
   `<section class="awho"><h2>${A.whoH}</h2><p>${A.whoP}</p>${aboutGal()}</section><section class="asup"><h2>${esc(A.supH)}</h2><p>${esc(A.supP)}</p><button class="btn y" data-agate="don">${esc(A.supBtn)}</button><div id="agate-don"></div></section>`+
-  (PUSH_URL?`<section><h2>${esc(A.pushH)}</h2><p>${esc(A.pushP)}</p><p id="pushst" class="meta2"></p><button class="btn y" id="pushbtn" data-agate="push">${esc(A.pushOn)}</button><div id="agate-push"></div></section>`:'')+
+  (PUSH_URL?`<section id="pushsec" class="psec"><h2>${esc(A.pushH)}</h2><p>${esc(A.pushP)}</p><p id="pushst" class="meta2"></p><button class="btn y" id="pushbtn" data-agate="push">${esc(A.pushOn)}</button><div id="agate-push"></div></section>`:'')+
   `<section><h2>${esc(_t('wAboutH'))}</h2><p>${esc(_t('wAboutP'))}</p><button class="btn" id="wreopen">${esc(_t('wAboutBtn'))}</button></section>`+
   `<section><h2>${esc(A.colH)}</h2><p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section>`}
 $('about').addEventListener('click',e=>{const A=I18.about();if(e.target.closest('#wreopen')){openWelcome(true);return}const ap=e.target.closest('[data-apaper]');if(ap){aboutZoom(+ap.dataset.apaper);return}const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
@@ -1489,10 +1506,16 @@ async function pushOn(){const A=I18.about(),box=$('agate-push');const say=t=>{if
     const r=await pushReg();let sub=await r.pushManager.getSubscription();
     if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uBytes(VAPID_PUBLIC)});
     const res=await fetch(PUSH_URL+'/sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON()})});
-    if(!res.ok)throw 0;toast(A.pushDone);pushState()}catch(e){say(A.pushErr)}}
+    if(!res.ok)throw 0;toast(A.pushDone);pushState();bellRefresh()}catch(e){say(A.pushErr)}}
 async function pushOff(){const A=I18.about();try{const r=await pushReg();const sub=r&&await r.pushManager.getSubscription();
   if(sub){fetch(PUSH_URL+'/unsub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}
-  toast(A.pushOffDone)}catch(e){}pushState()}
+  toast(A.pushOffDone)}catch(e){}pushState();bellRefresh()}
+/* Bell in the masthead (Narek 2026-12-04): Christmas bell until January 7th, then the plain one. It takes grown-ups to the Notifications card in About, where the math check stays. */
+function bellXmas(){const n=new Date(),m=n.getMonth()+1,d=n.getDate();return m===12||(m===1&&d<=7)}
+function bellRefresh(){const b=$('bell');if(!b)return;b.hidden=!PUSH_URL;b.classList.toggle('xm',bellXmas());b.setAttribute('aria-label',I18.about().pushH);
+  pushReg().then(r=>r&&r.pushManager.getSubscription()).then(s=>b.classList.toggle('on',!!s)).catch(()=>{})}
+{const b=$('bell');if(b)b.addEventListener('click',e=>{e.stopPropagation();b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');show('about');
+  setTimeout(()=>{const sec=$('pushsec');if(!sec)return;sec.scrollIntoView({behavior:'smooth',block:'center'});sec.classList.remove('flash');void sec.offsetWidth;sec.classList.add('flash');if($('pushbtn')&&$('pushbtn').getAttribute('data-agate')==='push')aboutGate('push')},60)});bellRefresh()}
 /* the service worker reads the language from here to word the notification; opening the app clears the icon badge */
 try{caches.open('caw-prefs').then(c=>c.put('./__lang',new Response(I18.LANG))).catch(()=>{})}catch(e){}
 try{if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{})}catch(e){}
@@ -1793,6 +1816,17 @@ $('welcome').addEventListener('click',e=>{
   if(c.id==='wnb'){setNick(a,NICK_B[(NICK_B.indexOf(b)+1)%NICK_B.length],n);renderWelcome();$('wnb').focus();return}
   if(c.id==='wnr'){st.nick=newNick();save();syncNick();renderWelcome();$('wnr').focus()}
 });
+/* Returning readers (Narek 2026-12-04): once per new issue, a "there is news for you" screen on open. New readers get the normal welcome, and it counts as seen. */
+const NKEY='caw-news-seen';
+function newsSeen(){try{return localStorage.getItem(NKEY)}catch(e){return null}}
+function newsMark(){try{localStorage.setItem(NKEY,IS.id)}catch(e){}}
+function needNews(){return !needWelcome()&&newsSeen()!==IS.id&&!(st.read[IS.id]||[]).length}
+let nwT=0;
+function closeNews(){clearTimeout(nwT);const w=$('welcome');if(!w.classList.contains('nws'))return;w.classList.remove('nws');w.hidden=true;w.innerHTML='';show('today');$('s-today').scrollTo({top:0})}
+function openNews(){const w=$('welcome');newsMark();w.classList.add('nws');
+  w.innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${crow(150,fresh(),false,true)}</span><span class="nwcaw">${esc(_t('nwCaw'))}</span><h1>${esc(_t('nwH'))}</h1><p class="wtxt">${esc(_t('nwTxt'))}</p><button type="button" class="wgo" id="nwgo">${esc(_t('nwGo'))}</button></div>`;
+  w.hidden=false;w.scrollTop=0;nwT=setTimeout(closeNews,4200)}
+$('welcome').addEventListener('click',e=>{const c=e.target.closest('button');if(!c)return;if(c.id==='nwgo')closeNews()});
 /* Home screen install */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -1819,7 +1853,7 @@ else{render();let r=null;try{r=JSON.parse(localStorage.getItem(VKEY))}catch(e){}
     show(['today','badges','shop','radio','about'].includes(r.tab)&&$('s-'+r.tab)?r.tab:'today');
     if(r.v==='read'&&r.k){try{open(r.k);const y=r.y||0;requestAnimationFrame(()=>{$('s-read').scrollTop=y;setTimeout(()=>{$('s-read').scrollTop=y},300)})}catch(e){show('today')}}}
   else show('today');
-  if(needWelcome())openWelcome(false)}
+  if(needWelcome()){openWelcome(false);newsMark()}else if(!(r&&Date.now()-r.t<6*36e5)&&needNews())openNews()}
 window.CAW_SAVE=()=>{save();saveView()};
 }
 window.CAW_BOOT=false;
