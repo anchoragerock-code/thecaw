@@ -1459,7 +1459,6 @@ function renderAbout(){const A=I18.about(),mail='<a href="mailto:hello@thecaw.ap
   $('about').innerHTML=`<div class="ahd">${crow(72,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div>`+A.blocks.map(([h,p])=>`<section><h2>${esc(h)}</h2><p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p></section>`).join('')+
   `<section class="awho"><h2>${A.whoH}</h2><p>${A.whoP}</p>${aboutGal()}</section><section class="asup"><h2>${esc(A.supH)}</h2><p>${esc(A.supP)}</p><button class="btn y" data-agate="don">${esc(A.supBtn)}</button><div id="agate-don"></div></section>`+
   (PUSH_URL?`<section><h2>${esc(A.pushH)}</h2><p>${esc(A.pushP)}</p><p id="pushst" class="meta2"></p><button class="btn y" id="pushbtn" data-agate="push">${esc(A.pushOn)}</button><div id="agate-push"></div></section>`:'')+
-  `<section><h2>${esc(A.calH)}</h2><p>${esc(A.calP)}</p><button class="btn" data-agate="cal">${esc(A.calBtn)}</button><div id="agate-cal"></div></section>`+
   `<section><h2>${esc(_t('wAboutH'))}</h2><p>${esc(_t('wAboutP'))}</p><button class="btn" id="wreopen">${esc(_t('wAboutBtn'))}</button></section>`+
   `<section><h2>${esc(A.colH)}</h2><p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section>`}
 $('about').addEventListener('click',e=>{const A=I18.about();if(e.target.closest('#wreopen')){openWelcome(true);return}const ap=e.target.closest('[data-apaper]');if(ap){aboutZoom(+ap.dataset.apaper);return}const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
@@ -1468,10 +1467,9 @@ $('about').addEventListener('click',e=>{const A=I18.about();if(e.target.closest(
     const go=aboutGo;$('agate-'+go).innerHTML='';
     if(go==='don'){if(DONATE_URL)window.open(DONATE_URL,'_blank','noopener');else $('agate-don').innerHTML=`<p class="gate">${esc(A.donSoon).replace('hello@thecaw.app','<a href="mailto:hello@thecaw.app?subject='+encodeURIComponent('Supporting The Caw')+'">hello@thecaw.app</a>')}</p>`}
     else if(go==='push'){pushOn()}
-    else if(go==='cal'){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);location.href=(ios&&location.protocol==='https:'?'webcal://'+location.host+location.pathname.replace(/[^/]*$/,''):'')+'caw.ics'}
     else location.href='mailto:hello@thecaw.app?subject='+encodeURIComponent('Collaboration with The Caw');return}
 });
-/* Narek 2026-12-04: tell readers when the next issue comes. Release weekday lives here (and in caw.ics). */
+/* Narek 2026-12-04: tell readers when the next issue comes. Release weekday lives here. */
 const RELEASE_DOW=6;
 function nextIssueLine(){const n=new Date();n.setHours(12,0,0,0);const d=(RELEASE_DOW-n.getDay()+7)%7||7;/* on release day the new issue is already out, so count to next week */const x=new Date(n.getTime()+d*864e5);
   const iso=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');return _t('nextIssue',iso,d)}
