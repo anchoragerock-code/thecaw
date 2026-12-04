@@ -1380,6 +1380,7 @@ function aboutGate(go){const A=I18.about(),a=12+Math.floor(Math.random()*18),b=1
 function renderAbout(){const A=I18.about(),mail='<a href="mailto:hello@thecaw.app">hello@thecaw.app</a>',pv=`<a href="privacy.html">${esc(A.privacy)}</a>`;
   $('about').innerHTML=`<div class="ahd">${crow(72,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div>`+A.blocks.map(([h,p])=>`<section><h2>${esc(h)}</h2><p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p></section>`).join('')+
   `<section class="awho"><h2>${A.whoH}</h2><p>${A.whoP}</p></section><section class="asup"><h2>${esc(A.supH)}</h2><p>${esc(A.supP)}</p><button class="btn y" data-agate="don">${esc(A.supBtn)}</button><div id="agate-don"></div></section>`+
+  (PUSH_URL?`<section><h2>${esc(A.pushH)}</h2><p>${esc(A.pushP)}</p><p id="pushst" class="meta2"></p><button class="btn y" id="pushbtn" data-agate="push">${esc(A.pushOn)}</button><div id="agate-push"></div></section>`:'')+
   `<section><h2>${esc(A.calH)}</h2><p>${esc(A.calP)}</p><button class="btn" data-agate="cal">${esc(A.calBtn)}</button><div id="agate-cal"></div></section>`+
   `<section><h2>${esc(A.colH)}</h2><p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section>`}
 $('about').addEventListener('click',e=>{const A=I18.about();const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
@@ -1387,6 +1388,7 @@ $('about').addEventListener('click',e=>{const A=I18.about();const g=e.target.clo
   if(e.target.closest('#aok')){const gv=$('aans').value.trim();if(/[A-Za-z]/.test(gv)||gv.length>=10){giftTry(gv).then(ok=>{if(!ok)toast(_t('gWrong'))});$('agate-'+aboutGo).innerHTML='';return}if(parseInt(gv,10)!==aboutAns){toast(_t('gWrong'));aboutGate(aboutGo);return}
     const go=aboutGo;$('agate-'+go).innerHTML='';
     if(go==='don'){if(DONATE_URL)window.open(DONATE_URL,'_blank','noopener');else $('agate-don').innerHTML=`<p class="gate">${esc(A.donSoon).replace('hello@thecaw.app','<a href="mailto:hello@thecaw.app?subject='+encodeURIComponent('Supporting The Caw')+'">hello@thecaw.app</a>')}</p>`}
+    else if(go==='push'){pushOn()}
     else if(go==='cal'){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);location.href=(ios&&location.protocol==='https:'?'webcal://'+location.host+location.pathname.replace(/[^/]*$/,''):'')+'caw.ics'}
     else location.href='mailto:hello@thecaw.app?subject='+encodeURIComponent('Collaboration with The Caw');return}
 });
@@ -1394,12 +1396,35 @@ $('about').addEventListener('click',e=>{const A=I18.about();const g=e.target.clo
 const RELEASE_DOW=6;
 function nextIssueLine(){const n=new Date();n.setHours(12,0,0,0);const d=(RELEASE_DOW-n.getDay()+7)%7||7;/* on release day the new issue is already out, so count to next week */const x=new Date(n.getTime()+d*864e5);
   const iso=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');return _t('nextIssue',iso,d)}
+/* Push (Narek 2026-12-04): a grown-up turns it on behind the math check. We send the push service's address to our tiny server and nothing else. */
+const PUSH_URL='';/* set to the Cloudflare Worker URL once it is deployed; the section stays hidden until then */
+const VAPID_PUBLIC='BPoC5UIAmAPnxl8lOafrg1Bpi-M4_qefH8AUXW3fA-cjP5ScnUn-DolirnUtiTlbGPjF1AFJAjnfAjOzULggnCc';
+const b64uBytes=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function pushReg(){if(!('serviceWorker' in navigator)||!('PushManager' in window))return null;return navigator.serviceWorker.ready}
+async function pushState(){const A=I18.about();const el=$('pushst'),b=$('pushbtn');if(!el||!b)return;
+  try{const r=await pushReg();const sub=r&&await r.pushManager.getSubscription();
+    if(sub){el.textContent=A.pushIsOn;b.textContent=A.pushOff;b.className='btn';b.removeAttribute('data-agate');b.onclick=pushOff}
+    else{el.textContent='';b.textContent=A.pushOn;b.className='btn y';b.setAttribute('data-agate','push');b.onclick=null}}catch(e){}}
+async function pushOn(){const A=I18.about(),box=$('agate-push');const say=t=>{if(box)box.innerHTML=`<p class="gate">${esc(t)}</p>`};
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(!('PushManager' in window)||!('Notification' in window)){say(ios&&!standalone?A.pushHome:A.pushNo);return}
+  try{const p=await Notification.requestPermission();if(p!=='granted'){say(A.pushDenied);return}
+    const r=await pushReg();let sub=await r.pushManager.getSubscription();
+    if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uBytes(VAPID_PUBLIC)});
+    const res=await fetch(PUSH_URL+'/sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON()})});
+    if(!res.ok)throw 0;toast(A.pushDone);pushState()}catch(e){say(A.pushErr)}}
+async function pushOff(){const A=I18.about();try{const r=await pushReg();const sub=r&&await r.pushManager.getSubscription();
+  if(sub){fetch(PUSH_URL+'/unsub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}
+  toast(A.pushOffDone)}catch(e){}pushState()}
+/* the service worker reads the language from here to word the notification; opening the app clears the icon badge */
+try{caches.open('caw-prefs').then(c=>c.put('./__lang',new Response(I18.LANG))).catch(()=>{})}catch(e){}
+try{if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{})}catch(e){}
 function show(id){
   /* story/quiz get a history entry, so the phone's own back gesture returns to the feed */
   const was=!$('s-read').hidden||!$('s-quiz').hidden;if((id==='read'||id==='quiz')&&!was){try{if(!(history.state&&history.state.caw))history.pushState({caw:1},'')}catch(e){}}
   ['today','read','quiz','badges','shop','radio','about'].forEach(k=>{const e=$('s-'+k);if(e)e.hidden=k!==id});
   $('phone').classList.toggle('full',id==='read'||id==='quiz');
-  if(id==='quiz')renderQuiz();if(id==='about')renderAbout();if(id==='radio'&&window.CawRadio)CawRadio.render($('radio'),I18.LANG);if(id==='shop'){pick=null;renderShop(derive())}
+  if(id==='quiz')renderQuiz();if(id==='about'){renderAbout();pushState()}if(id==='radio'&&window.CawRadio)CawRadio.render($('radio'),I18.LANG);if(id==='shop'){pick=null;renderShop(derive())}
   if(id!=='read'&&id!=='quiz'){tab=id;['today','badges','shop','radio','about'].forEach(k=>{const t=$('t-'+k);if(!t)return;if(k===id)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')})}
   $('s-'+id).scrollTop=0;
   saveView();
