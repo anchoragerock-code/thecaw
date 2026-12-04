@@ -461,6 +461,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
     </section>
 
     <section class="screen" id="s-radio" aria-label="Caw Radio" hidden><div id="radio"></div></section>
+    <section id="welcome" role="dialog" aria-modal="true" aria-label="The Caw" hidden></section>
     <section class="screen" id="s-about" aria-label="About The Caw" hidden><div class="pad about" id="about"></div></section>
 
     <section class="screen" id="s-shop" aria-label="Crow shop" hidden>
@@ -482,6 +483,28 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
     </nav>
   </div>
 </div>
+<style>
+/* Welcome screen (Narek 2026-12-04): first launch only, newspaper look, cream paper */
+#welcome{position:absolute;inset:0;z-index:70;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px))}
+#welcome[hidden]{display:none}
+.wel{width:100%;max-width:460px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.wel .wmast{font-family:UnifrakturMaguntia,serif;font-size:44px;line-height:1;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:8px 0 6px;width:100%}
+.wel .wcrow{width:150px;height:150px;flex:none;display:block}.wel .wcrow .crow{width:100%!important;height:100%!important}
+.wel h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:26px;line-height:1.15}
+.wel .wtxt{margin:0;font-size:17px;line-height:1.45;font-weight:600}
+.wel .wbox{width:100%;border:2px solid var(--ink);border-radius:20px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:10px;align-items:center}
+.wel .wbox>b{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.wel .wlangs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.wel .wlangs button,.wel .wchip{min-height:44px;padding:6px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.wel .wlangs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.wel .wnick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.wel .wchip.n{background:var(--sun)}
+.wel .wnum{font-weight:800;font-size:17px}
+.wel .wsmall{margin:0;font-size:13px;color:var(--muted);font-weight:600}
+.wel .wgo{width:100%;min-height:52px;font-size:18px;border:2px solid var(--ink);border-radius:999px;background:var(--sun);font-weight:800;color:var(--ink);cursor:pointer}
+.wel .wgo:focus-visible,.wel button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-height:640px){.wel .wcrow{width:100px;height:100px}.wel{gap:10px}}
+</style>
 <script src="i18n.js"></script><script src="radio/radio.js"></script><script src="data.js"></script>
 <script>
 /* Narek 2026-12-04: switching language must not reload the page (the radio has to keep playing).
@@ -1207,7 +1230,7 @@ function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('caw',1);
 let idbT=0,idbReady=false,idbWant=null;function idbPut(j){if(!idbReady){idbWant=j;return}clearTimeout(idbT);idbT=setTimeout(()=>idb().then(d=>{d.transaction('kv','readwrite').objectStore('kv').put(j,KEY)}).catch(()=>{}),300)}
 function idbDone(){if(idbReady)return;idbReady=true;if(idbWant){const j=idbWant;idbWant=null;idbPut(j)}}
 setTimeout(idbDone,4000);/* if IndexedDB never answers, keep saving as before */
-idb().then(d=>{const q=d.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>{try{const v=q.result&&JSON.parse(q.result);if(v&&v.read&&(!lsOk||(v.t||0)>(st.t||0))){st=Object.assign(fresh(),v);st.eq&&(st.eq.hand=null);idbWant=null;idbReady=true;save();render()}}catch(e){}idbDone()};q.onerror=idbDone}).catch(idbDone);
+idb().then(d=>{const q=d.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>{try{const v=q.result&&JSON.parse(q.result);if(v&&v.read&&(!lsOk||(v.t||0)>(st.t||0))){st=Object.assign(fresh(),v);st.eq&&(st.eq.hand=null);idbWant=null;idbReady=true;save();render();if(window.closeWelcomeIfOpen)window.closeWelcomeIfOpen()}}catch(e){}idbDone()};q.onerror=idbDone}).catch(idbDone);
 addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}});
 const readList=(id)=>st.read[id]||(st.read[id]=[]);
 const isRead=k=>(st.read[IS.id]||[]).includes(k);
@@ -1392,8 +1415,9 @@ function renderAbout(){const A=I18.about(),mail='<a href="mailto:hello@thecaw.ap
   `<section class="awho"><h2>${A.whoH}</h2><p>${A.whoP}</p></section><section class="asup"><h2>${esc(A.supH)}</h2><p>${esc(A.supP)}</p><button class="btn y" data-agate="don">${esc(A.supBtn)}</button><div id="agate-don"></div></section>`+
   (PUSH_URL?`<section><h2>${esc(A.pushH)}</h2><p>${esc(A.pushP)}</p><p id="pushst" class="meta2"></p><button class="btn y" id="pushbtn" data-agate="push">${esc(A.pushOn)}</button><div id="agate-push"></div></section>`:'')+
   `<section><h2>${esc(A.calH)}</h2><p>${esc(A.calP)}</p><button class="btn" data-agate="cal">${esc(A.calBtn)}</button><div id="agate-cal"></div></section>`+
+  `<section><h2>${esc(_t('wAboutH'))}</h2><p>${esc(_t('wAboutP'))}</p><button class="btn" id="wreopen">${esc(_t('wAboutBtn'))}</button></section>`+
   `<section><h2>${esc(A.colH)}</h2><p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section>`}
-$('about').addEventListener('click',e=>{const A=I18.about();const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
+$('about').addEventListener('click',e=>{const A=I18.about();if(e.target.closest('#wreopen')){openWelcome(true);return}const g=e.target.closest('[data-agate]');if(g){aboutGate(g.dataset.agate);return}
   if(e.target.closest('#ano')){$('agate-'+aboutGo).innerHTML='';return}
   if(e.target.closest('#aok')){const gv=$('aans').value.trim();if(/[A-Za-z]/.test(gv)||gv.length>=10){giftTry(gv).then(ok=>{if(!ok)toast(_t('gWrong'))});$('agate-'+aboutGo).innerHTML='';return}if(parseInt(gv,10)!==aboutAns){toast(_t('gWrong'));aboutGate(aboutGo);return}
     const go=aboutGo;$('agate-'+go).innerHTML='';
@@ -1697,6 +1721,33 @@ $('d-read').onclick=()=>{st.read[IS.id]=IS.news.map(s=>s.key).concat(IS.reviews.
 {let armT=0;$('d-reset').onclick=()=>{const b=$('d-reset');if(!armT){b.textContent=_t('startSure');armT=setTimeout(()=>{armT=0;b.textContent=_t('startOver')},5000);return}
   clearTimeout(armT);armT=0;b.textContent=_t('startOver');st=fresh();save();render();show('badges')}}
 
+
+/* Welcome screen: shown once, on the very first launch. It never touches progress. A kid who already has progress (or a backup that comes back from IndexedDB) never sees it. */
+const WKEY='caw-welcomed';
+function hasProgress(){return Object.keys(st.read||{}).some(k=>(st.read[k]||[]).length)||(st.bonus||0)>0||(st.own||[]).length>1||Object.keys(st.quiz||{}).length>0}
+function needWelcome(){let w=false;try{w=!!localStorage.getItem(WKEY)}catch(e){}return !w&&!st.welcomed&&!hasProgress()}
+function nickParts(){const m=/^([A-Z][a-z]+)([A-Z][a-z]+)(\d+)$/.exec(myNick());if(m&&NICK_A.includes(m[1])&&NICK_B.includes(m[2]))return [m[1],m[2],m[3]];st.nick=newNick();save();return nickParts()}
+function setNick(a,b,n){st.nick=a+b+n;save()}
+function renderWelcome(){
+  const [a,b,n]=nickParts();
+  $('welcome').innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${crow(150,fresh(),false,true)}</span>
+   <h1>${esc(_t('wH'))}</h1><p class="wtxt">${esc(_t('wTxt'))}</p>
+   <div class="wbox"><b>${esc(_t('wLang'))}</b><div class="wlangs" role="group" aria-label="${esc(_t('wLang'))}">${I18.LANGS.map(([k,nm])=>`<button type="button" data-lang="${k}" lang="${k==='sr'?'sr-Latn':k}" aria-pressed="${k===I18.LANG}">${nm}</button>`).join('')}</div></div>
+   <div class="wbox"><b>${esc(_t('wNick'))}</b><div class="wnick" dir="ltr"><button type="button" class="wchip n" id="wna" aria-label="${esc(a)}">${esc(a)}</button><button type="button" class="wchip n" id="wnb" aria-label="${esc(b)}">${esc(b)}</button><span class="wnum">${esc(n)}</span></div>
+    <button type="button" class="wchip" id="wnr">${esc(_t('wShuf'))}</button><p class="wsmall">${esc(_t('wNickHint'))}</p></div>
+   <button type="button" class="wgo" id="wgo">${esc(_t('wGo'))}</button></div>`;
+}
+function openWelcome(replay){renderWelcome();const w=$('welcome');w.hidden=false;w.scrollTop=0;}
+window.closeWelcomeIfOpen=()=>{const w=$('welcome');if(w&&!w.hidden&&(st.welcomed||hasProgress()))closeWelcome(false)};
+function closeWelcome(done){const w=$('welcome');if(!w)return;w.hidden=true;w.innerHTML='';if(done){st.welcomed=true;try{localStorage.setItem(WKEY,'1')}catch(e){}save();show('today')}}
+$('welcome').addEventListener('click',e=>{
+  const c=e.target.closest('button');if(!c)return;
+  if(c.id==='wgo'){closeWelcome(true);return}
+  const [a,b,n]=nickParts();
+  if(c.id==='wna'){setNick(NICK_A[(NICK_A.indexOf(a)+1)%NICK_A.length],b,n);renderWelcome();$('wna').focus();return}
+  if(c.id==='wnb'){setNick(a,NICK_B[(NICK_B.indexOf(b)+1)%NICK_B.length],n);renderWelcome();$('wnb').focus();return}
+  if(c.id==='wnr'){st.nick=newNick();save();renderWelcome();$('wnr').focus()}
+});
 /* Home screen install */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -1722,7 +1773,8 @@ else{render();let r=null;try{r=JSON.parse(localStorage.getItem(VKEY))}catch(e){}
   if(r&&Date.now()-r.t<6*36e5){const I=ISSUES.find(x=>x.id===r.is);if(I&&I!==IS){IS=I;render()}
     show(['today','badges','shop','radio','about'].includes(r.tab)&&$('s-'+r.tab)?r.tab:'today');
     if(r.v==='read'&&r.k){try{open(r.k);const y=r.y||0;requestAnimationFrame(()=>{$('s-read').scrollTop=y;setTimeout(()=>{$('s-read').scrollTop=y},300)})}catch(e){show('today')}}}
-  else show('today')}
+  else show('today');
+  if(needWelcome())openWelcome(false)}
 window.CAW_SAVE=()=>{save();saveView()};
 }
 window.CAW_BOOT=false;
