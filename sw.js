@@ -1,5 +1,5 @@
 // The Caw service worker: keeps the app and this week's issue readable offline.
-const CACHE = 'caw-20261204143000';
+const CACHE = 'caw-20261204150000';
 const FILES = ["./", "index.html", "i18n.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "privacy.html", "radio/radio.js", "fonts/Caveat-cyrillic.woff2", "fonts/Caveat-latin-ext.woff2", "fonts/Caveat-latin.woff2", "fonts/GochiHand-0.woff2", "fonts/GolosText-cyrillic.woff2", "fonts/LibreFranklin-0.woff2", "fonts/LibreFranklin-1.woff2", "fonts/PlayfairDisplay-0.woff2", "fonts/PlayfairDisplay-1.woff2", "fonts/PlayfairDisplay-cyrillic.woff2", "fonts/UnifrakturMaguntia-0.woff2", "fonts/fonts.css"];
 const PHOTOS = ["issues/2026-W50/photos/s01.jpg", "issues/2026-W50/photos/s02.jpg", "issues/2026-W50/photos/s03.jpg", "issues/2026-W50/photos/s05.jpg", "issues/2026-W50/photos/s06.jpg", "issues/2026-W50/photos/s12.jpg", "issues/2026-W50/photos/s07.jpg", "issues/2026-W50/photos/s10.jpg", "issues/2026-W50/photos/art-game.jpg", "issues/2026-W50/photos/art-movie.jpg", "issues/2026-W50/photos/art-album.jpg", "issues/2026-W50/photos/f02.jpg", "issues/2026-W50/photos/f05.jpg", "issues/2026-W50/photos/f06.jpg", "issues/2026-W50/photos/f04.jpg", "issues/2026-W51/photos/s01.jpg", "issues/2026-W51/photos/s02.jpg", "issues/2026-W51/photos/s03.jpg", "issues/2026-W51/photos/s04.jpg", "issues/2026-W51/photos/s05.jpg", "issues/2026-W51/photos/s06.jpg", "issues/2026-W51/photos/s07.jpg", "issues/2026-W51/photos/s08.jpg", "issues/2026-W51/photos/art-game.jpg", "issues/2026-W51/photos/art-book.jpg", "issues/2026-W51/photos/art-app.jpg", "issues/2026-W51/photos/f01.jpg", "issues/2026-W51/photos/f02.jpg", "issues/2026-W51/photos/f03.jpg", "issues/2026-W51/photos/f04.jpg"]; // photos of the two newest issues; older ones are saved when opened
 self.addEventListener('install', e => {
@@ -15,10 +15,9 @@ self.addEventListener('fetch', e => {
   // Caw Radio songs stream straight from the network: iOS needs real Range responses, and mp3s are too big to cache
   if (u.origin === location.origin && u.pathname.includes('/radio/') && u.pathname.endsWith('.mp3')) return;
   if (u.origin === location.origin && u.pathname.endsWith('/radio/tracks.json')) { e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); return; }
-  // the page itself, data.js and i18n.js (the UI words): network first, so updates show up as soon as the phone is online
-  if (u.origin === location.origin && (e.request.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('.html') || u.pathname.endsWith('/data.js') || u.pathname.endsWith('/i18n.js') || u.pathname.endsWith('/radio/radio.js') || u.pathname.endsWith('/sw.js'))) {
-    // audit 2026-12-04: only a good answer replaces the offline copy; on a server error fall back to the copy we have
-    e.respondWith(fetch(e.request,{cache:'no-store'}).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; } return caches.match(e.request).then(m => m || r); }).catch(() => caches.match(e.request)));
+  // Auto-update (2026-12-04): everything of ours is network-first and revalidated, so a new build can never be hidden behind an old cached copy; the cache is only the offline fallback.
+  if (u.origin === location.origin) {
+    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; } return caches.match(e.request).then(m => m || r); }).catch(() => caches.match(e.request)));
     return;
   }
   e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {
