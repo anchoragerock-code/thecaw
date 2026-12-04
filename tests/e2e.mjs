@@ -107,7 +107,7 @@ try {
   // 9. auto-update: a page that is older than version.json reloads (twice at most per newer version); a newer version gets new tries; version.json is asked without a time stamp
   { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     let ver = 'b2', hits = 0, urls = [];
-    await ctx.route(u => /\/(index\.html)?$/.test(new URL(u).pathname), async r => { hits++; const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace("const CAW_BUILD='dev';", "const CAW_BUILD='b1';") }); });
+    await ctx.route(u => /\/(index\.html)?$/.test(new URL(u).pathname), async r => { hits++; const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace(/const CAW_BUILD='[^']*';/, "const CAW_BUILD='b1';") }); });
     await ctx.route('**/version.json*', r => { urls.push(r.request().url()); r.fulfill({ contentType: 'application/json', body: JSON.stringify({ v: ver }) }); });
     const p = await open(ctx, seedOnce(seed()));
     const dismiss = async () => { await p.evaluate(() => { const b = document.querySelector('#welcome .wgo'); if (b) b.click(); }).catch(() => {}); };
@@ -122,7 +122,7 @@ try {
     check(/b1/.test(label || ''), 'About shows the build this page is, got ' + label);
     await ctx.close(); }
   { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); let hits = 0;
-    await ctx.route(u => /\/(index\.html)?$/.test(new URL(u).pathname), async r => { hits++; const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace("const CAW_BUILD='dev';", "const CAW_BUILD='b1';") }); });
+    await ctx.route(u => /\/(index\.html)?$/.test(new URL(u).pathname), async r => { hits++; const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace(/const CAW_BUILD='[^']*';/, "const CAW_BUILD='b1';") }); });
     await ctx.route('**/version.json*', r => r.fulfill({ contentType: 'application/json', body: '{"v":"b1"}' }));
     const p = await open(ctx, seedOnce(seed())); for (let i = 0; i < 3; i++) { await p.evaluate(() => { const b = document.querySelector('#welcome .wgo'); if (b) b.click(); document.dispatchEvent(new Event('visibilitychange')); }); await p.waitForTimeout(1200); }
     check(hits === 1, 'no reload when the page is already the newest build, page loads: ' + hits); await ctx.close(); }
