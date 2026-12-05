@@ -1285,7 +1285,7 @@ const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){retur
 const $=id=>document.getElementById(id);
 const KEY='caw-app-1';
 /* The build this page really is. The "version" workflow rewrites this value in the same commit that writes version.json, so the two always match for a fresh page and differ for a page that came from an old cache. */
-const CAW_BUILD='2026-12-05 12:51 4706f8a';
+const CAW_BUILD='2026-12-05 16:33 4e50620';
 const cawVerLabel=()=>({ru:'Версия',sr:'Verzija'}[I18.LANG]||'Version')+' '+CAW_BUILD;
 const fresh=()=>({read:{},quiz:{},seen:[],own:['classic'],paid:{classic:0},hi:0,eq:Object.assign({},DEFAULT_EQ),bonus:0,early:false});
 let st=fresh(),cur=null,big=false,tab='today',fromQuiz=false,slot='hat',pick=null,reached=false;
