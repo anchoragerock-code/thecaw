@@ -1,5 +1,6 @@
 {
   "name": "The Caw",
+  "id": "/",
   "short_name": "The Caw",
   "description": "A weekly newspaper for kids: good news, reviews, recipes and jokes every Saturday.",
   "start_url": "./",
@@ -10,8 +11,28 @@
   "theme_color": "#FFF4DC",
   "lang": "en",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "kids",
+    "news",
+    "education"
   ]
 }
