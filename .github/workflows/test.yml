@@ -1,12 +1,19 @@
-# Regression checks for the key mechanics (progress, backup, radio, files). Runs on every pull request.
+# All checks that must be green before anything is released: static, unit and browser (e2e).
+# Runs on every pull request, and is reused by the version workflow so a merge to main is only stamped as a new build when it is green.
+# To make the gate hard, require the check named "test" in the branch protection / ruleset of main (see README, "Releasing").
 name: test
 on:
   pull_request:
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
+concurrency:
+  group: test-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
 jobs:
-  test:
+  checks:
+    name: checks (static + unit)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,7 +22,27 @@ jobs:
           node-version: 20
       - name: Static checks
         run: node tests/static.mjs
+      - name: Unit tests
+        run: node --test tests/unit.mjs
+  e2e:
+    name: e2e (browser)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - name: Install Playwright
         run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps chromium
       - name: Browser checks
         run: node tests/e2e.mjs
+  test:
+    # the one check to require: green only when every job above is green (a skipped or failed job makes it red)
+    name: test
+    if: always()
+    needs: [checks, e2e]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All tests green?
+        run: |
+          [ "${{ needs.checks.result }}" = success ] && [ "${{ needs.e2e.result }}" = success ] || { echo "::error::tests are not green (checks=${{ needs.checks.result }}, e2e=${{ needs.e2e.result }})"; exit 1; }

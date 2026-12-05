@@ -9,3 +9,15 @@ Languages: English, Russian and Serbian (Latin). Live at https://thecaw.app
 
 This repository is the published site (GitHub Pages). It is built by `build.py`
 from the weekly issues (`issues/<week>/issue.json`) kept in the project files.
+
+## Tests and releasing
+
+`npm test` (or each part: `node tests/static.mjs`, `node --test tests/unit.mjs`, `node tests/e2e.mjs`):
+
+- **static**: files in the service worker list exist, scripts parse, CSP present on every page.
+- **unit** (`tests/unit.mjs`, no dependencies): the app's own logic cut out of `index.html` by name and run in a sandbox: saved state and merging two tabs, feathers and badges, shop prices, quiz scoring and healing, nicknames, search, issue assembly, plus the issue data (https links on the host whitelist, answer indexes, photos, no raw HTML).
+  The link whitelist lives in `tests/allowed-hosts.json` (same hosts as `sources/sources_en.json` plus the extra domains of `build.py`); update it together with the sources.
+- **e2e** (`tests/e2e.mjs`, Playwright): progress, backups, radio, auto-update, language switch, CSP.
+
+The `test` workflow runs all three on every pull request. The `version` workflow, which stamps a new build after a merge to `main`, runs the same tests first and stamps only when they are green, so the app never asks readers to update to a build that fails its tests.
+GitHub Pages itself publishes whatever is on `main`, so to stop a red pull request from being merged, require the check **test** in the rules for `main` (Settings, Rules, Rulesets, "Require status checks to pass").

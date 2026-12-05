@@ -1,4 +1,5 @@
 # Writes version.json on every merge to main so the app can tell when a new build is out (the app checks it on launch and on return).
+# The stamp is only written when all tests (static, unit, e2e) are green, so readers are never told to update to a build that fails its tests.
 name: version
 on:
   push:
@@ -7,7 +8,10 @@ on:
 permissions:
   contents: write
 jobs:
+  test:
+    uses: ./.github/workflows/test.yml
   stamp:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
