@@ -861,16 +861,6 @@
    "official": "https://freemusicarchive.org/music/holiznacc0/"
   },
   {
-   "id": "holiznacc0-music-box-5",
-   "title": "Music Box 5",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-music-box-5.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/simple-music-box/music-box-5/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
    "id": "matthew-c-wright-peaceful-royalty-free-piano-a-cold-december-night",
    "title": "A Cold December Night",
    "artist": "Matthew C Wright",
@@ -1038,6 +1028,266 @@
    "license": "Public domain",
    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "source": "https://archive.org/details/loc-jukebox-28585-skeleton-jangle",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "holiznacc0-jade-2",
+   "title": "Jade 2",
+   "artist": "HoliznaCC0",
+   "file": "radio/holiznacc0-jade-2.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freemusicarchive.org/music/holiznacc0/jade-chiptunes/jade-2/",
+   "official": "https://freemusicarchive.org/music/holiznacc0/"
+  },
+  {
+   "id": "holiznacc0-jade-3",
+   "title": "Jade 3",
+   "artist": "HoliznaCC0",
+   "file": "radio/holiznacc0-jade-3.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freemusicarchive.org/music/holiznacc0/jade-chiptunes/jade-3/",
+   "official": "https://freemusicarchive.org/music/holiznacc0/"
+  },
+  {
+   "id": "holiznacc0-jade-4",
+   "title": "Jade 4",
+   "artist": "HoliznaCC0",
+   "file": "radio/holiznacc0-jade-4.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freemusicarchive.org/music/holiznacc0/jade-chiptunes/jade-4/",
+   "official": "https://freemusicarchive.org/music/holiznacc0/"
+  },
+  {
+   "id": "holiznacc0-jade-5",
+   "title": "Jade 5",
+   "artist": "HoliznaCC0",
+   "file": "radio/holiznacc0-jade-5.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freemusicarchive.org/music/holiznacc0/jade-chiptunes/jade-5/",
+   "official": "https://freemusicarchive.org/music/holiznacc0/"
+  },
+  {
+   "id": "holiznacc0-idle-animation",
+   "title": "Idle Animation",
+   "artist": "HoliznaCC0",
+   "file": "radio/holiznacc0-idle-animation.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freemusicarchive.org/music/holiznacc0/love-retro-gaming-soundtrack/idle-animation/",
+   "official": "https://freemusicarchive.org/music/holiznacc0/"
+  },
+  {
+   "id": "holiznacc0-save-file-summer-route",
+   "title": "Save File Summer Route",
+   "artist": "HoliznaCC0",
+   "file": "radio/holiznacc0-save-file-summer-route.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freemusicarchive.org/music/holiznacc0/love-retro-gaming-soundtrack/save-file-summer-route/",
+   "official": "https://freemusicarchive.org/music/holiznacc0/"
+  },
+  {
+   "id": "holiznacc0-unknown-form",
+   "title": "Unknown Form",
+   "artist": "HoliznaCC0",
+   "file": "radio/holiznacc0-unknown-form.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freemusicarchive.org/music/holiznacc0/ivy-vol3/unknown-form/",
+   "official": "https://freemusicarchive.org/music/holiznacc0/"
+  },
+  {
+   "id": "holiznacc0-pixel-hearts-real-feelings",
+   "title": "Pixel Hearts, Real Feelings",
+   "artist": "HoliznaCC0",
+   "file": "radio/holiznacc0-pixel-hearts-real-feelings.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freemusicarchive.org/music/holiznacc0/love-retro-gaming-soundtrack/pixel-hearts-real-feelings/",
+   "official": "https://freemusicarchive.org/music/holiznacc0/"
+  },
+  {
+   "id": "holiznacc0-between-moments",
+   "title": "Between Moments",
+   "artist": "HoliznaCC0",
+   "file": "radio/holiznacc0-between-moments.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freemusicarchive.org/music/holiznacc0/ivy-vol3/between-moments/",
+   "official": "https://freemusicarchive.org/music/holiznacc0/"
+  },
+  {
+   "id": "holiznacc0-fragment",
+   "title": "Fragment",
+   "artist": "HoliznaCC0",
+   "file": "radio/holiznacc0-fragment.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freemusicarchive.org/music/holiznacc0/ivy-vol3/fragment/",
+   "official": "https://freemusicarchive.org/music/holiznacc0/"
+  },
+  {
+   "id": "holiznacc0-moon-stone-5",
+   "title": "Moon Stone 5",
+   "artist": "HoliznaCC0",
+   "file": "radio/holiznacc0-moon-stone-5.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freemusicarchive.org/music/holiznacc0/moon-stone-chiptunes/moon-stone-5/",
+   "official": "https://freemusicarchive.org/music/holiznacc0/"
+  },
+  {
+   "id": "dixie-fidgety-feet",
+   "title": "Fidgety feet (1918)",
+   "artist": "Original Dixieland Jazz Band",
+   "file": "radio/dixie-fidgety-feet.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-185939-fidgety-feet",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "dixie-sensation-rag",
+   "title": "Sensation rag (1918)",
+   "artist": "Original Dixieland Jazz Band",
+   "file": "radio/dixie-sensation-rag.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-185944-sensation-rag",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "dixie-tiger-rag",
+   "title": "Tiger rag (1918)",
+   "artist": "Original Dixieland Jazz Band",
+   "file": "radio/dixie-tiger-rag.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-28588-tiger-rag",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "dixie-ostrich-walk",
+   "title": "Ostrich walk (1918)",
+   "artist": "Original Dixieland Jazz Band",
+   "file": "radio/dixie-ostrich-walk.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-28224-ostrich-walk",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "dixie-clarinet-marmalade-blues",
+   "title": "Clarinet marmalade blues (1918)",
+   "artist": "Original Dixieland Jazz Band",
+   "file": "radio/dixie-clarinet-marmalade-blues.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-29613-clarinet-marmalade-blues",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "dixie-at-the-jazz-band-ball",
+   "title": "At the Jazz Band Ball (1918)",
+   "artist": "Original Dixieland Jazz Band",
+   "file": "radio/dixie-at-the-jazz-band-ball.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-28219-at-the-jazz-band-ball",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "dixie-the-memphis-blues",
+   "title": "The Memphis blues (1914)",
+   "artist": "Victor Military Band (W. C. Handy)",
+   "file": "radio/dixie-the-memphis-blues.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-275361-the-memphis-blues",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "dixie-ole-miss-rag",
+   "title": "Ole Miss rag (1917)",
+   "artist": "Handy's Orchestra",
+   "file": "radio/dixie-ole-miss-rag.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-657609-ole-miss-rag",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "dixie-beale-street-blues",
+   "title": "Beale Street blues (1917)",
+   "artist": "Prince's Band (W. C. Handy)",
+   "file": "radio/dixie-beale-street-blues.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-656647-beale-street-blues",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "dixie-moonlight-blues",
+   "title": "Moonlight blues (1917)",
+   "artist": "Handy's Orchestra",
+   "file": "radio/dixie-moonlight-blues.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-817439-moonlight-blues",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "dixie-tin-roof-blues",
+   "title": "Tin roof blues (1923)",
+   "artist": "Original Memphis Five",
+   "file": "radio/dixie-tin-roof-blues.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-68232-tin-roof-blues",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "dixie-mobile-blues",
+   "title": "Mobile blues (1924)",
+   "artist": "Original Memphis Five",
+   "file": "radio/dixie-mobile-blues.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-674941-mobile-blues",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "dixie-meanest-blues",
+   "title": "Meanest blues (1924)",
+   "artist": "Original Memphis Five",
+   "file": "radio/dixie-meanest-blues.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-71304-meanest-blues",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "dixie-shufflin-mose",
+   "title": "Shufflin' Mose (1923)",
+   "artist": "Original Memphis Five",
+   "file": "radio/dixie-shufflin-mose.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-672312-shufflin-mose",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "dixie-yelping-hound-blues",
+   "title": "Yelping hound blues (1919)",
+   "artist": "Louisiana Five",
+   "file": "radio/dixie-yelping-hound-blues.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-660897-yelping-hound-blues",
    "official": "https://www.loc.gov/collections/national-jukebox/"
   }
  ]
