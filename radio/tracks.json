@@ -831,36 +831,6 @@
    "official": "https://freemusicarchive.org/music/neil-fernandes/"
   },
   {
-   "id": "holiznacc0-between-moments",
-   "title": "Between Moments",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-between-moments.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/ivy-vol3/between-moments/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
-   "id": "holiznacc0-fragment",
-   "title": "Fragment",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-fragment.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/ivy-vol3/fragment/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
-   "id": "holiznacc0-unknown-form",
-   "title": "Unknown Form",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-unknown-form.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/ivy-vol3/unknown-form/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
    "id": "holiznacc0-river-spirit",
    "title": "River Spirit",
    "artist": "HoliznaCC0",
@@ -868,76 +838,6 @@
    "license": "CC0",
    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://freemusicarchive.org/music/holiznacc0/ivy-vol2/river-spirit/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
-   "id": "holiznacc0-idle-animation",
-   "title": "Idle Animation",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-idle-animation.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/love-retro-gaming-soundtrack/idle-animation/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
-   "id": "holiznacc0-pixel-hearts-real-feelings",
-   "title": "Pixel Hearts, Real Feelings",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-pixel-hearts-real-feelings.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/love-retro-gaming-soundtrack/pixel-hearts-real-feelings/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
-   "id": "holiznacc0-save-file-summer-route",
-   "title": "Save File Summer Route",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-save-file-summer-route.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/love-retro-gaming-soundtrack/save-file-summer-route/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
-   "id": "holiznacc0-moon-stone-2",
-   "title": "Moon Stone 2",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-moon-stone-2.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/moon-stone-chiptunes/moon-stone-2/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
-   "id": "holiznacc0-moon-stone-3",
-   "title": "Moon Stone 3",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-moon-stone-3.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/moon-stone-chiptunes/moon-stone-3/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
-   "id": "holiznacc0-moon-stone-4",
-   "title": "Moon Stone 4",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-moon-stone-4.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/moon-stone-chiptunes/moon-stone-4/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
-   "id": "holiznacc0-moon-stone-5",
-   "title": "Moon Stone 5",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-moon-stone-5.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/moon-stone-chiptunes/moon-stone-5/",
    "official": "https://freemusicarchive.org/music/holiznacc0/"
   },
   {
@@ -951,16 +851,6 @@
    "official": "https://freemusicarchive.org/music/holiznacc0/"
   },
   {
-   "id": "holiznacc0-jade-4",
-   "title": "Jade 4",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-jade-4.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/jade-chiptunes/jade-4/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
    "id": "holiznacc0-jade-1",
    "title": "Jade 1",
    "artist": "HoliznaCC0",
@@ -971,36 +861,6 @@
    "official": "https://freemusicarchive.org/music/holiznacc0/"
   },
   {
-   "id": "holiznacc0-jade-2",
-   "title": "Jade 2",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-jade-2.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/jade-chiptunes/jade-2/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
-   "id": "holiznacc0-jade-3",
-   "title": "Jade 3",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-jade-3.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/jade-chiptunes/jade-3/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
-   "id": "holiznacc0-jade-5",
-   "title": "Jade 5",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-jade-5.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/jade-chiptunes/jade-5/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
    "id": "holiznacc0-music-box-5",
    "title": "Music Box 5",
    "artist": "HoliznaCC0",
@@ -1008,26 +868,6 @@
    "license": "CC0",
    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://freemusicarchive.org/music/holiznacc0/simple-music-box/music-box-5/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
-   "id": "holiznacc0-music-box-2-1",
-   "title": "Music Box 2",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-music-box-2-1.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/simple-music-box/music-box-2-1/",
-   "official": "https://freemusicarchive.org/music/holiznacc0/"
-  },
-  {
-   "id": "holiznacc0-music-box-7",
-   "title": "Music Box 7",
-   "artist": "HoliznaCC0",
-   "file": "radio/holiznacc0-music-box-7.mp3",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://freemusicarchive.org/music/holiznacc0/simple-music-box/music-box-7/",
    "official": "https://freemusicarchive.org/music/holiznacc0/"
   },
   {
@@ -1079,6 +919,126 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "source": "https://freemusicarchive.org/music/matthew-c-wright/soothing-piano-deep-winter/relaxing-piano-footprints-in-the-snow/",
    "official": "https://freemusicarchive.org/music/matthew-c-wright/"
+  },
+  {
+   "id": "original-dixieland-jass-band-jazz-me-blues-1921",
+   "title": "Jazz Me Blues (1921)",
+   "artist": "Original Dixieland Jazz Band",
+   "file": "radio/original-dixieland-jass-band-jazz-me-blues-1921.mp3",
+   "license": "Public domain",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File%3AOriginalDixielandJassBand-JazzMeBlues.ogg",
+   "official": null
+  },
+  {
+   "id": "ketsa-brazilian-sunsets",
+   "title": "Brazilian Sunsets",
+   "artist": "Ketsa",
+   "file": "radio/ketsa-brazilian-sunsets.mp3",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://freemusicarchive.org/music/Ketsa/cc-by-free-to-use-for-anything/brazilian-sunsets/",
+   "official": "https://freemusicarchive.org/music/Ketsa/"
+  },
+  {
+   "id": "jean-toba-really-beautiful-my-mambo",
+   "title": "Really Beautiful My Mambo",
+   "artist": "Jean Toba",
+   "file": "radio/jean-toba-really-beautiful-my-mambo.mp3",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://freemusicarchive.org/music/jean-toba/a-land-where-the-poets-dream/really-beautiful-my-mambo/",
+   "official": "https://freemusicarchive.org/music/jean-toba/"
+  },
+  {
+   "id": "matthew-c-wright-slow-royalty-free-guitar-peterson-lane",
+   "title": "Peterson Lane",
+   "artist": "Matthew C Wright",
+   "file": "radio/matthew-c-wright-slow-royalty-free-guitar-peterson-lane.mp3",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://freemusicarchive.org/music/matthew-c-wright/gentle-acoustic-guitar-lakevale-drive/slow-royalty-free-guitar-peterson-lane/",
+   "official": "https://freemusicarchive.org/music/matthew-c-wright/"
+  },
+  {
+   "id": "matthew-c-wright-peaceful-royalty-free-guitar-november-lullaby",
+   "title": "November Lullaby",
+   "artist": "Matthew C Wright",
+   "file": "radio/matthew-c-wright-peaceful-royalty-free-guitar-november-lullaby.mp3",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://freemusicarchive.org/music/matthew-c-wright/gentle-acoustic-guitar-lakevale-drive/peaceful-royalty-free-guitar-november-lullaby/",
+   "official": "https://freemusicarchive.org/music/matthew-c-wright/"
+  },
+  {
+   "id": "jean-toba-la-funambule",
+   "title": "La Funambule",
+   "artist": "Jean Toba",
+   "file": "radio/jean-toba-la-funambule.mp3",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://freemusicarchive.org/music/jean-toba/le-cirque-electronicus/la-funambule/",
+   "official": "https://freemusicarchive.org/music/jean-toba/"
+  },
+  {
+   "id": "le-chaos-entre-2-chaises-la-solea",
+   "title": "La Soleá",
+   "artist": "Le Chaos Entre 2 Chaises",
+   "file": "radio/le-chaos-entre-2-chaises-la-solea.mp3",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://freemusicarchive.org/music/le-chaos-entre-2-chaises/reflets/la-solea/",
+   "official": "https://freemusicarchive.org/music/le-chaos-entre-2-chaises/"
+  },
+  {
+   "id": "le-chaos-entre-2-chaises-la-migracion-de-las-cuerdas",
+   "title": "La Migración de las Cuerdas",
+   "artist": "Le Chaos Entre 2 Chaises",
+   "file": "radio/le-chaos-entre-2-chaises-la-migracion-de-las-cuerdas.mp3",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://freemusicarchive.org/music/le-chaos-entre-2-chaises/reflets/la-migracion-de-las-cuerdas/",
+   "official": "https://freemusicarchive.org/music/le-chaos-entre-2-chaises/"
+  },
+  {
+   "id": "jean-toba-alhambra",
+   "title": "Alhambra",
+   "artist": "Jean Toba",
+   "file": "radio/jean-toba-alhambra.mp3",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://freemusicarchive.org/music/jean-toba/huit-moments-avec-jean/alhambra/",
+   "official": "https://freemusicarchive.org/music/jean-toba/"
+  },
+  {
+   "id": "original-dixieland-jazz-band-livery-stable-blues",
+   "title": "Livery Stable Blues (1917)",
+   "artist": "Original Dixieland Jazz Band",
+   "file": "radio/original-dixieland-jazz-band-livery-stable-blues.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-186254-livery-stable-blues",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "original-dixieland-jazz-band-lazy-daddy",
+   "title": "Lazy Daddy (1918)",
+   "artist": "Original Dixieland Jazz Band",
+   "file": "radio/original-dixieland-jazz-band-lazy-daddy.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-29617-lazy-daddy",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "original-dixieland-jazz-band-skeleton-jangle",
+   "title": "Skeleton Jangle (1918)",
+   "artist": "Original Dixieland Jazz Band",
+   "file": "radio/original-dixieland-jazz-band-skeleton-jangle.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-28585-skeleton-jangle",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
   }
  ]
 }
