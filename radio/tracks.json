@@ -1031,6 +1031,66 @@
    "official": "https://www.loc.gov/collections/national-jukebox/"
   },
   {
+   "id": "tchaikovsky-waltz-of-the-flowers",
+   "title": "Waltz of the Flowers (1922 recording) (Tchaikovsky)",
+   "artist": "Victor Symphony Orchestra, Josef Pasternack",
+   "file": "radio/tchaikovsky-waltz-of-the-flowers.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-59860-waltz-of-the-flowers",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "tchaikovsky-trepak",
+   "title": "Trepak from The Nutcracker (Tchaikovsky)",
+   "artist": "U.S. Marine Band",
+   "file": "radio/tchaikovsky-trepak.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/TrepakFromTheNutcracker",
+   "official": "https://www.marineband.marines.mil/"
+  },
+  {
+   "id": "tchaikovsky-dance-of-the-flutes",
+   "title": "Dance of the Flutes, The Nutcracker (1922 recording) (Tchaikovsky)",
+   "artist": "Leopold Stokowski, Philadelphia Orchestra",
+   "file": "radio/tchaikovsky-dance-of-the-flutes.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/TchaikovskyDanceOfTheFlutes",
+   "official": null
+  },
+  {
+   "id": "tchaikovsky-nutcracker-suite-part-1",
+   "title": "The Nutcracker Suite, Part One (Tchaikovsky)",
+   "artist": "Leopold Stokowski, Philadelphia Orchestra",
+   "file": "radio/tchaikovsky-nutcracker-suite-part-1.mp3",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "source": "https://archive.org/details/TchaikovskyTheNutcrackerSuite",
+   "official": null
+  },
+  {
+   "id": "tchaikovsky-nutcracker-suite-part-2",
+   "title": "The Nutcracker Suite, Part Two (Tchaikovsky)",
+   "artist": "Leopold Stokowski, Philadelphia Orchestra",
+   "file": "radio/tchaikovsky-nutcracker-suite-part-2.mp3",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "source": "https://archive.org/details/TchaikovskyTheNutcrackerSuite",
+   "official": null
+  },
+  {
+   "id": "tchaikovsky-pathetique-allegro-con-grazia",
+   "title": "Symphony No. 6, Allegro con grazia (Tchaikovsky)",
+   "artist": "Musopen",
+   "file": "radio/tchaikovsky-pathetique-allegro-con-grazia.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/MusopenCollectionAsFlac",
+   "official": "https://musopen.org/"
+  },
+  {
    "id": "holiznacc0-jade-2",
    "title": "Jade 2",
    "artist": "HoliznaCC0",
