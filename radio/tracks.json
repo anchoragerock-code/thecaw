@@ -1009,6 +1009,36 @@
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "source": "https://freemusicarchive.org/music/jean-toba/huit-moments-avec-jean/alhambra/",
    "official": "https://freemusicarchive.org/music/jean-toba/"
+  },
+  {
+   "id": "original-dixieland-jazz-band-livery-stable-blues",
+   "title": "Livery Stable Blues (1917)",
+   "artist": "Original Dixieland Jazz Band",
+   "file": "radio/original-dixieland-jazz-band-livery-stable-blues.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-186254-livery-stable-blues",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "original-dixieland-jazz-band-lazy-daddy",
+   "title": "Lazy Daddy (1918)",
+   "artist": "Original Dixieland Jazz Band",
+   "file": "radio/original-dixieland-jazz-band-lazy-daddy.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-29617-lazy-daddy",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
+  },
+  {
+   "id": "original-dixieland-jazz-band-skeleton-jangle",
+   "title": "Skeleton Jangle (1918)",
+   "artist": "Original Dixieland Jazz Band",
+   "file": "radio/original-dixieland-jazz-band-skeleton-jangle.mp3",
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://archive.org/details/loc-jukebox-28585-skeleton-jangle",
+   "official": "https://www.loc.gov/collections/national-jukebox/"
   }
  ]
 }
