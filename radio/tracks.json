@@ -1041,16 +1041,6 @@
    "official": "https://www.loc.gov/collections/national-jukebox/"
   },
   {
-   "id": "tchaikovsky-sleeping-beauty-waltz",
-   "title": "Sleeping Beauty: Waltz (1911 recording) (Tchaikovsky)",
-   "artist": "Russian Symphony Orchestra",
-   "file": "radio/tchaikovsky-sleeping-beauty-waltz.mp3",
-   "license": "Public domain",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source": "https://archive.org/details/loc-jukebox-762958-sleeping-beauty-waltz",
-   "official": "https://www.loc.gov/collections/national-jukebox/"
-  },
-  {
    "id": "tchaikovsky-waltz-of-the-flowers",
    "title": "Waltz of the Flowers (1922 recording) (Tchaikovsky)",
    "artist": "Victor Symphony Orchestra, Josef Pasternack",
@@ -1058,16 +1048,6 @@
    "license": "Public domain",
    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "source": "https://archive.org/details/loc-jukebox-59860-waltz-of-the-flowers",
-   "official": "https://www.loc.gov/collections/national-jukebox/"
-  },
-  {
-   "id": "tchaikovsky-chant-sans-paroles",
-   "title": "Song Without Words (1909 recording) (Tchaikovsky)",
-   "artist": "Vienna Quartet",
-   "file": "radio/tchaikovsky-chant-sans-paroles.mp3",
-   "license": "Public domain",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source": "https://archive.org/details/loc-jukebox-252637-chant-sans-paroles",
    "official": "https://www.loc.gov/collections/national-jukebox/"
   },
   {
