@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-06",
  "tracks": [
   {
    "id": "erik-satie-gymnopedies-la-1-ere-lent-et-douloureux",
@@ -528,6 +528,246 @@
    "license": "CC0",
    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://archive.org/details/parso-1c3dd0e23ed79b7462b88b2102230214bca123aa",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-nocturne-in-e-flat-major-op-9-no-2",
+   "title": "Nocturne in E-flat major, Op. 9 No. 2 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-nocturne-in-e-flat-major-op-9-no-2.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-nocturne-in-f-major-op-15-no-1",
+   "title": "Nocturne in F major, Op. 15 No. 1 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-nocturne-in-f-major-op-15-no-1.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-nocturne-in-a-flat-major-op-32-no-2",
+   "title": "Nocturne in A-flat major, Op. 32 No. 2 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-nocturne-in-a-flat-major-op-32-no-2.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-nocturne-in-e-major-op-62-no-2",
+   "title": "Nocturne in E major, Op. 62 No. 2 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-nocturne-in-e-major-op-62-no-2.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-nocturne-in-e-minor-op-72-no-1",
+   "title": "Nocturne in E minor, Op. 72 No. 1 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-nocturne-in-e-minor-op-72-no-1.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-nocturne-in-e-flat-major-op-55-no-2",
+   "title": "Nocturne in E-flat major, Op. 55 No. 2 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-nocturne-in-e-flat-major-op-55-no-2.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-fantaisie-impromptu-op-66",
+   "title": "Fantaisie-Impromptu, Op. 66 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-fantaisie-impromptu-op-66.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-minute-waltz-op-64-no-1",
+   "title": "Minute Waltz, Op. 64 No. 1 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-minute-waltz-op-64-no-1.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-waltz-in-c-sharp-minor-op-64-no-2",
+   "title": "Waltz in C-sharp minor, Op. 64 No. 2 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-waltz-in-c-sharp-minor-op-64-no-2.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-waltz-in-b-minor-op-69-no-2",
+   "title": "Waltz in B minor, Op. 69 No. 2 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-waltz-in-b-minor-op-69-no-2.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-waltz-in-g-flat-major-op-70-no-1",
+   "title": "Waltz in G-flat major, Op. 70 No. 1 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-waltz-in-g-flat-major-op-70-no-1.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-waltz-in-f-major-op-34-no-3",
+   "title": "Waltz in F major, Op. 34 No. 3 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-waltz-in-f-major-op-34-no-3.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-waltz-in-a-flat-major-op-64-no-3",
+   "title": "Waltz in A-flat major, Op. 64 No. 3 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-waltz-in-a-flat-major-op-64-no-3.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-mazurka-in-a-flat-major-op-7-no-4",
+   "title": "Mazurka in A-flat major, Op. 7 No. 4 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-mazurka-in-a-flat-major-op-7-no-4.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-mazurka-in-c-major-op-24-no-2",
+   "title": "Mazurka in C major, Op. 24 No. 2 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-mazurka-in-c-major-op-24-no-2.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-mazurka-in-c-major-op-56-no-2",
+   "title": "Mazurka in C major, Op. 56 No. 2 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-mazurka-in-c-major-op-56-no-2.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-mazurka-in-a-flat-major-op-59-no-2",
+   "title": "Mazurka in A-flat major, Op. 59 No. 2 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-mazurka-in-a-flat-major-op-59-no-2.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-prelude-raindrop-op-28-no-15",
+   "title": "Prelude “Raindrop”, Op. 28 No. 15 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-prelude-raindrop-op-28-no-15.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-prelude-in-a-major-op-28-no-7",
+   "title": "Prelude in A major, Op. 28 No. 7 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-prelude-in-a-major-op-28-no-7.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-prelude-in-a-flat-major-op-28-no-17",
+   "title": "Prelude in A-flat major, Op. 28 No. 17 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-prelude-in-a-flat-major-op-28-no-17.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-prelude-in-d-minor-op-28-no-24",
+   "title": "Prelude in D minor, Op. 28 No. 24 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-prelude-in-d-minor-op-28-no-24.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-impromptu-in-a-flat-major-op-29",
+   "title": "Impromptu in A-flat major, Op. 29 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-impromptu-in-a-flat-major-op-29.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-tarantelle-op-43",
+   "title": "Tarantelle, Op. 43 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-tarantelle-op-43.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
+   "official": "https://musopen.org/"
+  },
+  {
+   "id": "chopin-heroic-polonaise-op-53",
+   "title": "Heroic Polonaise, Op. 53 (Chopin)",
+   "artist": "Musopen",
+   "file": "radio/chopin-heroic-polonaise-op-53.mp3",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://archive.org/details/musopen-chopin",
    "official": "https://musopen.org/"
   }
  ]
