@@ -351,30 +351,10 @@
    "official": null
   },
   {
-   "id": "gurdonark-face",
-   "title": "Face",
-   "artist": "Gurdonark",
-   "file": "radio/gurdonark-face.mp3",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://archive.org/details/Gurdonark_LeeRosevere_Harmony",
-   "official": null
-  },
-  {
    "id": "lee-rosevere-blooming-flower",
    "title": "Blooming Flower",
    "artist": "Lee Rosevere",
    "file": "radio/lee-rosevere-blooming-flower.mp3",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://archive.org/details/Gurdonark_LeeRosevere_Harmony",
-   "official": null
-  },
-  {
-   "id": "gurdonark-cave",
-   "title": "Cave",
-   "artist": "Gurdonark",
-   "file": "radio/gurdonark-cave.mp3",
    "license": "CC BY 4.0",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "source": "https://archive.org/details/Gurdonark_LeeRosevere_Harmony",
@@ -391,30 +371,10 @@
    "official": null
   },
   {
-   "id": "gurdonark-feather",
-   "title": "Feather",
-   "artist": "Gurdonark",
-   "file": "radio/gurdonark-feather.mp3",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://archive.org/details/Gurdonark_LeeRosevere_Harmony",
-   "official": null
-  },
-  {
    "id": "lee-rosevere-bunny-needs-a-shave",
    "title": "Bunny Needs a Shave",
    "artist": "Lee Rosevere",
    "file": "radio/lee-rosevere-bunny-needs-a-shave.mp3",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://archive.org/details/Gurdonark_LeeRosevere_Harmony",
-   "official": null
-  },
-  {
-   "id": "gurdonark-wild-bird",
-   "title": "Wild bird",
-   "artist": "Gurdonark",
-   "file": "radio/gurdonark-wild-bird.mp3",
    "license": "CC BY 4.0",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "source": "https://archive.org/details/Gurdonark_LeeRosevere_Harmony",
@@ -771,66 +731,6 @@
    "official": "https://musopen.org/"
   },
   {
-   "id": "neil-fernandes-coming-up-for-air",
-   "title": "Coming Up For Air",
-   "artist": "Neil Fernandes",
-   "file": "radio/neil-fernandes-coming-up-for-air.mp3",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://freemusicarchive.org/music/neil-fernandes/single/coming-up-for-air/",
-   "official": "https://freemusicarchive.org/music/neil-fernandes/"
-  },
-  {
-   "id": "neil-fernandes-mary-street-shuffle",
-   "title": "Mary Street Shuffle",
-   "artist": "Neil Fernandes",
-   "file": "radio/neil-fernandes-mary-street-shuffle.mp3",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://freemusicarchive.org/music/neil-fernandes/single/mary-street-shuffle/",
-   "official": "https://freemusicarchive.org/music/neil-fernandes/"
-  },
-  {
-   "id": "neil-fernandes-dropped-bee",
-   "title": "Dropped Bee",
-   "artist": "Neil Fernandes",
-   "file": "radio/neil-fernandes-dropped-bee.mp3",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://freemusicarchive.org/music/neil-fernandes/single/dropped-bee/",
-   "official": "https://freemusicarchive.org/music/neil-fernandes/"
-  },
-  {
-   "id": "neil-fernandes-slow-drift",
-   "title": "Slow Drift",
-   "artist": "Neil Fernandes",
-   "file": "radio/neil-fernandes-slow-drift.mp3",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://freemusicarchive.org/music/neil-fernandes/single/slow-drift/",
-   "official": "https://freemusicarchive.org/music/neil-fernandes/"
-  },
-  {
-   "id": "neil-fernandes-the-slider",
-   "title": "The Slider",
-   "artist": "Neil Fernandes",
-   "file": "radio/neil-fernandes-the-slider.mp3",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://freemusicarchive.org/music/neil-fernandes/single/the-slider/",
-   "official": "https://freemusicarchive.org/music/neil-fernandes/"
-  },
-  {
-   "id": "neil-fernandes-endless-boogie",
-   "title": "Endless Boogie",
-   "artist": "Neil Fernandes",
-   "file": "radio/neil-fernandes-endless-boogie.mp3",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://freemusicarchive.org/music/neil-fernandes/single/endless-boogie/",
-   "official": "https://freemusicarchive.org/music/neil-fernandes/"
-  },
-  {
    "id": "holiznacc0-river-spirit",
    "title": "River Spirit",
    "artist": "HoliznaCC0",
@@ -921,26 +821,6 @@
    "official": null
   },
   {
-   "id": "ketsa-brazilian-sunsets",
-   "title": "Brazilian Sunsets",
-   "artist": "Ketsa",
-   "file": "radio/ketsa-brazilian-sunsets.mp3",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://freemusicarchive.org/music/Ketsa/cc-by-free-to-use-for-anything/brazilian-sunsets/",
-   "official": "https://freemusicarchive.org/music/Ketsa/"
-  },
-  {
-   "id": "jean-toba-really-beautiful-my-mambo",
-   "title": "Really Beautiful My Mambo",
-   "artist": "Jean Toba",
-   "file": "radio/jean-toba-really-beautiful-my-mambo.mp3",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://freemusicarchive.org/music/jean-toba/a-land-where-the-poets-dream/really-beautiful-my-mambo/",
-   "official": "https://freemusicarchive.org/music/jean-toba/"
-  },
-  {
    "id": "matthew-c-wright-slow-royalty-free-guitar-peterson-lane",
    "title": "Peterson Lane",
    "artist": "Matthew C Wright",
@@ -959,26 +839,6 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "source": "https://freemusicarchive.org/music/matthew-c-wright/gentle-acoustic-guitar-lakevale-drive/peaceful-royalty-free-guitar-november-lullaby/",
    "official": "https://freemusicarchive.org/music/matthew-c-wright/"
-  },
-  {
-   "id": "jean-toba-la-funambule",
-   "title": "La Funambule",
-   "artist": "Jean Toba",
-   "file": "radio/jean-toba-la-funambule.mp3",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://freemusicarchive.org/music/jean-toba/le-cirque-electronicus/la-funambule/",
-   "official": "https://freemusicarchive.org/music/jean-toba/"
-  },
-  {
-   "id": "jean-toba-alhambra",
-   "title": "Alhambra",
-   "artist": "Jean Toba",
-   "file": "radio/jean-toba-alhambra.mp3",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://freemusicarchive.org/music/jean-toba/huit-moments-avec-jean/alhambra/",
-   "official": "https://freemusicarchive.org/music/jean-toba/"
   },
   {
    "id": "original-dixieland-jazz-band-livery-stable-blues",
@@ -1221,16 +1081,6 @@
    "official": "https://www.loc.gov/collections/national-jukebox/"
   },
   {
-   "id": "dixie-at-the-jazz-band-ball",
-   "title": "At the Jazz Band Ball (1918)",
-   "artist": "Original Dixieland Jazz Band",
-   "file": "radio/dixie-at-the-jazz-band-ball.mp3",
-   "license": "Public domain",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source": "https://archive.org/details/loc-jukebox-28219-at-the-jazz-band-ball",
-   "official": "https://www.loc.gov/collections/national-jukebox/"
-  },
-  {
    "id": "dixie-the-memphis-blues",
    "title": "The Memphis blues (1914)",
    "artist": "Victor Military Band (W. C. Handy)",
@@ -1298,16 +1148,6 @@
    "license": "Public domain",
    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "source": "https://archive.org/details/loc-jukebox-71304-meanest-blues",
-   "official": "https://www.loc.gov/collections/national-jukebox/"
-  },
-  {
-   "id": "dixie-shufflin-mose",
-   "title": "Shufflin' Mose (1923)",
-   "artist": "Original Memphis Five",
-   "file": "radio/dixie-shufflin-mose.mp3",
-   "license": "Public domain",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source": "https://archive.org/details/loc-jukebox-672312-shufflin-mose",
    "official": "https://www.loc.gov/collections/national-jukebox/"
   },
   {
