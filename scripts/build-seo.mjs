@@ -18,28 +18,50 @@ const MON = { en: ['January','February','March','April','May','June','July','Aug
 const ord = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'));
 const dateStr = (lang, iso) => { const [y, m, d] = iso.split('-').map(Number); return lang === 'en' ? `${MON.en[m - 1]} ${ord(d)}, ${y}` : lang === 'ru' ? `${d} ${MON.ru[m - 1]} ${y}` : `${d}. ${MON.sr[m - 1]} ${y}.`; };
 const T = {
-  en: { htmlLang: 'en', title: 'The Caw: a free weekly newspaper for kids 7 to 12', desc: 'The Caw is a free weekly newspaper app for kids aged 7 to 12: good news, animals, space, inventions, a quiz, reviews, recipes and jokes. A new issue every Saturday, no ads.',
-    h1: 'The Caw, a weekly newspaper for kids', lead: 'Good news from around the world, written for kids 7 to 12 to read all by themselves. A new issue comes out every Saturday.',
+  en: { htmlLang: 'en', title: 'News for Kids: The Caw, a free weekly kids’ newspaper (ages 7 to 12)', desc: 'Kid-safe news for kids aged 7 to 12, every Saturday: good news stories, animals, space, inventions, a quiz, reviews, recipes and jokes. The Caw is free, with no ads.',
+    h1: 'News for kids: The Caw, a weekly kids’ newspaper', lead: 'Good news from around the world, written for kids 7 to 12 to read all by themselves. A new issue comes out every Saturday.',
     open: 'Open The Caw', what: 'What is inside', items: ['8 good news stories every week: animals, nature, space, dinosaurs, inventions, sports, kids who did something brave, and more','3 reviews (a game, a movie, an album, a book or an app), a kids’ recipe, a funny story or joke, a famous prank and “On this day”','A Saturday quiz, a crow to dress up and Caw Radio with calm music','Words explained right in the text, and a link to the original source for every story'],
     free: 'Free and gentle', freeP: 'The Caw is completely free. There are no ads, no accounts, no comments and no chat. Every story is checked for kids, and grown-ups can read how little data the app keeps in the privacy policy.',
     langs: 'Read in English, Русский or Srpski', latest: 'In the newest issue', issueOf: 'Issue of', priv: 'Privacy policy', ageH: 'For parents and teachers', ageP: 'The app works in any browser and can be added to a phone or tablet home screen. It also works offline once this week’s issue is loaded.' },
-  ru: { htmlLang: 'ru', title: 'The Caw: бесплатная еженедельная газета для детей 7–12 лет', desc: 'The Caw — бесплатная еженедельная газета-приложение для детей 7–12 лет: добрые новости, животные, космос, изобретения, викторина, обзоры, рецепты и шутки. Новый выпуск каждую субботу, без рекламы.',
-    h1: 'The Caw: еженедельная газета для детей', lead: 'Добрые новости со всего мира, которые дети 7–12 лет читают сами. Новый выпуск выходит каждую субботу.',
+  ru: { htmlLang: 'ru', title: 'Новости для детей: The Caw, бесплатная детская газета (7–12 лет)', desc: 'Безопасные новости для детей 7–12 лет каждую субботу: добрые истории, животные, космос, изобретения, викторина, обзоры, рецепты и шутки. The Caw бесплатна и без рекламы.',
+    h1: 'Новости для детей: еженедельная детская газета The Caw', lead: 'Добрые новости со всего мира, которые дети 7–12 лет читают сами. Новый выпуск выходит каждую субботу.',
     open: 'Открыть The Caw', what: 'Что внутри', items: ['8 добрых новостей в неделю: животные, природа, космос, динозавры, изобретения, спорт, дети-герои и многое другое','3 обзора (игра, фильм, альбом, книга или приложение), детский рецепт, смешная история или шутка, знаменитый розыгрыш и «В этот день»','Субботняя викторина, ворона, которую можно наряжать, и Caw Radio со спокойной музыкой','Подсказки к словам прямо в тексте и ссылка на первоисточник у каждой новости'],
     free: 'Бесплатно и спокойно', freeP: 'The Caw полностью бесплатна. Здесь нет рекламы, аккаунтов, комментариев и чата. Каждая новость проверяется для детей, а родители могут прочитать в политике конфиденциальности, как мало данных хранит приложение.',
     langs: 'Читайте на английском, русском или сербском', latest: 'В последнем выпуске', issueOf: 'Выпуск от', priv: 'Политика конфиденциальности', ageH: 'Родителям и учителям', ageP: 'Приложение работает в любом браузере, его можно добавить на главный экран телефона или планшета. Когда выпуск недели загружен, оно работает и без интернета.' },
-  sr: { htmlLang: 'sr-Latn', title: 'The Caw: besplatne nedeljne novine za decu od 7 do 12 godina', desc: 'The Caw je besplatna nedeljna aplikacija-novine za decu od 7 do 12 godina: dobre vesti, životinje, svemir, pronalasci, kviz, recenzije, recepti i šale. Novi broj svake subote, bez reklama.',
-    h1: 'The Caw: nedeljne novine za decu', lead: 'Dobre vesti iz celog sveta koje deca od 7 do 12 godina čitaju sama. Novi broj izlazi svake subote.',
+  sr: { htmlLang: 'sr-Latn', title: 'Vesti za decu: The Caw, besplatne dečje novine (7–12 godina)', desc: 'Bezbedne vesti za decu od 7 do 12 godina svake subote: dobre priče, životinje, svemir, pronalasci, kviz, recenzije, recepti i šale. The Caw je besplatan i bez reklama.',
+    h1: 'Vesti za decu: nedeljne dečje novine The Caw', lead: 'Dobre vesti iz celog sveta koje deca od 7 do 12 godina čitaju sama. Novi broj izlazi svake subote.',
     open: 'Otvori The Caw', what: 'Šta je unutra', items: ['8 dobrih vesti nedeljno: životinje, priroda, svemir, dinosaurusi, pronalasci, sport, hrabra deca i još mnogo toga','3 recenzije (igra, film, album, knjiga ili aplikacija), dečji recept, smešna priča ili šala, čuvena podvala i „Na današnji dan“','Subotnji kviz, vrana koju možeš da obučeš i Caw Radio sa mirnom muzikom','Objašnjenja reči odmah u tekstu i veza ka izvoru za svaku vest'],
     free: 'Besplatno i mirno', freeP: 'The Caw je potpuno besplatan. Nema reklama, naloga, komentara ni četa. Svaka vest je proverena za decu, a roditelji u politici privatnosti mogu da pročitaju koliko malo podataka aplikacija čuva.',
     langs: 'Čitaj na engleskom, ruskom ili srpskom', latest: 'U najnovijem broju', issueOf: 'Broj od', priv: 'Politika privatnosti', ageH: 'Za roditelje i nastavnike', ageP: 'Aplikacija radi u svakom pregledaču, a može da se doda na početni ekran telefona ili tableta. Kad se nedeljni broj učita, radi i bez interneta.' }
 };
+const FAQ = {
+  en: [['Is there a news site for kids that is safe and free?','Yes. The Caw is a free weekly kids’ newspaper with good news, no ads, no comments, no chat and no accounts. Every story is written in simple words for ages 7 to 12.'],
+    ['What kind of news does The Caw have?','Animals, nature, space, dinosaurs, inventions, technology, sports without scandals, kids who did something brave, art and music, food, the ocean, records and funny facts, plus a “Coming up” list of events around the world.'],
+    ['Is it good news only?','Yes. The Caw picks cheerful, kind and curious stories and leaves out scary and grown-up topics, so children can read it on their own.'],
+    ['How often does a new issue come out?','Every Saturday. Each issue has 15 cards: 8 kids news stories, 3 reviews, a recipe, a joke or funny story, a famous prank and “On this day”.'],
+    ['Is The Caw good for school, reading practice and learning English?','It is written for ages 7 to 12 with word hints inside the text, a quiz and a link to the original source for every story, so it works well for reading practice at home or in class. It is also available in Russian and Serbian.'],
+    ['Does The Caw cost anything?','No. The Caw is completely free and has no ads. It works in any browser and can be added to a phone or tablet like an app.']],
+  ru: [['Есть ли безопасный и бесплатный новостной сайт для детей?','Да. The Caw — бесплатная еженедельная детская газета с добрыми новостями: без рекламы, комментариев, чата и аккаунтов. Каждая новость написана простыми словами для детей 7–12 лет.'],
+    ['Какие новости есть в The Caw?','Животные, природа, космос, динозавры, изобретения, техника, спорт без скандалов, дети-герои, искусство и музыка, еда, океан, рекорды и курьёзы, а ещё список «Скоро» с событиями в мире.'],
+    ['Это только хорошие новости?','Да. The Caw выбирает весёлые, добрые и познавательные истории и обходит страшные и взрослые темы, чтобы ребёнок мог читать сам.'],
+    ['Как часто выходит новый выпуск?','Каждую субботу. В выпуске 15 карточек: 8 детских новостей, 3 обзора, рецепт, шутка или смешная история, знаменитый розыгрыш и «В этот день».'],
+    ['Подходит ли The Caw для школы и практики чтения?','Газета написана для детей 7–12 лет: в тексте есть подсказки к словам, викторина и ссылка на первоисточник у каждой новости, так что она удобна для чтения дома и в классе. Есть версии на английском и сербском, их можно использовать и для практики языка.'],
+    ['Сколько это стоит?','Ничего. The Caw полностью бесплатна и без рекламы. Она работает в любом браузере и добавляется на телефон или планшет как приложение.']],
+  sr: [['Postoje li bezbedni i besplatni sajtovi sa vestima za decu?','Da. The Caw je besplatne nedeljne dečje novine sa dobrim vestima: bez reklama, komentara, četa i naloga. Svaka vest je napisana jednostavnim rečima za decu od 7 do 12 godina.'],
+    ['Kakve vesti ima The Caw?','Životinje, priroda, svemir, dinosaurusi, pronalasci, tehnika, sport bez skandala, hrabra deca, umetnost i muzika, hrana, okean, rekordi i zanimljivosti, kao i spisak „Uskoro“ sa događajima širom sveta.'],
+    ['Da li su to samo dobre vesti?','Da. The Caw bira vesele, lepe i zanimljive priče, a zastrašujuće i odrasle teme izostavlja, pa dete može da čita samo.'],
+    ['Koliko često izlazi novi broj?','Svake subote. Svaki broj ima 15 kartica: 8 dečjih vesti, 3 recenzije, recept, šalu ili smešnu priču, čuvenu podvalu i „Na današnji dan“.'],
+    ['Da li je The Caw dobar za školu i vežbanje čitanja?','Pisan je za decu od 7 do 12 godina, sa objašnjenjima reči u tekstu, kvizom i vezom ka izvoru za svaku vest, pa je koristan za čitanje kod kuće i u učionici. Postoji i na engleskom i ruskom.'],
+    ['Koliko košta?','Ništa. The Caw je potpuno besplatan i bez reklama. Radi u svakom pregledaču, a može da se doda na telefon ili tablet kao aplikacija.']]
+};
+const FAQH = { en: 'Questions about kids’ news', ru: 'Вопросы о новостях для детей', sr: 'Pitanja o vestima za decu' };
 const hreflang = () => [['en', 'en/'], ['ru', 'ru/'], ['sr-Latn', 'sr/'], ['x-default', '']].map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${SITE}/${p}">`).join('\n');
 const CSP = "default-src 'self'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'";
 const page = lang => {
   const t = T[lang], url = `${SITE}/${lang}/`;
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebApplication', name: 'The Caw', url: SITE + '/', description: t.desc, applicationCategory: 'EducationalApplication', operatingSystem: 'Any', isAccessibleForFree: true, audience: { '@type': 'PeopleAudience', suggestedMinAge: 7, suggestedMaxAge: 12 }, inLanguage: ['en', 'ru', 'sr-Latn'], offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'FAQPage', mainEntity: FAQ[lang].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@type': 'WebSite', name: 'The Caw', url: SITE + '/', inLanguage: t.htmlLang } ] };
   return `<!doctype html>
 <html lang="${t.htmlLang}">
@@ -78,7 +100,7 @@ main{max-width:680px;margin:0 auto;padding:20px 18px 48px}
 h1,h2{font-family:'Playfair Display',Georgia,serif;line-height:1.15}h1{font-size:32px;margin:0 0 10px}h2{font-size:23px;margin:28px 0 6px}
 a{color:#2F3FE0;font-weight:600}
 .go{display:inline-block;background:#FFC400;color:#14132B;border:2px solid #14132B;border-radius:999px;padding:10px 22px;font-weight:700;text-decoration:none;margin:8px 0}
-li{margin:6px 0}
+li{margin:6px 0}h3{font-size:19px;margin:18px 0 2px}
 .langs a{margin-right:14px}
 </style>
 </head>
@@ -95,6 +117,8 @@ li{margin:6px 0}
 <ul>${heads(lang).map(h => `<li>${esc(h)}</li>`).join('')}</ul>
 <h2>${esc(t.free)}</h2>
 <p>${esc(t.freeP)}</p>
+<h2>${esc(FAQH[lang])}</h2>
+${FAQ[lang].map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <h2>${esc(t.ageH)}</h2>
 <p>${esc(t.ageP)}</p>
 <p class="langs"><a href="../en/" hreflang="en" lang="en">English</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../sr/" hreflang="sr-Latn" lang="sr-Latn">Srpski</a></p>
