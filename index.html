@@ -562,9 +562,16 @@ h2.sec{color:#243B35;font-size:19px}
 .thumb img{filter:none}
 .thumb .num{border-radius:50%;left:0;top:0;border:0;background:#FFCB47;color:#243B35;width:30px;height:30px}
 .chip{border-radius:999px}
-.xcard{border:0;border-radius:34px;opacity:.97}
+.xcard{border:2px solid var(--xl,#A9CF93);border-radius:34px;background:var(--xt,#BFE2A4);color:var(--ink)}
+/* Non-news cards use the same three pastels as the news cards (green, sky, peach) and sunshine yellow, only a notch stronger */
+.x-game,.x-book,.x-on_this_day{--xt:#A9D6F0;--xl:#78B4DA}
+.x-movie,.x-recipe{--xt:#FFC5A3;--xl:#E69A6F}
+.x-album,.x-app,.x-prank{--xt:#BFE2A4;--xl:#8DBF70}
+.x-joke{--xt:#FFE08A;--xl:#E0B93E}
+.xp{border:2px solid var(--xl,#A9CF93)}
+.quizcard{background:#BFE2A4;color:var(--ink);border-color:#8DBF70}
+.quizcard .qprize{border-color:#E0A92A}
 .quizcard,.end{border:2px solid #A9CF93;border-radius:34px}
-.quizcard{background:#8E6BD9}
 .btn,.next,.open,.dark,.sq,.langs button{border:2px solid #243B35;border-radius:999px}
 .dark{background:#2E8B57}
 .nav{background:#DDEFCB;border:0;border-radius:32px 32px 0 0;padding-top:6px}
@@ -1414,8 +1421,7 @@ function renderFeed(D){
   $('newsh').textContent=_t('newsh',n);
   const xn=IS.reviews.length+IS.fun.length;
   $('hsub').textContent=_t('hsub',n,xn);
-  let xi=0;
-  $('feed').innerHTML=IS.order.map((k,pos)=>{const s=item(k),c=T[s.t],i=+k.slice(1);
+    $('feed').innerHTML=IS.order.map((k,pos)=>{const s=item(k),c=T[s.t],i=+k.slice(1);
    if(k[0]==='n')return `<button class="card${isRead(s.key)?' read':''}" data-k="${s.key}">
     <span class="thumb">${s.img?`<img src="${esc(s.img)}" alt="" loading="lazy">`:''}<span class="num" style="background:${c.bg};color:${c.fg}">${i+1}</span></span>
     <span class="body"><span class="row"><span class="chip" style="background:${c.bg};color:${c.fg}">${c.l}</span><span class="place">${esc(I18.country(s.country))}</span></span>
@@ -1423,7 +1429,7 @@ function renderFeed(D){
     <span class="meta">${esc(s.source&&s.source.name)} · ${mins(s)} ${_t('min')}${isRead(s.key)?'<span class="done">'+_t('readTag')+'</span>':''}</span></span></button>`;
    const kick=c.k||(k[0]==='r'?I18.kick(s.t,(c.l.charAt(0)+c.l.slice(1).toLowerCase())+' pick!'):_t('funKick'));
    const sub=s.t==='on_this_day'?(s.year?_t('inYear',s.year):''):s.t==='prank'&&s.year?[s.year,s.where].filter(Boolean).join(' · '):s.t==='recipe'?[s.time,s.serves?_t('serves',s.serves):''].filter(Boolean).join(' · '):s.t==='joke'?_t('jokesN',(s.jokes||[]).length):s.age?_t('age',s.age):'';
-   return `<button class="xcard${isRead(s.key)?' read':''}${xi++%2?' tl':' tr'}" data-k="${s.key}" style="--xb:${c.bg};--xf:${c.fg}">
+   return `<button class="xcard x-${s.t}${isRead(s.key)?' read':''}" data-k="${s.key}" style="--xb:${c.bg};--xf:${c.fg}">
     <span class="xk">${esc(kick)}</span>
     <span class="xrow"><span class="xb"><h3>${esc(String(s.headline).replace(/^(Movie|Book|App|Game|Album|Music) pick:\s*|^On this day:\s*/i,'').replace(/^./,c=>c.toUpperCase()))}</h3>${s.dek?`<span class="xd">${esc(s.dek)}</span>`:''}<span class="xm">${esc(sub)}${isRead(s.key)?' <b>'+_t('doneTag')+'</b>':''}</span></span>
     ${s.img?`<span class="xp"><img src="${esc(s.img)}" alt="" loading="lazy"></span>`:''}</span></button>`}).join('');
@@ -1705,7 +1711,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.vid .vplay');if
 function funBody(s,c,mark,words,used){
   const L=a=>(a||[]).filter(Boolean);
   let h=`<div class="row"><span class="chip" style="background:${c.bg};color:${c.fg}">${c.l}</span>${s.age?`<span class="place">${esc(_t('age',s.age))}</span>`:''}</div>
-   <p class="xk2" style="color:${c.bg==='#F4C20D'||c.bg==='#7CB518'?'var(--ink)':c.bg}">${esc(c.k||'')}</p><h1 class="serif">${esc(String(s.headline).replace(/^On this day:\s*/i,'').replace(/^./,c=>c.toUpperCase()))}</h1>${s.dek?`<p class="by" style="font-size:16px;color:var(--ink);font-weight:600">${esc(s.dek)}</p>`:''}`;
+   <p class="xk2" style="color:#2E7D4F">${esc(c.k||'')}</p><h1 class="serif">${esc(String(s.headline).replace(/^On this day:\s*/i,'').replace(/^./,c=>c.toUpperCase()))}</h1>${s.dek?`<p class="by" style="font-size:16px;color:var(--ink);font-weight:600">${esc(s.dek)}</p>`:''}`;
   if(s.t==='recipe'){
     h+=`<div class="facts">${s.time?`<span>⏱ ${esc(s.time)}</span>`:''}${s.serves?`<span>🍽 ${esc(_t('servesF',s.serves))}</span>`:''}</div>`;
     if(s.grown_up)h+=`<div class="gu"><b>${_t('grabGrownup')}</b><span>${esc(s.grown_up===true?_t('askGrownup'):s.grown_up)}</span></div>`;
