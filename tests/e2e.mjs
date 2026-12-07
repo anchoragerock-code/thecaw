@@ -15,11 +15,15 @@ const server = http.createServer((q, r) => {
 });
 await new Promise(ok => server.listen(0, ok));
 const BASE = 'http://localhost:' + server.address().port + '/';
+// the radio songs are served from the thecaw-radio site (see radio/tracks.json audio_base): answer those requests with a silent test mp3, never touch the network
+const SILENCE = fs.readFileSync('tests/fixtures/silence.mp3');
+const radioStub = ctx => ctx.route('https://anchoragerock-code.github.io/thecaw-radio/**', r => r.fulfill({ status: 200, headers: { 'content-type': 'audio/mpeg', 'accept-ranges': 'bytes', 'access-control-allow-origin': '*' }, body: SILENCE }));
 const browser = await chromium.launch();
 let bad = 0;
 const check = (c, m) => { if (c) console.log('ok   ' + m); else { bad++; console.error('FAIL ' + m); } };
 const seed = (extra = {}) => JSON.stringify(Object.assign({ read: {}, quiz: {}, seen: [], own: ['classic'], paid: { classic: 0 }, hi: 0, eq: {}, bonus: 777, early: false, t: Date.now() }, extra));
 async function open(ctx, init) {
+  await radioStub(ctx);
   const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', e => errs.push(String(e)));
   if (init) await page.addInitScript(init);
