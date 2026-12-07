@@ -22,8 +22,8 @@ jobs:
           node-version: 20
       - name: Static checks
         run: node tests/static.mjs
-      - name: Unit tests
-        run: node --test tests/unit.mjs
+      - name: Unit tests (app logic, sign-in and push workers)
+        run: node --test tests/unit.mjs tests/workers.mjs
       - name: Build check (issues validate, data.js is up to date, pipeline scripts compile)
         run: |
           python3 tools/build.py --check
@@ -42,6 +42,8 @@ jobs:
         run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps chromium
       - name: Browser checks
         run: node tests/e2e.mjs
+      - name: Editor page (admin) checks
+        run: node tests/admin.mjs
   test:
     # the one check to require: green only when every job above is green (a skipped or failed job makes it red)
     name: test

@@ -3,8 +3,8 @@
   "private": true,
   "scripts": {
     "test:static": "node tests/static.mjs",
-    "test:unit": "node --test tests/unit.mjs",
-    "test:e2e": "node tests/e2e.mjs",
-    "test": "node tests/static.mjs && node --test tests/unit.mjs && node tests/e2e.mjs"
+    "test:unit": "node --test tests/unit.mjs tests/workers.mjs",
+    "test:e2e": "node tests/e2e.mjs && node tests/admin.mjs",
+    "test": "node tests/static.mjs && node --test tests/unit.mjs tests/workers.mjs && node tests/e2e.mjs && node tests/admin.mjs"
   }
 }

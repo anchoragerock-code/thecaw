@@ -18,7 +18,9 @@ Build in place with `python3 tools/build.py --out .`; CI runs `python3 tools/bui
 - **static**: files in the service worker list exist, scripts parse, CSP present on every page.
 - **unit** (`tests/unit.mjs`, no dependencies): the app's own logic cut out of `index.html` by name and run in a sandbox: saved state and merging two tabs, feathers and badges, shop prices, quiz scoring and healing, nicknames, search, issue assembly, plus the issue data (https links on the host whitelist, answer indexes, photos, no raw HTML).
   The link whitelist lives in `tests/allowed-hosts.json` (same hosts as `sources/sources_en.json` plus the extra domains of `build.py`); update it together with the sources.
+- **workers** (`tests/workers.mjs`, part of the unit run, no network or secrets): the sign-in worker (`/auth` redirect, `/callback` with a mocked code exchange, error without a code, right origin, secret never in the reply) and the push worker (`worker/push-worker.js`, a copy of the deployed one: input validation, size limits, CORS origins, admin key).
 - **e2e** (`tests/e2e.mjs`, Playwright): progress, backups, radio, auto-update, language switch, CSP.
+- **admin** (`tests/admin.mjs`, Playwright): the editor page: demo mode, link whitelist blocks sending, behind-translation warning, nothing reaches GitHub without signing in.
 
 The `test` workflow runs all three on every pull request. The `version` workflow, which stamps a new build after a merge to `main`, runs the same tests first and stamps only when they are green, so the app never asks readers to update to a build that fails its tests.
 GitHub Pages itself publishes whatever is on `main`, so to stop a red pull request from being merged, require the check **test** in the rules for `main` (Settings, Rules, Rulesets, "Require status checks to pass").
