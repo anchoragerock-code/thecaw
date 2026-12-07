@@ -27,7 +27,7 @@ try { new vm.Script(fs.readFileSync('i18n.js', 'utf8')); ok('i18n.js parses'); }
 try { JSON.parse(fs.readFileSync('version.json', 'utf8')).v ? ok('version.json valid') : fail('version.json has no v'); } catch (e) { fail('version.json: ' + e.message); }
 
 const html = fs.readFileSync('index.html', 'utf8');
-const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 scripts.forEach((s, i) => { try { new vm.Script(s); } catch (e) { fail('index.html inline script #' + i + ': ' + e.message); } });
 ok('index.html inline scripts parse (' + scripts.length + ')');
 
@@ -37,11 +37,24 @@ const keys = new Set([...(html + fs.readFileSync('radio/radio.js', 'utf8')).matc
 console.log('info storage keys: ' + [...keys].join(', '));
 
 // every page carries a Content-Security-Policy, and index.html allows no host except the push worker and YouTube
-for (const f of ['index.html', 'privacy.html', 'musicians.html']) {
+for (const f of ['index.html', 'privacy.html', 'musicians.html', 'en/index.html', 'ru/index.html', 'sr/index.html']) {
   const m = /<meta http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(fs.readFileSync(f, 'utf8'));
   if (!m) { fail(f + ': no Content-Security-Policy'); continue; }
   const hosts = [...m[1].matchAll(/https?:\/\/[^\s;]+/g)].map(x => x[0]).filter(h => !['https://thecaw-push.thecaw.workers.dev', 'https://www.youtube-nocookie.com'].includes(h));
   hosts.length ? fail(f + ': CSP allows unexpected hosts ' + hosts.join(', ')) : ok(f + ' has a Content-Security-Policy');
+}
+
+// search engines: every indexable page has a title, description and canonical; sitemap and robots point at the live domain
+for (const f of ['index.html', 'en/index.html', 'ru/index.html', 'sr/index.html']) {
+  const h = fs.readFileSync(f, 'utf8');
+  /<title>[^<]{10,}<\/title>/.test(h) && /<meta name="description" content="[^"]{50,}"/.test(h) && /<link rel="canonical" href="https:\/\/thecaw\.app\//.test(h) && /property="og:image" content="https:\/\/thecaw\.app\/og-image\.png"/.test(h)
+    ? ok(f + ' has title, description, canonical and share image') : fail(f + ': missing title, description, canonical or og:image');
+}
+for (const f of ['og-image.png', 'robots.txt', 'sitemap.xml']) fs.existsSync(f) ? ok(f + ' exists') : fail(f + ' is missing');
+if (fs.existsSync('sitemap.xml')) {
+  const locs = [...fs.readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>https:\/\/thecaw\.app\/([^<]*)<\/loc>/g)].map(m => m[1]);
+  const gone = locs.filter(p => !fs.existsSync(p === '' ? 'index.html' : p.endsWith('/') ? p + 'index.html' : p));
+  gone.length ? fail('sitemap.xml lists pages that do not exist: ' + gone.join(', ')) : ok('every page in sitemap.xml exists (' + locs.length + ')');
 }
 
 process.exit(bad ? 1 : 0);

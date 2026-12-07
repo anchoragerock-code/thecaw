@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /radio/*.mp3$
+
+Sitemap: https://thecaw.app/sitemap.xml
