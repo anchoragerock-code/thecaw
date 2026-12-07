@@ -179,8 +179,14 @@
     "local": "photos/s03.jpg"
    },
    "review_notes": [
-    "Source (TIME for Kids, November 20) says the money goes to Living Beyond Breast Cancer; kept as 'a charity that helps people who are sick with cancer'. Please check you are happy with that line."
-   ]
+    "Source (TIME for Kids, November 20) says the money goes to Living Beyond Breast Cancer; kept as 'a charity that helps people who are sick with cancer'. Please check you are happy with that line.",
+    "Watch once: TEDxYouth talk by Olivia Ryerson; confirm it is the same Olivia as in the story (and mentions the girls' chess club)."
+   ],
+   "video": {
+    "youtube_id": "WBoeHBt_DZE",
+    "channel": "TEDx Talks",
+    "title": "Olivia Ryerson tells her own chess story"
+   }
   },
   {
    "rubric": "ocean",
