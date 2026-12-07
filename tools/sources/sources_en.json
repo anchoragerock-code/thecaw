@@ -1,0 +1,1316 @@
+{
+ "version": "0.1",
+ "updated": "2026-12-03",
+ "language": "en",
+ "notes": "Feed URLs are from memory and NOT yet verified (network checks were blocked in this session): see rss_verified. license: 'copyright' = headline + short teaser + link only; 'cc-by-nd' = full republish allowed unchanged with attribution; 'cc0' / 'public-domain' / 'ogl' = free reuse. kid_safe: yes = suitable as is, partial = needs moderation, no = adult outlet, strict filtering. priority: start = in the first version, later = add after launch.",
+ "topics": [
+  "nature",
+  "animals",
+  "science",
+  "technology",
+  "space",
+  "good_news",
+  "laws",
+  "birthdays",
+  "kids_movies",
+  "kids_books",
+  "apps",
+  "music",
+  "dinosaurs",
+  "sports",
+  "kid_heroes",
+  "arts",
+  "food",
+  "ocean",
+  "records"
+ ],
+ "sources": [
+  {
+   "id": "snexplores",
+   "name": "Science News Explores",
+   "url": "https://www.snexplores.org",
+   "topics": [
+    "science",
+    "technology",
+    "nature",
+    "animals",
+    "space"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://www.snexplores.org/feed"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "9-14",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Written for teens by Society for Science; closest fit to our audience."
+  },
+  {
+   "id": "nasa",
+   "name": "NASA News",
+   "url": "https://www.nasa.gov/news/",
+   "topics": [
+    "space",
+    "science",
+    "technology"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://www.nasa.gov/feed/",
+     "topics": [
+      "space"
+     ]
+    },
+    {
+     "type": "rss",
+     "url": "https://www.nasa.gov/news-release/feed/",
+     "topics": [
+      "space"
+     ]
+    }
+   ],
+   "api": "https://api.nasa.gov (APOD and others, free key)",
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "8+",
+   "license": "public-domain",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Most text and images are public domain; NASA logo and some third-party images are not."
+  },
+  {
+   "id": "nasa-apod",
+   "name": "NASA Astronomy Picture of the Day",
+   "url": "https://apod.nasa.gov",
+   "topics": [
+    "space"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://apod.nasa.gov/apod.rss"
+    }
+   ],
+   "api": "https://api.nasa.gov/planetary/apod",
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "8+",
+   "license": "mixed",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Good daily widget item. Image rights vary per picture, check the credit line."
+  },
+  {
+   "id": "esa",
+   "name": "European Space Agency",
+   "url": "https://www.esa.int",
+   "topics": [
+    "space",
+    "science",
+    "technology"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://www.esa.int/rssfeed/TopNews",
+     "topics": [
+      "space"
+     ]
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "8+",
+   "license": "mixed",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Many images under CC BY-SA 3.0 IGO. Has ESA Kids section."
+  },
+  {
+   "id": "mongabay",
+   "name": "Mongabay",
+   "url": "https://news.mongabay.com",
+   "topics": [
+    "nature",
+    "animals"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://news.mongabay.com/feed/"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "partial",
+   "age": "12+",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Conservation journalism; poaching and deforestation stories need filtering. Some content may be CC (guess, check)."
+  },
+  {
+   "id": "mongabay-kids",
+   "name": "Mongabay Kids",
+   "url": "https://kids.mongabay.com",
+   "topics": [
+    "nature",
+    "animals"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://kids.mongabay.com/feed/"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "8-14",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Kids version, may publish rarely."
+  },
+  {
+   "id": "sciencedaily",
+   "name": "ScienceDaily",
+   "url": "https://www.sciencedaily.com",
+   "topics": [
+    "science",
+    "technology",
+    "nature",
+    "animals",
+    "space"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "topic": "animals",
+     "url": "https://www.sciencedaily.com/rss/plants_animals.xml"
+    },
+    {
+     "type": "rss",
+     "topic": "space",
+     "url": "https://www.sciencedaily.com/rss/space_time.xml",
+     "topics": [
+      "space"
+     ]
+    },
+    {
+     "type": "rss",
+     "topic": "technology",
+     "url": "https://www.sciencedaily.com/rss/computers_math.xml"
+    },
+    {
+     "type": "rss",
+     "url": "https://www.sciencedaily.com/rss/fossils_ruins.xml",
+     "topics": [
+      "dinosaurs"
+     ]
+    },
+    {
+     "type": "rss",
+     "url": "https://www.sciencedaily.com/rss/earth_climate/oceanography.xml",
+     "topics": [
+      "ocean"
+     ]
+    },
+    {
+     "type": "rss",
+     "url": "https://www.sciencedaily.com/rss/plants_animals/agriculture_and_food.xml",
+     "topics": [
+      "food"
+     ]
+    }
+   ],
+   "reliability": "medium-high",
+   "kid_safe": "partial",
+   "age": "12+",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Republishes university press releases; health/medicine sections should be excluded."
+  },
+  {
+   "id": "theconversation",
+   "name": "The Conversation",
+   "url": "https://theconversation.com",
+   "topics": [
+    "science",
+    "technology",
+    "nature",
+    "animals"
+   ],
+   "feeds": [
+    {
+     "type": "atom",
+     "topic": "environment",
+     "url": "https://theconversation.com/us/environment/articles.atom"
+    },
+    {
+     "type": "atom",
+     "topic": "technology",
+     "url": "https://theconversation.com/us/technology/articles.atom"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "partial",
+   "age": "13+",
+   "license": "cc-by-nd",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Articles by academics; republishing guidelines confirmed: https://theconversation.com/republishing-guidelines"
+  },
+  {
+   "id": "positivenews",
+   "name": "Positive News",
+   "url": "https://www.positive.news",
+   "topics": [
+    "good_news",
+    "nature",
+    "laws"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://www.positive.news/feed/"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "10+",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Constructive journalism magazine, UK and global."
+  },
+  {
+   "id": "goodnewsnetwork",
+   "name": "Good News Network",
+   "url": "https://www.goodnewsnetwork.org",
+   "topics": [
+    "good_news",
+    "animals",
+    "laws"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://www.goodnewsnetwork.org/feed/"
+    },
+    {
+     "type": "rss",
+     "url": "https://www.goodnewsnetwork.org/category/news/heroes/feed/",
+     "topics": [
+      "kid_heroes",
+      "good_news"
+     ]
+    },
+    {
+     "type": "rss",
+     "url": "https://www.goodnewsnetwork.org/tag/kids/feed/",
+     "topics": [
+      "kid_heroes",
+      "good_news"
+     ]
+    }
+   ],
+   "reliability": "medium",
+   "kid_safe": "yes",
+   "age": "8+",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Often rewrites other outlets; verify facts against the original."
+  },
+  {
+   "id": "reasonstobecheerful",
+   "name": "Reasons to be Cheerful",
+   "url": "https://reasonstobecheerful.world",
+   "topics": [
+    "good_news",
+    "laws",
+    "nature"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://reasonstobecheerful.world/feed/"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "partial",
+   "age": "13+",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Solutions journalism, sometimes political."
+  },
+  {
+   "id": "europarl",
+   "name": "European Parliament press releases",
+   "url": "https://www.europarl.europa.eu/news/en",
+   "topics": [
+    "laws"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://www.europarl.europa.eu/rss/doc/press-releases/en.xml"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "no",
+   "age": "n/a",
+   "license": "reuse-with-attribution",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Use only for hand-picked uncontroversial laws (animals, nature, plastic, child safety)."
+  },
+  {
+   "id": "govuk",
+   "name": "GOV.UK news",
+   "url": "https://www.gov.uk/search/news-and-communications",
+   "topics": [
+    "laws"
+   ],
+   "feeds": [
+    {
+     "type": "atom",
+     "url": "https://www.gov.uk/search/news-and-communications.atom"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "no",
+   "age": "n/a",
+   "license": "ogl",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Any GOV.UK search can be turned into an Atom feed. Open Government Licence."
+  },
+  {
+   "id": "unnews",
+   "name": "UN News",
+   "url": "https://news.un.org/en/",
+   "topics": [
+    "laws",
+    "nature",
+    "good_news"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "topic": "climate",
+     "url": "https://news.un.org/feed/subscribe/en/news/topic/climate-change/feed/rss.xml"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "partial",
+   "age": "12+",
+   "license": "reuse-with-attribution",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Lots of war and crisis coverage; use topic feeds only. License is a guess, check."
+  },
+  {
+   "id": "wikimedia-onthisday",
+   "name": "Wikimedia Feed API: On this day (births)",
+   "url": "https://en.wikipedia.org/api/rest_v1/",
+   "topics": [
+    "birthdays"
+   ],
+   "feeds": [],
+   "api": "https://en.wikipedia.org/api/rest_v1/feed/onthisday/births/{MM}/{DD}",
+   "reliability": "medium-high",
+   "kid_safe": "no",
+   "age": "n/a",
+   "license": "cc-by-sa",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Unfiltered list; intersect with our approved list of great people."
+  },
+  {
+   "id": "wikidata",
+   "name": "Wikidata SPARQL",
+   "url": "https://query.wikidata.org",
+   "topics": [
+    "birthdays"
+   ],
+   "feeds": [],
+   "api": "https://query.wikidata.org/sparql",
+   "reliability": "medium-high",
+   "kid_safe": "yes",
+   "age": "n/a",
+   "license": "cc0",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Build the approved list (300-500 scientists, inventors, writers, artists, composers) by occupation."
+  },
+  {
+   "id": "inaturalist",
+   "name": "iNaturalist",
+   "url": "https://www.inaturalist.org",
+   "topics": [
+    "animals",
+    "nature"
+   ],
+   "feeds": [],
+   "api": "https://api.inaturalist.org/v1/docs/",
+   "reliability": "medium",
+   "kid_safe": "yes",
+   "age": "6+",
+   "license": "mixed-cc",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "Not news; good for an 'animal of the day' widget with CC photos."
+  },
+  {
+   "id": "bbc-newsround",
+   "name": "BBC Newsround",
+   "url": "https://www.bbc.co.uk/newsround",
+   "topics": [
+    "good_news",
+    "animals",
+    "science",
+    "nature",
+    "sports",
+    "kid_heroes",
+    "records",
+    "arts"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://feeds.bbci.co.uk/newsround/rss.xml"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "partial",
+   "age": "6-12",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": true,
+   "notes": "Kids news but covers wars too. BBC feeds are for personal non-commercial use; commercial widget needs agreement. 2026-12-03: started for sports, kid heroes and records (BBC's news for kids; still screen each item)."
+  },
+  {
+   "id": "bbc-science",
+   "name": "BBC Science & Environment",
+   "url": "https://www.bbc.com/news/science_and_environment",
+   "topics": [
+    "science",
+    "nature",
+    "animals"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "partial",
+   "age": "12+",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "Same BBC terms as above."
+  },
+  {
+   "id": "guardian",
+   "name": "The Guardian (Open Platform)",
+   "url": "https://www.theguardian.com",
+   "topics": [
+    "good_news",
+    "nature",
+    "science"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "topic": "the-upside",
+     "url": "https://www.theguardian.com/world/series/the-upside/rss"
+    }
+   ],
+   "api": "https://open-platform.theguardian.com (free developer key, non-commercial)",
+   "reliability": "high",
+   "kid_safe": "partial",
+   "age": "13+",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "The Upside series may be inactive; filter API by tags instead."
+  },
+  {
+   "id": "smithsonian",
+   "name": "Smithsonian Magazine",
+   "url": "https://www.smithsonianmag.com",
+   "topics": [
+    "science",
+    "nature",
+    "animals",
+    "arts",
+    "dinosaurs"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://www.smithsonianmag.com/rss/arts-culture/",
+     "topics": [
+      "arts"
+     ]
+    },
+    {
+     "type": "rss",
+     "url": "https://www.smithsonianmag.com/rss/history/",
+     "topics": [
+      "dinosaurs"
+     ]
+    },
+    {
+     "type": "rss",
+     "url": "https://www.smithsonianmag.com/rss/science-nature/"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "partial",
+   "age": "12+",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": true,
+   "notes": ""
+  },
+  {
+   "id": "natgeo",
+   "name": "National Geographic / Nat Geo Kids",
+   "url": "https://www.nationalgeographic.com/animals",
+   "topics": [
+    "animals",
+    "nature"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "partial",
+   "age": "8+",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "Public RSS uncertain; Nat Geo Kids content is kid-safe."
+  },
+  {
+   "id": "eurekalert",
+   "name": "EurekAlert!",
+   "url": "https://www.eurekalert.org",
+   "topics": [
+    "science",
+    "technology",
+    "nature"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://www.eurekalert.org/rss/technology_engineering.xml"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "no",
+   "age": "n/a",
+   "license": "press-release",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "AAAS press release wire; raw material for retelling. Respect embargoes."
+  },
+  {
+   "id": "physorg",
+   "name": "Phys.org / Tech Xplore",
+   "url": "https://phys.org",
+   "topics": [
+    "science",
+    "technology",
+    "animals",
+    "space"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "topic": "animals",
+     "url": "https://phys.org/rss-feed/biology-news/plants-animals/"
+    },
+    {
+     "type": "rss",
+     "topic": "technology",
+     "url": "https://techxplore.com/rss-feed/"
+    }
+   ],
+   "reliability": "medium-high",
+   "kid_safe": "partial",
+   "age": "12+",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "High volume; needs strong filtering."
+  },
+  {
+   "id": "optimistdaily",
+   "name": "The Optimist Daily",
+   "url": "https://www.optimistdaily.com",
+   "topics": [
+    "good_news"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://www.optimistdaily.com/feed/"
+    }
+   ],
+   "reliability": "medium",
+   "kid_safe": "yes",
+   "age": "10+",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": ""
+  },
+  {
+   "id": "fixthenews",
+   "name": "Fix the News",
+   "url": "https://fixthenews.com",
+   "topics": [
+    "good_news",
+    "laws",
+    "nature"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://fixthenews.com/feed"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "partial",
+   "age": "13+",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "Weekly newsletter with links to primary sources; partly paywalled. Good for finding 'good laws'."
+  },
+  {
+   "id": "newsforkids",
+   "name": "News for Kids",
+   "url": "https://newsforkids.net",
+   "topics": [
+    "good_news",
+    "science",
+    "animals"
+   ],
+   "feeds": [],
+   "reliability": "medium-high",
+   "kid_safe": "yes",
+   "age": "8-14",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "Reference for tone and length; RSS unknown."
+  },
+  {
+   "id": "dogonews",
+   "name": "DOGOnews",
+   "url": "https://www.dogonews.com",
+   "topics": [
+    "science",
+    "animals",
+    "good_news"
+   ],
+   "feeds": [],
+   "reliability": "medium-high",
+   "kid_safe": "yes",
+   "age": "8-14",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "RSS unknown."
+  },
+  {
+   "id": "timeforkids",
+   "name": "TIME for Kids",
+   "url": "https://www.timeforkids.com",
+   "topics": [
+    "good_news",
+    "science",
+    "animals",
+    "sports",
+    "kid_heroes",
+    "arts",
+    "food",
+    "records"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://www.timeforkids.com/feed/"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "6-14",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": true,
+   "notes": "TIME for Kids. Feed checked 2026-12-03 (many items are classroom articles and older; use items from the last weeks)."
+  },
+  {
+   "id": "firstnews",
+   "name": "First News / The Week Junior",
+   "url": "https://www.firstnews.co.uk",
+   "topics": [
+    "good_news",
+    "animals",
+    "science"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "7-14",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "UK kids newspapers, mostly subscription; potential partners."
+  },
+  {
+   "id": "congress",
+   "name": "Congress.gov API",
+   "url": "https://api.congress.gov",
+   "topics": [
+    "laws"
+   ],
+   "feeds": [],
+   "api": "https://api.congress.gov (free key)",
+   "reliability": "high",
+   "kid_safe": "no",
+   "age": "n/a",
+   "license": "public-domain",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "Raw legislative data; only for fact-checking that a law actually passed."
+  },
+  {
+   "id": "commonsense",
+   "name": "Common Sense Media",
+   "url": "https://www.commonsensemedia.org",
+   "topics": [
+    "kids_movies",
+    "kids_books",
+    "apps"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "2-17",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Main reference for age ratings of movies, books, apps and games. Public RSS unknown; has a commercial licensing/API program for reviews (partner request needed)."
+  },
+  {
+   "id": "kidsfirst",
+   "name": "KIDS FIRST! Film Critics",
+   "url": "https://www.kidsfirst.org",
+   "topics": [
+    "kids_movies"
+   ],
+   "feeds": [],
+   "reliability": "medium-high",
+   "kid_safe": "yes",
+   "age": "5-17",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "Reviews written by kid critics; good tone match."
+  },
+  {
+   "id": "pluggedin",
+   "name": "Plugged In",
+   "url": "https://www.pluggedin.com",
+   "topics": [
+    "kids_movies",
+    "apps"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://www.pluggedin.com/feed/"
+    }
+   ],
+   "reliability": "medium",
+   "kid_safe": "yes",
+   "age": "n/a",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "Detailed content breakdowns for parents; published by a Christian organization, values-driven framing. Use as a fact check, not as a main feed."
+  },
+  {
+   "id": "tmdb",
+   "name": "TMDB (The Movie Database) API",
+   "url": "https://www.themoviedb.org",
+   "topics": [
+    "kids_movies"
+   ],
+   "feeds": [],
+   "reliability": "medium-high",
+   "kid_safe": "partial",
+   "age": "n/a",
+   "license": "api-terms",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Upcoming and now-playing films filtered by genre Family/Animation and certification G/PG/U. Free API key; attribution required; commercial use needs agreement.",
+   "api": "https://developer.themoviedb.org"
+  },
+  {
+   "id": "slj",
+   "name": "School Library Journal",
+   "url": "https://www.slj.com",
+   "topics": [
+    "kids_books"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://www.slj.com/feed"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "n/a",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Professional reviews of children's and YA books; book lists and awards news."
+  },
+  {
+   "id": "hornbook",
+   "name": "The Horn Book",
+   "url": "https://www.hbook.com",
+   "topics": [
+    "kids_books"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://www.hbook.com/feed"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "n/a",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "Long-running children's literature magazine."
+  },
+  {
+   "id": "pw-childrens",
+   "name": "Publishers Weekly: Children's Bookshelf",
+   "url": "https://www.publishersweekly.com/pw/by-topic/childrens/index.html",
+   "topics": [
+    "kids_books"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "partial",
+   "age": "n/a",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "Industry news on new children's books; RSS per section exists (URL to check)."
+  },
+  {
+   "id": "kirkus",
+   "name": "Kirkus Reviews: Children's",
+   "url": "https://www.kirkusreviews.com/book-reviews/childrens-books/",
+   "topics": [
+    "kids_books"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "n/a",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "Starred reviews are a good 'best new books' signal."
+  },
+  {
+   "id": "booktrust",
+   "name": "BookTrust",
+   "url": "https://www.booktrust.org.uk",
+   "topics": [
+    "kids_books"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "0-14",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "UK reading charity: book lists by age, prizes."
+  },
+  {
+   "id": "openlibrary",
+   "name": "Open Library API",
+   "url": "https://openlibrary.org",
+   "topics": [
+    "kids_books"
+   ],
+   "feeds": [],
+   "reliability": "medium",
+   "kid_safe": "partial",
+   "age": "n/a",
+   "license": "cc0-data",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Book metadata and covers for new releases we pick elsewhere; data is open, cover images check per item.",
+   "api": "https://openlibrary.org/developers/api"
+  },
+  {
+   "id": "ala-awards",
+   "name": "ALA Youth Media Awards (Newbery, Caldecott)",
+   "url": "https://www.ala.org/yma",
+   "topics": [
+    "kids_books"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "n/a",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "Annual awards (January); good yearly news item."
+  },
+  {
+   "id": "childrens-tech-review",
+   "name": "Children's Technology Review",
+   "url": "https://childrenstech.com",
+   "topics": [
+    "apps"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "0-15",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "Long-running reviews of kids' apps and games; partly subscription."
+  },
+  {
+   "id": "apple-rss",
+   "name": "Apple App Store top charts RSS",
+   "url": "https://rss.marketingtools.apple.com",
+   "topics": [
+    "apps"
+   ],
+   "feeds": [],
+   "reliability": "medium",
+   "kid_safe": "partial",
+   "age": "n/a",
+   "license": "apple-marketing-terms",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "Top free/paid charts by category (Education, Kids); data only, needs our own review. Feed generator URL to check.",
+   "api": "https://rss.marketingtools.apple.com"
+  },
+  {
+   "id": "educationalappstore",
+   "name": "Educational App Store",
+   "url": "https://www.educationalappstore.com",
+   "topics": [
+    "apps"
+   ],
+   "feeds": [],
+   "reliability": "medium",
+   "kid_safe": "yes",
+   "age": "3-15",
+   "license": "copyright",
+   "priority": "later",
+   "rss_verified": false,
+   "notes": "Teacher-reviewed educational apps."
+  },
+  {
+   "id": "kidsrhythmandrock",
+   "name": "Kids' Rhythm and Rock",
+   "url": "https://kidsrhythmandrock.com",
+   "topics": [
+    "music"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://kidsrhythmandrock.com/feed/"
+    }
+   ],
+   "reliability": "medium",
+   "kid_safe": "yes",
+   "age": "0-12",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": true,
+   "notes": "Active kids/family music review blog (1-3 review posts a month in 2026, no ads seen). Added 2026-12-02 for the album review slot."
+  },
+  {
+   "id": "filmmusicreporter",
+   "name": "Film Music Reporter",
+   "url": "https://filmmusicreporter.com",
+   "topics": [
+    "music"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://filmmusicreporter.com/feed/"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "partial",
+   "age": "adult outlet",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": true,
+   "notes": "Soundtrack and score release news. Not for kids as is: use only to FIND soundtracks of films/shows rated 5+..10+ on Common Sense Media (check the film's rating first); link the kid on to the film's Common Sense review, not to this site."
+  },
+  {
+   "id": "grammy",
+   "name": "GRAMMY.com, Best Children's Music Album",
+   "url": "https://www.grammy.com/awards/categories/best-childrens-music-album/",
+   "topics": [
+    "music"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "0-12",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Yearly nominees (November) and winners (February) for children's albums."
+  },
+  {
+   "id": "colossal",
+   "name": "Colossal",
+   "url": "https://www.thisiscolossal.com",
+   "topics": [
+    "arts"
+   ],
+   "feeds": [
+    {
+     "type": "rss",
+     "url": "https://www.thisiscolossal.com/feed/"
+    }
+   ],
+   "reliability": "high",
+   "kid_safe": "partial",
+   "age": "general",
+   "license": "copyright",
+   "priority": "start",
+   "rss_verified": true,
+   "notes": "Art and design. Mostly family-friendly, but screen for nudity and mature themes."
+  },
+  {
+   "id": "launchlibrary",
+   "name": "Launch Library 2 (The Space Devs)",
+   "url": "https://thespacedevs.com",
+   "topics": [
+    "coming_up"
+   ],
+   "feeds": [
+    {
+     "type": "api",
+     "url": "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=40&mode=detailed"
+    }
+   ],
+   "kid_safe": "yes",
+   "license": "free-api",
+   "notes": "Upcoming rocket launches for Coming up. Skip military (NROL etc.) and plain satellite batches unless notable.",
+   "reliability": "high",
+   "age": "all",
+   "priority": "start",
+   "rss_verified": true
+  },
+  {
+   "id": "nager",
+   "name": "Nager.Date public holidays",
+   "url": "https://date.nager.at",
+   "topics": [
+    "coming_up"
+   ],
+   "feeds": [
+    {
+     "type": "api",
+     "url": "https://date.nager.at/api/v3/NextPublicHolidaysWorldwide"
+    }
+   ],
+   "kid_safe": "yes",
+   "license": "free-api",
+   "notes": "Public holidays worldwide for the next 7 days, for Coming up. Pick festive, child-friendly ones; skip remembrance of tragedies and political days.",
+   "reliability": "high",
+   "age": "all",
+   "priority": "start",
+   "rss_verified": true
+  },
+  {
+   "id": "myplate",
+   "name": "USDA MyPlate Kitchen",
+   "url": "https://www.myplate.gov/myplate-kitchen",
+   "topics": [
+    "recipes"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "0+",
+   "license": "public-domain (US gov) for recipes credited to USDA CNPP or another US government body; others credited to companies are copyrighted, skip those",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Main source for the weekly kids' recipe (Narek 2026-12-03: never invent, use open sources; whitelisted for links). Pages also mirror at myplate-prod.azureedge.us; link to myplate.gov. Host not open in the cloud env: read with web-fetch."
+  },
+  {
+   "id": "usda",
+   "name": "USDA (usda.gov)",
+   "url": "https://www.usda.gov",
+   "topics": [
+    "recipes",
+    "food"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "0+",
+   "license": "public-domain (US gov)",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "MyPlate blog posts with kid food projects (e.g. Snowman Scene). Whitelisted for links 2026-12-03."
+  },
+  {
+   "id": "snaped",
+   "name": "SNAP-Ed Connection (USDA)",
+   "url": "https://snaped.fns.usda.gov/nutrition-education/snap-ed-recipes",
+   "topics": [
+    "recipes"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "0+",
+   "license": "mixed: USDA-made recipes are public domain; recipes credited to universities or companies need their own licence, skip unless open",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Seasonal and holiday recipe collections (healthy thrifty holiday menus). Whitelisted 2026-12-03."
+  },
+  {
+   "id": "nutritiongov",
+   "name": "Nutrition.gov (USDA)",
+   "url": "https://www.nutrition.gov/recipes",
+   "topics": [
+    "recipes"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "yes",
+   "age": "0+",
+   "license": "mixed: check the credit line, US government recipes are public domain",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Big searchable recipe index from USDA, many link out to MyPlate. Whitelisted 2026-12-03."
+  },
+  {
+   "id": "wikibooks-cookbook",
+   "name": "Wikibooks Cookbook",
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Table_of_Contents",
+   "topics": [
+    "recipes"
+   ],
+   "feeds": [],
+   "reliability": "medium",
+   "kid_safe": "yes",
+   "age": "0+",
+   "license": "CC BY-SA 4.0 (credit 'Wikibooks contributors' and link the page)",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Open recipes from around the world, good for the food rubric and dishes of other countries. Pick simple no-bake or grown-up-assisted ones."
+  },
+  {
+   "id": "apple-stores",
+   "name": "Apple Music / App Store / Apple Books / Apple TV (official product pages)",
+   "url": "https://itunes.apple.com",
+   "topics": [
+    "reviews"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "partial",
+   "age": "n/a",
+   "license": "copyright (official artwork shown for review with credit)",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Whitelisted 2026-12-03 for review art and product links only (music.apple.com, apps.apple.com, books.apple.com, itunes.apple.com). Never link to store search or adult items.",
+   "api": "https://itunes.apple.com/search"
+  },
+  {
+   "id": "steam",
+   "name": "Steam store (official game pages)",
+   "url": "https://store.steampowered.com",
+   "topics": [
+    "reviews"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "partial",
+   "age": "n/a",
+   "license": "copyright (official artwork shown for review with credit)",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Whitelisted 2026-12-03 for game key art and the official game page link, only for games rated for kids by Common Sense.",
+   "api": "https://store.steampowered.com/api/appdetails?appids=ID"
+  },
+  {
+   "id": "wikipedia",
+   "name": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org",
+   "topics": [
+    "birthdays",
+    "history"
+   ],
+   "feeds": [],
+   "reliability": "medium-high",
+   "kid_safe": "mostly",
+   "age": "all",
+   "license": "cc-by-sa",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Added to link whitelist by Narek 2026-12-03. Link to articles about people, places and things (birthdays, On this day)."
+  },
+  {
+   "id": "minecraft-net",
+   "name": "Minecraft (official site)",
+   "url": "https://www.minecraft.net",
+   "topics": [
+    "extra",
+    "minecraft"
+   ],
+   "feeds": [],
+   "reliability": "high",
+   "kid_safe": "official, rated E10+ by ESRB; use news and Minecraft Education pages only",
+   "age": "0+ (news pages only)",
+   "license": "press/official art with credit; link as \"Official page\"",
+   "priority": "start",
+   "rss_verified": false,
+   "notes": "Added by Narek 2026-12-04 for the Extra block (bonus news after the Saturday quiz). Retell in own words, link to the page, no copied text."
+  }
+ ]
+}

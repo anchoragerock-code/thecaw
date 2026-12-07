@@ -7,8 +7,9 @@ After the Saturday quiz there is an "Extra" block of 2-3 bonus stories (Minecraf
 The app also has a Saturday quiz, a crow to dress up, Caw Radio and a "Coming up" list.
 Languages: English, Russian and Serbian (Latin). Live at https://thecaw.app
 
-This repository is the published site (GitHub Pages). It is built by `build.py`
-from the weekly issues (`issues/<week>/issue.json`) kept in the project files.
+This repository is the published site (GitHub Pages) and the single source of truth.
+`tools/build.py` builds `data.js` and `sw.js` from the weekly issues (`issues/<week>/issue.json`, translations in `issues/<week>/i18n/`); the weekly pipeline scripts are in `tools/pipeline/` (see `tools/RUNBOOK.md`).
+Build in place with `python3 tools/build.py --out .`; CI runs `python3 tools/build.py --check`, which fails if the committed `data.js` does not match the issues.
 
 ## Tests and releasing
 
