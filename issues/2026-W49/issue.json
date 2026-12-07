@@ -296,8 +296,14 @@
    },
    "review_notes": [
     "Country: the article quotes prices in Canadian dollars; check that Ashwin is from Canada before the Globetrotter flag goes live.",
-    "This is a product for sale: make sure the text does not read like an advert."
-   ]
+    "This is a product for sale: make sure the text does not read like an advert.",
+    "Watch once: Bright News Network is a positive-news show, not a rights holder; confirm it is about Ashwin Chunchu and is kid-safe."
+   ],
+   "video": {
+    "youtube_id": "y05KAKgdKeU",
+    "channel": "Bright News Network",
+    "title": "Meet the teen who built a tracker so kids don't get lost"
+   }
   },
   {
    "rubric": "good_news",
@@ -356,8 +362,14 @@
     "local": "photos/s07.jpg"
    },
    "review_notes": [
-    "The child is named in the source; check you are happy to keep her first name."
-   ]
+    "The child is named in the source; check you are happy to keep her first name.",
+    "Watch once: BBC London report on the cabbies' Christmas lights tour; it may be an earlier year than the 28-cab tour in our text, check the date."
+   ],
+   "video": {
+    "youtube_id": "1T7aLj9szgo",
+    "channel": "BBC London",
+    "title": "Black cabs light up London for a Christmas lights tour"
+   }
   },
   {
    "rubric": "good_news",

@@ -182,8 +182,14 @@
     "local": "photos/s03.jpg"
    },
    "review_notes": [
-    "kid_heroes pick: the source says the videos 'appeared to show a boy about middle school age'; his name is not given, so we keep him anonymous. Source cites a CBS News report."
-   ]
+    "kid_heroes pick: the source says the videos 'appeared to show a boy about middle school age'; his name is not given, so we keep him anonymous. Source cites a CBS News report.",
+    "Watch once: CBS Evening News report on Banana Man (the video calls him a kid, our text may differ; check before release)."
+   ],
+   "video": {
+    "youtube_id": "kCpVFvF0_CQ",
+    "channel": "CBS Evening News",
+    "title": "Watch the town meet its banana-costume superhero"
+   }
   },
   {
    "rubric": "dinosaurs",

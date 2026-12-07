@@ -174,18 +174,24 @@ issue going back week by week.
    `python3 tools/pipeline/photos.py nasa "<query>"` for space. Never the publisher's photo,
    never film/book/app artwork in NEWS stories (reviews use official art, step 5a). If the photo is not the exact subject, say
    so in the caption ("This is not ...").
-5b. Video for creator stories (Narek 2026-12-03): when a story is about a
-   creator (composer, musician, animator, artist, inventor, engineer), add ONE
-   video so kids can hear the music, see the animation or see the invention:
+5b. Video (Narek 2026-12-03, widened 2026-12-07 "open videos"): every story about a
+   PERSON gets ONE video where a good open one exists: creators (composer, musician,
+   animator, artist, inventor, engineer) so kids can hear the music, see the animation
+   or the invention, and also kid heroes, good-news people and "the man in a costume"
+   stories (a TV report on that very person or event, or the person's own talk).
    "video": {"youtube_id", "channel", "title" (short, VOICE rules), "start"
    (optional seconds)}. Only from the creator's or rights holder's official
-   channel or a trusted 0+ source (museum, NASA, orchestra, label "- Topic"
-   channel). Find candidates with web search (site youtube.com), then CHECK each
+   channel, an official news channel (CBS, BBC, TODAY, a local TV station) or another
+   trusted 0+ source (museum, NASA, orchestra, TEDx, label "- Topic" channel).
+   Find candidates by searching YouTube for the person or event, then CHECK each
    id: `curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json"`
    must return 200 (401 = embedding off, skip it) with the expected
    author_name. Never guess an id. No fan uploads, reaction or ad-heavy videos,
-   nothing scary. Add a review_note asking the editor to watch it once.
-   Translate only video.title in ru/sr (`stories.N.video.title`).
+   nothing scary. The video must be about the SAME person or event as the text
+   (same name, same year). If it is not clearly the same, or no open video exists,
+   leave the story without a video and list it in the report: never invent or
+   stretch a match. Add a review_note asking the editor to watch it once and say
+   what to confirm. Translate only video.title in ru/sr (`stories.N.video.title`).
 6. Write `issues/<week>/issue.json` (same schema as `issues/2026-W49`: `stories` = 8 news, `reviews` = 3, `fun` = 4, `order` = 15 ids, `coming_up` = exactly 3 events; the The Caw app reads this file directly, keep the schema stable).
 6b. Translate (Narek 2026-12-03: the app has English, Russian and Serbian).
    Write `issues/<week>/i18n/ru.json` and `sr.json`: a flat map

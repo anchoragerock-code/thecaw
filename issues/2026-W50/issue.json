@@ -417,8 +417,14 @@
     "local": "photos/s07.jpg"
    },
    "review_notes": [
-    "The chef's quote is short and copied from the source; keep it in quotation marks with his name."
-   ]
+    "The chef's quote is short and copied from the source; keep it in quotation marks with his name.",
+    "Watch once: KATU (Portland TV) segment on the Urban Gleaners Summer Supper; confirm it shows chefs cooking rescued food."
+   ],
+   "video": {
+    "youtube_id": "H8QTSg53Iaw",
+    "channel": "KATU Lifestyle",
+    "title": "See Urban Gleaners cook with food that was rescued"
+   }
   },
   {
    "rubric": "birthday",
