@@ -2,7 +2,7 @@
 <html lang="sr-Latn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vesti za decu: The Caw, besplatne dečje novine (7–12 godina)</title>
 <meta name="description" content="Bezbedne vesti za decu od 7 do 12 godina svake subote: dobre priče, životinje, svemir, pronalasci, kviz, recenzije, recepti i šale. The Caw je besplatan i bez reklama.">
@@ -31,20 +31,22 @@
 <link rel="stylesheet" href="../fonts/fonts.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"The Caw","url":"https://thecaw.app/","description":"Bezbedne vesti za decu od 7 do 12 godina svake subote: dobre priče, životinje, svemir, pronalasci, kviz, recenzije, recepti i šale. The Caw je besplatan i bez reklama.","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":7,"suggestedMaxAge":12},"inLanguage":["en","ru","sr-Latn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Postoje li bezbedni i besplatni sajtovi sa vestima za decu?","acceptedAnswer":{"@type":"Answer","text":"Da. The Caw je besplatne nedeljne dečje novine sa dobrim vestima: bez reklama, komentara, četa i naloga. Svaka vest je napisana jednostavnim rečima za decu od 7 do 12 godina."}},{"@type":"Question","name":"Kakve vesti ima The Caw?","acceptedAnswer":{"@type":"Answer","text":"Životinje, priroda, svemir, dinosaurusi, pronalasci, tehnika, sport bez skandala, hrabra deca, umetnost i muzika, hrana, okean, rekordi i zanimljivosti, kao i spisak „Uskoro“ sa događajima širom sveta."}},{"@type":"Question","name":"Da li su to samo dobre vesti?","acceptedAnswer":{"@type":"Answer","text":"Da. The Caw bira vesele, lepe i zanimljive priče, a zastrašujuće i odrasle teme izostavlja, pa dete može da čita samo."}},{"@type":"Question","name":"Koliko često izlazi novi broj?","acceptedAnswer":{"@type":"Answer","text":"Svake subote. Svaki broj ima 15 kartica: 8 dečjih vesti, 3 recenzije, recept, šalu ili smešnu priču, čuvenu podvalu i „Na današnji dan“."}},{"@type":"Question","name":"Da li je The Caw dobar za školu i vežbanje čitanja?","acceptedAnswer":{"@type":"Answer","text":"Pisan je za decu od 7 do 12 godina, sa objašnjenjima reči u tekstu, kvizom i vezom ka izvoru za svaku vest, pa je koristan za čitanje kod kuće i u učionici. Postoji i na engleskom i ruskom."}},{"@type":"Question","name":"Koliko košta?","acceptedAnswer":{"@type":"Answer","text":"Ništa. The Caw je potpuno besplatan i bez reklama. Radi u svakom pregledaču, a može da se doda na telefon ili tablet kao aplikacija."}}]},{"@type":"WebSite","name":"The Caw","url":"https://thecaw.app/","inLanguage":"sr-Latn"}]}</script>
 <style>
-body{margin:0;background:#FFF4DC;color:#14132B;font:18px/1.55 'Libre Franklin',Arial,sans-serif}
-main{max-width:680px;margin:0 auto;padding:20px 18px 48px}
-.mast{font-family:UnifrakturMaguntia,serif;font-size:44px;line-height:1;margin:0}
-.dateline{border-top:3px double #14132B;border-bottom:1px solid #14132B;padding:6px 0;margin:8px 0 18px;display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;flex-wrap:wrap}
-h1,h2{font-family:'Playfair Display',Georgia,serif;line-height:1.15}h1{font-size:32px;margin:0 0 10px}h2{font-size:23px;margin:28px 0 6px}
-a{color:#2F3FE0;font-weight:600}
-.go{display:inline-block;background:#FFC400;color:#14132B;border:2px solid #14132B;border-radius:999px;padding:10px 22px;font-weight:700;text-decoration:none;margin:8px 0}
-li{margin:6px 0}h3{font-size:19px;margin:18px 0 2px}
+body{margin:0;background:#FBF1DA;color:#243B35;font:18px/1.55 'Nunito',system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:12px 18px 48px}
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:0}
+.mast img{width:96px;height:96px;justify-self:start}
+.mast .name{font-family:UnifrakturMaguntia,serif;font-size:48px;line-height:1;text-align:center}
+.dateline{border-top:2px solid #243B35;border-bottom:2px solid #243B35;padding:6px 0;margin:6px 0 18px;display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;flex-wrap:wrap}
+h1,h2,h3{font-family:Comfortaa,Nunito,sans-serif;font-weight:700;line-height:1.2}h1{font-size:30px;margin:0 0 10px}h2{font-size:22px;margin:28px 0 6px}h3{font-size:18px;margin:18px 0 2px}
+a{color:#243B35;font-weight:700}
+.go{display:inline-block;background:#FFCB47;color:#243B35;border:2px solid #243B35;border-radius:999px;padding:10px 22px;font-weight:800;text-decoration:none;margin:8px 0}
+li{margin:6px 0}
 .langs a{margin-right:14px}
 </style>
 </head>
 <body>
 <main>
-<p class="mast">The Caw</p>
+<div class="mast"><img src="../crow-head.svg" alt="" width="96" height="96"><span class="name">The Caw</span><span></span></div>
 <div class="dateline"><span>Broj od 5. decembar 2026.</span><span>Čitaj na engleskom, ruskom ili srpskom</span></div>
 <h1>Vesti za decu: nedeljne dečje novine The Caw</h1>
 <p>Dobre vesti iz celog sveta koje deca od 7 do 12 godina čitaju sama. Novi broj izlazi svake subote.</p>

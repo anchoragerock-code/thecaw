@@ -184,7 +184,7 @@ header h1{color:#FFF4DC}header p{color:#FFE7B0}
 .garland{display:flex;justify-content:space-between;margin:-18px -20px 10px;padding:0 6px}
 .garland i{width:14px;height:20px;border-radius:50% 50% 45% 45%;display:block;border:2px solid var(--line);margin-top:6px}
 .garland i:nth-child(3n){background:var(--gold)}.garland i:nth-child(3n+1){background:var(--xg)}.garland i:nth-child(3n+2){background:#FFF4DC}
-.edition{display:inline-block;background:var(--xg);color:#fff;border:2px solid var(--line);border-radius:999px;padding:3px 14px;font:700 14px "Libre Franklin",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
+.edition{display:inline-block;background:var(--xg);color:#fff;border:2px solid var(--line);border-radius:999px;padding:3px 14px;font:700 14px "Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
 article,.summary,.quiz{border-top:8px solid var(--xg)}article:nth-of-type(even){border-top-color:var(--xr)}
 h2.section{color:var(--xr);border-bottom-color:var(--xg)}
 """
@@ -209,20 +209,20 @@ h2.section{color:var(--xr);border-bottom-color:var(--xg)}
         coming = f'<section class="quiz coming"><h2>Coming up</h2><ul>{"".join(rows)}</ul></section>'
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Caw issue draft</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Libre+Franklin:wght@400;600;700&family=UnifrakturMaguntia&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Comfortaa:wght@500;700&family=UnifrakturMaguntia&family=Gochi+Hand&display=swap" rel="stylesheet">
 <style>
 :root{{--fun:#E3EEFF;--bg:#FBE9C2;--card:#FFF4DC;--ink:#1d1a14;--muted:#6b5d45;--line:#1d1a14;--ok:#2E9E5B;--warn:#FFD25E;--bad:#E2522F;--link:#2F5BD3}}
 @media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{--bg:#1f1b14;--card:#2a251c;--ink:#f4ead3;--muted:#bba98a;--line:#f4ead3;--link:#8fb0ff;--warn:#8a6a10}}}}
 :root[data-theme="dark"]{{--bg:#1f1b14;--card:#2a251c;--ink:#f4ead3;--muted:#bba98a;--line:#f4ead3;--link:#8fb0ff;--warn:#8a6a10}}
 @media (prefers-color-scheme:dark){{:root:not([data-theme="light"]) article.extra{{--fun:#25304a}}:root:not([data-theme="light"]) article.kind-recipe{{--fun:#4a2a20}}:root:not([data-theme="light"]) article.kind-joke{{--fun:#4a3f12}}:root:not([data-theme="light"]) article.kind-story{{--fun:#173f39}}:root:not([data-theme="light"]) article.kind-prank{{--fun:#35264d}}:root:not([data-theme="light"]) article.kind-on_this_day{{--fun:#1f2f52}}}}
 :root[data-theme="dark"] article.extra{{--fun:#25304a}}:root[data-theme="dark"] article.kind-recipe{{--fun:#4a2a20}}:root[data-theme="dark"] article.kind-joke{{--fun:#4a3f12}}:root[data-theme="dark"] article.kind-story{{--fun:#173f39}}:root[data-theme="dark"] article.kind-prank{{--fun:#35264d}}:root[data-theme="dark"] article.kind-on_this_day{{--fun:#1f2f52}}
-*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",sans-serif}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito",sans-serif}}
 main{{max-width:760px;margin:0 auto;padding:24px 16px 80px}}
 header h1{{font:400 52px/1 "UnifrakturMaguntia",serif;margin:0}}header p{{margin:6px 0 0;color:var(--muted)}}
 .summary,article,.quiz{{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;margin:20px 0}}
-h2{{font:800 28px/1.15 "Playfair Display",serif;margin:10px 0 4px;font-variant-numeric:lining-nums}}
+h2{{font:800 28px/1.15 "Comfortaa","Nunito",sans-serif;margin:10px 0 4px;font-variant-numeric:lining-nums}}
 .dek{{font-weight:600;color:var(--muted);margin:0 0 12px}}
-.meta{{display:flex;gap:10px;align-items:center;flex-wrap:wrap}}.num{{font:800 20px "Playfair Display",serif;border:2px solid var(--line);border-radius:999px;width:36px;height:36px;display:grid;place-items:center}}
+.meta{{display:flex;gap:10px;align-items:center;flex-wrap:wrap}}.num{{font:800 20px "Comfortaa","Nunito",sans-serif;border:2px solid var(--line);border-radius:999px;width:36px;height:36px;display:grid;place-items:center}}
 .tag{{color:#fff;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}}
 .muted{{color:var(--muted);font-size:14px}}
 figure{{margin:12px 0}}figure img{{width:100%;border:2px solid var(--line);border-radius:16px;display:block;max-height:420px;object-fit:cover}}
