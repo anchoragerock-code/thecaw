@@ -1,0 +1,918 @@
+{
+ "issue": "2026-W50",
+ "number": 1,
+ "theme": "christmas",
+ "date": "2026-12-12",
+ "title": "The Caw, Issue No. 1: Christmas edition",
+ "status": "published",
+ "stories": [
+  {
+   "rubric": "nature",
+   "country": "Japan",
+   "headline": "Red leaves and white snow meet in Japan's mountains",
+   "dek": "A satellite snapped autumn and winter sitting right next to each other.",
+   "body": [
+    "In late November a cold wind blew in from the sea and dropped the first big snow on Japan's mountains. Lower down, though, the trees hadn't gotten the message yet and were still wearing their bright red and yellow autumn leaves.",
+    "On November 23 a NASA satellite called Landsat 9 took a picture of it all from space. It shows Japan's Southern Alps, about 90 miles from Tokyo, with snowy white peaks on top and forests glowing red and gold underneath, like a giant ice cream sundae.",
+    "People in Japan love heading outdoors to admire autumn leaves, and they even have a word for it: momijigari, which means 'red leaf hunting'. The colors start in the north and high on the mountains, then slowly travel south and downhill.",
+    "Snow was late to Mount Fuji, Japan's tallest mountain, too. Its first white cap only appeared on October 30, about four weeks later than usual, and now some ski resorts are finally getting ready to open."
+   ],
+   "word_helper": [
+    {
+     "word": "satellite",
+     "meaning": "a machine that circles Earth in space and takes pictures or sends signals"
+    },
+    {
+     "word": "autumn",
+     "meaning": "the season between summer and winter, also called fall"
+    }
+   ],
+   "crow_check": {
+    "q": "What does momijigari mean?",
+    "options": [
+     "Snow building",
+     "Red leaf hunting",
+     "Mountain climbing"
+    ],
+    "answer": 1,
+    "para": 2
+   },
+   "quiz": {
+    "q": "Which NASA satellite took the photo of Japan's mountains?",
+    "options": [
+     "Hubble",
+     "Landsat 9",
+     "Europa Clipper"
+    ],
+    "answer": 1
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://science.nasa.gov/earth/earth-observatory/shades-of-autumn-and-winter-in-japan/",
+    "title": "Shades of Autumn and Winter in Japan"
+   },
+   "photo": {
+    "title": "File:Autumn leaf color and Mount Fuji from Lake Kawaguchi.jpg",
+    "caption": "Autumn leaves and snowy Mount Fuji, seen from Lake Kawaguchi. NASA's satellite picture is on the source page.",
+    "page": "https://commons.wikimedia.org/wiki/Autumn_leaf_color_and_Mount_Fuji_from_Lake_Kawaguchi.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Autumn_leaf_color_and_Mount_Fuji_from_Lake_Kawaguchi.jpg/960px-Autumn_leaf_color_and_Mount_Fuji_from_Lake_Kawaguchi.jpg",
+    "author": "Alpsdake",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s01.jpg"
+   },
+   "review_notes": []
+  },
+  {
+   "rubric": "animals",
+   "country": "India",
+   "headline": "Mountain villages are learning to live with the 'ghost' snow leopard",
+   "dek": "Stronger animal pens and cozy guest rooms help people and big cats share the Himalayas.",
+   "body": [
+    "Snow leopards live way up in the snowy Himalayas. Their gray, spotty fur blends in so well with the rocks that people call them 'ghosts of the mountains', and most people never see one in their whole life.",
+    "In Ladakh, in the far north of India, families keep sheep, goats and cows. Every now and then a snow leopard used to leap into an open pen and grab a meal, which made the farmers really angry with the big cats.",
+    "So a group called the Snow Leopard Conservancy helped villages build tougher pens with tall stone walls, strong doors and wire roofs. Now the snow leopards stay outside more than 95 times out of 100.",
+    "Villagers have also opened about 200 cozy guest rooms for visitors who come hoping to spot a snow leopard, and part of the money pays for planting trees and keeping the villages clean. These days lots of people see the snow leopard as a treasure instead of a pest."
+   ],
+   "word_helper": [
+    {
+     "word": "pen",
+     "meaning": "a closed space where farm animals are kept"
+    },
+    {
+     "word": "Himalayas",
+     "meaning": "the highest mountains in the world, in Asia"
+    }
+   ],
+   "crow_check": {
+    "q": "How do the new pens keep snow leopards out?",
+    "options": [
+     "Loud music",
+     "Tall stone walls and wire roofs",
+     "Bright lights"
+    ],
+    "answer": 1,
+    "para": 2
+   },
+   "quiz": {
+    "q": "What do people call snow leopards?",
+    "options": [
+     "Ghosts of the mountains",
+     "Kings of the snow",
+     "Shadow dogs"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Reasons to be Cheerful",
+    "url": "https://reasonstobecheerful.world/snow-leopard-conservation-himalayas/",
+    "title": "Making Peace With a Himalayan 'Ghost'"
+   },
+   "photo": {
+    "title": "File:Snow leopard portrait.jpg",
+    "caption": "A snow leopard. Its thick tail helps it keep warm.",
+    "page": "https://commons.wikimedia.org/wiki/Snow_leopard_portrait.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Snow_leopard_portrait.jpg/960px-Snow_leopard_portrait.jpg",
+    "author": "Tambako The Jaguar",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s02.jpg"
+   },
+   "review_notes": [
+    "The source talks about farm animals being killed; our retelling keeps it gentle ('took the animals'). Check the tone."
+   ]
+  },
+  {
+   "rubric": "dinosaurs",
+   "country": "USA",
+   "headline": "A 324-million-year-old insect had 24 legs!",
+   "dek": "Insects today have six legs, so this ancient fossil had 18 extra.",
+   "body": [
+    "Every insect alive today, from ants to butterflies, walks around on six legs. A very old fossil from Texas, USA, shows that things weren't always that tidy.",
+    "The fossil is about 324 million years old, which makes it way older than the dinosaurs. The little creature had six legs on its middle part, like insects today, plus 18 tiny extra legs under its belly. Imagine buying shoes for that!",
+    "It was dug up back in 1985, but scientists thought it was a baby shrimp-like animal, so it sat in a museum drawer in San Diego for years. Then a scientist named Erik Tihelka spotted a drawing of it in an old Russian book he had bought second-hand. He got a funny feeling, traveled to the museum, looked at it through special light filters and realized it was an insect all along!",
+    "Scientists named it Chosha praecursor, mixing a Navajo word for 'insect' with a Latin word meaning 'the one that came before'. It's helping them figure out how insects slowly ended up with six legs."
+   ],
+   "word_helper": [
+    {
+     "word": "fossil",
+     "meaning": "what is left of a very old animal or plant, turned into stone"
+    },
+    {
+     "word": "museum",
+     "meaning": "a building where interesting old and rare things are kept and shown"
+    }
+   ],
+   "crow_check": {
+    "q": "How did Erik Tihelka first find out about the fossil?",
+    "options": [
+     "From a drawing in an old book",
+     "On TV",
+     "He dug it up himself"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "quiz": {
+    "q": "How many legs did the ancient insect have?",
+    "options": [
+     "6",
+     "12",
+     "24"
+    ],
+    "answer": 2
+   },
+   "source": {
+    "name": "Science News Explores",
+    "url": "https://www.snexplores.org/article/insects-had-24-legs",
+    "title": "Insects once had 24 legs"
+   },
+   "photo": {
+    "title": "File:Oldest-Carboniferous-Titanoptera-Theiatitan-azari-gen-sp-nov-holotype.png",
+    "caption": "A different ancient insect fossil from the same time. This is not the 24-legged insect.",
+    "page": "https://commons.wikimedia.org/wiki/Oldest-Carboniferous-Titanoptera-Theiatitan-azari-gen-sp-nov-holotype.png",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Oldest-Carboniferous-Titanoptera-Theiatitan-azari-gen-sp-nov-holotype.png/1280px-Oldest-Carboniferous-Titanoptera-Theiatitan-azari-gen-sp-nov-holotype.png",
+    "author": "Thomas Schubnel, Frédéric Legendre, Patrick Roques, Andre Nel",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s03.jpg"
+   },
+   "review_notes": [
+    "The source says it was reported in August; it is still new on the Science News Explores feed. Swap if you want only fresh news."
+   ]
+  },
+  {
+   "rubric": "space",
+   "country": "USA",
+   "headline": "NASA's biggest space probe zoomed past Earth to grab a speed boost",
+   "dek": "Europa Clipper is on its way to an icy moon of Jupiter.",
+   "body": [
+    "Europa Clipper is the biggest probe NASA has ever sent to explore another planet. It weighs about 13,000 pounds, as much as an elephant, and it's heading for Europa, one of Jupiter's moons.",
+    "Scientists think Europa hides a huge salty ocean under its icy shell, and Europa Clipper's job is to find out whether that ocean has the things living creatures need.",
+    "Jupiter is incredibly far away, so the spacecraft is using a clever trick. On December 3 it swooped past Earth only about 2,000 miles away, and Earth's gravity flung it onward faster, like a slingshot. That saves loads of fuel.",
+    "While it was flying by, the probe switched on all nine of its science tools and tested them on Earth, since scientists already know our planet really well. If all goes to plan, it will reach Jupiter in April 2030."
+   ],
+   "word_helper": [
+    {
+     "word": "gravity",
+     "meaning": "the force that pulls things toward a planet, like when a ball falls down"
+    },
+    {
+     "word": "probe",
+     "meaning": "a spacecraft without people that explores space"
+    }
+   ],
+   "crow_check": {
+    "q": "Why did Europa Clipper fly close to Earth?",
+    "options": [
+     "To pick up astronauts",
+     "To get a speed boost from Earth's gravity",
+     "To land for repairs"
+    ],
+    "answer": 1,
+    "para": 2
+   },
+   "quiz": {
+    "q": "What do scientists think is hidden under Europa's ice?",
+    "options": [
+     "A big ocean",
+     "A volcano",
+     "A forest"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261129061048.htm",
+    "title": "NASA's Europa Clipper is about to slingshot past Earth on its way to a hidden alien ocean"
+   },
+   "photo": {
+    "title": "",
+    "image": "https://images-assets.nasa.gov/image/KSC-20241013-PH-SPX03_0005/KSC-20241013-PH-SPX03_0005~medium.jpg",
+    "page": "https://images.nasa.gov/details/KSC-20241013-PH-SPX03_0005",
+    "author": "NASA/SpaceX",
+    "license": "Public domain (NASA)",
+    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "provider": "NASA Image and Video Library",
+    "caption": "The rocket carrying Europa Clipper before its launch in 2024.",
+    "local": "photos/s05.jpg"
+   },
+   "review_notes": [
+    "The flyby happened on December 3, so the text is in the past tense; check before December 12."
+   ]
+  },
+  {
+   "rubric": "invention",
+   "country": "USA",
+   "headline": "Scientists found a way to play a video game just by thinking",
+   "dek": "A brain scanner watches your thoughts and moves the game for you.",
+   "body": [
+    "Imagine playing a video game with no controller at all, just your mind! Scientists at Yale University in the USA have built a new 'brain-computer interface' that does exactly that.",
+    "Players lie inside a big MRI scanner, a machine that can see inside the brain. The scanner watches which parts of the brain get busy, and a computer turns that into moves in a simple game.",
+    "Older systems like this were slow to learn, and some people practiced for hours without ever getting the hang of it. The Yale team tried something different and taught their computer the patterns each person's brain already uses, which made learning much faster.",
+    "One day this could help people who can't move or speak easily to use computers. And maybe, far in the future, your games will be able to listen to your brain too, so no more lost controllers under the couch!"
+   ],
+   "word_helper": [
+    {
+     "word": "MRI scanner",
+     "meaning": "a big hospital machine that can take pictures of the inside of the body"
+    },
+    {
+     "word": "interface",
+     "meaning": "the way a person and a machine talk to each other"
+    }
+   ],
+   "crow_check": {
+    "q": "Where are the players while they control the game?",
+    "options": [
+     "In a big brain scanner",
+     "On a sofa with a controller",
+     "Outside in a park"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "Which university made the mind-controlled game system?",
+    "options": [
+     "Oxford",
+     "Yale",
+     "Tokyo"
+    ],
+    "answer": 1
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261128193140.htm",
+    "title": "Yale scientists develop brain-computer interface that lets you play video games with your mind"
+   },
+   "photo": {
+    "title": "File:MRI brain.jpg",
+    "caption": "An MRI picture of a human brain.",
+    "page": "https://commons.wikimedia.org/wiki/MRI_brain.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/MRI_brain.jpg/330px-MRI_brain.jpg",
+    "author": "unknown author",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/s06.jpg"
+   },
+   "review_notes": [
+    "Medical topic: the text avoids the source's mentions of depression and anxiety."
+   ]
+  },
+  {
+   "rubric": "kid_heroes",
+   "country": "USA",
+   "headline": "A 13-year-old girl has given away more than 8,000 free books",
+   "dek": "Sophia's Book Stand started in her family's basement.",
+   "body": [
+    "Sophia Parekh is 13 and lives in New Jersey, USA, in a house with a secret library in the basement. Thousands of books for babies, little kids and teenagers sit on neat shelves there, all waiting for new owners.",
+    "Sophia started Sophia's Book Stand when she was just 7. Teachers and families fill in a form online saying how old their kids are and what they like, and then Sophia hunts through her shelves for the perfect match, like princess books for a 4-year-old or dinosaur and unicorn books for a brother and sister.",
+    "Her first goal was 1,000 books a year, and so far she has given away more than 8,000! She used to send two or three books to each child, but now she sends eight to ten, so every kid can start a little library at home.",
+    "Neighbors, friends and even book publishers send her books to pass on. In September Sophia won the Gloria Barron Prize for Young Heroes. 'You have to find a book that you're into,' she says, and that's exactly what she helps other kids do."
+   ],
+   "word_helper": [
+    {
+     "word": "publisher",
+     "meaning": "a company that makes and sells books"
+    }
+   ],
+   "crow_check": {
+    "q": "How does Sophia know which books to send?",
+    "options": [
+     "She picks them at random",
+     "Families tell her the kids' ages and what they like",
+     "The kids come to her basement"
+    ],
+    "answer": 1,
+    "para": 1
+   },
+   "quiz": {
+    "q": "How many books has Sophia's Book Stand given away so far?",
+    "options": [
+     "About 800",
+     "More than 8,000",
+     "Exactly 1,000"
+    ],
+    "answer": 1
+   },
+   "source": {
+    "name": "TIME for Kids",
+    "url": "https://www.timeforkids.com/g56/service-stars-sophias-shelves-g5/",
+    "title": "Sophia's Shelves"
+   },
+   "photo": {
+    "title": "File:Children's books, Orkney Library, Kirkwall.jpg",
+    "caption": "Shelves of children's books in a library. This is not Sophia's basement.",
+    "page": "https://commons.wikimedia.org/wiki/Children%27s_books%2C_Orkney_Library%2C_Kirkwall.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Children%27s_books%2C_Orkney_Library%2C_Kirkwall.jpg/1280px-Children%27s_books%2C_Orkney_Library%2C_Kirkwall.jpg",
+    "author": "Zipig",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s12.jpg"
+   },
+   "review_notes": [
+    "Replaces 'Autos for Love' (Narek wants at least one kid hero per issue). Source is from November 12, so a month old; it is a profile, not breaking news. The quote is short and kept as Sophia's own words."
+   ]
+  },
+  {
+   "rubric": "food",
+   "country": "USA",
+   "headline": "Chefs turn rescued food into tasty free meals",
+   "dek": "In Portland, good food that would have been thrown away ends up on families' plates.",
+   "body": [
+    "Every day lots of perfectly good food gets thrown away. Farmers end up with extra vegetables they can't sell, and backyard apple trees drop more fruit than anyone could ever eat.",
+    "In Portland, a city in Oregon, USA, a group called Urban Gleaners grabs this food before it lands in the trash. Gleaning is a very old word for picking up the crops that are left behind after a harvest.",
+    "The group has a special kitchen where chefs cook up whatever was rescued that day, a bit like a cooking challenge on TV. One day a chef made pork with a spicy Korean sauce, pasta and fresh kale picked just two days earlier.",
+    "Volunteers pack the meals and deliver them to free food shops in parks, schools and community centers. 'The problem is not that there's not enough food,' says chef Bradley Cohen. 'It's just in the wrong places.'"
+   ],
+   "word_helper": [
+    {
+     "word": "gleaning",
+     "meaning": "collecting food that is left over after a harvest"
+    },
+    {
+     "word": "volunteer",
+     "meaning": "a person who helps without being paid"
+    }
+   ],
+   "crow_check": {
+    "q": "What does gleaning mean?",
+    "options": [
+     "Cooking very fast",
+     "Picking up crops left after a harvest",
+     "Selling food at a market"
+    ],
+    "answer": 1,
+    "para": 1
+   },
+   "quiz": {
+    "q": "In which city do the Urban Gleaners work?",
+    "options": [
+     "Portland",
+     "London",
+     "Sydney"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Reasons to be Cheerful",
+    "url": "https://reasonstobecheerful.world/portland-urban-gleaners/",
+    "title": "The Portlanders Turning Rescued Food Into Restaurant-Quality Meals"
+   },
+   "photo": {
+    "title": "File:Fruits and Vegetables (20160330-FNS-LSC-0152).jpg",
+    "caption": "Fresh fruit and vegetables. This photo is not from Portland.",
+    "page": "https://commons.wikimedia.org/wiki/Fruits_and_Vegetables_%2820160330-FNS-LSC-0152%29.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Fruits_and_Vegetables_%2820160330-FNS-LSC-0152%29.jpg/1280px-Fruits_and_Vegetables_%2820160330-FNS-LSC-0152%29.jpg",
+    "author": "USDAgov",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/s07.jpg"
+   },
+   "review_notes": [
+    "The chef's quote is short and copied from the source; keep it in quotation marks with his name."
+   ]
+  },
+  {
+   "rubric": "birthday",
+   "country": "Germany",
+   "headline": "Happy birthday, Beethoven, the composer who never stopped making music",
+   "dek": "Ludwig van Beethoven was born in December 1770, and his music is still everywhere.",
+   "body": [
+    "Ludwig van Beethoven was born in Bonn, Germany, in December 1770. Nobody knows the exact day, but he was baptized on December 17, so his birthday was probably December 16.",
+    "His father started giving him music lessons when he was tiny, and little Ludwig was already playing the piano for an audience at the age of seven. As a young man he moved to Vienna, a big city buzzing with music, to work as a composer.",
+    "When Beethoven was about 30, he started losing his hearing, which is about the hardest thing that can happen to a musician. He didn't give up, though. He kept on writing music, hearing all the sounds inside his head.",
+    "His Ninth Symphony ends with a famous tune called 'Ode to Joy', which he wrote when he could hardly hear at all. Today it's played all over the world at New Year and big celebrations, and you've probably heard it yourself without knowing it was his."
+   ],
+   "word_helper": [
+    {
+     "word": "composer",
+     "meaning": "a person who writes music"
+    },
+    {
+     "word": "symphony",
+     "meaning": "a long piece of music for a big orchestra"
+    }
+   ],
+   "crow_check": {
+    "q": "What happened to Beethoven when he was about 30?",
+    "options": [
+     "He moved to the sea",
+     "He started to lose his hearing",
+     "He stopped making music"
+    ],
+    "answer": 1,
+    "para": 2
+   },
+   "quiz": {
+    "q": "What is the famous song at the end of Beethoven's Ninth Symphony?",
+    "options": [
+     "Ode to Joy",
+     "Jingle Bells",
+     "Happy Birthday"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Wikipedia",
+    "url": "https://simple.wikipedia.org/wiki/Ludwig_van_Beethoven",
+    "title": "Ludwig van Beethoven (Simple English Wikipedia)"
+   },
+   "photo": {
+    "title": "File:Joseph Karl Stieler's Beethoven mit dem Manuskript der Missa solemnis.jpg",
+    "author_fixed": "Joseph Karl Stieler (1820)",
+    "caption": "Beethoven painted by Joseph Karl Stieler in 1820.",
+    "page": "https://commons.wikimedia.org/wiki/Joseph_Karl_Stieler%27s_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Joseph_Karl_Stieler%27s_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg/960px-Joseph_Karl_Stieler%27s_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg",
+    "author": "Joseph Karl Stieler (1820)",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/s10.jpg"
+   },
+   "review_notes": [
+    "Facts from general knowledge; the exact birthday is unknown (baptised December 17, 1770). Check.",
+    "Simple English Wikipedia link: same question as in the first issue.",
+    "Video added (Narek 2026-12-03): official channel, embedding allowed (oEmbed 200). Editor: please watch it once before it goes to kids."
+   ],
+   "video": {
+    "youtube_id": "e2ygMGQZdKg",
+    "channel": "Berliner Philharmoniker - Topic",
+    "title": "Listen to Beethoven's \"Ode to Joy\" played by the Berlin Philharmonic"
+   }
+  }
+ ],
+ "reviews": [
+  {
+   "kind": "game",
+   "age": "8+",
+   "verdict": "A loud, funny cooking game that's best played together on the couch.",
+   "country": "United Kingdom",
+   "headline": "Overcooked! 2 is the messiest kitchen for the holidays",
+   "dek": "Chop, cook and serve as fast as you can with your family. Common Sense Media says 8+.",
+   "body": [
+    "In Overcooked! 2 you play a chef in a very strange kitchen, and you and up to three friends have to chop, cook and serve meals before the customers get grumpy.",
+    "The kitchens are completely wild. Some move, some split in half and some even float, so you have to run, jump and toss plates to each other, and pretty soon everyone is yelling 'I need onions!' and laughing.",
+    "The silly story is about saving the Onion Kingdom from the 'Unbread', a gang of walking bread loaves, and the only fighting is throwing food.",
+    "Common Sense Media says it's great for teamwork, but it gets tricky fast. There's nothing to buy inside the game, and if you want to play online, ask a grown-up to set it up. It came out in 2018 for Switch, PlayStation, Xbox and computers."
+   ],
+   "word_helper": [
+    {
+     "word": "teamwork",
+     "meaning": "working together to reach the same goal"
+    }
+   ],
+   "crow_check": {
+    "q": "What is the only 'fighting' in the game?",
+    "options": [
+     "Sword fights",
+     "Throwing food",
+     "Car races"
+    ],
+    "answer": 1,
+    "para": 2
+   },
+   "quiz": {
+    "q": "What kingdom do the chefs have to save?",
+    "options": [
+     "The Onion Kingdom",
+     "The Candy Kingdom",
+     "The Snow Kingdom"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/game-reviews/overcooked-2",
+    "title": "Overcooked! 2: Parents' Guide & Game Review"
+   },
+   "photo": {
+    "kind": "product_art",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/728880/library_600x900.jpg",
+    "page": "https://store.steampowered.com/app/728880/Overcooked_2/",
+    "author": "© 2018 Ghost Town Games, published by Team17",
+    "license": "Official artwork, shown for review (via Steam)",
+    "license_url": null,
+    "provider": "Steam",
+    "caption": "Official Overcooked! 2 artwork. Somebody grab the fire extinguisher!",
+    "local": "photos/art-game.jpg"
+   },
+   "review_notes": [
+    "Not new (2018) and not winter-themed: Common Sense has no newer cosy winter game for this age. Alternative: 'A Good Snowman Is Hard to Build' (5+, 2015).",
+    "Picture is the product's official art (Narek 2026-12-03), credited and linked to the official page."
+   ]
+  },
+  {
+   "kind": "movie",
+   "age": "6+",
+   "verdict": "A silly superhero Santa saves Christmas with a clever inventor girl.",
+   "country": "Canada",
+   "headline": "SuperClaus: Santa bumps his head and thinks he's a superhero",
+   "dek": "A funny cartoon about friendship and helping others. Common Sense Media says 6+.",
+   "body": [
+    "What if Santa thought he was a superhero? In the cartoon film 'SuperClaus', Santa bumps his head and wakes up totally sure that he has super powers.",
+    "He teams up with Billie, a clever girl who loves inventing things, and Leo, one of his elf helpers, and together they have to stop a greedy toymaker who wants to take over Christmas.",
+    "Expect gadgets, robots, laser zaps and plenty of silly action, though nobody really gets hurt. Older kids might guess the ending early.",
+    "The big message is that anyone who helps others can be a hero. It came out on DVD and streaming in November 2025, so it's easy to find for a cozy movie night."
+   ],
+   "word_helper": [
+    {
+     "word": "gadget",
+     "meaning": "a small clever machine or tool"
+    },
+    {
+     "word": "greedy",
+     "meaning": "wanting much more than you need"
+    }
+   ],
+   "crow_check": {
+    "q": "What does Santa think after he bumps his head?",
+    "options": [
+     "That he is a superhero",
+     "That it is summer",
+     "That he is an elf"
+    ],
+    "answer": 0,
+    "para": 0
+   },
+   "quiz": {
+    "q": "What does Billie love to do?",
+    "options": [
+     "Invent things",
+     "Bake cakes",
+     "Play football"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/movie-reviews/superclaus",
+    "title": "SuperClaus: Parents' Guide & Movie Review"
+   },
+   "photo": {
+    "kind": "product_art",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/e7/f2/94/e7f294b2-c8d5-7658-5c05-7cc0f827399f/SuperClaus_iTunes_BoxArt_2000x3000.jpg/800x1200bb.jpg",
+    "page": "https://itunes.apple.com/us/movie/superclaus/id1846727559",
+    "author": "© the SuperClaus filmmakers",
+    "license": "Official artwork, shown for review (via Apple TV)",
+    "license_url": null,
+    "provider": "Apple TV",
+    "caption": "The official SuperClaus poster.",
+    "local": "photos/art-movie.jpg"
+   },
+   "review_notes": [
+    "Country is a guess (the distributor is American, the voice cast is partly Canadian); check or drop the flag.",
+    "Picture is the product's official art (Narek 2026-12-03), credited and linked to the official page."
+   ]
+  },
+  {
+   "kind": "album",
+   "age": "all ages",
+   "verdict": "Almost three hours of Christmas songs sung by kids, so it's a party in a playlist.",
+   "country": "USA",
+   "headline": "KIDZ BOP Christmas has holiday songs sung by kids",
+   "dek": "Old favorites and brand-new songs to play while you decorate the tree.",
+   "body": [
+    "KIDZ BOP is a group of kids who sing popular songs with kid-friendly words, and their Christmas album is basically one giant holiday playlist.",
+    "You'll find favorites like 'Jingle Bell Rock', 'Rudolph the Red-Nosed Reindeer' and 'All I Want for Christmas Is You', all sung by kids.",
+    "There are new songs too, such as 'Together This Christmas', 'GO Christmas!' and 'Christmas Everywhere'.",
+    "The whole album lasts almost three hours, which is long enough for a road trip, a party and decorating the tree. Turn it up and get the whole family dancing!"
+   ],
+   "word_helper": [
+    {
+     "word": "playlist",
+     "meaning": "a list of songs that play one after another"
+    }
+   ],
+   "crow_check": {
+    "q": "Who sings the songs on KIDZ BOP Christmas?",
+    "options": [
+     "Kids",
+     "Famous rock bands",
+     "Robots"
+    ],
+    "answer": 0,
+    "para": 0
+   },
+   "quiz": {
+    "q": "About how long is the KIDZ BOP Christmas album?",
+    "options": [
+     "10 minutes",
+     "One hour",
+     "Almost three hours"
+    ],
+    "answer": 2
+   },
+   "source": {
+    "name": "Apple Music",
+    "url": "https://music.apple.com/us/album/kidz-bop-christmas/1650896087",
+    "title": "KIDZ BOP Christmas (official album page, Apple Music)"
+   },
+   "photo": {
+    "kind": "product_art",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/7c/9e/12/7c9e1209-0977-5fbf-482f-6b686d40330b/22CRGIM33280.rgb.jpg/1000x1000bb.jpg",
+    "page": "https://music.apple.com/us/album/kidz-bop-christmas/1650896087",
+    "author": "℗ 2022 Kidz Bop Enterprises LLC (Concord)",
+    "license": "Official artwork, shown for review (via Apple Music)",
+    "license_url": null,
+    "provider": "Apple Music",
+    "caption": "The official album cover.",
+    "local": "photos/art-album.jpg"
+   },
+   "review_notes": [
+    "The source is now the official Apple Music album page (kidzbop.com was dropped, 2026-12-04: not on the whitelist). Independent kids' music sites have no new holiday album this year. Decide if this is OK or swap.",
+    "Picture is the product's official art (Narek 2026-12-03), credited and linked to the official page.",
+    "Length checked on Apple Music: 58 tracks, about 2 hours 45 minutes."
+   ]
+  }
+ ],
+ "coming_up": [
+  {
+   "date": "2026-12-13",
+   "end": "2026-12-14",
+   "title": "Geminid meteor shower",
+   "text": "This is one of the best shooting-star shows of the year, and this time the Moon sets early. Find a dark spot with a grown-up and give your eyes half an hour to get used to the dark.",
+   "country": "Worldwide",
+   "kind": "space",
+   "link": {
+    "name": "NASA",
+    "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-december-2026-skywatching-tips-from-nasa/"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Winter solstice",
+   "text": "It's the shortest day and longest night of the year in the north, while kids in the south get their longest summer day!",
+   "country": "Worldwide",
+   "kind": "nature"
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Christmas Day",
+   "text": "Christmas is celebrated in lots of countries, from Brazil to the Philippines to New Zealand, where it falls in summer and some families eat their Christmas lunch on the beach.",
+   "country": "Worldwide",
+   "kind": "holiday"
+  }
+ ],
+ "fun": [
+  {
+   "kind": "recipe",
+   "age": "6+",
+   "time": "20 min",
+   "serves": "1 plate",
+   "headline": "Build a snowman scene you can eat",
+   "dek": "The USDA's own winter recipe turns a sandwich into a snowy picture on your plate.",
+   "ingredients": [
+    "Whole-grain bread",
+    "Peanut butter",
+    "1 banana",
+    "Raisins",
+    "1 carrot",
+    "Pretzel sticks",
+    "Low-fat cheese slices (white cheese works best)",
+    "A green vegetable (a bell pepper works)",
+    "Edible 'snow': air-popped popcorn or a light-colored cereal",
+    "Tools: butter knife, snowman cookie cutter, small snowflake cookie cutter, cutting board"
+   ],
+   "steps": [
+    "Make a peanut butter and banana sandwich.",
+    "Cut out a snowman with the snowman cookie cutter.",
+    "Cut snowflakes out of the cheese, or use cheese circles as snowballs.",
+    "Put the snowman on a plain plate and give him a face, hat, buttons and arms with raisins, carrot and pretzel sticks.",
+    "Cover the ground in popcorn 'snow' and plant green pepper trees.",
+    "Add the cheese snowflakes. Extra idea: cheese stars, a cheese sun or a little house."
+   ],
+   "grown_up": "A grown-up cuts the carrot and the pepper. Popcorn and raisins can be a choking risk for little brothers and sisters, so swap them for soft foods for kids under 4.",
+   "allergens": [
+    "peanuts",
+    "wheat",
+    "milk"
+   ],
+   "photo": {
+    "title": "File:A Snowman pancakes.jpg",
+    "caption": "Snowman pancakes. Not the USDA's sandwich, but the same snowy idea.",
+    "page": "https://commons.wikimedia.org/wiki/A_Snowman_pancakes.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/A_Snowman_pancakes.jpg/960px-A_Snowman_pancakes.jpg",
+    "author": "Peachyeung316",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/f02.jpg"
+   },
+   "review_notes": [
+    "Replaces The Caw-invented marshmallow snowmen (Narek: never invent). Source is a USDA MyPlate blog post; the age warning is ours."
+   ],
+   "source": {
+    "name": "USDA",
+    "url": "https://www.usda.gov/node/18614",
+    "title": "MyPlate Snowman Scene"
+   },
+   "origin": "Idea and steps from the USDA's MyPlate team (a US government work, public domain), shortened a little by The Caw."
+  },
+  {
+   "kind": "on_this_day",
+   "age": "7+",
+   "date": "1901-12-12",
+   "year": "1901",
+   "headline": "On this day: a radio message crossed the ocean for the first time",
+   "dek": "Exactly 125 years ago, three tiny clicks changed the world.",
+   "body": [
+    "Back in 1901 there were no phones that could call across the sea and no radio shows at all. An Italian inventor named Guglielmo Marconi dreamed of sending a message through the air, with no wires, all the way across the Atlantic Ocean.",
+    "His team built a huge radio sender at Poldhu, in Cornwall, England, while Marconi sailed to Signal Hill in Newfoundland, now part of Canada, about 2,100 miles away. It was so windy there that his antenna wire had to be pulled up into the sky by a big kite!",
+    "On December 12, 1901, Marconi sat with an earphone pressed to his ear, listening as hard as he could. Then he heard it: click, click, click. Three short clicks are the letter S in Morse code, and these had traveled all the way from England.",
+    "Some scientists didn't believe him at first, but soon radio messages were crossing oceans every day, helping ships at sea and, later, bringing music and news into people's homes. In 1909 Marconi won the Nobel Prize in Physics."
+   ],
+   "word_helper": [
+    {
+     "word": "antenna",
+     "meaning": "a wire or rod that sends out or catches radio signals"
+    },
+    {
+     "word": "Morse code",
+     "meaning": "a way of writing letters with short and long beeps or clicks"
+    }
+   ],
+   "crow_check": {
+    "q": "What held up Marconi's antenna wire?",
+    "options": [
+     "A tall tree",
+     "A big kite",
+     "A ship's mast"
+    ],
+    "answer": 1,
+    "para": 1
+   },
+   "photo": {
+    "title": "File:Marconi at Signal Hill with instruments used to receive the first Transatlantic signals - December 1901.jpg",
+    "author_fixed": "James M. Vey (1901)",
+    "caption": "Marconi at Signal Hill with the radio equipment he used in December 1901.",
+    "page": "https://commons.wikimedia.org/wiki/Marconi_at_Signal_Hill_with_instruments_used_to_receive_the_first_Transatlantic_signals_-_December_1901.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Marconi_at_Signal_Hill_with_instruments_used_to_receive_the_first_Transatlantic_signals_-_December_1901.jpg/960px-Marconi_at_Signal_Hill_with_instruments_used_to_receive_the_first_Transatlantic_signals_-_December_1901.jpg",
+    "author": "James M. Vey (1901)",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/f05.jpg"
+   },
+   "review_notes": [
+    "No source link: Britannica and Wikipedia are not on the whitelist. Facts checked against Wikipedia 'On this day' (December 12)."
+   ],
+   "origin": "Real history, not made up: facts from Wikipedia's 'On this day' list for December 12 and Marconi's biography."
+  },
+  {
+   "kind": "story",
+   "age": "6+",
+   "headline": "The Elves and the Shoemaker",
+   "dek": "A Christmas-time fairy tale by the Brothers Grimm, more than 200 years old.",
+   "body": [
+    "Once upon a time there was a shoemaker who worked very hard but grew poorer and poorer, until he only had enough leather left for one last pair of shoes. In the evening he cut out the pieces, left them on his workbench and went to bed, planning to sew them in the morning.",
+    "When he woke up, the shoes were already finished! Every stitch was perfect, and the first customer who saw them loved them so much that he paid extra. With that money the shoemaker bought leather for two pairs, cut them out at night, and in the morning found them finished too. It kept happening, night after night, until he and his wife were no longer poor.",
+    "One evening shortly before Christmas, the shoemaker said, 'Let's stay up and see who is helping us.' They hid behind some coats, and at midnight two tiny elves with no clothes on climbed onto the bench and stitched and tapped so fast that the shoemaker could hardly believe his eyes. Then they ran off.",
+    "'They made us rich, and they must be freezing,' said the wife. So she sewed them tiny shirts, coats, trousers and stockings, and the shoemaker made each of them a pair of tiny shoes. That night the elves found the presents, dressed in a flash, and danced and hopped around the room singing that they looked far too fine to be shoemakers anymore. Then they skipped out the door and never came back, but the shoemaker and his wife did well for the rest of their lives."
+   ],
+   "crow_check": {
+    "q": "How did the shoemaker and his wife thank the elves?",
+    "options": [
+     "They gave them money",
+     "They made them clothes and shoes",
+     "They threw them a party"
+    ],
+    "answer": 1,
+    "para": 3
+   },
+   "photo": {
+    "title": "File:ElvesShoemaker-Crane1886.jpg",
+    "caption": "The elves at work, drawn by Walter Crane in 1886.",
+    "page": "https://commons.wikimedia.org/wiki/ElvesShoemaker-Crane1886.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/ElvesShoemaker-Crane1886.jpg/960px-ElvesShoemaker-Crane1886.jpg",
+    "author": "Walter Crane",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/f06.jpg"
+   },
+   "review_notes": [
+    "Replaces The Caw-invented reindeer story (Narek: never invent). Classic Grimm tale, retold close to the original (KHM 39). In the original the elves are naked; kept as 'with no clothes on', which is how picture-book versions tell it."
+   ],
+   "origin": "A fairy tale by the Brothers Grimm, first published in 1812 (public domain). Retold by The Caw in simpler words, keeping the story the same."
+  },
+  {
+   "kind": "prank",
+   "age": "6+",
+   "year": "2008",
+   "where": "BBC, United Kingdom",
+   "headline": "The BBC 'discovered' penguins that can fly",
+   "dek": "In 2008 a nature film showed penguins soaring off to the rainforest for the winter.",
+   "body": [
+    "Penguins can swim like torpedoes, but everyone knows they can't fly. So imagine the surprise on April 1, 2008, when the BBC showed a trailer for a new nature series called Miracles of Evolution, starring a flock of Adélie penguins taking off into the sky!",
+    "In the film, the penguins escape the long, freezing Antarctic winter by flapping off over icebergs, and even through a hole in one, all the way to the warm rainforests of South America. The film warned viewers not to go looking for them, because flying penguins are rare, shy and very hard to spot.",
+    "The narrator was Terry Jones, a famous comedian from the Monty Python team, standing among real penguins in the snow. The BBC mixed real film of Adélie penguins with clever computer animation, and two big newspapers even wrote about the amazing discovery that morning.",
+    "One newspaper editor smelled a rat, or maybe a fish. He noticed the date, the comedian, and the name of the scientist behind the film, Professor Alid Loyas, which turns out to be a jumbled-up way of writing April Fools Day! Next time you see a penguin, check whether it's packing a suitcase."
+   ],
+   "word_helper": [
+    {
+     "word": "trailer",
+     "meaning": "a short video that shows bits of a new film or show"
+    },
+    {
+     "word": "animation",
+     "meaning": "pictures made by an artist or a computer that look like they move"
+    }
+   ],
+   "crow_check": {
+    "q": "Where did the flying penguins go for the winter?",
+    "options": [
+     "To the rainforests of South America",
+     "To the North Pole",
+     "To a zoo in London"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "source": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Flying_penguin_hoax",
+    "title": "Flying penguin hoax"
+   },
+   "origin": "A real, documented prank, not made up: facts from Wikipedia's article 'Flying penguin hoax'. Retold by The Caw.",
+   "photo": {
+    "title": "File:Penguin flying.jpg",
+    "caption": "A real penguin leaping. Sadly, it lands right back on the ice!",
+    "page": "https://commons.wikimedia.org/wiki/Penguin_flying.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Penguin_flying.jpg/960px-Penguin_flying.jpg",
+    "author": "Jason Auch",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/f04.jpg"
+   },
+   "review_notes": [
+    "New 'World's Best Pranks' card (Narek 2026-12-03), replaces 'The never-ending present'. Winter theme for the Christmas issue."
+   ]
+  }
+ ],
+ "order": [
+  "s1",
+  "r1",
+  "s2",
+  "f1",
+  "s3",
+  "s4",
+  "f2",
+  "s5",
+  "r2",
+  "s6",
+  "f3",
+  "s7",
+  "r3",
+  "s8",
+  "f4"
+ ]
+}

@@ -1,0 +1,915 @@
+{
+ "issue": "2026-W48",
+ "theme": "thanksgiving",
+ "date": "2026-11-28",
+ "title": "The Caw, issue of November 28, 2026",
+ "status": "published",
+ "stories": [
+  {
+   "rubric": "animals",
+   "country": "Australia",
+   "headline": "Scientists named four tiny bugs after Taylor Swift",
+   "dek": "They're yellow with a splash of red, just like the singer's famous look.",
+   "body": [
+    "Some fans buy T-shirts, and some fans name brand-new animals after their favorite singer. Scientist Sarah Schroeder has been a Taylor Swift fan her whole life, so when she got the chance to name some newly discovered insects, she knew exactly what to do.",
+    "The bugs are plant bugs that live in she-oak trees in Australia and munch on their flowers. Each one is about as big as the head of a pin, so you'd need sharp eyes to spot one. Schroeder and her teacher, Christiane Weirauch from the University of California, Riverside, compared their shapes, colors and genes and found 12 species that nobody had ever described before.",
+    "They sorted the new bugs into five groups, and one group got the name Swiftiephylus. Schroeder picked four yellow bugs with little splashes of red for it, because Taylor is known for her blond hair and bright red lipstick. One is called S. taylorae, and the other three are named after her albums in Latin: Lover, Fearless and The Tortured Poets Department.",
+    "There's a serious side too, which is that there may be millions of insects that scientists haven't named yet. Schroeder says you can't protect something if you don't even know it's there, so every new name helps. And a catchy name like this one gets a lot more people listening!"
+   ],
+   "word_helper": [
+    {
+     "word": "species",
+     "meaning": "one kind of living thing, like ladybugs or house cats"
+    },
+    {
+     "word": "genes",
+     "meaning": "tiny instructions inside every living thing that decide how it looks and grows"
+    }
+   ],
+   "crow_check": {
+    "q": "Why did Schroeder pick yellow bugs with red splashes?",
+    "options": [
+     "They were the biggest bugs",
+     "They matched Taylor Swift's blond hair and red lipstick",
+     "Taylor Swift asked for them"
+    ],
+    "answer": 1,
+    "para": 2
+   },
+   "quiz": {
+    "q": "How big is each of these bugs?",
+    "options": [
+     "About as big as a pinhead",
+     "As big as a mouse",
+     "As long as your hand"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Science News Explores",
+    "url": "https://www.snexplores.org/article/new-taylor-swift-insects",
+    "title": "Meet Swiftiephylus, a group of insects named after Taylor Swift"
+   },
+   "photo": {
+    "title": "File:Miridae (24041065204).jpg",
+    "caption": "A plant bug from the same big bug family. This is not one of the new Swiftiephylus species.",
+    "page": "https://commons.wikimedia.org/wiki/Miridae_%2824041065204%29.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Miridae_%2824041065204%29.jpg/960px-Miridae_%2824041065204%29.jpg",
+    "author": "Donald Hobern from Copenhagen, Denmark",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s01.jpg"
+   },
+   "review_notes": [
+    "The species were described on September 9; Science News Explores wrote about them on November 20."
+   ]
+  },
+  {
+   "rubric": "space",
+   "country": "USA",
+   "headline": "Voyager 1 is now so far away that its messages take a whole day",
+   "dek": "Launched in 1977, the little spacecraft just hit a giant new milestone.",
+   "body": [
+    "Imagine sending a text to a friend and waiting a full day for it to arrive, and then another full day for the reply. That's what it's like to talk to NASA's Voyager 1 now. On November 18, it became the first spacecraft ever to be one light-day away from Earth.",
+    "A light-day is how far light travels in 24 hours, which is about 16.1 billion miles. Light is the fastest thing there is, so this is seriously far! Sunlight reaches the Moon in just over a second and Neptune in about four hours, so Voyager 1 is way past all the planets.",
+    "Voyager 1 and its twin, Voyager 2, blasted off in 1977, when your grandparents might have been kids. They flew past Jupiter and Saturn and sent back the first sharp pictures of them, and Voyager 2 is still the only spacecraft that has visited Uranus and Neptune up close.",
+    "The old explorer is having a little trouble right now. Since November 14, it hasn't sent back its science data, although it's still beaming a simple radio signal home. That signal is how engineers knew it had reached the light-day mark, and they're working on the problem with a lot of patience, because every question takes two days to answer!"
+   ],
+   "word_helper": [
+    {
+     "word": "milestone",
+     "meaning": "an important point reached on a long journey"
+    },
+    {
+     "word": "engineers",
+     "meaning": "people who design, build and fix machines"
+    }
+   ],
+   "crow_check": {
+    "q": "How long does a message take to reach Voyager 1 now?",
+    "options": [
+     "One second",
+     "One whole day",
+     "One year"
+    ],
+    "answer": 1,
+    "para": 0
+   },
+   "quiz": {
+    "q": "In what year did the two Voyager spacecraft launch?",
+    "options": [
+     "1977",
+     "2007",
+     "1957"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261120075554.htm",
+    "title": "NASA's Voyager 1 is now so far away that light takes 24 hours to reach it"
+   },
+   "photo": {
+    "title": "File:Voyager testing at JPL.jpg",
+    "caption": "Engineers testing a Voyager spacecraft at NASA's Jet Propulsion Laboratory before launch.",
+    "page": "https://commons.wikimedia.org/wiki/Voyager_testing_at_JPL.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Voyager_testing_at_JPL.jpg/960px-Voyager_testing_at_JPL.jpg",
+    "author": "JOHN GREGOIRE, NASA/JPL",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/s02.jpg"
+   },
+   "review_notes": [
+    "Story mentions the data problem; kept upbeat. Status may have changed since November 20."
+   ]
+  },
+  {
+   "rubric": "kid_heroes",
+   "country": "USA",
+   "headline": "A town in Indiana has its very own superhero: Banana Man",
+   "dek": "He rides his bike in a banana suit, and the whole town can't stop smiling.",
+   "body": [
+    "Some cities have Batman or Spider-Man, but the small town of Linton, Indiana, has someone even more a-peel-ing. His name is Banana Man, and he's been zooming around town on his bike for a few months now.",
+    "Videos of him started popping up online, and they seem to show a boy about middle school age riding all over Linton in a big yellow banana costume. Nobody makes a fuss about who's inside the suit, because the mystery is half the fun.",
+    "Banana Man has a signature move, which is a big thumbs-up with his yellow glove. He also hands out homemade cards with a drawing of a smiling banana, signed with just two letters: BM.",
+    "People in Linton say everybody knows Banana Man. Drivers honk and wave, and some even pull over to take pictures, and now you can buy Banana Man T-shirts around town. It turns out that one kid, one costume and a lot of kindness can bring a whole town together. That's one bunch of good news!"
+   ],
+   "word_helper": [
+    {
+     "word": "signature",
+     "meaning": "something a person always does, so everyone knows it's them"
+    },
+    {
+     "word": "costume",
+     "meaning": "special clothes you wear to look like someone or something else"
+    }
+   ],
+   "crow_check": {
+    "q": "What does Banana Man hand out to people?",
+    "options": [
+     "Real bananas",
+     "Homemade cards with a smiling banana",
+     "Stickers of superheroes"
+    ],
+    "answer": 1,
+    "para": 2
+   },
+   "quiz": {
+    "q": "How does Banana Man get around town?",
+    "options": [
+     "On a bike",
+     "On a horse",
+     "In a yellow car"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/small-town-gets-a-superhero-banana-man-peels-around-on-bike-leaving-smiles-in-his-wake/",
+    "title": "Small Town Gets a Superhero: 'Banana Man' Peels Around on a Bike Leaving Smiles in His Wake"
+   },
+   "photo": {
+    "title": "File:People in banana costumes watching Jessie Diggins at the Loppet Cup in Minneapolis.jpg",
+    "caption": "Banana costumes are a crowd favorite! These fans are in Minneapolis, not Linton.",
+    "page": "https://commons.wikimedia.org/wiki/People_in_banana_costumes_watching_Jessie_Diggins_at_the_Loppet_Cup_in_Minneapolis.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/People_in_banana_costumes_watching_Jessie_Diggins_at_the_Loppet_Cup_in_Minneapolis.jpg/960px-People_in_banana_costumes_watching_Jessie_Diggins_at_the_Loppet_Cup_in_Minneapolis.jpg",
+    "author": "Lorie Shaull / Lorie Shaull",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s03.jpg"
+   },
+   "review_notes": [
+    "kid_heroes pick: the source says the videos 'appeared to show a boy about middle school age'; his name is not given, so we keep him anonymous. Source cites a CBS News report."
+   ]
+  },
+  {
+   "rubric": "dinosaurs",
+   "country": "Scotland",
+   "headline": "A famous fossil called Lizzie fooled scientists for 30 years",
+   "dek": "X-rays show the 'first reptile' was really more like a fish with legs.",
+   "body": [
+    "Back in 1984, someone in Scotland found a small fossil that looked a lot like a lizard. It was about 345 million years old, which is way older than the dinosaurs, and it got the cute nickname Lizzie. For decades, scientists thought Lizzie was one of the very first reptiles, an early cousin of lizards, birds and even us.",
+    "The trouble was that the fossil was squashed flat between two slabs of rock, so nobody could see inside it. This year, a team from the American Museum of Natural History and the University of Oxford took Lizzie to a super-powerful X-ray machine in Grenoble, France.",
+    "The X-rays showed things nobody expected. Lizzie had gills, which are what fish use to breathe underwater, and a fishy mouth with thousands of tiny teeth. So Lizzie wasn't a land reptile at all, but an animal that lived in the water, or maybe in and out of it, like a frog.",
+    "It's a great reminder that looks can be tricky. Lizzie had legs with toes and little claws, and now scientists think those features showed up earlier than they believed, in animals that still lived near water. Lizzie may have lost her reptile title, but she's helping rewrite the story of life on land!"
+   ],
+   "word_helper": [
+    {
+     "word": "fossil",
+     "meaning": "the remains of a very old plant or animal, turned to stone"
+    },
+    {
+     "word": "gills",
+     "meaning": "body parts that fish use to breathe underwater"
+    }
+   ],
+   "crow_check": {
+    "q": "What did the X-rays find inside Lizzie?",
+    "options": [
+     "Gills and thousands of tiny teeth",
+     "Feathers and a beak",
+     "A dinosaur egg"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "quiz": {
+    "q": "Where was the Lizzie fossil found?",
+    "options": [
+     "Scotland",
+     "Brazil",
+     "Japan"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261125045307.htm",
+    "title": "This 345-million-year-old fossil had scientists fooled for decades"
+   },
+   "photo": {
+    "title": "File:Westlothiana BW.jpg",
+    "caption": "An artist's drawing of Westlothiana, the animal nicknamed Lizzie, as scientists imagined it before the new study.",
+    "page": "https://commons.wikimedia.org/wiki/Westlothiana_BW.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Westlothiana_BW.jpg/960px-Westlothiana_BW.jpg",
+    "author": "Nobu Tamura (http://spinops.blogspot.com)",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s04.jpg"
+   },
+   "review_notes": [
+    "Source says the fossil was found in 1984 and studied as a reptile after 1990; 'about 30 years' rounds the 'nearly three decades' in the source."
+   ]
+  },
+  {
+   "rubric": "invention",
+   "country": "USA",
+   "headline": "Scientists made LEGO-like bricks out of fake Moon dust",
+   "dek": "One day, astronauts might build Moon bases from the ground under their boots.",
+   "body": [
+    "If you ever build a house on the Moon, you won't want to carry all the bricks from Earth, because rockets are expensive and space is tight. So scientists at the University of Arkansas tried a clever idea: turning Moon dust into building blocks.",
+    "Real Moon dust is very hard to get, so the team used a pretend version made on Earth that matches the dust brought home by the Apollo astronauts. They spread a thin layer of the powder, zapped it with a laser to melt the grains together, then added another layer and zapped again, over and over. That's a kind of 3D printing!",
+    "The bricks are only a few centimeters across, and some are shaped like crosses or the letter H, so they click together a bit like LEGO pieces. The cool part is that nothing else holds them together, no glue at all. Cole McCallum, who did the work as a college student, says the dust is simply sticking to itself.",
+    "The bricks aren't strong enough to hold up a real building yet, because they still have lots of tiny holes inside. But it's a solid first step, and maybe someday a kid like you will design the first Moon house!"
+   ],
+   "word_helper": [
+    {
+     "word": "laser",
+     "meaning": "a very strong, narrow beam of light that can heat things up"
+    },
+    {
+     "word": "astronauts",
+     "meaning": "people who travel into space"
+    }
+   ],
+   "crow_check": {
+    "q": "What holds the Moon dust bricks together?",
+    "options": [
+     "Special glue from Earth",
+     "Nothing, the dust sticks to itself",
+     "Tiny nails"
+    ],
+    "answer": 1,
+    "para": 2
+   },
+   "quiz": {
+    "q": "Which letter are some of the bricks shaped like?",
+    "options": [
+     "H",
+     "Z",
+     "Q"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261119194525.htm",
+    "title": "Scientists turn Moon dust into LEGO-like bricks for future lunar bases"
+   },
+   "photo": {
+    "title": "File:JSC-1A lunar simulant jar.agr.jpg",
+    "caption": "A jar of pretend Moon dust made on Earth. The Arkansas team used a different kind.",
+    "page": "https://commons.wikimedia.org/wiki/JSC-1A_lunar_simulant_jar.agr.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/JSC-1A_lunar_simulant_jar.agr.jpg/960px-JSC-1A_lunar_simulant_jar.agr.jpg",
+    "author": "ArnoldReinhold",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s05.jpg"
+   },
+   "review_notes": [
+    "'A few centimeters' kept from the source; about an inch."
+   ]
+  },
+  {
+   "rubric": "good_news",
+   "country": "Canada",
+   "headline": "A noisy park in Montreal now sounds like the beach",
+   "dek": "Hidden speakers play waves and seabirds to drown out the traffic.",
+   "body": [
+    "Picture a little park squeezed between two busy roads, with cars honking and engines rumbling all day. That's what Parc des Madelinots in Montreal, Canada, used to sound like. Now, if you stand there, you might hear waves splashing, seabirds calling and feet crunching on sand.",
+    "The beach didn't really move to the city, of course. Since 2023, four speakers in the park have played real sounds recorded on the Magdalen Islands, far away in eastern Canada, by a sound artist named Charles Montambault.",
+    "Those islands were picked for a reason. Many years ago, lots of island families moved to this part of Montreal to find work, and they missed the sea. So the sounds make the park calmer and also remind people of their families' old home.",
+    "Scientists call this soundscaping, which means fixing a noisy place with nicer sounds instead of just trying to make it quiet. Other cities are trying it too, like Warsaw in Poland, where train station stairs play notes like giant piano keys. What sound would you play in your park?"
+   ],
+   "word_helper": [
+    {
+     "word": "speakers",
+     "meaning": "machines that play music and sounds out loud"
+    },
+    {
+     "word": "recorded",
+     "meaning": "saved so it can be played again later"
+    }
+   ],
+   "crow_check": {
+    "q": "Where were the beach sounds recorded?",
+    "options": [
+     "On the Magdalen Islands",
+     "In a music studio in Paris",
+     "At a zoo"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "What do scientists call fixing a noisy place with nicer sounds?",
+    "options": [
+     "Soundscaping",
+     "Noise painting",
+     "Beach building"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Reasons to be Cheerful",
+    "url": "https://reasonstobecheerful.world/montreal-harnessing-ocean-sounds-countering-traffic-noise/",
+    "title": "Montreal Is Harnessing Soothing Ocean Sounds to Combat Traffic Noise"
+   },
+   "photo": {
+    "title": "File:Parc Norman-Dawe, sur la rue Woodland, à Verdun (Montréal, Québec, Canada).jpg",
+    "caption": "Another small park in the same Montreal neighborhood, Verdun. This is not Parc des Madelinots.",
+    "page": "https://commons.wikimedia.org/wiki/Parc_Norman-Dawe%2C_sur_la_rue_Woodland%2C_%C3%A0_Verdun_%28Montr%C3%A9al%2C_Qu%C3%A9bec%2C_Canada%29.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Parc_Norman-Dawe%2C_sur_la_rue_Woodland%2C_%C3%A0_Verdun_%28Montr%C3%A9al%2C_Qu%C3%A9bec%2C_Canada%29.jpg/960px-Parc_Norman-Dawe%2C_sur_la_rue_Woodland%2C_%C3%A0_Verdun_%28Montr%C3%A9al%2C_Qu%C3%A9bec%2C_Canada%29.jpg",
+    "author": "Maxime Laterreur",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s06.jpg"
+   },
+   "review_notes": []
+  },
+  {
+   "rubric": "technology",
+   "country": "USA",
+   "headline": "This washing machine cleans clothes with no water at all",
+   "dek": "Its secret ingredient is carbon dioxide, the gas you breathe out.",
+   "body": [
+    "Every washing machine you've ever seen uses water, and then the dryer uses heat. But some special machines clean clothes using carbon dioxide instead, which is the same gas that puts the fizz in soda.",
+    "Here's the trick. When you squeeze carbon dioxide really hard, it turns into a liquid that can wiggle into fabric and carry the dirt away. When the squeezing stops, it turns back into gas and floats off, so the clothes come out clean and already dry!",
+    "The idea started in 1990, when an airplane company used it to clean grease off electronic parts. Today a company in Colorado called Tersus Solutions uses giant machines, each about 10 feet tall, that can wash a dozen sleeping bags at once. They clean outdoor gear and even firefighters' suits in about 45 minutes.",
+    "Big companies like LG and Samsung are now trying to shrink the idea to fit in a home. That's tricky, because the machines need lots of pressure, kind of like a super-strong soda bottle. If it works, families could save lots of water, since an average family runs about 300 loads of laundry a year."
+   ],
+   "word_helper": [
+    {
+     "word": "pressure",
+     "meaning": "how hard something is being pushed or squeezed"
+    },
+    {
+     "word": "fabric",
+     "meaning": "cloth that clothes are made from"
+    }
+   ],
+   "crow_check": {
+    "q": "Why do the clothes come out dry?",
+    "options": [
+     "A fan blows on them",
+     "The carbon dioxide turns back into gas and floats away",
+     "They hang outside"
+    ],
+    "answer": 1,
+    "para": 1
+   },
+   "quiz": {
+    "q": "What does carbon dioxide also do in soda?",
+    "options": [
+     "Makes it fizzy",
+     "Makes it sweet",
+     "Makes it purple"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Reasons to be Cheerful",
+    "url": "https://reasonstobecheerful.world/carbon-dioxide-laundry-machine/",
+    "title": "The Waterless, Hyper-Efficient Machines That Clean Clothes With Carbon Dioxide"
+   },
+   "photo": {
+    "title": "File:Laundromat Washing Machines & Laundry Equipment.jpg",
+    "caption": "Ordinary washing machines that use water. The carbon dioxide machines are much bigger.",
+    "page": "https://commons.wikimedia.org/wiki/Laundromat_Washing_Machines_%26_Laundry_Equipment.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Laundromat_Washing_Machines_%26_Laundry_Equipment.jpg/960px-Laundromat_Washing_Machines_%26_Laundry_Equipment.jpg",
+    "author": "ArtOfHappiness",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s07.jpg"
+   },
+   "review_notes": [
+    "Source (originally from Grist) says the machines are 'a roughly 10-foot cube'; written as 'about 10 feet tall'. 'An airplane company' = Hughes Aircraft."
+   ]
+  },
+  {
+   "rubric": "birthday",
+   "country": "USA",
+   "headline": "Happy birthday, Jerry Lawson, the man who gave us game cartridges",
+   "dek": "He was born on December 1, 1940, and he helped make home video games swappable.",
+   "body": [
+    "Have you ever slid a game into a console and started playing? You can thank Jerry Lawson for that. He was born on December 1, 1940, in Brooklyn, New York, and he's often called the father of the video game cartridge.",
+    "Jerry loved science from the start. His parents cheered on his hobbies, like chemistry and ham radio, which is a way to chat with people far away by radio. When he was 13 he got his own radio license and built a radio station at home, and as a teenager he earned money fixing TV sets.",
+    "In 1970 he started working at a company in California called Fairchild. In his garage he built one of the very first arcade games that ran on a tiny computer chip, called Demolition Derby. Then he led the team that made sturdy game cartridges for a home console called the Fairchild Channel F.",
+    "Before that, most home game machines only had the games built inside them. With cartridges, you could buy new games and pop them in whenever you wanted. Jerry was also one of the first Black computer engineers in Silicon Valley, and every game you swap today owes him a big thank-you!"
+   ],
+   "word_helper": [
+    {
+     "word": "console",
+     "meaning": "a machine you connect to a TV to play video games"
+    },
+    {
+     "word": "cartridge",
+     "meaning": "a small plastic case with a game inside that you plug into a console"
+    }
+   ],
+   "crow_check": {
+    "q": "What did Jerry do as a teenager to earn money?",
+    "options": [
+     "He fixed TV sets",
+     "He sold lemonade",
+     "He walked dogs"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "What is Jerry Lawson often called?",
+    "options": [
+     "The father of the video game cartridge",
+     "The king of pinball",
+     "The inventor of the TV"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jerry_Lawson_(engineer)",
+    "title": "Jerry Lawson (engineer)"
+   },
+   "photo": {
+    "title": "File:Fairchild-Channel-F.jpg",
+    "caption": "The Fairchild Channel F console. The cartridge slot is on the right.",
+    "page": "https://commons.wikimedia.org/wiki/Fairchild-Channel-F.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Fairchild-Channel-F.jpg/960px-Fairchild-Channel-F.jpg",
+    "author": "Evan-Amos",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s08.jpg"
+   },
+   "review_notes": [
+    "Birthday falls in the issue week (Nov 28 to Dec 5); 86th birthday, not a round one, picked because he fits a kid audience best.",
+    "Video added (Narek 2026-12-03): official channel, embedding allowed (oEmbed 200). Editor: please watch it once before it goes to kids."
+   ],
+   "video": {
+    "youtube_id": "tZO6DcMT0NI",
+    "channel": "The Strong Museum",
+    "title": "See Jerry Lawson's collection at The Strong National Museum of Play"
+   }
+  }
+ ],
+ "reviews": [
+  {
+   "kind": "app",
+   "age": "8+",
+   "headline": "Seek turns every walk into a nature treasure hunt",
+   "dek": "Point your camera at a bug or a flower and find out what it is. Common Sense Media says 8+.",
+   "verdict": "Free, simple and great for curious nature detectives.",
+   "body": [
+    "Ever found a weird bug on the sidewalk and wondered what it was? Seek by iNaturalist is a free app that helps you find out. You point the camera at a bird, a bug, a flower or a plant, and the app tries to name it.",
+    "It figures things out using a huge collection of nature sightings from people all over the world, plus where you are. Every new species you find earns you a badge, and each one has its own page with its real scientific name and the time of year it's seen most.",
+    "Clear photos work best, so tall trees and speedy squirrels can be tricky, and sometimes the app just says it's not sure. When you start, it reminds you to stay safe and never bother wild animals, which is a good rule anyway.",
+    "Your badges and photos stay on your own device, so you don't have to share your pictures or where you are. There's nothing to buy and nothing scary inside. Common Sense Media says it's great for ages 8 and up, so grab a grown-up and go exploring!"
+   ],
+   "word_helper": [
+    {
+     "word": "badge",
+     "meaning": "a little award picture you collect for doing something"
+    }
+   ],
+   "crow_check": {
+    "q": "What do you earn for every new species you find?",
+    "options": [
+     "A badge",
+     "Real money",
+     "A new phone"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "How much does Seek cost?",
+    "options": [
+     "It's free",
+     "$10",
+     "$1 a week"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/app-reviews/seek-by-inaturalist",
+    "title": "Seek by iNaturalist: Parents' Guide & App Review"
+   },
+   "review_notes": [
+    "Common Sense lists iPhone and iPad; the app also exists for Android, not mentioned in the text."
+   ],
+   "photo": {
+    "kind": "product_art",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource114/v4/30/9b/37/309b3775-6975-8bee-fa2d-38d49ab67dec/46fc4e87-fa48-4f86-9bae-42a59bf2e2b0_iPhone8Plus-1.png/600x1067bb.png",
+    "page": "https://apps.apple.com/us/app/seek-by-inaturalist/id1353224144",
+    "author": "iNaturalist",
+    "license": "Official artwork, shown for review (via App Store)",
+    "license_url": null,
+    "provider": "App Store",
+    "caption": "A real screen from the Seek app.",
+    "local": "photos/art-app.jpg"
+   }
+  },
+  {
+   "kind": "game",
+   "age": "8+",
+   "headline": "Untitled Goose Game lets you be the naughtiest goose in town",
+   "dek": "Honk, flap and sneak your way through a to-do list of mischief. Common Sense Media says 8+.",
+   "verdict": "Silly, sneaky puzzle fun where the goose is the star troublemaker.",
+   "body": [
+    "Most games want you to be the hero. In Untitled Goose Game, you're a goose, and a very cheeky one! You waddle into a quiet English village with a to-do list, and every item on it is a little bit of mischief.",
+    "You might need to steal a gardener's rake, make someone trip into a puddle or sneak a radio away. Your only tools are honking, flapping your wings and grabbing things with your beak, so you have to think ahead and plan your tricks.",
+    "There's no real violence, just slapstick, like grown-ups slipping and falling over. If something goes wrong, you simply waddle around and try again. One thing parents might notice is that a few villagers have pipes for smoking, and you can steal those too.",
+    "The game works on Nintendo Switch, Windows and Mac, and you buy it once with nothing extra to pay for inside. Common Sense Media says it's fine for ages 8 and up. Just remember to save your honking for the game and not for real geese!"
+   ],
+   "word_helper": [
+    {
+     "word": "mischief",
+     "meaning": "naughty but harmless tricks"
+    },
+    {
+     "word": "slapstick",
+     "meaning": "silly comedy where people slip, trip and fall in funny ways"
+    }
+   ],
+   "crow_check": {
+    "q": "What does the goose use to do its tricks?",
+    "options": [
+     "Honking, flapping and its beak",
+     "A magic wand",
+     "A remote control"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "What do you get at the start of the game?",
+    "options": [
+     "A to-do list of mischief",
+     "A sword",
+     "A map of space"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/game-reviews/untitled-goose-game",
+    "title": "Untitled Goose Game: Parents' Guide & Game Review"
+   },
+   "review_notes": [
+    "Steam store art used; game is also on other platforms not named by Common Sense."
+   ],
+   "photo": {
+    "kind": "product_art",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/837470/library_600x900.jpg",
+    "page": "https://store.steampowered.com/app/837470/Untitled_Goose_Game/",
+    "author": "© 2019-2020 House House in cooperation with Panic",
+    "license": "Official artwork, shown for review (via Steam)",
+    "license_url": null,
+    "provider": "Steam",
+    "caption": "The official cover art of Untitled Goose Game.",
+    "local": "photos/art-game.jpg"
+   }
+  },
+  {
+   "kind": "movie",
+   "age": "6+",
+   "headline": "Paddington 2 is a cozy movie about a bear who sees the best in everyone",
+   "dek": "Marmalade, a stolen pop-up book and a prison full of new friends. Common Sense Media says 6+.",
+   "verdict": "Funny, warm and full of kindness, perfect for a Thanksgiving movie night.",
+   "body": [
+    "Paddington is a polite little bear from Peru who lives with the Brown family in London. His Aunt Lucy is turning 100, and he finds the perfect present for her, an old pop-up book of London. To pay for it, he takes all kinds of odd jobs, with very messy results.",
+    "Then the book gets stolen, and poor Paddington gets the blame! He ends up in prison, where the inmates look tough at first. But with good manners and marmalade sandwiches, he makes friends with the grumpy cook, Knuckles McGinty.",
+    "Most of the action is silly slapstick, plus an exciting chase on a train and a sword fight with the villain. There are a couple of tense or sad moments, like when Paddington nearly drowns and when he cries because the Browns miss a visit, but it all works out.",
+    "The movie is rated PG and lasts about an hour and three quarters. Common Sense Media says it's great for ages 6 and up and loves its big message: be kind and polite, and you'll find friends in surprising places. Pass the marmalade!"
+   ],
+   "word_helper": [
+    {
+     "word": "inmates",
+     "meaning": "people who have to stay in a prison"
+    },
+    {
+     "word": "villain",
+     "meaning": "the bad guy in a story"
+    }
+   ],
+   "crow_check": {
+    "q": "Why does Paddington want the pop-up book?",
+    "options": [
+     "As a present for Aunt Lucy's 100th birthday",
+     "To sell it for money",
+     "To learn how to read"
+    ],
+    "answer": 0,
+    "para": 0
+   },
+   "quiz": {
+    "q": "Who becomes Paddington's friend in prison?",
+    "options": [
+     "Knuckles McGinty",
+     "Captain Hook",
+     "Mr. Grinch"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/movie-reviews/paddington-2",
+    "title": "Paddington 2: Parents' Guide & Movie Review"
+   },
+   "review_notes": [
+    "Film from 2018 (archive issue, Thanksgiving week pick). Common Sense mentions a backstory murder of a circus performer; left out."
+   ],
+   "photo": {
+    "kind": "product_art",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Video128/v4/cb/a3/4c/cba34c58-a3a9-e865-8daa-ea8076e44f0a/pr_source.lsr/800x1200bb.jpg",
+    "page": "https://itunes.apple.com/us/movie/paddington-2/id1330715390",
+    "author": "Warner Bros. / StudioCanal (Paddington 2, 2017)",
+    "license": "Official artwork, shown for review (via Apple TV)",
+    "license_url": null,
+    "provider": "Apple TV",
+    "caption": "The official poster of Paddington 2.",
+    "local": "photos/art-movie.jpg"
+   }
+  }
+ ],
+ "coming_up": [
+  {
+   "date": "2026-12-05",
+   "title": "World Soil Day",
+   "text": "The dirt under your feet is full of life, from earthworms to tiny fungi, and almost all our food grows in it. Grab a magnifying glass and see how many creatures you can find in a handful of soil!",
+   "country": "Worldwide",
+   "kind": "nature"
+  },
+  {
+   "date": "2026-12-06",
+   "title": "St. Nicholas Day",
+   "text": "In countries like Germany, the Netherlands and Poland, kids leave their shoes or boots out the night before and wake up to find little treats inside. Don't forget to polish them first!",
+   "country": "Europe",
+   "kind": "culture"
+  },
+  {
+   "date": "2026-12-13",
+   "end": "2026-12-14",
+   "title": "Geminid meteor shower",
+   "text": "One of the best meteor showers of the year lights up the sky, with lots of shooting stars after dark. Wrap up warm, find a dark spot and give your eyes time to adjust.",
+   "country": "Worldwide",
+   "kind": "space",
+   "link": {
+    "name": "NASA",
+    "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-december-2026-skywatching-tips-from-nasa/"
+   }
+  }
+ ],
+ "fun": [
+  {
+   "kind": "recipe",
+   "age": "7+",
+   "headline": "Pumpkin soup with a hint of sweetness",
+   "dek": "A warm, golden soup from a USDA recipe book, just right for Thanksgiving week.",
+   "time": "25 min",
+   "serves": "Not listed (one family pot)",
+   "ingredients": [
+    "3 cups water",
+    "1/4 pound beef round roast, thawed and sliced thinly",
+    "2 cans low-sodium pumpkin (about 30 ounces)",
+    "2 tablespoons maple syrup (or 2 tablespoons brown sugar)",
+    "1/4 teaspoon black pepper",
+    "1/2 teaspoon cinnamon (optional)",
+    "1/4 cup diced onions"
+   ],
+   "steps": [
+    "In a medium-sized pot, bring the water to a boil.",
+    "Add the beef and boil it for 5 to 10 minutes.",
+    "Add the pumpkin, maple syrup and pepper, plus the cinnamon if you like, and mix well.",
+    "Turn the heat down and cook for about 10 minutes.",
+    "Sprinkle 2 teaspoons of onion on top of each bowl and serve hot."
+   ],
+   "grown_up": "A grown-up handles the boiling water and the stove, slices the beef and onions with a sharp knife, and checks the beef reaches 145 °F with a food thermometer.",
+   "allergens": [
+    "none of the big ones in the recipe",
+    "check the labels"
+   ],
+   "source": {
+    "name": "USDA MyPlate Kitchen",
+    "url": "https://www.myplate.gov/recipes/myplate-cnpp/pumpkin-soup",
+    "title": "Pumpkin Soup"
+   },
+   "origin": "Recipe from USDA's 'A Harvest of Recipes with USDA Foods' collection on MyPlate Kitchen (a US government work, public domain). Ingredients and steps as published; time is The Caw's estimate.",
+   "photo": {
+    "title": "File:Pumpkin soup with seeds and croutons in Bosnia and Herzegovina-bs.jpg",
+    "caption": "A bowl of pumpkin soup. Yours will have onions on top instead of seeds.",
+    "page": "https://commons.wikimedia.org/wiki/Pumpkin_soup_with_seeds_and_croutons_in_Bosnia_and_Herzegovina-bs.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Pumpkin_soup_with_seeds_and_croutons_in_Bosnia_and_Herzegovina-bs.jpg/960px-Pumpkin_soup_with_seeds_and_croutons_in_Bosnia_and_Herzegovina-bs.jpg",
+    "author": "Minja Klarić",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/f01.jpg"
+   },
+   "review_notes": [
+    "Page shows no explicit credit line; it sits under myplate-cnpp and links to USDA's 'A Harvest of Recipes with USDA Foods' (FDPIR). Time not given on the page: 25 min is our estimate. Servings not listed."
+   ]
+  },
+  {
+   "kind": "on_this_day",
+   "age": "7+",
+   "date": "1895-11-28",
+   "year": "1895",
+   "headline": "On this day: America's first car race was held in the snow",
+   "dek": "On Thanksgiving Day, November 28, 1895, six strange new machines raced through Chicago.",
+   "body": [
+    "On November 28, 1895, while lots of families were cooking turkey, a few brave drivers in Chicago were doing something brand new. They were taking part in the very first car race in the United States, held on Thanksgiving Day!",
+    "Cars were so new back then that people called them horseless carriages. A newspaper, the Chicago Times-Herald, set up the race and offered prize money. Six cars started: four ran on gasoline and two ran on electricity, about 54 miles from Chicago to Evanston and back.",
+    "The weather was awful, with snow, slush and mud everywhere. The electric cars ran out of power in the cold, one car bumped into a streetcar, and the drivers of a German Benz car wrapped its tires in string to stop them slipping. One driver got so cold he had to be swapped out for a helper.",
+    "The winner was Frank Duryea in a car he had built himself, which helped him fix it on the way. He finished after about 10 hours, going around 5 miles an hour on average, which is slower than a fast bike ride. For the last part, a horse-drawn sleigh even cleared a path through the snow for him!"
+   ],
+   "word_helper": [
+    {
+     "word": "carriages",
+     "meaning": "old-fashioned vehicles with wheels, usually pulled by horses"
+    },
+    {
+     "word": "gasoline",
+     "meaning": "the fuel many cars burn to make them go"
+    }
+   ],
+   "crow_check": {
+    "q": "Why did the electric cars stop?",
+    "options": [
+     "They ran out of power in the cold",
+     "They got lost",
+     "They won early"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "source": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Chicago_Times-Herald_race",
+    "title": "Chicago Times-Herald race"
+   },
+   "origin": "Real history, not made up: facts from Wikipedia's article on the Chicago Times-Herald race (November 28, 1895).",
+   "photo": {
+    "title": "File:The Frank Duryea first prize motor wagon (the 'Chicago Times-Herald race', november 28, 1895).jpg",
+    "caption": "Frank Duryea's winning motor wagon from the 1895 race.",
+    "page": "https://commons.wikimedia.org/wiki/The_Frank_Duryea_first_prize_motor_wagon_%28the_%27Chicago_Times-Herald_race%27%2C_november_28%2C_1895%29.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_Frank_Duryea_first_prize_motor_wagon_%28the_%27Chicago_Times-Herald_race%27%2C_november_28%2C_1895%29.jpg/960px-The_Frank_Duryea_first_prize_motor_wagon_%28the_%27Chicago_Times-Herald_race%27%2C_november_28%2C_1895%29.jpg",
+    "author": "Scientific American",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/f02.jpg"
+   },
+   "review_notes": [
+    "Wikipedia gives the course as 54 miles (Jackson Park to Evanston and back). The 'helper' is Charles Brady King, who took over the Benz."
+   ]
+  },
+  {
+   "kind": "story",
+   "age": "6+",
+   "headline": "The Ant and the Grasshopper",
+   "dek": "A fable by Aesop, more than 2,500 years old, about getting ready for winter.",
+   "body": [
+    "One sunny summer day, a grasshopper was hopping around a field, chirping and singing to his heart's content. Along came an ant, huffing and puffing, carrying a big kernel of corn to her nest.",
+    "\"Why not stop and sing with me?\" said the grasshopper. \"Why work so hard on such a lovely day?\" The ant answered, \"I'm storing up food for the winter, and you should do the same.\" But the grasshopper just laughed. \"Winter? That's ages away! We've got plenty of food right now.\"",
+    "So all summer long the ant kept working, and the grasshopper kept singing. Then the days grew short and cold, snow covered the field, and the grasshopper couldn't find a single thing to eat. Hungry and shivering, he saw the ants sharing out the corn they had saved all summer.",
+    "Then the grasshopper understood. There's a time for fun and a time for work, and it's smart to get ready for the days ahead. In many retellings the kind ants share their food with him, as long as he promises to help next summer. Which do you think is the better ending?"
+   ],
+   "crow_check": {
+    "q": "What was the ant doing all summer?",
+    "options": [
+     "Singing songs",
+     "Storing up food for winter",
+     "Sleeping in the sun"
+    ],
+    "answer": 1,
+    "para": 1
+   },
+   "origin": "A fable attributed to Aesop, ancient Greece (public domain). Retold by The Caw in simpler words, keeping the story the same; the sharing ending appears in many later retellings.",
+   "photo": {
+    "title": "File:The Ant and the Grasshopper - Project Gutenberg etext 19994.jpg",
+    "caption": "An old book illustration of The Ant and the Grasshopper.",
+    "page": "https://commons.wikimedia.org/wiki/The_Ant_and_the_Grasshopper_-_Project_Gutenberg_etext_19994.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/The_Ant_and_the_Grasshopper_-_Project_Gutenberg_etext_19994.jpg/500px-The_Ant_and_the_Grasshopper_-_Project_Gutenberg_etext_19994.jpg",
+    "author": "Illustrated by (1886-1956)",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/f03.jpg"
+   },
+   "review_notes": [
+    "In the original the ant sends the grasshopper away; we mention the softer sharing ending as an option, as many children's versions do."
+   ]
+  },
+  {
+   "kind": "prank",
+   "age": "7+",
+   "year": "1957",
+   "where": "BBC TV, United Kingdom",
+   "headline": "The day TV said spaghetti grows on trees",
+   "dek": "In 1957 a serious British news show fooled millions with a spaghetti harvest.",
+   "body": [
+    "On April 1, 1957, people in Britain switched on Panorama, a very serious BBC news program, and saw something amazing. A family in sunny southern Switzerland was picking spaghetti off the branches of trees, strand by strand, like it was apples!",
+    "The report lasted three minutes and sounded totally real. The calm voice of Richard Dimbleby, one of the most trusted presenters in the country, explained that a mild winter and the disappearance of the pesky spaghetti weevil had brought a bumper harvest. There was even talk of farmers working to grow spaghetti that's all the same length.",
+    "The idea came from cameraman Charles de Jaeger. He remembered his teachers in Austria joking that some kids would believe spaghetti grew on trees, so he got a budget of 100 pounds and went to film it. Back then most British families only knew spaghetti from cans, so it seemed like an exotic mystery food.",
+    "About eight million people watched, and the next day hundreds of them phoned the BBC asking how to grow their own spaghetti tree. The BBC's cheeky answer was to put a sprig of spaghetti in a can of tomato sauce and hope for the best. Years later, CNN called it the biggest hoax any respected news show had ever pulled!"
+   ],
+   "word_helper": [
+    {
+     "word": "harvest",
+     "meaning": "the time when crops are picked"
+    },
+    {
+     "word": "hoax",
+     "meaning": "a trick that makes people believe something that isn't true"
+    }
+   ],
+   "crow_check": {
+    "q": "What did the BBC tell people who wanted their own spaghetti tree?",
+    "options": [
+     "Plant a seed in the garden",
+     "Put a sprig of spaghetti in a can of tomato sauce",
+     "Write to Switzerland"
+    ],
+    "answer": 1,
+    "para": 3
+   },
+   "source": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Spaghetti-tree_hoax",
+    "title": "Spaghetti-tree hoax"
+   },
+   "origin": "A real, documented prank, not made up: facts from Wikipedia's article 'Spaghetti-tree hoax'. Retold by The Caw.",
+   "photo": {
+    "title": "File:Sunny april morning spaghetti tree harvest (7036208493).jpg",
+    "caption": "A fun recreation of the famous spaghetti harvest, made years later.",
+    "page": "https://commons.wikimedia.org/wiki/Sunny_april_morning_spaghetti_tree_harvest_%287036208493%29.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Sunny_april_morning_spaghetti_tree_harvest_%287036208493%29.jpg/1280px-Sunny_april_morning_spaghetti_tree_harvest_%287036208493%29.jpg",
+    "author": "Robert Couse-Baker from Sacramento, California",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/f04.jpg"
+   },
+   "review_notes": [
+    "New 'World's Best Pranks' card (Narek 2026-12-03), replaces the apple-pie bed."
+   ]
+  }
+ ],
+ "order": [
+  "s1",
+  "r1",
+  "s2",
+  "f1",
+  "s3",
+  "s4",
+  "f2",
+  "s5",
+  "r2",
+  "s6",
+  "f3",
+  "s7",
+  "r3",
+  "s8",
+  "f4"
+ ]
+}

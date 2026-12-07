@@ -1,0 +1,911 @@
+{
+ "issue": "2026-W49",
+ "date": "2026-12-05",
+ "title": "The Caw, issue of December 5, 2026",
+ "status": "published",
+ "stories": [
+  {
+   "rubric": "animals",
+   "country": "Greenland",
+   "headline": "The narwhal's 'unicorn horn' turns out to be a very twisty tooth",
+   "dek": "Scientists peeked inside it with giant X-ray machines and found a clever secret.",
+   "body": [
+    "Hundreds of years ago, rich people in Europe paid a fortune for long, spiral 'unicorn horns', sure they were magic. A Danish king even sat on a throne made from them! The sellers kept quiet about where the horns really came from: narwhals, small whales that swim in the icy Arctic Ocean.",
+    "So what is that horn, really? Believe it or not, it's a tooth. In male narwhals one tooth keeps growing straight out through the upper lip, twisting like a corkscrew until it is about 6 feet long, roughly half as long as the whale itself. Imagine your front tooth sticking out past your toes!",
+    "To find out how the tusk stays so strong, scientists from several countries looked inside it with super-powerful X-ray machines. Deep inside they spotted two tiny spirals that twist in opposite directions, a bit like the steel bars builders hide inside concrete. Thanks to them the tusk is hard and a little bendy at the same time, so it doesn't snap when the narwhal zooms through the water.",
+    "What do narwhals actually do with their tusks? Nobody knows for sure yet. Scientists have watched them gently tapping and crossing tusks, which looks a lot like a slow-motion sword fight between friends."
+   ],
+   "word_helper": [
+    {
+     "word": "tusk",
+     "meaning": "a very long tooth that sticks out of an animal's mouth"
+    },
+    {
+     "word": "Arctic",
+     "meaning": "the very cold area around the North Pole"
+    }
+   ],
+   "crow_check": {
+    "q": "What is a narwhal's 'unicorn horn' really?",
+    "options": [
+     "A long tooth",
+     "A bone in its nose",
+     "A fin"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "How many tiny spirals did scientists find inside the narwhal tusk?",
+    "options": [
+     "One",
+     "Two",
+     "Ten"
+    ],
+    "answer": 1
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261126063316.htm",
+    "title": "The narwhal's legendary \"unicorn horn\" holds a remarkable engineering secret"
+   },
+   "photo": {
+    "title": "File:Narwhal ivory tusk 4 (27438649490).jpg",
+    "caption": "A real narwhal tusk. You can see the spiral twist.",
+    "page": "https://commons.wikimedia.org/wiki/Narwhal_ivory_tusk_4_%2827438649490%29.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Narwhal_ivory_tusk_4_%2827438649490%29.jpg/960px-Narwhal_ivory_tusk_4_%2827438649490%29.jpg",
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s01.jpg"
+   },
+   "review_notes": []
+  },
+  {
+   "rubric": "nature",
+   "country": "Mexico",
+   "headline": "An old Aztec farming trick is helping a forest grow back on its own",
+   "dek": "People in Mexico planted 2,000 mangrove trees, and nature added 2,000 more.",
+   "body": [
+    "Mangroves are trees that like wet feet. They grow where rivers meet the sea, standing on long roots that look like legs, and baby fish hide between those roots until they're big enough to head out into the ocean.",
+    "In Veracruz, Mexico, lots of mangroves were cut down to make room for cows. After that the ground sank, and young trees kept dying no matter how many people planted. Then a biologist named Aníbal Ramírez Soto climbed a healthy old mangrove to look around, and he noticed that the strong trees were all growing on little bumps of higher land.",
+    "That gave him an idea straight out of history. Long ago the Aztecs farmed on small islands of soil they built in lakes, called chinampas. So Aníbal's team and people from nearby villages got to work, building hundreds of mini-islands and planting about 2,000 mangroves on top.",
+    "When they went back to count, they found more than 4,000 trees! Mangrove seeds from the area had floated in on the tide, washed up on the little islands and sprouted all by themselves. People gave the forest a helping hand, and the forest happily did the rest."
+   ],
+   "word_helper": [
+    {
+     "word": "biologist",
+     "meaning": "a scientist who studies living things"
+    },
+    {
+     "word": "tide",
+     "meaning": "the sea moving in and out every day"
+    }
+   ],
+   "crow_check": {
+    "q": "Why were there more trees than the team planted?",
+    "options": [
+     "Seeds floated in on the tide",
+     "Birds planted them",
+     "Cows carried them"
+    ],
+    "answer": 0,
+    "para": 3
+   },
+   "quiz": {
+    "q": "What are chinampas?",
+    "options": [
+     "A kind of fish",
+     "Small islands of soil for planting",
+     "Aztec boats"
+    ],
+    "answer": 1
+   },
+   "source": {
+    "name": "Mongabay Kids",
+    "url": "https://kids.mongabay.com/aztec-farming-technique-could-help-bring-mangrove-forests-back-to-life/",
+    "title": "Aztec farming technique could help bring mangrove forests back to life"
+   },
+   "photo": {
+    "title": "File:Mangrove seedlings, Nudgee Creek mouth, Nudgee Beach IMGP0955.jpg",
+    "caption": "Young mangrove trees. This photo is from Australia, not from Mexico.",
+    "page": "https://commons.wikimedia.org/wiki/Mangrove_seedlings%2C_Nudgee_Creek_mouth%2C_Nudgee_Beach_IMGP0955.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Mangrove_seedlings%2C_Nudgee_Creek_mouth%2C_Nudgee_Beach_IMGP0955.jpg/960px-Mangrove_seedlings%2C_Nudgee_Creek_mouth%2C_Nudgee_Beach_IMGP0955.jpg",
+    "author": "John Robert McPherson",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s03.jpg"
+   },
+   "review_notes": []
+  },
+  {
+   "rubric": "space",
+   "country": "Europe (ESA)",
+   "headline": "A space telescope just made the biggest map of our galaxy ever",
+   "dek": "Gaia kept an eye on almost 3 billion stars and found hidden black holes along the way.",
+   "body": [
+    "Our Sun is just one star in a gigantic crowd of stars called the Milky Way, and that crowd is our galaxy. For 11 years a European space telescope named Gaia stared at it, carefully measuring where each star sits and which way it's moving.",
+    "This week scientists shared Gaia's biggest batch of data so far, with information about roughly 2.8 billion stars and other space objects. If you counted them one per second without ever stopping, you'd still be counting about 90 years from now!",
+    "Among them, Gaia found 23 'sleeping' black holes. They aren't gobbling up any gas or dust, so they don't glow, which makes them really hard to spot. Gaia caught them anyway, because their gravity makes the stars next to them wobble. (Don't worry, the closest one is about 650 light years away.)",
+    "Gaia also found thousands of possible planets circling other stars. One of them might have two suns in its sky, just like Luke Skywalker's home planet in Star Wars, so imagine the sunsets there!"
+   ],
+   "word_helper": [
+    {
+     "word": "galaxy",
+     "meaning": "a giant group of stars, gas and dust in space"
+    },
+    {
+     "word": "light year",
+     "meaning": "how far light travels in one year, about 9.5 trillion kilometres"
+    }
+   ],
+   "crow_check": {
+    "q": "How did Gaia find the sleeping black holes?",
+    "options": [
+     "They glow brightly",
+     "They make nearby stars wobble",
+     "They make loud sounds"
+    ],
+    "answer": 1,
+    "para": 2
+   },
+   "quiz": {
+    "q": "What is the name of our galaxy?",
+    "options": [
+     "The Milky Way",
+     "The Big Dipper",
+     "Andromeda"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "European Space Agency",
+    "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+    "title": "Gaia unveils two-billion-star map of our galaxy and beyond"
+   },
+   "photo": {
+    "title": "File:Sprinting stars in the Milky Way ESA400471.jpg",
+    "caption": "Stars of the Milky Way seen with Gaia's data.",
+    "page": "https://commons.wikimedia.org/wiki/Sprinting_stars_in_the_Milky_Way_ESA400471.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Sprinting_stars_in_the_Milky_Way_ESA400471.jpg/960px-Sprinting_stars_in_the_Milky_Way_ESA400471.jpg",
+    "author": "European Space Agency",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s05.jpg"
+   },
+   "review_notes": [
+    "'Hundreds of thousands of computers' is our comparison for 400 TB; check you are happy with it."
+   ]
+  },
+  {
+   "rubric": "technology",
+   "country": "USA",
+   "headline": "Scientists grew potatoes in pretend Moon dirt, and you could eat them",
+   "dek": "Their secret helper came from earthworms (yes, it's worm poop).",
+   "body": [
+    "If astronauts ever live on the Moon for a long time, they're going to get hungry, and shipping snacks all the way from Earth costs a fortune. That's why scientists are asking a very practical question: could we grow our own food up there?",
+    "Moon ground is dry, dusty broken rock with almost nothing that plants like to eat. Scientists at Oregon State University in the USA made a pretend Moon soil that copies the real stuff, and potatoes planted in it on its own grew poorly, with tiny, sad-looking roots.",
+    "Then they mixed in compost made by earthworms. Worms munch on old food scraps and turn them into rich, crumbly soil, and with about one third compost the potatoes grew as well as potatoes on a farm on Earth. Tests showed they were healthy and safe to eat, too.",
+    "So an astronaut could pack a little compost from home and then make more from leftover food on the Moon. Next, the team will test 10 kinds of potatoes to find the champion Moon potato. Space fries, anyone?"
+   ],
+   "word_helper": [
+    {
+     "word": "compost",
+     "meaning": "old plants and food scraps that have turned into rich soil"
+    },
+    {
+     "word": "astronaut",
+     "meaning": "a person who travels into space"
+    }
+   ],
+   "crow_check": {
+    "q": "What helped the potatoes grow in the pretend Moon soil?",
+    "options": [
+     "Salt water",
+     "Compost made by worms",
+     "Moonlight"
+    ],
+    "answer": 1,
+    "para": 2
+   },
+   "quiz": {
+    "q": "How many kinds of potatoes will the team test next?",
+    "options": [
+     "3",
+     "10",
+     "100"
+    ],
+    "answer": 1
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/12/261201005903.htm",
+    "title": "Scientists grow potatoes in simulated Moon soil with remarkable results"
+   },
+   "photo": {
+    "title": "File:Potato flowers 2016 G1.jpg",
+    "caption": "Potato plants have pretty flowers. This plant grew on Earth.",
+    "page": "https://commons.wikimedia.org/wiki/Potato_flowers_2016_G1.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Potato_flowers_2016_G1.jpg/1280px-Potato_flowers_2016_G1.jpg",
+    "author": "George Chernilevsky",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/s04.jpg"
+   },
+   "review_notes": []
+  },
+  {
+   "rubric": "kid_heroes",
+   "country": "Canada",
+   "headline": "A teen who once got lost invented a tracker to help kids get found",
+   "dek": "Ashwin started it in high school, with lots of advice from parents online.",
+   "body": [
+    "When Ashwin Chunchu was 7, he got lost in a park after dark. A kind stranger helped him find his dad, but he never forgot how scary those minutes felt.",
+    "Ashwin is 17 now, and he has invented a little tracker called StepSafe that clips on like a keychain. Some children, including some autistic kids, can wander off in a flash, so StepSafe shows parents on their phone where their child is. They can mark safe places like home or school, and the phone gives a warning if the child walks out of them.",
+    "At first he had no idea how to build a real product, so he learned it, as he puts it, 'one email at a time', asking parents what they needed most. Teachers worried about privacy, which is why the tracker has no working microphone.",
+    "To pay for the first batch, Ashwin asked people online to chip in. He expected it to take a while, but he hit his goal in just 14 hours! The first trackers should reach families in February."
+   ],
+   "word_helper": [
+    {
+     "word": "invent",
+     "meaning": "to make something new that did not exist before"
+    },
+    {
+     "word": "privacy",
+     "meaning": "keeping things about you to yourself"
+    }
+   ],
+   "crow_check": {
+    "q": "Why did Ashwin want to make StepSafe?",
+    "options": [
+     "He got lost as a child",
+     "He wanted a new phone",
+     "His school asked him"
+    ],
+    "answer": 0,
+    "para": 0
+   },
+   "quiz": {
+    "q": "How fast did Ashwin reach his money goal?",
+    "options": [
+     "In 14 hours",
+     "In 14 days",
+     "In 14 months"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/teen-who-got-lost-as-a-child-now-launchers-gps-tracker-for-autistic-children-who-wander/",
+    "title": "Meet the Teen Whose Invention Will Prevent Kids with Autism from Getting Lost–Like He Did"
+   },
+   "photo": {
+    "title": "File:Swings at the children's playground, Recreation Ground, Grampound, Cornwall - October 2025.jpg",
+    "caption": "A children's playground. This is not the park from the story.",
+    "page": "https://commons.wikimedia.org/wiki/Swings_at_the_children%27s_playground%2C_Recreation_Ground%2C_Grampound%2C_Cornwall_-_October_2025.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Swings_at_the_children%27s_playground%2C_Recreation_Ground%2C_Grampound%2C_Cornwall_-_October_2025.jpg/960px-Swings_at_the_children%27s_playground%2C_Recreation_Ground%2C_Grampound%2C_Cornwall_-_October_2025.jpg",
+    "author": "Mutney",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s06.jpg"
+   },
+   "review_notes": [
+    "Country: the article quotes prices in Canadian dollars; check that Ashwin is from Canada before the Globetrotter flag goes live.",
+    "This is a product for sale: make sure the text does not read like an advert."
+   ]
+  },
+  {
+   "rubric": "good_news",
+   "country": "United Kingdom",
+   "headline": "London taxi drivers turned their cabs into Christmas sleighs for kids in hospital",
+   "dek": "28 drivers took families on a sparkly ride to see the city's lights.",
+   "body": [
+    "Great Ormond Street is a big children's hospital in London. Some kids there have to stay for weeks or even months, Christmas included, and that's no fun at all.",
+    "So this year 28 London taxi drivers decided to volunteer for an evening. They decorated their black cabs with tinsel, fairy lights and even reindeer antlers, and each driver picked up one family for a ride through the city.",
+    "The children gazed at the glittering lights on Regent Street and the giant London Eye wheel. One of them was Lily-Grace, who is 9 and has spent more than 100 days in hospital this year. Her mom said the trip helped her feel the magic of Christmas again.",
+    "There was even a friendly contest for the most festive cab. The whole idea came from a driver named Lee McQueen, who simply wanted families to go home with a happy memory."
+   ],
+   "word_helper": [
+    {
+     "word": "festive",
+     "meaning": "bright and happy, like a party or a holiday"
+    },
+    {
+     "word": "volunteer",
+     "meaning": "to help without being paid"
+    }
+   ],
+   "crow_check": {
+    "q": "How many taxi drivers helped?",
+    "options": [
+     "8",
+     "28",
+     "100"
+    ],
+    "answer": 1,
+    "para": 1
+   },
+   "quiz": {
+    "q": "What did the drivers put on their cabs?",
+    "options": [
+     "Tinsel, lights and antlers",
+     "Flags and balloons",
+     "Snow and ice"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/london-cabbies-volunteer-to-take-sick-children-on-tour-of-the-citys-christmas-lights/",
+    "title": "London Cabbies Volunteer to Take Sick Children on Tour of the City's Christmas Lights"
+   },
+   "photo": {
+    "title": "File:Piccadily Circus London Christmas Angel Lights 2024 Black Cab Taxi.jpg",
+    "caption": "A London black cab under Christmas lights. This photo is from 2024.",
+    "page": "https://commons.wikimedia.org/wiki/Piccadily_Circus_London_Christmas_Angel_Lights_2024_Black_Cab_Taxi.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Piccadily_Circus_London_Christmas_Angel_Lights_2024_Black_Cab_Taxi.jpg/960px-Piccadily_Circus_London_Christmas_Angel_Lights_2024_Black_Cab_Taxi.jpg",
+    "author": "Apostletimes",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s07.jpg"
+   },
+   "review_notes": [
+    "The child is named in the source; check you are happy to keep her first name."
+   ]
+  },
+  {
+   "rubric": "good_news",
+   "country": "United Kingdom",
+   "headline": "A helpful dog got his very own 'Dogtor' certificate",
+   "dek": "McGee crossed the stage in a tiny graduation gown, right next to his owner.",
+   "body": [
+    "Meet McGee, a black dog with a very important job. He's an assistance dog for his owner, Jan Hanson, who has autism and some other conditions and can't hear some sounds well.",
+    "McGee helps Jan stay calm, finds a path for her through busy crowds and lets her know about sounds like alarms. While she studied at York St John University in England, he came along to her meetings, talks and writing days, which makes him one very patient study buddy.",
+    "Jan worked for years to earn a doctorate, the highest degree a university gives. When she walked on stage to collect it in November, McGee walked right beside her in a navy gown with gold trim that matched hers!",
+    "The university gave McGee a certificate of his own that says 'Dogtor of Education'. Jan calls him her colleague and her friend, and she says she couldn't have done it without him."
+   ],
+   "word_helper": [
+    {
+     "word": "assistance dog",
+     "meaning": "a dog trained to help a person with a disability"
+    },
+    {
+     "word": "doctorate",
+     "meaning": "the highest degree you can get at a university"
+    }
+   ],
+   "crow_check": {
+    "q": "What did McGee wear on stage?",
+    "options": [
+     "A crown",
+     "A gown like Jan's",
+     "A superhero cape"
+    ],
+    "answer": 1,
+    "para": 2
+   },
+   "quiz": {
+    "q": "What did the university call McGee's certificate?",
+    "options": [
+     "Dogtor of Education",
+     "Professor Paws",
+     "Best Dog Award"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/assistance-dog-receives-dogtorate/",
+    "title": "Service Dog Receives 'Dogtorate,' for Helping Owner Through University"
+   },
+   "photo": {
+    "title": "File:Lurcher-5460.jpg",
+    "caption": "A lurcher dog, the same kind of dog as McGee. This is not McGee.",
+    "page": "https://commons.wikimedia.org/wiki/Lurcher-5460.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Lurcher-5460.jpg/960px-Lurcher-5460.jpg",
+    "author": "GodeNehler",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s09.jpg"
+   },
+   "review_notes": []
+  },
+  {
+   "rubric": "birthday",
+   "country": "USA",
+   "headline": "Happy 125th birthday, Walt Disney, the farm boy who loved to draw",
+   "dek": "He was born on December 5, 1901, and he gave the world Mickey Mouse.",
+   "body": [
+    "Walt Disney was born 125 years ago today, on December 5, 1901, in Chicago, USA. Part of his childhood was spent on a farm in Missouri, where his favorite thing to do was draw the animals around him.",
+    "As a young man he started making cartoons, and in 1928 he and his friend Ub Iwerks dreamed up a cheerful mouse named Mickey. Mickey's cartoon 'Steamboat Willie' was one of the very first cartoons where the sounds matched the pictures, whistling and all.",
+    "In 1937 his studio finished 'Snow White and the Seven Dwarfs', the first full-length cartoon movie made in America. Lots of people said nobody would sit through a cartoon that long, but they were wrong, and it became a giant hit.",
+    "In 1955 he opened Disneyland, a theme park in California. Walt Disney won more Oscars than anyone else in history, and he proved that a few drawings can grow into really big stories."
+   ],
+   "word_helper": [
+    {
+     "word": "studio",
+     "meaning": "a place where films or cartoons are made"
+    },
+    {
+     "word": "Oscar",
+     "meaning": "a famous prize for films"
+    }
+   ],
+   "crow_check": {
+    "q": "Who created Mickey Mouse with Walt Disney?",
+    "options": [
+     "Ub Iwerks",
+     "Snow White",
+     "A farmer from Missouri"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "When did Walt Disney open Disneyland?",
+    "options": [
+     "1928",
+     "1937",
+     "1955"
+    ],
+    "answer": 2
+   },
+   "source": {
+    "name": "Wikipedia",
+    "url": "https://simple.wikipedia.org/wiki/Walt_Disney",
+    "title": "Walt Disney (Simple English Wikipedia)"
+   },
+   "photo": {
+    "title": "File:Walt Disney 1946 (cropped2).JPG",
+    "caption": "Walt Disney in 1946.",
+    "page": "https://commons.wikimedia.org/wiki/Walt_Disney_1946_%28cropped2%29.JPG",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Walt_Disney_1946_%28cropped2%29.JPG/960px-Walt_Disney_1946_%28cropped2%29.JPG",
+    "author": "Boy Scouts of America",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/s10.jpg"
+   },
+   "review_notes": [
+    "Facts are from general knowledge plus Wikipedia's 'On this day'; check the dates.",
+    "Wikipedia is not on the 0+ whitelist: the link goes to Simple English Wikipedia. Decide if that is OK or pick another link.",
+    "Video added (Narek 2026-12-03): official channel, embedding allowed (oEmbed 200). Editor: please watch it once before it goes to kids."
+   ],
+   "video": {
+    "youtube_id": "bfcE38_Nijg",
+    "channel": "DisneyFamilyMuseum",
+    "title": "How Disney cartoons were made, from the Walt Disney Family Museum"
+   }
+  }
+ ],
+ "reviews": [
+  {
+   "kind": "album",
+   "age": "8+",
+   "verdict": "Fun, bouncy holiday music that's perfect for a winter road trip.",
+   "country": "USA",
+   "headline": "The new Wimpy Kid movie comes with its own soundtrack",
+   "dek": "21 bouncy tracks from Greg Heffley's not-so-relaxing island vacation.",
+   "body": [
+    "Greg Heffley from the 'Diary of a Wimpy Kid' books is back in a new cartoon movie, 'Diary of a Wimpy Kid Christmas: The Getaway', which came out on Disney+ on December 4.",
+    "This time the Heffleys decide at the very last minute to skip winter and fly off to a sunny island resort. As you can probably guess, paradise turns out to be a lot less relaxing than they hoped!",
+    "The film's music, called a soundtrack, came out the same day. It has 21 short tracks by two composers, John Paesano and Adam Hochstatter, and the track names give away some of the adventures: 'Jellyfish Disaster', 'Golf Cart Chaos' and 'Big Wave' all sound like trouble.",
+    "Since film music has no words, it makes a great background while you draw, read or ride in the car. Try closing your eyes during a track and guessing what's happening on screen."
+   ],
+   "word_helper": [
+    {
+     "word": "soundtrack",
+     "meaning": "the music from a film or a game"
+    },
+    {
+     "word": "composer",
+     "meaning": "a person who writes music"
+    }
+   ],
+   "crow_check": {
+    "q": "Where does the Heffley family go in the film?",
+    "options": [
+     "To a snowy cabin",
+     "To a sunny island",
+     "To the Moon"
+    ],
+    "answer": 1,
+    "para": 1
+   },
+   "quiz": {
+    "q": "How many tracks are on the Wimpy Kid soundtrack?",
+    "options": [
+     "5",
+     "12",
+     "21"
+    ],
+    "answer": 2
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/book-reviews/diary-of-a-wimpy-kid-the-getaway",
+    "title": "Diary of a Wimpy Kid: The Getaway (the book the film is based on): Parents' Guide & Book Review"
+   },
+   "photo": {
+    "kind": "product_art",
+    "image": "https://filmmusicreporter.com/wp-content/uploads/2026/12/vs-8.jpg",
+    "page": "https://filmmusicreporter.com/2026/12/02/diary-of-a-wimpy-kid-christmas-the-getaway-soundtrack-album-details/",
+    "author": "© Disney",
+    "license": "Official artwork, shown for review (via Film Music Reporter)",
+    "license_url": null,
+    "provider": "Film Music Reporter",
+    "caption": "The official soundtrack cover. Spot the sharks around the island!",
+    "local": "photos/art-album.jpg"
+   },
+   "review_notes": [
+    "The film is not reviewed by Common Sense yet (premiere 4 Dec). Age 8+ is taken from the previous Wimpy Kid Christmas film; check after release.",
+    "Facts about the soundtrack come from Film Music Reporter (adult outlet, not linked for kids); the link goes to Common Sense's review of the book.",
+    "Picture is the product's official art (Narek 2026-12-03), credited and linked to the official page."
+   ]
+  },
+  {
+   "country": "USA",
+   "headline": "Fourteen poems about jellyfish, the ocean's strangest blobs",
+   "dek": "Jellyfish have no brain and no heart, so how on earth do they manage?",
+   "body": [
+    "'Fourteen Ways of Looking at a Jellyfish' is a picture book of poems written by Carole Boston Weatherford and illustrated by Bagram Ibatoulline. It came out in May 2026, and Common Sense Media liked it so much that it made their list of the best books of the year.",
+    "Every one of the 14 poems looks at jellyfish from a different side. One is about how incredibly ancient they are, another dives into the dark sea where some of them glow, and others retell old myths about them.",
+    "You'll pick up some wild facts along the way. Jellyfish have no brain, no heart, no blood and no bones, yet many kinds can make their own light! Some can sting, so the book also explains why it's best to look and not touch.",
+    "The pictures mix science drawings, paintings and comic-style boxes, and the poems are great fun to read out loud. Common Sense Media says it's good for ages 6 and up."
+   ],
+   "word_helper": [
+    {
+     "word": "poem",
+     "meaning": "a piece of writing with special rhythm, sometimes with rhymes"
+    },
+    {
+     "word": "ancient",
+     "meaning": "very, very old"
+    }
+   ],
+   "crow_check": {
+    "q": "Which of these do jellyfish NOT have?",
+    "options": [
+     "A brain",
+     "Tentacles",
+     "A body"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "quiz": {
+    "q": "How many poems are in the jellyfish book?",
+    "options": [
+     "4",
+     "14",
+     "40"
+    ],
+    "answer": 1
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/book-reviews/fourteen-ways-of-looking-at-jellyfish",
+    "title": "Fourteen Ways of Looking at Jellyfish: Parents' Guide & Book Review"
+   },
+   "photo": {
+    "kind": "product_art",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/6f/6f/86/6f6f8635-2132-ca19-b4f7-bb48875d3cb2/9781536251111.jpg/800x1200bb.jpg",
+    "page": "https://books.apple.com/us/book/fourteen-ways-of-looking-at-jellyfish/id6756326517",
+    "author": "© Candlewick Press; art by Bagram Ibatoulline",
+    "license": "Official artwork, shown for review (via Apple Books)",
+    "license_url": null,
+    "provider": "Apple Books",
+    "caption": "The book's cover, painted by Bagram Ibatoulline.",
+    "local": "photos/art-book.jpg"
+   },
+   "review_notes": [
+    "The book has a few lines about deadly box jellies; our retelling leaves them out.",
+    "Picture is the product's official art (Narek 2026-12-03), credited and linked to the official page."
+   ],
+   "kind": "book",
+   "age": "6+",
+   "verdict": "Poems and pictures packed with amazing jellyfish facts."
+  },
+  {
+   "country": "USA",
+   "headline": "Merlin tells you which bird you just spotted",
+   "dek": "It's free, it was made by real bird scientists, and Common Sense Media says 8+.",
+   "body": [
+    "Ever seen a bird and wondered what on earth it was called? The Merlin Bird ID app can tell you. It was made by the Cornell Lab of Ornithology, a team of bird scientists at a university in the USA.",
+    "You can use it in two ways. Either snap a photo of the bird, or answer five quick questions about where you are, the date, how big the bird was, its colors and what it was doing.",
+    "Merlin then suggests a short list of birds it might be. For each one you can look at photos of males, females and babies and play its song, and altogether the app knows more than 3,500 kinds of birds.",
+    "Merlin is free, there's nothing to buy inside, and you don't need an account. Just ask a grown-up before you share your bird sightings with the scientists."
+   ],
+   "word_helper": [
+    {
+     "word": "ornithology",
+     "meaning": "the science of birds"
+    }
+   ],
+   "crow_check": {
+    "q": "What are the two ways to find a bird in Merlin?",
+    "options": [
+     "A photo or five questions",
+     "A drawing or a video",
+     "A map or a game"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "About how many kinds of birds does Merlin know?",
+    "options": [
+     "35",
+     "350",
+     "More than 3,500"
+    ],
+    "answer": 2
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/app-reviews/merlin-bird-id-by-cornell-lab",
+    "title": "Merlin Bird ID by Cornell Lab: Parents' Guide & App Review"
+   },
+   "photo": {
+    "kind": "product_art",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/72/97/bd/7297bddd-890e-e372-5d30-801a716d73c2/a6b7e521-aa2e-49a0-9db6-39fcd401273b_1.png/600x1067bb.png",
+    "page": "https://apps.apple.com/us/app/merlin-bird-id-by-cornell-lab/id773457673",
+    "author": "© Cornell Lab of Ornithology",
+    "license": "Official artwork, shown for review (via App Store)",
+    "license_url": null,
+    "provider": "App Store",
+    "caption": "A real screen from the Merlin app.",
+    "local": "photos/art-app.jpg"
+   },
+   "review_notes": [
+    "Common Sense review is from September 2025, so this is a 'great app', not a new app.",
+    "Ads and permissions are not covered by the review; check the store page before publishing.",
+    "Picture is the product's official art (Narek 2026-12-03), credited and linked to the official page."
+   ],
+   "kind": "app",
+   "age": "8+",
+   "verdict": "A free bird ID app from real scientists, with nothing to buy."
+  }
+ ],
+ "coming_up": [
+  {
+   "date": "2026-12-04",
+   "end": "2026-12-12",
+   "title": "Hanukkah",
+   "text": "Jewish families around the world light one more candle on the menorah each evening for eight nights, and munch on treats like doughnuts and crispy potato pancakes.",
+   "country": "Worldwide",
+   "kind": "holiday"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Nobel Prize ceremonies",
+   "text": "Scientists, writers and peacemakers collect the famous Nobel Prizes in Stockholm, Sweden, and Oslo, Norway. Maybe one day it'll be you up there!",
+   "country": "Sweden and Norway",
+   "kind": "science"
+  },
+  {
+   "date": "2026-12-13",
+   "end": "2026-12-14",
+   "title": "Geminid meteor shower",
+   "text": "This is one of the best shooting-star shows of the year. Find a dark spot with a grown-up, wrap up warm and keep your eyes on a big patch of sky.",
+   "country": "Worldwide",
+   "kind": "space",
+   "link": {
+    "name": "NASA",
+    "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-december-2026-skywatching-tips-from-nasa/"
+   }
+  }
+ ],
+ "fun": [
+  {
+   "kind": "recipe",
+   "age": "6+",
+   "time": "10 min",
+   "serves": "about 8 skewers",
+   "headline": "Fruit kabobs from the USDA",
+   "dek": "Bananas, watermelon and clementines on a stick, a snack straight from the US government's own recipe kitchen.",
+   "ingredients": [
+    "1 1/2 cups ripe banana slices (about 16 slices)",
+    "1 1/2 cups watermelon cubes (about 16 cubes)",
+    "1 cup clementine sections (about 16 sections)",
+    "Skewers (paper straws work for little kids)"
+   ],
+   "steps": [
+    "Wash your hands with soap and water.",
+    "Thread the fruit onto the skewers, alternating and arranging the pieces however you like.",
+    "Serve right away."
+   ],
+   "grown_up": "A grown-up slices the banana and cuts the watermelon into cubes. Skewer tips are pointy, so younger kids can use paper straws instead.",
+   "allergens": [],
+   "photo": {
+    "title": "File:Stacked Fruit Skewers at Davao City.jpg",
+    "caption": "Fruit skewers at a market in the Philippines. Yours will have bananas, watermelon and clementines.",
+    "page": "https://commons.wikimedia.org/wiki/Stacked_Fruit_Skewers_at_Davao_City.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Stacked_Fruit_Skewers_at_Davao_City.jpg/960px-Stacked_Fruit_Skewers_at_Davao_City.jpg",
+    "author": "PAULIX04",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/f01.jpg"
+   },
+   "review_notes": [
+    "Replaces The Caw-written rainbow skewers (Narek: never invent). Recipe text from MyPlate (USDA CNPP); the skewer and grown-up lines are our safety notes."
+   ],
+   "source": {
+    "name": "USDA MyPlate Kitchen",
+    "url": "https://www.myplate.gov/recipes/myplate-cnpp/fruit-kabob",
+    "title": "Fruit Kabob"
+   },
+   "origin": "Recipe by the USDA Center for Nutrition Policy and Promotion (a US government work, public domain). Ingredients and steps as published."
+  },
+  {
+   "kind": "on_this_day",
+   "age": "7+",
+   "date": "2014-12-05",
+   "year": "2014",
+   "headline": "On this day: NASA's Orion spaceship took its first trip to space",
+   "dek": "On December 5, 2014, a brand-new spaceship flew with no astronauts, just lots of sensors.",
+   "body": [
+    "Early on the morning of December 5, 2014, a giant rocket thundered into the sky from Florida, USA. Riding on top was Orion, a brand-new spaceship NASA built to carry astronauts far away from Earth one day.",
+    "Because this first trip was a test, nobody was inside. Orion was packed with sensors instead, measuring heat, shaking and speed while it circled Earth twice and climbed about 3,600 miles high. That's around 15 times higher than the International Space Station!",
+    "The scariest part was coming home. Orion hit the air at about 20,000 miles per hour, and its heat shield got hotter than 4,000 degrees Fahrenheit, but it did its job. Big parachutes popped open, and about four and a half hours after launch Orion splashed down in the Pacific Ocean.",
+    "The test went great. In 2022 an Orion ship flew all the way around the Moon, and today NASA uses Orion to carry astronauts toward the Moon, all thanks to that first practice flight."
+   ],
+   "word_helper": [
+    {
+     "word": "heat shield",
+     "meaning": "a strong cover that protects a spaceship from the heat when it comes back into the air"
+    }
+   ],
+   "crow_check": {
+    "q": "Why was nobody inside Orion on its first trip?",
+    "options": [
+     "It was too small",
+     "It was a test flight",
+     "Astronauts were on holiday"
+    ],
+    "answer": 1,
+    "para": 1
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://www.nasa.gov/humans-in-space/orion-spacecraft/",
+    "title": "Orion Spacecraft"
+   },
+   "photo": {
+    "image": "https://images-assets.nasa.gov/image/jsc2022e044287/jsc2022e044287~medium.jpg",
+    "page": "https://images.nasa.gov/details/jsc2022e044287",
+    "author": "NASA/Bill Ingalls",
+    "license": "Public domain (NASA)",
+    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "provider": "NASA Image and Video Library",
+    "caption": "The Delta IV Heavy rocket lifts off with Orion on top, December 5, 2014.",
+    "local": "photos/f05.jpg"
+   },
+   "review_notes": [
+    "Facts from NASA: launch 7:05 a.m. EST from Cape Canaveral, 2 orbits, about 3,600 miles high, 4.5-hour flight, splashdown in the Pacific. Please check the NASA source link is on the whitelist."
+   ]
+  },
+  {
+   "kind": "joke",
+   "age": "6+",
+   "headline": "Classic riddles your grandparents knew",
+   "dek": "These jokes are older than your parents, and they still work. Try them at dinner!",
+   "jokes": [
+    {
+     "q": "Why did the chicken cross the road?",
+     "a": "To get to the other side."
+    },
+    {
+     "q": "What has a face and two hands but no arms or legs?",
+     "a": "A clock."
+    },
+    {
+     "q": "What gets wetter the more it dries?",
+     "a": "A towel."
+    },
+    {
+     "q": "What has an eye but cannot see?",
+     "a": "A needle."
+    },
+    {
+     "q": "What has keys but can't open a single lock?",
+     "a": "A piano."
+    }
+   ],
+   "photo": {
+    "title": "File:Laughing boy at golden hour.jpg",
+    "caption": "Laughing is good for you, so go ahead and giggle!",
+    "page": "https://commons.wikimedia.org/wiki/Laughing_boy_at_golden_hour.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Laughing_boy_at_golden_hour.jpg/960px-Laughing_boy_at_golden_hour.jpg",
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/f03.jpg"
+   },
+   "review_notes": [
+    "Replaces The Caw-written jokes (Narek: never invent). All five are well-known traditional riddles."
+   ],
+   "origin": "Traditional riddles and jokes, author unknown, passed down for generations. The chicken joke was already printed in an American magazine, The Knickerbocker, in 1847."
+  },
+  {
+   "kind": "prank",
+   "age": "7+",
+   "year": "1977",
+   "where": "The Guardian newspaper, United Kingdom",
+   "headline": "The newspaper that invented a whole country",
+   "dek": "In 1977 The Guardian wrote seven pages about a sunny island that doesn't exist.",
+   "body": [
+    "On April 1, 1977, readers of the British newspaper The Guardian found a seven-page special report about San Serriffe, a sunny island nation in the Indian Ocean. It was celebrating ten years of independence, and the pages were full of tips for tourists, news about its businesses and even ads from real companies.",
+    "There was just one tiny problem, which is that San Serriffe didn't exist! The idea came from Philip Davies, who worked on the paper's special reports. Other papers kept writing reports about little countries he'd never heard of, so he thought, why not just make one up?",
+    "The best part was the hidden jokes. Almost every name was a pun about printing and letters, starting with San Serriffe itself, which sounds like sans serif, a kind of plain letter style. The map of the island was shaped like a semicolon, and the writers said the island was slowly drifting across the ocean toward Sri Lanka.",
+    "Lots of readers were fooled, and lots of others joined the fun. The paper got hundreds of letters from people describing their wonderful vacations there, while airlines and travel agents complained about customers who insisted on booking a trip. The island was such a hit that The Guardian brought it back for more April Fools' Days!"
+   ],
+   "word_helper": [
+    {
+     "word": "pun",
+     "meaning": "a joke that plays with words that sound alike or have two meanings"
+    },
+    {
+     "word": "semicolon",
+     "meaning": "the punctuation mark ; that looks like a dot over a comma"
+    }
+   ],
+   "crow_check": {
+    "q": "What shape was the map of San Serriffe?",
+    "options": [
+     "A star",
+     "A semicolon",
+     "A heart"
+    ],
+    "answer": 1,
+    "para": 2
+   },
+   "source": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/San_Serriffe",
+    "title": "San Serriffe"
+   },
+   "origin": "A real, documented prank, not made up: facts from Wikipedia's article 'San Serriffe'. Retold by The Caw.",
+   "photo": {
+    "title": "File:Carris Museum Printing Workshop - Metal Sorts.jpg",
+    "caption": "Old metal letters for printing. San Serriffe's names were jokes about letters like these.",
+    "page": "https://commons.wikimedia.org/wiki/Carris_Museum_Printing_Workshop_-_Metal_Sorts.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Carris_Museum_Printing_Workshop_-_Metal_Sorts.jpg/1280px-Carris_Museum_Printing_Workshop_-_Metal_Sorts.jpg",
+    "author": "Stefan Bethke",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/f04.jpg"
+   },
+   "review_notes": [
+    "New 'World's Best Pranks' card (Narek 2026-12-03), replaces the fridge-eyes prank."
+   ]
+  }
+ ],
+ "order": [
+  "s1",
+  "r1",
+  "s2",
+  "f1",
+  "s3",
+  "s4",
+  "f2",
+  "s5",
+  "r2",
+  "s6",
+  "f3",
+  "s7",
+  "r3",
+  "s8",
+  "f4"
+ ]
+}

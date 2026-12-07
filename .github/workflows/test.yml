@@ -24,6 +24,10 @@ jobs:
         run: node tests/static.mjs
       - name: Unit tests
         run: node --test tests/unit.mjs
+      - name: Build check (issues validate, data.js is up to date, pipeline scripts compile)
+        run: |
+          python3 tools/build.py --check
+          python3 -m py_compile tools/build.py tools/pipeline/*.py
   e2e:
     name: e2e (browser)
     runs-on: ubuntu-latest
