@@ -1,13 +1,19 @@
 // Builds the crawlable pages (en/, ru/, sr/), sitemap.xml and robots.txt from data.js and the page copy below.
 // The app itself is a single page that fills in its text with JavaScript; these pages give search engines
 // (and parents) plain text: what The Caw is, and the headlines of the newest issue.
-// Run after every new issue: node scripts/build-seo.mjs   (node scripts/build-seo.mjs --check only reports whether the files are stale)
+// Runs by itself: tools/build.py calls it after every build, and .github/workflows/seo.yml reruns it every Saturday morning (when the new issue's date arrives).
+// By hand: node scripts/build-seo.mjs   (node scripts/build-seo.mjs --check only reports whether the files are stale)
 import fs from 'node:fs';
 import vm from 'node:vm';
 const SITE = 'https://thecaw.app';
 const w = {};
 vm.runInNewContext(fs.readFileSync('data.js', 'utf8'), { window: w });
-const today = new Date().toISOString().slice(0, 10); // issues are built ahead of time, so only list issues whose date has come
+// Issues are built ahead of time, so only list issues whose date has come.
+// --today=YYYY-MM-DD pins the date; --as-committed pins it to the lastmod already in sitemap.xml
+// (CI uses that one: the pages must match the newest issue they were built for, and must not go "stale" just because a later issue's date arrived).
+const arg = process.argv.find(a => a.startsWith('--today='));
+const committed = process.argv.includes('--as-committed') && fs.existsSync('sitemap.xml') ? (fs.readFileSync('sitemap.xml', 'utf8').match(/<lastmod>(\d{4}-\d\d-\d\d)<\/lastmod>/) || [])[1] : null;
+const today = (arg && arg.slice(8)) || committed || new Date().toISOString().slice(0, 10);
 const issues = w.CAW_ISSUES.filter(i => i.status === 'published' && i.date <= today);
 const latest = issues[issues.length - 1];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

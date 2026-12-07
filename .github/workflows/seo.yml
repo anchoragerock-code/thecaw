@@ -1,0 +1,28 @@
+# The crawlable pages (en/, ru/, sr/) and sitemap.xml list only issues whose date has come.
+# New issues are built ahead (Thursday), so on Saturday morning this reruns scripts/build-seo.mjs and commits the result if anything changed.
+# (tools/build.py already runs the same script on every build; this job covers the day the issue's date arrives.)
+name: seo
+on:
+  schedule:
+    - cron: '30 6 * * 6'   # Saturday 06:30 UTC = 07:30 or 08:30 in Belgrade, before the 09:00 push
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Rebuild SEO pages
+        run: node scripts/build-seo.mjs
+      - name: Commit if changed
+        run: |
+          git diff --quiet && { echo "SEO pages already fresh"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add en ru sr sitemap.xml robots.txt
+          git commit -m "Refresh SEO pages and sitemap for the new issue"
+          git push

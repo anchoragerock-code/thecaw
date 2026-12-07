@@ -28,6 +28,8 @@ jobs:
         run: |
           python3 tools/build.py --check
           python3 -m py_compile tools/build.py tools/pipeline/*.py
+      - name: SEO pages and sitemap match the newest issue
+        run: node scripts/build-seo.mjs --check --as-committed
   e2e:
     name: e2e (browser)
     runs-on: ubuntu-latest
