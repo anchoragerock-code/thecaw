@@ -537,7 +537,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 .wel .wmast{font-family:UnifrakturMaguntia,serif;font-size:44px;line-height:1;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:8px 0 6px;width:100%}
 .wel .wcrow{width:150px;height:150px;flex:none;display:block}.wel .wcrow .crow{width:100%!important;height:100%!important}
 .wel h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:26px;line-height:1.15}
-.wel .wtxt{margin:0;font-size:17px;line-height:1.45;font-weight:600}
+.free{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px;text-decoration-color:var(--sun)}.wel .wtxt{margin:0;font-size:17px;line-height:1.45;font-weight:600}
 .wel .wbox{width:100%;border:2px solid var(--ink);border-radius:20px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:10px;align-items:center}
 .wel .wbox>b{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .wel .wlangs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
@@ -1307,7 +1307,7 @@ function mergeIn(st,o){if(!sane(o))return;const sr=st.rst||0,or=o.rst||0;
   Object.keys(o.quiz||{}).forEach(k=>{if(o.quiz[k]&&!st.quiz[k])st.quiz[k]=o.quiz[k]});
   ['seen','own','opened','gifts'].forEach(f=>{if(!o[f])return;const a=st[f]||(st[f]=[]);o[f].forEach(k=>{if(!a.includes(k))a.push(k)})});
   st.paid=st.paid||{};Object.keys(o.paid||{}).forEach(id=>{if(st.paid[id]===undefined)st.paid[id]=o.paid[id]});
-  st.hi=Math.max(st.hi||0,o.hi||0);st.bonus=Math.max(st.bonus||0,o.bonus||0);
+  st.hi=Math.max(st.hi||0,o.hi||0);if(o.pushPaid)st.pushPaid=true;st.bonus=Math.max(st.bonus||0,o.bonus||0);
   if(o.qa){st.qa=st.qa||{};Object.keys(o.qa).forEach(id=>{const x=o.qa[id];if(!isObj(x)||!isObj(x.a))return;const m=st.qa[id]||(st.qa[id]={a:{},need:[],p:{}});m.a=m.a||{};Object.keys(x.a).forEach(i=>{if(m.a[i]===undefined)m.a[i]=x.a[i]});if(isObj(x.p)){m.p=m.p||{};Object.keys(x.p).forEach(i=>{if(m.p[i]===undefined)m.p[i]=x.p[i]})}})}
   if(!st.nick&&o.nick)st.nick=o.nick}
 function readLS(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
@@ -1532,7 +1532,7 @@ function render(){
 /* Support and collaboration: both open only after a small grown-up check. Set DONATE_URL when the donation page exists. */
 const DONATE_URL='';
 let aboutGo=null;
-function aboutGate(go){const A=I18.about();aboutGo=go;
+function aboutGate(go){const A=I18.about();aboutGo=go;if(go==='push'){aboutDo(go);return}
   holdGate($('agate-'+go),{head:'',okLabel:A.aOk,onOk:()=>aboutDo(go)})}
 function aboutDo(go){const A=I18.about();
   if(go==='don'){if(DONATE_URL)window.open(DONATE_URL,'_blank','noopener');else $('agate-don').innerHTML=`<p class="gnote">${esc(A.donSoon).replace('hello@thecaw.app','<a href="mailto:hello@thecaw.app?subject='+encodeURIComponent('Supporting The Caw')+'">hello@thecaw.app</a>')}</p>`}
@@ -1548,10 +1548,11 @@ function aboutGal(){const c=ABOUT_PAPERS[I18.LANG]||ABOUT_PAPERS.en,f=ABOUT_FAM[
 function aboutZoom(i){const c=ABOUT_PAPERS[I18.LANG]||ABOUT_PAPERS.en,d=document.createElement('div');d.className='albox';d.setAttribute('role','dialog');d.innerHTML=`<img src="${ABOUT_IMGS[i]}" alt="${esc(c[i])}"><p>${esc(c[i])}</p><button type="button">${esc(c[3])}</button>`;d.onclick=()=>d.remove();document.body.appendChild(d)}
 const ICO_COIN='<svg viewBox="0 0 56 48" aria-hidden="true"><path d="M10 33v6c0 3.9 8 7 18 7s18-3.1 18-7v-6" fill="#D9A21B" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><ellipse cx="28" cy="33" rx="18" ry="7" fill="#F2C230" stroke="#14132B" stroke-width="2"/><path d="M10 24v6c0 3.9 8 7 18 7s18-3.1 18-7v-6" fill="#D9A21B" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><ellipse cx="28" cy="24" rx="18" ry="7" fill="#F2C230" stroke="#14132B" stroke-width="2"/><path d="M10 15v6c0 3.9 8 7 18 7s18-3.1 18-7v-6" fill="#D9A21B" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><ellipse cx="28" cy="15" rx="18" ry="7" fill="#FFD95A" stroke="#14132B" stroke-width="2"/><ellipse cx="28" cy="15" rx="10" ry="3.6" fill="none" stroke="#B9830F" stroke-width="1.8"/></svg>';
 const ICO_MAIL='<svg viewBox="0 0 56 48" aria-hidden="true"><rect x="5" y="9" width="46" height="31" rx="7" fill="#FBE9C2" stroke="#14132B" stroke-width="2"/><path d="M9 14.5l16.2 12.2a4.6 4.6 0 0 0 5.6 0L47 14.5" fill="none" stroke="#14132B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="31" r="4.2" fill="#C8102E" stroke="#14132B" stroke-width="1.8"/></svg>';
+const freeMark=t=>t.replace(/\*(.+?)\*/g,'<u class="free">$1</u>');
 const icoBell=()=>{const b=$('bell'),sv=b&&b.querySelector('svg');return sv?sv.outerHTML:''};
 const ahd=(h,ico,cls)=>`<div class="ahead"><h2>${esc(h)}</h2><span class="aico ${cls||''}" aria-hidden="true">${ico}</span></div>`;
 function renderAbout(){const A=I18.about(),mail='<a href="mailto:hello@thecaw.app">hello@thecaw.app</a>',pv=`<a href="privacy.html">${esc(A.privacy)}</a>`;
-  $('about').innerHTML=`<div class="ahd">${crow(52,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div><div class="ab">`+`<section><h2>${esc(A.blocks[0][0])}</h2>${A.blocks.map(([h,p])=>`<p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p>`).join('')}</section></div>`+
+  $('about').innerHTML=`<div class="ahd">${crow(52,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div><div class="ab">`+`<section><h2>${esc(A.blocks[0][0])}</h2>${A.blocks.map(([h,p])=>`<p>${freeMark(esc(p)).replace('{mail}',mail).replace('{privacy}',pv)}</p>`).join('')}</section></div>`+
   `<section class="awho"><h2>${A.whoH}</h2><p>${A.whoP}</p>${aboutGal()}</section><section class="asup">${ahd(A.supH,ICO_COIN)}<p>${esc(A.supP)}</p><button class="btn y" data-agate="don">${esc(A.supBtn)}</button><div id="agate-don"></div></section>`+
   (PUSH_URL?`<section id="pushsec" class="psec">${ahd(A.pushH,icoBell(),bellXmas()?'xm':'')}<p>${esc(A.pushP)}</p><p id="pushst" class="meta2"></p><button class="btn y" id="pushbtn" data-agate="push">${esc(A.pushOn)}</button><div id="agate-push"></div></section>`:'')+
   `<section>${ahd(A.colH,ICO_MAIL)}<p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section><p id="cawver" class="meta2" style="text-align:center;font-size:11px;opacity:.7;margin:18px 0 6px">${esc(cawVerLabel())}</p>`;if(typeof CAW_VER!=='undefined')setTimeout(cawVerShow,0)}
@@ -1579,7 +1580,7 @@ async function pushOn(){const A=I18.about(),box=$('agate-push');const say=t=>{if
     /* audit 2026-12-04: remember the wish first; if the server can't be reached now, the app retries the registration the next time it opens */
     try{localStorage.setItem('caw-push-want','1');localStorage.removeItem('caw-push-unsub')}catch(e){}
     const res=await fetch(PUSH_URL+'/sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON()})});
-    if(!res.ok)throw 0;toast(A.pushDone);pushState();bellRefresh()}catch(e){say(A.pushErr)}}
+    if(!res.ok)throw 0;if(!st.pushPaid){st.pushPaid=true;st.bonus=(st.bonus||0)+5;save();render();toast(A.pushBonusT||A.pushDone)}else toast(A.pushDone);pushState();bellRefresh()}catch(e){say(A.pushErr)}}
 /* tells the server to forget an address; true when the server answered ok. If it can't be reached the address is kept on this device (caw-push-unsub) and the call is repeated at the next start. */
 async function pushUnsubSend(ep){try{const r=await fetch(PUSH_URL+'/unsub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:ep})});return r.ok}catch(e){return false}}
 async function pushRetryUnsub(){try{const ep=localStorage.getItem('caw-push-unsub');if(!ep||!PUSH_URL)return;if(await pushUnsubSend(ep))localStorage.removeItem('caw-push-unsub')}catch(e){}}
@@ -1904,7 +1905,7 @@ function syncNick(){const l=$('lnick');if(l)l.textContent=myNick();const b=$('bn
 function renderWelcome(){
   const [a,b,n]=nickParts();
   $('welcome').innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${crow(150,fresh(),false,true)}</span>
-   <h1>${esc(_t('wH'))}</h1><p class="wtxt">${esc(_t('wTxt'))}</p>
+   <h1>${esc(_t('wH'))}</h1><p class="wtxt">${freeMark(esc(_t('wTxt')))}</p>
    <div class="wbox"><b>${esc(_t('wLang'))}</b><div class="wlangs" role="group" aria-label="${esc(_t('wLang'))}">${I18.LANGS.map(([k,nm])=>`<button type="button" data-lang="${k}" lang="${k==='sr'?'sr-Latn':k}" aria-pressed="${k===I18.LANG}">${nm}</button>`).join('')}</div></div>
    <div class="wbox"><b>${esc(_t('wNick'))}</b><div class="wnick" dir="ltr"><button type="button" class="wchip n" id="wna" aria-label="${esc(a)}">${esc(a)}</button><button type="button" class="wchip n" id="wnb" aria-label="${esc(b)}">${esc(b)}</button><span class="wnum">${esc(n)}</span></div>
     <button type="button" class="wchip" id="wnr">${esc(_t('wShuf'))}</button><p class="wsmall">${esc(_t('wNickHint'))}</p></div>
