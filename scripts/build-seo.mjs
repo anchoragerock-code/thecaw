@@ -62,7 +62,7 @@ const FAQ = {
 };
 const FAQH = { en: 'Questions about kids’ news', ru: 'Вопросы о новостях для детей', sr: 'Pitanja o vestima za decu' };
 const hreflang = () => [['en', 'en/'], ['ru', 'ru/'], ['sr-Latn', 'sr/'], ['x-default', '']].map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${SITE}/${p}">`).join('\n');
-const CSP = "default-src 'self'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'";
+const CSP = "default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'";
 const page = lang => {
   const t = T[lang], url = `${SITE}/${lang}/`;
   const ld = { '@context': 'https://schema.org', '@graph': [
@@ -99,20 +99,22 @@ ${hreflang()}
 <link rel="stylesheet" href="../fonts/fonts.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>
-body{margin:0;background:#FFF4DC;color:#14132B;font:18px/1.55 'Libre Franklin',Arial,sans-serif}
-main{max-width:680px;margin:0 auto;padding:20px 18px 48px}
-.mast{font-family:UnifrakturMaguntia,serif;font-size:44px;line-height:1;margin:0}
-.dateline{border-top:3px double #14132B;border-bottom:1px solid #14132B;padding:6px 0;margin:8px 0 18px;display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;flex-wrap:wrap}
-h1,h2{font-family:'Playfair Display',Georgia,serif;line-height:1.15}h1{font-size:32px;margin:0 0 10px}h2{font-size:23px;margin:28px 0 6px}
-a{color:#2F3FE0;font-weight:600}
-.go{display:inline-block;background:#FFC400;color:#14132B;border:2px solid #14132B;border-radius:999px;padding:10px 22px;font-weight:700;text-decoration:none;margin:8px 0}
-li{margin:6px 0}h3{font-size:19px;margin:18px 0 2px}
+body{margin:0;background:#FBF1DA;color:#243B35;font:18px/1.55 'Nunito',system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:12px 18px 48px}
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:0}
+.mast img{width:96px;height:96px;justify-self:start}
+.mast .name{font-family:UnifrakturMaguntia,serif;font-size:48px;line-height:1;text-align:center}
+.dateline{border-top:2px solid #243B35;border-bottom:2px solid #243B35;padding:6px 0;margin:6px 0 18px;display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;flex-wrap:wrap}
+h1,h2,h3{font-family:Comfortaa,Nunito,sans-serif;font-weight:700;line-height:1.2}h1{font-size:30px;margin:0 0 10px}h2{font-size:22px;margin:28px 0 6px}h3{font-size:18px;margin:18px 0 2px}
+a{color:#243B35;font-weight:700}
+.go{display:inline-block;background:#FFCB47;color:#243B35;border:2px solid #243B35;border-radius:999px;padding:10px 22px;font-weight:800;text-decoration:none;margin:8px 0}
+li{margin:6px 0}
 .langs a{margin-right:14px}
 </style>
 </head>
 <body>
 <main>
-<p class="mast">The Caw</p>
+<div class="mast"><img src="../crow-head.svg" alt="" width="96" height="96"><span class="name">The Caw</span><span></span></div>
 <div class="dateline"><span>${esc(t.issueOf)} ${esc(dateStr(lang, latest.date))}</span><span>${esc(t.langs)}</span></div>
 <h1>${esc(t.h1)}</h1>
 <p>${esc(t.lead)}</p>

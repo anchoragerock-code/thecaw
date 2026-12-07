@@ -50,6 +50,25 @@ for (const f of ['index.html', 'privacy.html', 'musicians.html', 'en/index.html'
   hosts.length ? fail(f + ': CSP allows unexpected hosts ' + hosts.join(', ')) : ok(f + ' has a Content-Security-Policy');
 }
 
+// the CSP must not block what the page loads: a linked stylesheet needs style-src 'self', fonts need font-src 'self', images need img-src 'self';
+// and no page may ask for the fonts that were removed (Libre Franklin, Playfair Display)
+for (const f of ['index.html', 'privacy.html', 'musicians.html', 'en/index.html', 'ru/index.html', 'sr/index.html']) {
+  const h = fs.readFileSync(f, 'utf8');
+  const csp = (/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(h) || [])[1] || '';
+  const dir = (n) => ((csp.split(';').map(x => x.trim()).find(x => x.startsWith(n + ' ')) || '')).split(/\s+/).slice(1);
+  const ok_ = (n) => { const d = dir(n); const dflt = csp.split(';').map(x => x.trim()).find(x => x.startsWith('default-src ')) || ''; return d.length ? d.includes("'self'") : dflt.includes("'self'"); };
+  const problems = [];
+  if (/<link[^>]+rel="stylesheet"[^>]+href="(?!https?:)/.test(h) && !ok_('style-src')) problems.push("a local stylesheet is linked but style-src lacks 'self'");
+  if (/<link[^>]+rel="stylesheet"[^>]+href="[^"]*fonts\.css/.test(h) && !ok_('font-src')) problems.push("fonts.css is linked but font-src lacks 'self'");
+  if (/<img[^>]+src="(?!https?:|data:)/.test(h) && !ok_('img-src')) problems.push("a local image is used but img-src lacks 'self'");
+  if (/Libre Franklin|Playfair/.test(h)) problems.push('uses a removed font (Libre Franklin or Playfair Display)');
+  problems.length ? fail(f + ': ' + problems.join('; ')) : ok(f + ': CSP does not block its styles, fonts or images');
+}
+for (const f of ['en/index.html', 'ru/index.html', 'sr/index.html']) {
+  const h = fs.readFileSync(f, 'utf8');
+  /fonts\/fonts\.css/.test(h) && /UnifrakturMaguntia/.test(h) && /crow-head\.svg/.test(h) && fs.existsSync('crow-head.svg') ? ok(f + ' has the brand fonts, logo and crow') : fail(f + ': missing brand fonts, logo or crow');
+}
+
 // search engines: every indexable page has a title, description and canonical; sitemap and robots point at the live domain
 for (const f of ['index.html', 'en/index.html', 'ru/index.html', 'sr/index.html']) {
   const h = fs.readFileSync(f, 'utf8');
