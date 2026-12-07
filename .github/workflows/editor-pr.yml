@@ -1,0 +1,41 @@
+# For text edits made with the editor page (thecaw.app/admin): the page pushes a branch named edit/<date>-<login>.
+# This workflow (1) refuses branches that touch anything except issue texts, (2) rebuilds data.js so editors never run a build,
+# (3) starts the normal "test" checks on the result. Merging is still done by the owner after reading the pull request.
+name: editor-pr
+on:
+  push:
+    branches: ['edit/**']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: editor-pr-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rebuild:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Only issue texts may change
+        run: |
+          git fetch -q origin main
+          BAD="$(git diff --name-only origin/main...HEAD | grep -vE '^(issues/[0-9]{4}-W[0-9]{2}/(issue\.json|i18n/(ru|sr)\.json)|data\.js)$' || true)"
+          if [ -n "$BAD" ]; then echo "::error::The editor may only change issue texts, but this branch changes:"; echo "$BAD"; exit 1; fi
+      - name: Rebuild data.js (also checks the link whitelist)
+        run: python3 tools/build.py --out .
+      - name: Commit data.js and start the checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data.js
+          if git diff --cached --quiet; then echo "data.js already up to date"; else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -m "Rebuild data.js for edited texts"
+            git push
+          fi
+          # pushes made with the built-in token do not start other workflows by themselves, so start the checks on purpose
+          gh workflow run test.yml --ref "${GITHUB_REF_NAME}"

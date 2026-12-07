@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Редактор The Caw</title>
+<style>
+:root{--bg:#f6efdc;--card:#fffaf0;--ink:#1f1a14;--mute:#5d5446;--line:#cdbf9f;--btn:#2f6b3a;--btn2:#8a5a12;--bad:#a02020;--ok:#2f6b3a;--warn:#8a5a12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:21px/1.5 Georgia,"Times New Roman",serif}
+header{background:#1f1a14;color:#fff3d6;padding:14px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header b{font-size:26px}
+header span{flex:1;color:#d9c9a4;font-size:18px}
+main{max-width:1280px;margin:0 auto;padding:22px}
+h1{font-size:30px;margin:.2em 0 .4em}h2{font-size:25px;margin:1.2em 0 .4em}
+p.help{color:var(--mute);margin:.3em 0 1em}
+button,.btn{font:inherit;font-weight:bold;min-height:56px;padding:10px 24px;border-radius:14px;border:2px solid #1f1a14;background:var(--btn);color:#fff;cursor:pointer}
+button.alt{background:var(--card);color:var(--ink)}
+button.warn{background:var(--btn2)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 20px;margin:12px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.list button{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);font-weight:normal;margin:10px 0}
+.list small{display:block;color:var(--mute);font-size:17px}
+.tag{display:inline-block;background:#e8dcb8;border-radius:8px;padding:0 10px;font-size:17px;margin-right:8px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:1000px){.cols{grid-template-columns:1fr}}
+.col h3{margin:.2em 0;font-size:22px}
+label.f{display:block;font-weight:bold;margin:14px 0 4px}
+textarea{width:100%;font:inherit;line-height:1.45;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);resize:vertical;min-height:3.2em}
+textarea.ro{background:#efe7d1;color:var(--mute)}
+textarea.changed{border-color:var(--btn);box-shadow:0 0 0 3px #bfe2c4}
+input[type=text],input[type=password],select{font:inherit;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px}
+.msg{padding:12px 16px;border-radius:12px;margin:10px 0;font-size:20px}
+.msg.bad{background:#f7d9d9;border:2px solid var(--bad)}.msg.warn{background:#f8ebc8;border:2px solid var(--warn)}.msg.ok{background:#d8efdb;border:2px solid var(--ok)}
+.preview{background:#fbf3df;border:3px double #8d7b55;border-radius:16px;padding:20px 26px;max-width:720px}
+.preview h4{font:bold 34px/1.15 "Playfair Display",Georgia,serif;margin:.1em 0}
+.preview .dek{font-style:italic;color:var(--mute);margin:0 0 .8em}
+.preview p{margin:.6em 0;font-size:20px}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:12px 0;margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hide{display:none}
+details summary{cursor:pointer;font-weight:bold;padding:8px 0}
+</style>
+</head>
+<body>
+<header><b>🐦‍⬛ Редактор The Caw</b><span id="who"></span><button class="alt" id="logout" hidden>Выйти</button></header>
+<main id="app"></main>
+<script src="config.js"></script>
+<script>
+'use strict';
+const CFG = window.CAW_ADMIN || {};
+const REPO = CFG.repo, BASE = CFG.base || 'main';
+const LANGS = [['en', 'English', 'Английский (главный)'], ['ru', 'Русский', 'Русский'], ['sr', 'Srpski', 'Сербский (латиница)']];
+const LINKS = ['url', 'page', 'link', 'href', 'src', 'license_url'];
+const GROUPS = {stories: 'Новости', reviews: 'Обзоры', fun: 'Рецепт, шутки, розыгрыши, «В этот день»', extra: 'Extra', coming_up: 'Coming up (события)'};
+const LABELS = {headline: 'Заголовок', dek: 'Подзаголовок (под заголовком)', body: 'Текст, абзац', verdict: 'Вывод одной фразой', title: 'Название', text: 'Текст', word: 'Слово-подсказка', meaning: 'Что оно значит', q: 'Вопрос', options: 'Вариант ответа', grown_up: 'Для взрослого', ingredients: 'Ингредиент', steps: 'Шаг', allergens: 'Аллерген', origin: 'Откуда это взято', time: 'Время', serves: 'Порций', explain: 'Пояснение', caption: 'Подпись к фото'};
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+const S = {mode: null, token: null, user: null, weeks: [], week: null, files: null, orig: null, group: null, idx: null, view: 'ru', allowed: null, busy: false};
+
+/* ---------- helpers on the flat "path": value scheme used by issue.json and i18n/<lang>.json ---------- */
+function getPath(obj, p) {
+  let n = obj;
+  for (const k of p.split('.')) { if (n == null) return undefined; n = Array.isArray(n) ? n[+k] : n[k]; }
+  return n;
+}
+function setPath(obj, p, v) {
+  const ks = p.split('.'); let n = obj;
+  for (let i = 0; i < ks.length - 1; i++) n = Array.isArray(n) ? n[+ks[i]] : n[ks[i]];
+  const k = ks[ks.length - 1]; if (Array.isArray(n)) n[+k] = v; else n[k] = v;
+}
+function leaves(node, path, out) {  // all string leaves of an item with their dotted paths
+  if (typeof node === 'string') out.push(path);
+  else if (Array.isArray(node)) node.forEach((v, i) => leaves(v, path + '.' + i, out));
+  else if (node && typeof node === 'object') for (const k of Object.keys(node)) if (!LINKS.includes(k)) leaves(node[k], path + '.' + k, out);
+  return out;
+}
+const TECH = new Set(['kind', 'rubric', 'country', 'age', 'local', 'license', 'by', 'author', 'date', 'theme', 'id', 'lang', 'name', 'credit', 'license_name', 'title_en']);
+function editablePaths(group, i) {
+  const base = group + '.' + i, item = S.files.en[group][i];
+  const tr = new Set([...Object.keys(S.files.ru || {}), ...Object.keys(S.files.sr || {})].filter(k => k.startsWith(base + '.')));
+  return leaves(item, base, []).filter(p => {
+    const last = p.split('.').filter(x => isNaN(+x)).pop();
+    if (/\.(photo|art|source|link|license)\./.test(p) && !tr.has(p)) return false;
+    return tr.has(p) || !TECH.has(last);
+  });
+}
+const label = p => {
+  const parts = p.split('.'), nums = parts.filter(x => !isNaN(+x));
+  const last = parts.filter(x => isNaN(+x)).pop();
+  let t = LABELS[last] || last;
+  if (last === 'body' || last === 'ingredients' || last === 'steps' || last === 'options' || last === 'allergens') t += ' ' + (+parts[parts.length - 1] + 1);
+  const wh = parts.indexOf('word_helper'); if (wh > -1) t = 'Слово-подсказка ' + (+parts[wh + 1] + 1) + ': ' + (LABELS[last] || last);
+  return t;
+};
+const val = (lang, p) => { const f = S.files[lang]; if (!f) return ''; const v = lang === 'en' ? getPath(f, p) : f[p]; return typeof v === 'string' ? v : ''; };
+const origVal = (lang, p) => { const f = S.orig[lang]; if (!f) return ''; const v = lang === 'en' ? getPath(f, p) : f[p]; return typeof v === 'string' ? v : ''; };
+function setVal(lang, p, v) { if (lang === 'en') setPath(S.files.en, p, v); else { S.files[lang] = S.files[lang] || {}; S.files[lang][p] = v; } }
+function changes() {  // [{lang,path,before,after}] across the whole issue
+  const out = [];
+  for (const [lang] of LANGS) {
+    const f = S.files[lang], o = S.orig[lang]; if (!f) continue;
+    if (lang === 'en') {
+      const walk = (a, b, p) => {
+        if (typeof a === 'string') { if (a !== b) out.push({lang, path: p, before: b, after: a}); }
+        else if (a && typeof a === 'object') for (const k of Object.keys(a)) walk(a[k], b == null ? undefined : b[k], p ? p + '.' + k : k);
+      };
+      walk(f, o, '');
+    } else for (const k of Object.keys(f)) if (typeof f[k] === 'string' && f[k] !== o[k]) out.push({lang, path: k, before: o[k], after: f[k]});
+  }
+  return out;
+}
+const ser = o => JSON.stringify(o, null, 1);  // same layout as the files in the repository: only edited lines change in the pull request
+
+/* ---------- link whitelist (the build in CI checks it again; this is the early warning) ---------- */
+function regDomain(h) {
+  const p = h.toLowerCase().replace(/\.$/, '').split('.');
+  const n = p.length >= 3 && ['co', 'org', 'com', 'gov', 'ac'].includes(p[p.length - 2]) && p[p.length - 1].length === 2 ? 3 : 2;
+  return p.slice(-n).join('.');
+}
+async function loadAllowed() {
+  if (S.allowed) return S.allowed;
+  const r = await fetch('../tests/allowed-hosts.json').catch(() => null);
+  S.allowed = new Set(r && r.ok ? await r.json() : []);
+  return S.allowed;
+}
+async function badLinks(list) {
+  const ok = await loadAllowed(), bad = [];
+  for (const c of list) for (const m of c.after.matchAll(/(?:https?:\/\/|www\.)[^\s)"'<>]+/gi)) {
+    let u; try { u = new URL(m[0].startsWith('www') ? 'https://' + m[0] : m[0]); } catch (e) { bad.push(m[0]); continue; }
+    if (u.protocol !== 'https:' || !ok.has(regDomain(u.hostname))) bad.push(m[0]);
+  }
+  return bad;
+}
+
+/* ---------- loading and saving: demo (files on this site) or GitHub ---------- */
+async function gh(path, opt = {}) {
+  const r = await fetch('https://api.github.com' + path, {...opt, headers: {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + S.token, 'Content-Type': 'application/json', ...(opt.headers || {})}});
+  if (!r.ok) { const t = await r.text(); throw new Error(r.status + ' ' + t.slice(0, 200)); }
+  return r.json();
+}
+const b64d = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
+const b64e = s => btoa(unescape(encodeURIComponent(s)));
+async function readFile(path, ref) {
+  if (S.mode === 'api') { try { const j = await gh(`/repos/${REPO}/contents/${path}?ref=${ref}`); return {text: b64d(j.content), sha: j.sha}; } catch (e) { if (/^404/.test(e.message)) return null; throw e; } }
+  const r = await fetch('../' + path + '?t=' + Date.now()); return r.ok ? {text: await r.text()} : null;
+}
+async function listWeeks() {
+  if (S.mode === 'api') { const j = await gh(`/repos/${REPO}/contents/issues?ref=${BASE}`); return j.filter(x => x.type === 'dir').map(x => x.name).sort().reverse(); }
+  const r = await fetch('../data.js'); const t = await r.text();
+  const d = JSON.parse(t.replace(/^window\.CAW_ISSUES=/, '').replace(/;\s*$/, ''));
+  return d.map(x => x.issue).sort().reverse();
+}
+async function openWeek(week) {
+  S.busy = true; render();
+  try {
+    const [en, ru, sr] = await Promise.all(['issue.json', 'i18n/ru.json', 'i18n/sr.json'].map(f => readFile(`issues/${week}/${f}`, BASE)));
+    S.week = week; S.sha = {en: en.sha, ru: ru && ru.sha, sr: sr && sr.sha};
+    S.orig = {en: JSON.parse(en.text), ru: ru ? JSON.parse(ru.text) : null, sr: sr ? JSON.parse(sr.text) : null};
+    S.files = JSON.parse(JSON.stringify(S.orig)); S.group = null; S.idx = null; S.done = null;
+  } catch (e) { S.error = 'Не получилось открыть выпуск: ' + e.message; }
+  S.busy = false; render();
+}
+function download(name, text) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type: 'application/json'})); a.download = name; a.click();
+}
+async function send(who, note) {
+  const ch = changes();
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
+  const files = [['en', `issues/${S.week}/issue.json`], ['ru', `issues/${S.week}/i18n/ru.json`], ['sr', `issues/${S.week}/i18n/sr.json`]].filter(([l]) => ch.some(c => c.lang === l));
+  if (S.mode !== 'api') { files.forEach(([l, p]) => download(p.split('/').pop(), ser(S.files[l]))); return {demo: true}; }
+  const branch = `edit/${stamp}-${S.user.toLowerCase()}`;
+  const head = await gh(`/repos/${REPO}/git/ref/heads/${BASE}`);
+  await gh(`/repos/${REPO}/git/refs`, {method: 'POST', body: JSON.stringify({ref: 'refs/heads/' + branch, sha: head.object.sha})});
+  for (const [l, p] of files) {
+    const cur = await gh(`/repos/${REPO}/contents/${p}?ref=${branch}`);
+    await gh(`/repos/${REPO}/contents/${p}`, {method: 'PUT', body: JSON.stringify({message: `Правка текстов (${S.week}): ${who}`, content: b64e(ser(S.files[l])), sha: cur.sha, branch})});
+  }
+  const noTr = untranslated(ch);
+  const body = `Правка текстов выпуска ${S.week}, внёс(ла): ${who} (GitHub: ${S.user}).\n\n` + (note ? `Что и почему: ${note}\n\n` : '') +
+    `Изменено строк: ${ch.length}\n\n` + (noTr.length ? `⚠️ Английский текст изменён, а перевод остался прежним (${noTr.length}). Проверьте перевод.\n\n` : '') +
+    ch.slice(0, 40).map(c => `- ${c.lang} \`${c.path}\``).join('\n') + (ch.length > 40 ? `\n- … и ещё ${ch.length - 40}` : '') +
+    '\n\nГотовность: после зелёной проверки (CI) владелец читает правку и нажимает «Merge». Редактор сам ничего не публикует.\n\n_Создано редактором thecaw.app/admin_';
+  const pr = await gh(`/repos/${REPO}/pulls`, {method: 'POST', body: JSON.stringify({title: `Правка текстов ${S.week} — ${who}`, head: branch, base: BASE, body})});
+  return {url: pr.html_url};
+}
+function untranslated(ch) {
+  const en = ch.filter(c => c.lang === 'en'), other = new Set(ch.filter(c => c.lang !== 'en').map(c => c.path));
+  return en.filter(c => ['ru', 'sr'].some(l => S.files[l] && c.path in S.files[l] && !other.has(c.path)));
+}
+
+/* ---------- screens ---------- */
+function render() {
+  const app = $('#app'); $('#who').textContent = S.user ? 'Вы вошли как ' + S.user : (S.mode === 'demo' ? 'Режим «попробовать»: ничего не публикуется' : '');
+  $('#logout').hidden = !S.mode;
+  if (S.busy) { app.innerHTML = '<p>Минуточку…</p>'; return; }
+  if (!S.mode) return home(app);
+  if (!S.week) return weeks(app);
+  if (S.done) return done(app);
+  if (S.group == null) return items(app);
+  return edit(app);
+}
+function home(app) {
+  app.innerHTML = `<h1>Здравствуйте!</h1>
+  <p class="help">Здесь можно поправить заголовки и тексты новостей на трёх языках. Ничего не сломается: ваши правки сначала читает владелец, и только потом они попадают в приложение.</p>
+  ${S.error ? `<div class="msg bad">${esc(S.error)}</div>` : ''}
+  <div class="card"><h2>Войти</h2>
+   ${CFG.loginWorker ? '<p><button id="login">Войти через GitHub</button></p>' : '<p class="help">Кнопка входа ещё не настроена (инструкция в docs/editor-admin.md).</p>'}
+   <details><summary>Для помощника: войти по ключу доступа</summary><p class="help">Ключ (personal access token) выдаётся в настройках GitHub. Он остаётся только в этой вкладке браузера и пропадает при закрытии.</p>
+   <input type="password" id="tok" placeholder="ключ доступа GitHub" autocomplete="off"><p><button class="alt" id="tokgo">Войти по ключу</button></p></details></div>
+  <div class="card"><h2>Просто попробовать</h2><p class="help">Откроется выпуск с этого сайта. Правки можно попробовать, но они никуда не отправятся — только скачаются файлами.</p><p><button class="alt" id="demo">Попробовать без входа</button></p></div>`;
+  $('#demo').onclick = () => { S.mode = 'demo'; S.error = null; start(); };
+  $('#tokgo').onclick = () => tokenLogin($('#tok').value.trim());
+  if ($('#login')) $('#login').onclick = oauth;
+}
+async function tokenLogin(t) {
+  if (!t) return; S.token = t; S.mode = 'api';
+  try { S.user = (await gh('/user')).login; sessionStorage.setItem('caw-tok', t); S.error = null; await start(); }
+  catch (e) { S.mode = null; S.token = null; S.error = 'Ключ не подошёл: ' + e.message; render(); }
+}
+function oauth() {
+  const w = window.open(CFG.loginWorker.replace(/\/$/, '') + '/auth', 'gh', 'width=640,height=760');
+  const on = e => {
+    if (typeof e.data !== 'string') return;
+    if (e.data === 'authorizing:github') { w.postMessage(e.data, '*'); return; }
+    const m = e.data.match(/^authorization:github:(success|error):(.*)$/); if (!m) return;
+    window.removeEventListener('message', on);
+    const j = JSON.parse(m[2]); if (m[1] === 'success') tokenLogin(j.token); else { S.error = 'Вход не удался.'; render(); }
+  };
+  window.addEventListener('message', on);
+}
+async function start() { S.busy = true; render(); try { S.weeks = await listWeeks(); } catch (e) { S.error = 'Не получилось получить список выпусков: ' + e.message; S.mode = null; } S.busy = false; render(); }
+function weeks(app) {
+  app.innerHTML = `<h1>Какой выпуск правим?</h1>${S.error ? `<div class="msg bad">${esc(S.error)}</div>` : ''}<div class="list">${S.weeks.map(w => `<button data-w="${w}">Выпуск ${w}</button>`).join('')}</div>`;
+  app.querySelectorAll('[data-w]').forEach(b => b.onclick = () => openWeek(b.dataset.w));
+}
+function itemTitle(g, i) { const it = S.files.en[g][i]; return (S.view !== 'en' && S.files[S.view] && S.files[S.view][`${g}.${i}.${g === 'coming_up' ? 'title' : 'headline'}`]) || it.headline || it.title || '(без заголовка)'; }
+function items(app) {
+  const ch = changes(), n = ch.length;
+  app.innerHTML = `<p><button class="alt" id="back">← Другой выпуск</button></p><h1>Выпуск ${S.week}</h1>
+  <p class="help">Выберите, что поправить. Язык заголовков в списке: ${LANGS.map(([l, n]) => `<button class="alt" style="min-height:44px;padding:4px 14px;${S.view === l ? 'background:#e8dcb8' : ''}" data-v="${l}">${n}</button>`).join(' ')}</p>
+  ${Object.keys(GROUPS).filter(g => (S.files.en[g] || []).length).map(g => `<h2>${GROUPS[g]}</h2><div class="list">${S.files.en[g].map((it, i) => `<button data-g="${g}" data-i="${i}"><span class="tag">${esc(it.rubric || it.kind || '')}</span>${esc(itemTitle(g, i))}${changes().some(c => c.path.startsWith(g + '.' + i + '.')) ? ' <span class="tag" style="background:#bfe2c4">изменено</span>' : ''}</button>`).join('')}</div>`).join('')}
+  <div class="bar"><button id="review" ${n ? '' : 'disabled'}>Проверить и отправить (изменено строк: ${n})</button></div>`;
+  $('#back').onclick = () => { S.week = null; render(); };
+  app.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { S.view = b.dataset.v; render(); });
+  app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.group = b.dataset.g; S.idx = +b.dataset.i; render(); scrollTo(0, 0); });
+  $('#review').onclick = review;
+}
+function previewHtml(g, i, lang) {
+  const b = `${g}.${i}`, v = k => (lang === 'en' ? getPath(S.files.en, `${b}.${k}`) : S.files[lang] && S.files[lang][`${b}.${k}`]) ?? getPath(S.files.en, `${b}.${k}`);
+  const head = v('headline') || v('title') || '', dek = v('dek') || '';
+  const body = (getPath(S.files.en, b + '.body') || []).map((_, j) => v('body.' + j)).filter(Boolean);
+  const txt = v('text');
+  return `<div class="preview"><h4>${esc(head)}</h4>${dek ? `<p class="dek">${esc(dek)}</p>` : ''}${txt ? `<p>${esc(txt)}</p>` : ''}${body.map(t => `<p>${esc(t)}</p>`).join('')}</div>`;
+}
+function edit(app) {
+  const g = S.group, i = S.idx, paths = editablePaths(g, i);
+  app.innerHTML = `<p><button class="alt" id="back">← К списку</button></p><h1>${esc(itemTitle(g, i))}</h1>
+  <p class="help">Слева английский (главный текст), рядом русский и сербский. Зелёная рамка — поле, которое вы изменили. Если меняете английский, поправьте и переводы.</p>
+  <div class="cols">${LANGS.map(([l, n, ru]) => `<div class="col"><h3>${ru}</h3>${paths.map(p => {
+    const has = l === 'en' || (S.files[l] && p in S.files[l]);
+    return `<label class="f" for="f-${l}-${p}">${esc(label(p))}</label><textarea id="f-${l}-${p}" data-l="${l}" data-p="${p}" rows="${Math.max(2, Math.ceil(val(l, p).length / 38))}" ${has || l === 'en' ? '' : 'placeholder="(перевода нет — можно написать)"'}>${esc(val(l, p))}</textarea>`;
+  }).join('')}</div>`).join('')}</div>
+  <h2>Как это увидит ребёнок</h2><p class="help">Язык предпросмотра: ${LANGS.map(([l, n]) => `<button class="alt" style="min-height:44px;padding:4px 14px;${S.view === l ? 'background:#e8dcb8' : ''}" data-v="${l}">${n}</button>`).join(' ')}</p><div id="pv">${previewHtml(g, i, S.view)}</div>
+  <div class="bar"><button id="ok">Готово, к списку</button></div>`;
+  const mark = t => { t.classList.toggle('changed', val(t.dataset.l, t.dataset.p) !== origVal(t.dataset.l, t.dataset.p)); };
+  app.querySelectorAll('textarea').forEach(t => { mark(t); t.oninput = () => { setVal(t.dataset.l, t.dataset.p, t.value); mark(t); $('#pv').innerHTML = previewHtml(g, i, S.view); }; });
+  app.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { S.view = b.dataset.v; $('#pv').innerHTML = previewHtml(g, i, S.view); app.querySelectorAll('[data-v]').forEach(x => x.style.background = x.dataset.v === S.view ? '#e8dcb8' : ''); });
+  $('#back').onclick = $('#ok').onclick = () => { S.group = null; render(); scrollTo(0, 0); };
+}
+async function review() {
+  const ch = changes(), app = $('#app'), bad = await badLinks(ch), nt = untranslated(ch);
+  app.innerHTML = `<p><button class="alt" id="back">← Вернуться к правкам</button></p><h1>Проверьте, что отправляется</h1>
+  ${bad.length ? `<div class="msg bad"><b>Нельзя отправить.</b> В тексте есть ссылки не из белого списка (для детей разрешены только проверенные сайты): <br>${bad.map(esc).join('<br>')}<br>Уберите ссылку из текста: ссылки на источник меняет только владелец.</div>` : ''}
+  ${nt.length ? `<div class="msg warn"><b>Обратите внимание.</b> Английский изменён, а перевод остался прежним в ${nt.length} местах. Можно отправить так, в заявке будет отметка, что нужен перевод.</div>` : ''}
+  <div class="card">${ch.map(c => `<p><b>${c.lang.toUpperCase()}</b> · ${esc(label(c.path.replace(/^\w+\.\d+\./, '')))}<br><s style="color:#8a8070">${esc(c.before || '')}</s><br>${esc(c.after)}</p>`).join('<hr>')}</div>
+  <label class="f" for="who">Ваше имя</label><input type="text" id="whoin" placeholder="например, Анна Ивановна" value="${esc(localStorage.getItem('caw-name') || '')}">
+  <label class="f" for="note">Что вы поправили и почему (необязательно)</label><textarea id="note" rows="3"></textarea>
+  <div class="bar"><button id="send" ${bad.length ? 'disabled' : ''}>${S.mode === 'api' ? 'Отправить на проверку' : 'Скачать изменённые файлы'}</button></div><div id="err"></div>`;
+  $('#back').onclick = () => { S.group = null; render(); };
+  $('#send').onclick = async () => {
+    const who = $('#whoin').value.trim(); if (!who) { $('#err').innerHTML = '<div class="msg bad">Напишите, пожалуйста, своё имя.</div>'; return; }
+    localStorage.setItem('caw-name', who); $('#send').disabled = true; $('#send').textContent = 'Отправляю…';
+    try { S.done = await send(who, $('#note').value.trim()); render(); }
+    catch (e) { $('#err').innerHTML = `<div class="msg bad">Не получилось отправить: ${esc(e.message)}<br>Ваши правки не потеряны: можно нажать кнопку ещё раз.</div>`; $('#send').disabled = false; $('#send').textContent = 'Отправить ещё раз'; }
+  };
+}
+function done(app) {
+  app.innerHTML = S.done.demo ? `<h1>Файлы скачаны</h1><div class="msg ok">Это пробный режим: правки никуда не отправлены.</div>`
+    : `<h1>Спасибо! Правки отправлены ✓</h1><div class="msg ok">Теперь их проверит владелец. В приложении всё останется как было, пока он не нажмёт «Merge».</div><p><a href="${esc(S.done.url)}" target="_blank" rel="noopener">Посмотреть заявку на GitHub</a></p>`;
+  app.innerHTML += '<p><button id="again">Править дальше</button></p>';
+  $('#again').onclick = () => { S.done = null; S.week = null; render(); };
+}
+$('#logout').onclick = () => { sessionStorage.removeItem('caw-tok'); Object.assign(S, {mode: null, token: null, user: null, week: null, error: null}); render(); };
+window.addEventListener('beforeunload', e => { if (S.files && S.orig && !S.done && changes().length) { e.preventDefault(); e.returnValue = ''; } });
+const saved = sessionStorage.getItem('caw-tok');
+if (saved) tokenLogin(saved); else render();
+if (new URLSearchParams(location.search).has('demo')) { S.mode = 'demo'; start(); }
+</script>
+</body>
+</html>
