@@ -1532,7 +1532,7 @@ function render(){
 /* Support and collaboration: both open only after a small grown-up check. Set DONATE_URL when the donation page exists. */
 const DONATE_URL='';
 let aboutGo=null;
-function aboutGate(go){const A=I18.about();aboutGo=go;
+function aboutGate(go){const A=I18.about();aboutGo=go;if(go==='push'){aboutDo(go);return}
   holdGate($('agate-'+go),{head:'',okLabel:A.aOk,onOk:()=>aboutDo(go)})}
 function aboutDo(go){const A=I18.about();
   if(go==='don'){if(DONATE_URL)window.open(DONATE_URL,'_blank','noopener');else $('agate-don').innerHTML=`<p class="gnote">${esc(A.donSoon).replace('hello@thecaw.app','<a href="mailto:hello@thecaw.app?subject='+encodeURIComponent('Supporting The Caw')+'">hello@thecaw.app</a>')}</p>`}
