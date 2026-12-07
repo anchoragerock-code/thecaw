@@ -59,7 +59,7 @@ en:{
  ckhint:'Get it right the first time for 5 feathers. A wrong answer sends you back to the yellow part',foundIt:'Yes, you found it!',yes5:'Yes! +5 feathers',plus5:'+5 feathers',
  bonusT:'+50 feathers (test)',markedT:'This week marked as read (test)',lookingGood:n=>'Looking good! Your crow got: '+n,tookOff:n=>'Your crow took off: '+n,
  instIos:'In Safari, tap Share and then "Add to Home Screen", and The Caw will open like a real app',instAndroid:'In Chrome, tap the three dots and then "Install app" or "Add to Home screen"',
- enOnly:'',trial:'Trial issue',no:n=>'No. '+n
+ enOnly:'',cap:'A free weekly newspaper for kids. A new issue lands every Saturday: 8 news stories, 3 reviews and 4 more cards. On a phone it opens full screen.',trial:'Trial issue',no:n=>'No. '+n
 },
 ru:{
  nextIssue:(iso,d)=>{const x=new Date(iso+'T12:00:00');return 'Следующий выпуск прилетит '+['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'][x.getDay()]+', '+x.getDate()+' '+MON.ru[x.getMonth()]+(d===0?'. Это уже сегодня!':d===1?'. Это уже завтра!':', через '+d+' '+pl(d,'день','дня','дней')+'.')},
@@ -102,7 +102,7 @@ ru:{
  ckhint:'Ответишь правильно с первого раза, получишь 5 перьев. Ошибёшься, и ворона вернёт тебя к жёлтому кусочку',foundIt:'Да, нашлось!',yes5:'Верно! +5 перьев',plus5:'+5 перьев',
  bonusT:'+50 перьев (тест)',markedT:'Неделя отмечена прочитанной (тест)',lookingGood:n=>'Красота! Обновка для вороны: '+n,tookOff:n=>'Ворона сняла: '+n,
  instIos:'В Safari нажми «Поделиться», а потом «На экран „Домой“», и The Caw будет открываться как настоящее приложение',instAndroid:'В Chrome нажми на три точки, а потом «Установить приложение» или «Добавить на главный экран»',
- enOnly:'Этот выпуск пока есть только на английском',trial:'Пробный выпуск',no:n=>'№ '+n
+ enOnly:'Этот выпуск пока есть только на английском',cap:'Бесплатная детская еженедельная газета. Новый выпуск каждую субботу: 8 новостей, 3 обзора и ещё 4 карточки. На телефоне открывается во весь экран.',trial:'Пробный выпуск',no:n=>'№ '+n
 },
 sr:{
  nextIssue:(iso,d)=>{const x=new Date(iso+'T12:00:00');return 'Sledeći broj stiže '+['u nedelju','u ponedeljak','u utorak','u sredu','u četvrtak','u petak','u subotu'][x.getDay()]+', '+x.getDate()+'. '+MON.sr[x.getMonth()]+(d===0?'. To je danas!':d===1?'. To je sutra!':', za '+d+' dana.')},
@@ -145,7 +145,7 @@ sr:{
  ckhint:'Tačan odgovor iz prve donosi 5 pera. Pogrešan te vraća na žuti deo',foundIt:'Da, pronađeno!',yes5:'Da! +5 pera',plus5:'+5 pera',
  bonusT:'+50 pera (test)',markedT:'Nedelja označena kao pročitana (test)',lookingGood:n=>'Super izgleda! Vrana je dobila: '+n,tookOff:n=>'Vrana je skinula: '+n,
  instIos:'U Safariju dodirni „Deli“, pa „Dodaj na početni ekran“, i The Caw će se otvarati kao prava aplikacija',instAndroid:'U Chromu dodirni tri tačkice, pa „Instaliraj aplikaciju“ ili „Dodaj na početni ekran“',
- enOnly:'Ovaj broj je za sada samo na engleskom',trial:'Probni broj',no:n=>'Br. '+n
+ enOnly:'Ovaj broj je za sada samo na engleskom',cap:'Besplatne dečje nedeljne novine. Novi broj stiže svake subote: 8 vesti, 3 recenzije i još 4 kartice. Na telefonu se otvara preko celog ekrana.',trial:'Probni broj',no:n=>'Br. '+n
 }};
 
 /* topic chips, kicker lines, Coming up kinds */
