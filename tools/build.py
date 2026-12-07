@@ -9,7 +9,7 @@ a static site to DIR (default ./dist): index.html, data.js, sw.js,
 manifest.webmanifest, icons, issues/<week>/photos/*. Upload DIR to any static
 host (GitHub Pages, Netlify, Cloudflare Pages) to install The Caw on a phone.
 """
-import glob, json, os, shutil, sys, time
+import glob, json, os, shutil, subprocess, sys, time
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 HERE = os.path.dirname(TOOLS)  # repository root: the site files (index.html, radio/, fonts/ ...) live here
@@ -186,6 +186,14 @@ def main():
         shutil.rmtree(out, ignore_errors=True)
     if bad: sys.exit("build stopped: %d problem(s) above" % len(bad))
     print("built", out)
+    if not check:  # 2026-12-07: keep the crawlable pages (en/ ru/ sr/) and sitemap.xml in step with data.js, no separate step to remember
+        seo = os.path.join(HERE, "scripts", "build-seo.mjs")
+        try:
+            subprocess.run(["node", seo], cwd=out, check=True)
+        except FileNotFoundError:
+            sys.exit("build stopped: node is not installed, so scripts/build-seo.mjs could not run (the SEO pages would go stale)")
+        except subprocess.CalledProcessError:
+            sys.exit("build stopped: scripts/build-seo.mjs failed")
 
 if __name__ == "__main__":
     main()

@@ -5,7 +5,7 @@
 - `index.html`: title, description, canonical link, Open Graph and Twitter share cards, hreflang links, structured data (schema.org WebApplication), and a `noscript` fallback.
 - `en/`, `ru/`, `sr/`: plain-text landing pages (what The Caw is, what is inside, the headlines of the newest issue). The app itself fills its text in with JavaScript, so these pages are what a crawler can read without running it.
 - `sitemap.xml`, `robots.txt`, `og-image.png` (1200x630 share picture).
-- After each new issue run `node scripts/build-seo.mjs` and commit the result (it refreshes the headlines and the sitemap date; only issues whose date has come are listed). `node scripts/build-seo.mjs --check` tells whether the files are stale.
+- This is automatic now: `python3 tools/build.py --out .` runs `scripts/build-seo.mjs` at the end, and the `seo` workflow (`.github/workflows/seo.yml`) reruns it every Saturday morning, when the new issue's date arrives, and commits the result. Only issues whose date has come are listed. By hand: `node scripts/build-seo.mjs`; `--check` tells whether the files are stale (CI runs `--check --as-committed`, which compares against the issue the pages were last built for).
 - The share picture shows the Christmas crow; regenerate it after January 7th if you want the normal one.
 
 ## Steps for the owner (about 30 minutes, once)
