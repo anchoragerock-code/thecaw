@@ -1,26 +1,26 @@
 // Unit tests for the app logic (feathers, quiz, nicknames, saved state, search, issue assembly) and for the issue data.
 // No dependencies: node tests/unit.mjs
-// The app is one inline script in index.html, so each piece of logic is cut out of the real source by name
+// The app is one script, js/app.js, so each piece of logic is cut out of the real source by name
 // (never copied), and run in a sandbox. If someone renames or breaks a piece, these tests fail.
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-const html = fs.readFileSync('index.html', 'utf8');
+const html = fs.readFileSync('js/app.js', 'utf8');  // the app's code (split out of index.html)
 const lines = html.split('\n');
 
-// Cut a top-level declaration out of index.html: start at the line that begins with `start`,
+// Cut a top-level declaration out of js/app.js: start at the line that begins with `start`,
 // then add lines until the text parses as JavaScript.
 function cut(start) {
   const i = lines.findIndex(l => l.startsWith(start));
-  assert.ok(i >= 0, 'index.html: "' + start + '" not found (renamed? update tests/unit.mjs)');
+  assert.ok(i >= 0, 'js/app.js: "' + start + '" not found (renamed? update tests/unit.mjs)');
   let src = '';
   for (let j = i; j < Math.min(lines.length, i + 120); j++) {
     src += lines[j] + '\n';
     try { new vm.Script(src); return src; } catch (e) { /* keep adding lines */ }
   }
-  throw new Error('index.html: could not cut a complete statement starting with "' + start + '"');
+  throw new Error('js/app.js: could not cut a complete statement starting with "' + start + '"');
 }
 
 // Stubs for the browser parts the logic touches.

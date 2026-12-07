@@ -20,10 +20,10 @@ jobs:
           V="$(date -u +'%Y-%m-%d %H:%M') $(git rev-parse --short HEAD)"
           printf '{"v":"%s"}\n' "$V" > version.json
           # the same stamp goes into the page itself, in the same commit, so the page knows which build it is
-          sed -i "s/^const CAW_BUILD='[^']*';/const CAW_BUILD='$V';/" index.html
-          grep -q "^const CAW_BUILD='$V';" index.html || echo "::warning::CAW_BUILD line not found in index.html"
+          sed -i "s/^const CAW_BUILD='[^']*';/const CAW_BUILD='$V';/" js/app.js
+          grep -q "^const CAW_BUILD='$V';" js/app.js || echo "::warning::CAW_BUILD line not found in js/app.js"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add version.json index.html
+          git add version.json js/app.js
           git commit -m "Stamp version [skip ci]" || exit 0
           git push

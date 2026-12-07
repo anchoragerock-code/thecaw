@@ -33,12 +33,18 @@ try { JSON.parse(fs.readFileSync('version.json', 'utf8')).v ? ok('version.json v
 
 const html = fs.readFileSync('index.html', 'utf8');
 const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+// the app code was split out of index.html: every local script / stylesheet it links must exist, and the script files must parse
+for (const m of html.matchAll(/<(?:script src|link rel="stylesheet" href)="((?:js|css)\/[^"]+)"/g)) {
+  if (!fs.existsSync(m[1])) { fail('index.html links a missing file: ' + m[1]); continue; }
+  if (m[1].endsWith('.js')) { try { new vm.Script(fs.readFileSync(m[1], 'utf8')); ok(m[1] + ' parses'); } catch (e) { fail(m[1] + ': ' + e.message); } }
+}
+/^const CAW_BUILD='[^']*';/m.test(fs.readFileSync('js/app.js', 'utf8')) ? ok('js/app.js has the CAW_BUILD stamp line') : fail('js/app.js: no const CAW_BUILD line (the version workflow stamps it)');
 scripts.forEach((s, i) => { try { new vm.Script(s); } catch (e) { fail('index.html inline script #' + i + ': ' + e.message); } });
 ok('index.html inline scripts parse (' + scripts.length + ')');
 
 // every localStorage / sessionStorage key used by the app should be mentioned in privacy.html (warning only, listed for the editor)
 const priv = fs.readFileSync('privacy.html', 'utf8');
-const keys = new Set([...(html + fs.readFileSync('radio/radio.js', 'utf8')).matchAll(/(?:localStorage|sessionStorage)\.(?:getItem|setItem|removeItem)\('([\w-]+)'/g)].map(m => m[1]));
+const keys = new Set([...(html + fs.readFileSync('js/app.js', 'utf8') + fs.readFileSync('radio/radio.js', 'utf8')).matchAll(/(?:localStorage|sessionStorage)\.(?:getItem|setItem|removeItem)\('([\w-]+)'/g)].map(m => m[1]));
 console.log('info storage keys: ' + [...keys].join(', '));
 
 // every page carries a Content-Security-Policy, and index.html allows no host except the push worker, YouTube and the radio songs site (github.io, media-src only)
@@ -82,12 +88,12 @@ if (fs.existsSync('sitemap.xml')) {
   gone.length ? fail('sitemap.xml lists pages that do not exist: ' + gone.join(', ')) : ok('every page in sitemap.xml exists (' + locs.length + ')');
 }
 
-// colours: the interface palette lives in :root of index.html; no raw hex colours in the style blocks outside the palette
+// colours: the interface palette lives in :root of index.html; no raw hex colours in css/*.css outside the palette
 {
-  const blocks = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
+  const blocks = ['css/base.css', 'css/extras.css', 'css/welcome.css'].map(f => fs.readFileSync(f, 'utf8')).join('\n');
   const rest = blocks.split('\n').filter(l => !/^:root\{color-scheme|^--|^\/\*/.test(l)).join('\n');
   const raw = [...new Set(rest.match(/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g) || [])];
-  raw.length ? fail('index.html: raw hex colours in CSS, add them to the :root palette: ' + raw.join(', ')) : ok('index.html CSS uses palette variables only');
+  raw.length ? fail('css/*.css: raw hex colours in CSS, add them to the :root palette: ' + raw.join(', ')) : ok('css/*.css use palette variables only');
 }
 
 process.exit(bad ? 1 : 0);

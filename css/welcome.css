@@ -1,0 +1,54 @@
+/* Welcome screen (Narek 2026-12-04): first launch only, newspaper look, cream paper */
+#welcome{position:absolute;inset:0;z-index:70;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px))}
+#welcome[hidden]{display:none}
+#welcome.nws .wcrow{transform-origin:50% 92%;animation:nwsway 1.5s ease-in-out infinite}
+#welcome.nws .wel h1,#welcome.nws .wel .wtxt{animation:nwsin .6s ease-out both}#welcome.nws .wel .wtxt{animation-delay:.15s}#welcome.nws .wgo{animation:nwsin .6s ease-out .35s both}
+.nwcaw{font-family:'Comfortaa','Nunito',sans-serif;font-weight:700;font-size:20px;background:var(--gold);border:2px solid var(--ink);border-radius:18px;padding:3px 14px;animation:nwspop 1.5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes nwsway{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-7px) rotate(2.5deg)}}
+@keyframes nwspop{0%,55%,100%{transform:scale(.9);opacity:.0}65%,90%{transform:scale(1);opacity:1}}
+@keyframes nwsin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#welcome.nws .wcrow,.nwcaw,#welcome.nws .wel h1,#welcome.nws .wel .wtxt,#welcome.nws .wgo{animation:none}.nwcaw{opacity:1;transform:none}}
+
+.wel{width:100%;max-width:460px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.wel .wmast{font-family:UnifrakturMaguntia,serif;font-size:44px;line-height:1;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:8px 0 6px;width:100%}
+.wel .wcrow{width:150px;height:150px;flex:none;display:block}.wel .wcrow .crow{width:100%!important;height:100%!important}
+.wel h1{margin:0;font-family:'Comfortaa','Nunito',sans-serif;font-weight:700;font-size:26px;line-height:1.15}
+.wel .wtxt{margin:0;font-size:17px;line-height:1.45;font-weight:600}
+.wel .wbox{width:100%;border:2px solid var(--ink);border-radius:20px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:10px;align-items:center}
+.wel .wbox>b{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.wel .wlangs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.wel .wlangs button,.wel .wchip{min-height:44px;padding:6px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.wel .wlangs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.wel .wnick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.wel .wchip.n{background:var(--sun)}
+.wel .wnum{font-weight:800;font-size:17px}
+.wel .wsmall{margin:0;font-size:13px;color:var(--muted);font-weight:600}
+.wel .wgo{width:100%;min-height:52px;font-size:18px;border:2px solid var(--ink);border-radius:999px;background:var(--sun);font-weight:800;color:var(--ink);cursor:pointer}
+.wel .wgo:focus-visible,.wel button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-height:640px){.wel .wcrow{width:100px;height:100px}.wel{gap:10px}}
+/* ===== Soft Meadow theme (chosen 2026-12-06): pastel greens, sky and peach, very round, thin soft outlines. Logo font stays UnifrakturMaguntia. ===== */
+.phone{background:linear-gradient(var(--cream) 0,var(--meadow) 60%,var(--mint) 100%)}
+.card h3,.xcard h3{font-size:17px;line-height:1.28}
+#s-today>.mast{background:transparent}#s-today>.mast.stuck{background:var(--paper);border-bottom-color:var(--mint-line)}
+.dateline{border:0;background:var(--mint);border-radius:999px;padding:7px 16px;color:var(--ink)}
+.hello{color:var(--leaf)}
+h2.sec{color:var(--ink);font-size:19px}
+.card{border:2px solid var(--edge);border-radius:30px;padding:14px}
+.list>.card:nth-of-type(3n+1){background:var(--mint);border-color:var(--leaf-line)}.list>.card:nth-of-type(3n+2){background:var(--sky-pale);border-color:var(--sky-line)}.list>.card:nth-of-type(3n+3){background:var(--peach);border-color:var(--peach-line)}
+.thumb{border:0;border-radius:50%;width:92px;height:92px;overflow:hidden;box-shadow:0 0 0 4px rgba(255,255,255,.33)}
+.thumb img{filter:none}
+.thumb .num{border-radius:50%;left:0;top:0;border:0;background:var(--sun);color:var(--ink);width:30px;height:30px}
+.chip{border-radius:999px}
+.xcard{border:0;border-radius:34px;opacity:.97}
+.quizcard,.end{border:2px solid var(--leaf-line);border-radius:34px}
+.quizcard{background:var(--purple-soft)}
+.btn,.next,.open,.dark,.sq,.langs button{border:2px solid var(--ink);border-radius:999px}
+.dark{background:var(--leaf)}
+.nav{background:var(--mint);border:0;border-radius:32px 32px 0 0;padding-top:6px}
+.nav button[aria-current="page"]{background:var(--sun);border-radius:22px;height:48px;margin:2px 4px;color:var(--ink)}
+.nav button{font-size:11px}
+.rbar,.rnav{border-color:var(--mint-line)}
+.hero img{border-radius:0 0 34px 34px}.hero{border-bottom:0}
+.word,.orig{border-radius:24px;border:2px solid var(--leaf-line);background:var(--mint)}
+.txt p{font-weight:600}
+.thumb{overflow:visible}.thumb img{border-radius:50%}
