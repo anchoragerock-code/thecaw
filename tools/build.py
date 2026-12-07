@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Build the The Caw web app (installable PWA) from the weekly issues.
+
+  python3 tools/build.py [--out DIR] [--published-only] [--check]
+
+Reads issues/*/issue.json (schema: "stories" = 7 news, "reviews" = 3
+reviews with kind game|movie|album|book|app), copies their photos and writes
+a static site to DIR (default ./dist): index.html, data.js, sw.js,
+manifest.webmanifest, icons, issues/<week>/photos/*. Upload DIR to any static
+host (GitHub Pages, Netlify, Cloudflare Pages) to install The Caw on a phone.
+"""
+import glob, json, os, shutil, sys, time
+
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(TOOLS)  # repository root: the site files (index.html, radio/, fonts/ ...) live here
+ISSUES = os.path.join(HERE, "issues")
+STATIC = ["index.html", "i18n.js", "privacy.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "musicians.html"]  # caw.ics was removed from the site 2026-12-04 (calendar reminder replaced by push)
+
+# --- link whitelist (audit 2026-12-04c) -------------------------------------
+# Every link in an issue must lead to a registrable domain from the 0+ whitelist
+# (tools/sources/sources_en.json) or one of the extras below. A subdomain of an allowed domain is fine.
+LINK_KEYS = ("url", "page", "link", "href", "src", "license_url")
+EXTRA_DOMAINS = {
+    "wikimedia.org": "Commons photo pages",
+    "wikipedia.org": "Wikipedia and Simple Wikipedia",
+    "creativecommons.org": "licence deeds",
+    "apple.com": "official product pages of apps, books and albums (reviews)",
+    "steampowered.com": "official game pages (reviews)",
+    "nasa.gov": "NASA news and image libraries",
+    "myplate.gov": "recipes", "usda.gov": "recipes", "minecraft.net": "Extra block",
+}
+def _reg(host):
+    parts = host.lower().rstrip(".").split(".")
+    n = 3 if len(parts) >= 3 and parts[-2] in ("co", "org", "com", "gov", "ac") and len(parts[-1]) == 2 else 2
+    return ".".join(parts[-n:])
+def allowed_domains():
+    from urllib.parse import urlparse
+    ok = set(EXTRA_DOMAINS)
+    try: src = json.load(open(os.path.join(TOOLS, "sources", "sources_en.json")))
+    except Exception as e: sys.exit("ERROR cannot read tools/sources/sources_en.json for the link whitelist: %s" % e)
+    for s in src.get("sources", []):
+        h = urlparse(s.get("url", "")).hostname
+        if h: ok.add(_reg(h))
+    return ok
+_ALLOWED = None
+def check_link(url, path, week):
+    global _ALLOWED
+    from urllib.parse import urlparse
+    if _ALLOWED is None: _ALLOWED = allowed_domains()
+    u = urlparse(url)
+    if u.scheme != "https" or not u.hostname: return "%s: %s is not an https link: %s" % (week, path, url[:60])
+    if _reg(u.hostname) not in _ALLOWED:
+        return "%s: %s links to %s, which is not on the 0+ whitelist (add it to tools/sources/sources_en.json only if Narek approved the site): %s" % (week, path, u.hostname, url[:80])
+    return None
+
+def validate(d, week):
+    """audit 2026-12-04: stop the build on things that would break or endanger the app."""
+    errs = []
+    def urls(node, path=""):
+        if isinstance(node, dict):
+            for k, v in node.items(): urls(v, path + "/" + k)
+        elif isinstance(node, list):
+            for i, v in enumerate(node): urls(v, "%s/%d" % (path, i))
+        elif isinstance(node, str) and path.rsplit("/", 1)[-1] in LINK_KEYS and node:
+            e = check_link(node, path, week)
+            if e: errs.append(e)
+    urls(d)
+    for grp in ("stories", "reviews", "fun", "extra"):
+        for i, s in enumerate(d.get(grp, [])):
+            tag = "%s %s[%d]" % (week, grp, i)
+            if not s.get("headline"): errs.append(tag + ": no headline")
+            if grp != "fun" and not s.get("body"): errs.append(tag + ": no body")
+            if grp == "stories":
+                q = s.get("quiz") or {}
+                if q and not (isinstance(q.get("answer"), int) and 0 <= q["answer"] < len(q.get("options", []))): errs.append(tag + ": quiz answer index out of range")
+            cc = s.get("crow_check") or {}
+            if cc and not (isinstance(cc.get("answer"), int) and 0 <= cc["answer"] < len(cc.get("options", []))): errs.append(tag + ": crow_check answer index out of range")
+            ph = s.get("photo") or {}
+            if grp == "extra":  # Extra (Narek 2026-12-04): bonus news after the quiz, 2-3 items, same schema as stories (no quiz needed)
+                if not cc: errs.append(tag + ": extra needs a crow_check")
+                if not (s.get("source") or {}).get("url"): errs.append(tag + ": extra needs a source link")
+                if not ph.get("local"): errs.append(tag + ": no photo")
+            if grp == "stories" and not ph.get("local"): errs.append(tag + ": no photo")
+    if not d.get("date"): errs.append(week + ": no date")
+    return errs
+
+def main():
+    out = os.path.join(HERE, "dist")
+    if "--out" in sys.argv:
+        out = sys.argv[sys.argv.index("--out") + 1]
+    check = "--check" in sys.argv  # CI: build into a temp dir (no radio mp3s copied) and fail if the committed data.js / sw.js are out of date
+    if check:
+        import tempfile; out = tempfile.mkdtemp(prefix="caw-build-")
+    same = os.path.realpath(out) == os.path.realpath(HERE)  # building in place: nothing to copy
+    def _cp(s, d):
+        if os.path.realpath(s) != os.path.realpath(d): shutil.copyfile(s, d)
+    published_only = "--published-only" in sys.argv
+    os.makedirs(out, exist_ok=True)
+    issues, files, bad = [], [], []
+    for path in sorted(glob.glob(os.path.join(ISSUES, "*", "issue.json"))):
+        d = json.load(open(path))
+        if published_only and d.get("status") == "draft":
+            continue
+        week = os.path.basename(os.path.dirname(path))
+        for e in validate(d, week): print("ERROR", e); bad.append(e)
+        d["_dir"] = "issues/" + week
+        # Crow of the week (Narek 2026-12-03): "crow_of_week": {"local": "crow/<file>.png", "by": "Mia", "age": 9}
+        # a reader's drawing sent in by a grown-up; replaces the header crow for that issue
+        cw = d.get("crow_of_week") or {}
+        if cw.get("local"):
+            src = os.path.join(os.path.dirname(path), cw["local"])
+            if os.path.exists(src):
+                dst = os.path.join(out, "issues", week, cw["local"])
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                _cp(src, dst)
+                files.append("issues/%s/%s" % (week, cw["local"]))
+            else:
+                print("WARNING: missing crow of the week", src)
+                d.pop("crow_of_week", None)
+        for s in d.get("stories", []) + d.get("reviews", []) + d.get("fun", []) + d.get("extra", []):
+            s.pop("review_notes", None)  # editor notes never go to kids
+            loc = (s.get("photo") or {}).get("local")
+            if loc:
+                src = os.path.join(os.path.dirname(path), loc)
+                dst = os.path.join(out, "issues", week, loc)
+                if os.path.exists(src):
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    _cp(src, dst)
+                    files.append("issues/%s/%s" % (week, loc))
+                else:
+                    print("WARNING: missing photo", src)
+        # translations (Narek 2026-12-03): issues/<week>/i18n/ru.json, sr.json = {"path": value}
+        tr = {}
+        for lang in ("ru", "sr"):
+            tp = os.path.join(os.path.dirname(path), "i18n", lang + ".json")
+            if os.path.exists(tp):
+                tr[lang] = {k: v for k, v in json.load(open(tp)).items() if not k.startswith("_")}
+        if tr:
+            d["i18n"] = tr
+        issues.append(d)
+        n, r = len(d.get("stories", [])), len(d.get("reviews", []))
+        print("%s: %d stories, %d reviews, status=%s, languages=%s" % (week, n, r, d.get("status"), ",".join(["en"] + sorted(d.get("i18n", {})))))
+    with open(os.path.join(out, "data.js"), "w") as f:
+        f.write("window.CAW_ISSUES=" + json.dumps(issues, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    for name in STATIC:
+        _cp(os.path.join(HERE, name), os.path.join(out, name))
+    def _radio_copy(s, d):  # 2026-12-04: the mp3s already in the site folder win (they were re-tagged in the repo); only new songs are copied
+        if s.endswith(".mp3") and os.path.exists(d): return d
+        return shutil.copy2(s, d)
+    if check:  # keep CI light: radio.js and tracks.json only, the mp3s are checked in place
+        os.makedirs(os.path.join(out, "radio")); [shutil.copy2(os.path.join(HERE, "radio", n), os.path.join(out, "radio", n)) for n in ("radio.js", "tracks.json")]
+    elif not same:
+        shutil.copytree(os.path.join(HERE, "radio"), os.path.join(out, "radio"), dirs_exist_ok=True, copy_function=_radio_copy)  # Caw Radio player, playlist and mp3s
+    rp = os.path.join(out, "radio", "tracks.json")  # only publish songs whose mp3 is really there
+    rl = json.load(open(rp)); rl["tracks"] = [t for t in rl["tracks"] if os.path.exists(os.path.join(HERE if check else out, t["file"]))]
+    json.dump(rl, open(rp, "w"), ensure_ascii=False, indent=1); print("radio: %d songs" % len(rl["tracks"]))
+    fdir = os.path.join(HERE, "fonts")  # self-hosted fonts: no requests to Google
+    if not same and not check: shutil.copytree(fdir, os.path.join(out, "fonts"), dirs_exist_ok=True)
+    fonts = ["fonts/" + n for n in sorted(os.listdir(fdir))]
+    # 2026-12-04 (audit): the repo is the source of truth for what changed on the site. Never lose these when building INTO a clone of the repo:
+    # - const CAW_BUILD in index.html is stamped by .github/workflows/version.yml together with version.json; keep the stamp that is already there
+    # - about/, tests/, .github/, CNAME, README.md, version.json are not built here and are left alone (the build only adds and overwrites, never deletes)
+    ip = os.path.join(out, "index.html"); vp = os.path.join(out, "version.json")
+    src = open(ip).read()
+    if "\nconst CAW_BUILD='" not in src: sys.exit("build stopped: index.html has no const CAW_BUILD line")
+    if os.path.exists(vp):
+        import re
+        v = json.load(open(vp)).get("v", "dev")
+        open(ip, "w").write(re.sub(r"^const CAW_BUILD='[^']*';", lambda m: "const CAW_BUILD='%s';" % v, src, count=1, flags=re.M))
+    # sw.js is no longer a template: the repository's own sw.js is edited by hand, and the build only rewrites its three data lines (CACHE, FILES, PHOTOS)
+    import re
+    sw = open(os.path.join(HERE, "sw.js")).read()
+    shell = ["./", "index.html", "i18n.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "privacy.html", "radio/radio.js"] + fonts
+    newest = sorted({f.split("/")[1] for f in files if f.startswith("issues/")})[-2:]  # audit 2026-12-04: pre-cache only the two newest issues' photos
+    photos = [f for f in files if f.split("/")[1] in newest]
+    old_files = json.loads(re.search(r"^const FILES = (\[.*?\]);", sw, re.M).group(1))
+    if check and set(old_files) != set(shell): bad.append("sw.js FILES list is out of date (missing: %s, extra: %s): run `python3 tools/build.py --out .`" % (sorted(set(shell) - set(old_files)), sorted(set(old_files) - set(shell))))
+    sw = re.sub(r"^const CACHE = '[^']*';", lambda m: "const CACHE = 'caw-%s';" % time.strftime("%Y%m%d%H%M%S"), sw, count=1, flags=re.M)
+    sw = re.sub(r"^const FILES = \[.*?\];", lambda m: "const FILES = %s;" % json.dumps(shell), sw, count=1, flags=re.M)
+    sw = re.sub(r"^const PHOTOS = \[.*?\];", lambda m: "const PHOTOS = %s;" % json.dumps(photos), sw, count=1, flags=re.M)
+    open(os.path.join(out, "sw.js"), "w").write(sw)
+    if check:
+        # the build must reproduce what is committed: same issues in data.js (sw.js differs only by its timestamp)
+        committed = open(os.path.join(HERE, "data.js")).read()
+        if committed != open(os.path.join(out, "data.js")).read(): bad.append("data.js in the repository is out of date: run `python3 tools/build.py --out .` and commit")
+        shutil.rmtree(out, ignore_errors=True)
+    if bad: sys.exit("build stopped: %d problem(s) above" % len(bad))
+    print("built", out)
+
+if __name__ == "__main__":
+    main()
