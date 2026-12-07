@@ -29,7 +29,9 @@ a{color:inherit}
 .cap{display:none;max-width:260px;color:var(--cap);font-size:15px}
 .cap b{display:block;font-family:'Comfortaa','Nunito',sans-serif;font-size:28px;line-height:1.1;margin-bottom:8px}
 .phone{position:relative;width:100%;height:100%;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
-@media(min-width:760px) and (min-height:700px) and (hover:hover) and (pointer:fine){.cap{display:block}.phone{width:390px;height:min(844px,calc(100% - 40px));border-radius:44px;box-shadow:0 0 0 10px #14132B,0 30px 60px rgba(0,0,0,.35)}}
+/* no phone frame any more: the app fills the window, and from 800px wide it becomes two columns (feed + story). On very wide screens the caption sits beside it. */
+.phone{max-width:1100px;margin:0 auto}
+@media(min-width:1440px) and (hover:hover) and (pointer:fine){.cap{display:block}.stage{align-items:stretch}.phone{margin:0;width:1100px}}
 .screen{flex:1;overflow-y:auto;overscroll-behavior:contain}
 .screen[hidden]{display:none}
 .pad{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
@@ -463,6 +465,7 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
     </section>
 
     <section class="screen" id="s-read" aria-label="Story" hidden>
+      <div class="rempty" id="rempty"><span data-t="pickStory">Pick a story and it opens here.</span></div>
       <div class="rbar"><button class="dark" id="done" data-t="done">Done</button><div class="bar-t" id="rcrow"></div><span class="safe" data-t="safe">Safe 0+</span></div>
       <div class="rbody pad" id="rbody"></div>
       <div class="rnav">
@@ -582,6 +585,22 @@ h2.sec{color:#243B35;font-size:19px}
 .word,.orig{border-radius:24px;border:2px solid #A9CF93;background:#EAF5DC}
 .txt p{font-weight:600}
 .thumb{overflow:visible}.thumb img{border-radius:50%}
+
+/* two columns on tablets and desktops (800px+): feed on the left, story on the right */
+.phone.split{display:grid;grid-template-columns:minmax(380px,42%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.phone.split>.screen{grid-column:1/-1;grid-row:1;min-height:0}
+.phone.split>#s-today{grid-column:1;padding-left:0;padding-right:0}
+.phone.split>#s-read{grid-column:2;padding-left:0;padding-right:0;border-left:2px solid #CFE3B4;display:flex;flex-direction:column}
+.phone.split>.nav{grid-column:1/-1;grid-row:2}
+.split #feed{grid-template-columns:minmax(0,1fr);gap:12px}
+.split .mast .name{font-size:40px}.split #mcrow .crow{width:96px!important;height:96px!important}
+.split .hello{font-size:30px}.split .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.split .coming{grid-template-columns:minmax(0,1fr)}
+.split .card.sel,.split .xcard.sel{outline:3px solid #2E8B57;outline-offset:2px}
+.rempty{display:none}
+.split #s-read.empty{justify-content:center;align-items:center}
+.split #s-read.empty>:not(.rempty){display:none}
+.split #s-read.empty .rempty{display:flex;padding:40px;text-align:center;font-family:'Comfortaa','Nunito',sans-serif;font-weight:700;font-size:20px;color:var(--muted)}
+.split #s-read .rbody{padding-left:32px;padding-right:32px}
 </style>
 <script>
 /* Self-heal (2026-12-04, reworked after the second audit): if the app crashes while it starts, fetch fresh copies of the core files straight from the network and put them over the saved ones, then reload once.
@@ -1637,20 +1656,26 @@ try{caches.open('caw-prefs').then(c=>c.put('./__lang',new Response(I18.LANG))).c
 try{if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{})}catch(e){}
 let sub='crow';
 function setSub(v){sub=v;const sh=v==='shop';$('badgebox').hidden=sh;$('shopbox').hidden=!sh;$('purse').hidden=!sh;document.querySelectorAll('#bseg [data-sub]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sub===v)));$('s-badges').classList.remove('shopmini');if(sh){pick=null;renderShop(derive())}}
+const isSplit=()=>$('phone').classList.contains('split');
+const readOpen=()=>{const r=$('s-read');return !r.hidden&&!r.classList.contains('empty')};
+/* two-column mode (800px+): the feed stays on the left and the story opens on the right; with no story chosen the right side shows a hint */
+function syncSplit(){const r=$('s-read');if(isSplit()){if(!$('s-today').hidden&&r.hidden){r.hidden=false;r.classList.add('empty')}}else if(r.classList.contains('empty')){r.hidden=true;r.classList.remove('empty')}}
 function show(id){
   if(id==='shop'){id='badges';setSub('shop')}else if(id==='badges')setSub('crow');
   /* story/quiz get a history entry, so the phone's own back gesture returns to the feed */
-  const was=!$('s-read').hidden||!$('s-quiz').hidden;if((id==='read'||id==='quiz')&&!was){try{if(!(history.state&&history.state.caw))history.pushState({caw:1},'')}catch(e){}}
-  ['today','read','quiz','badges','radio','about'].forEach(k=>{const e=$('s-'+k);if(e)e.hidden=k!==id});
-  $('phone').classList.toggle('full',id==='read'||id==='quiz');
+  const wasR=readOpen(),was=wasR||!$('s-quiz').hidden,sp=isSplit();if((id==='read'||id==='quiz')&&!was){try{if(!(history.state&&history.state.caw))history.pushState({caw:1},'')}catch(e){}}
+  ['today','read','quiz','badges','radio','about'].forEach(k=>{const e=$('s-'+k);if(e)e.hidden=!(k===id||(sp&&(id==='read'||id==='today')&&(k==='read'||k==='today')))});
+  if(id==='read')$('s-read').classList.remove('empty');else if(sp&&id==='today')$('s-read').classList.add('empty');
+  $('phone').classList.toggle('full',(id==='read'&&!sp)||id==='quiz');
+  document.querySelectorAll('#feed [data-k]').forEach(b=>b.classList.toggle('sel',sp&&id==='read'&&b.dataset.k===cur));
   if(id==='quiz')renderQuiz();if(id==='about'){renderAbout();pushState()}if(id==='radio'&&window.CawRadio)CawRadio.render($('radio'),I18.LANG);
   if(id!=='read'&&id!=='quiz'){tab=id;['today','badges','radio','about'].forEach(k=>{const t=$('t-'+k);if(!t)return;if(k===id)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')})}
-  $('s-'+id).scrollTop=0;
-  saveView();
+  if(!(sp&&id==='today'&&wasR))$('s-'+id).scrollTop=0;
+  syncSplit();saveView();
 }
 /* remember where the reader is, so if the phone unloads the page we reopen the same story at the same spot */
 const VKEY='caw-view';let svT=0;
-function saveView(){try{const r=!$('s-read').hidden;localStorage.setItem(VKEY,JSON.stringify({v:r?'read':tab,k:r?cur:null,is:IS&&IS.id,tab,y:r?$('s-read').scrollTop:0,t:Date.now()}))}catch(e){}}
+function saveView(){try{const r=readOpen();localStorage.setItem(VKEY,JSON.stringify({v:r?'read':tab,k:r?cur:null,is:IS&&IS.id,tab,y:r?$('s-read').scrollTop:0,t:Date.now()}))}catch(e){}}
 $('s-badges').addEventListener('scroll',()=>{$('s-badges').classList.toggle('shopmini',sub==='shop'&&$('s-badges').scrollTop>60)},{passive:true});
 $('s-read').addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(saveView,300)},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveView()});addEventListener('pagehide',saveView);
@@ -1738,7 +1763,7 @@ function funBody(s,c,mark,words,used){
   if(src.url)h+=`<p class="place">${esc(_t('fromSrc',src.name||dom(src.url)))}<a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${_t('seeOrig2')}</a></p>`;
   return h;
 }
-function back(){if($('s-read').hidden&&$('s-quiz').hidden)return;render();if(fromQuiz){fromQuiz=false;show('quiz');return}show(tab)}
+function back(){if(!readOpen()&&$('s-quiz').hidden)return;render();if(fromQuiz){fromQuiz=false;show('quiz');return}show(tab)}
 const nextKey=()=>{if(cur&&cur[0]==='x'){const s=IS.extra[+cur.slice(1)+1];return s?s.key:null}const j=IS.order.indexOf(cur);return j>=0&&j<IS.order.length-1?IS.order[j+1]:null};
 function goOn(){
   if(fromQuiz){back();return}
@@ -1760,7 +1785,7 @@ function toYellow(p,why){
   yl={p,need:Math.min(12000,Math.max(4000,words*150)),seen:0,why};
   toast(why==='quiz'?_t('yellowQuiz'):_t('yellowCheck'));
   ylT=setInterval(()=>{if(!yl){clearInterval(ylT);return}
-    if(document.visibilityState==='visible'&&!$('s-read').hidden&&ylVisible())yl.seen+=250;
+    if(document.visibilityState==='visible'&&readOpen()&&ylVisible())yl.seen+=250;
     if(yl.seen>=yl.need){const w=yl.why;yl=null;clearInterval(ylT);
       if(w==='quiz'&&st.qa&&st.qa[IS.id]){const N=st.qa[IS.id].need,x=N.indexOf(cur);if(x>=0){N.splice(x,1);save()}}
       reached=true}
@@ -1828,7 +1853,7 @@ document.addEventListener('click',e=>{
 $('done').onclick=()=>goBack();
 /* back to the feed: Done, the crow/title in the story bar, a swipe to the right, or the phone's back gesture */
 function goBack(){let h=false;try{h=!!(history.state&&history.state.caw)}catch(e){}if(h&&!fromQuiz){history.back();return}back()}
-addEventListener('popstate',()=>{if(!$('s-read').hidden||!$('s-quiz').hidden)back()});
+addEventListener('popstate',()=>{if(readOpen()||!$('s-quiz').hidden)back()});
 ['s-read','s-quiz'].forEach(id=>{const el=$(id);let x0=null,y0=0,t0=0;
   el.addEventListener('touchstart',e=>{const t=e.touches[0];if(e.touches.length!==1||t.clientX>innerWidth*.6||e.target.closest('.sheet,input,textarea')){x0=null;return}x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
   el.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);x0=null;
@@ -1893,7 +1918,7 @@ renderContest();
 document.addEventListener('click',e=>{if(e.target.closest('#cowhow')){show('badges');requestAnimationFrame(()=>$('contest').scrollIntoView({block:'start',behavior:'smooth'}))}if(e.target.closest('#cbtn')){st.letter=Object.assign(st.letter||{},{kind:'crow'});save();renderLetter();$('letter').scrollIntoView({block:'start',behavior:'smooth'})}});
 $('toletter').onclick=()=>{show('badges');requestAnimationFrame(()=>$('letter').scrollIntoView({block:'start',behavior:'smooth'}))};
 renderLetter();initSearch();
-{const ph=$('phone'),fit=()=>ph.classList.toggle('wide',ph.clientWidth>=700);fit();addEventListener('resize',fit)}
+{const ph=$('phone'),fit=()=>{ph.classList.toggle('wide',ph.clientWidth>=700);ph.classList.toggle('split',ph.clientWidth>=800);syncSplit()};fit();addEventListener('resize',fit)}
 /* tap the crow (or the title) in the header to jump back to the top */
 {const el=$('rcrow');el.style.cursor='pointer';el.setAttribute('role','button');el.setAttribute('aria-label',_t('toFeed'));el.addEventListener('click',()=>goBack())}
 [['mcrow','s-today']].forEach(([b,sc])=>{const el=$(b);if(!el)return;el.style.cursor='pointer';el.setAttribute('role','button');el.setAttribute('aria-label',_t('toTop'));el.addEventListener('click',()=>$(sc).scrollTo({top:0,behavior:'smooth'}))});
@@ -1956,7 +1981,7 @@ $('welcome').addEventListener('click',e=>{
 const NKEY='caw-news-seen';
 function newsSeen(){try{return localStorage.getItem(NKEY)}catch(e){return null}}
 function newsMark(){try{localStorage.setItem(NKEY,IS.id)}catch(e){}}
-function newsBusy(){const nh=id=>{const e=$(id);return !!e&&!e.hidden};return nh('s-read')||nh('s-quiz')||nh('welcome')||!!(window.CawRadio&&CawRadio.playing&&CawRadio.playing())}
+function newsBusy(){const nh=id=>{const e=$(id);return !!e&&!e.hidden};return readOpen()||nh('s-quiz')||nh('welcome')||!!(window.CawRadio&&CawRadio.playing&&CawRadio.playing())}
 let nwT=0,nwRestored=false;
 function closeNews(){clearTimeout(nwT);const w=$('welcome');if(!w.classList.contains('nws'))return;const fresh_=w.dataset.fresh==='1';w.classList.remove('nws');w.hidden=true;w.innerHTML='';
   if(!nwRestored||fresh_){show('today');$('s-today').scrollTo({top:0})}nwRestored=false}
