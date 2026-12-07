@@ -25,4 +25,4 @@ GitHub Pages itself publishes whatever is on `main`, so to stop a red pull reque
 
 ## Radio songs
 
-The mp3 files are published from the separate repository `anchoragerock-code/thecaw-radio` (GitHub Pages) so this repository stays small. `radio/tracks.json` has `audio_base` (where the songs are); the player falls back to the copy in `radio/` if the remote file fails. The CSP allows that host in `media-src` only.
+The mp3 files are published from the separate repository `anchoragerock-code/thecaw-radio` (GitHub Pages) so this repository stays small. `radio/tracks.json` has `audio_base` (where the songs are); the mp3s are no longer stored here (removed 2026-12-07; git history still holds them). To add a song: push the mp3 to `thecaw-radio`, then add its entry to `radio/tracks.json` with `file` = `radio/<same name>.mp3`. The CSP allows that host in `media-src` only.

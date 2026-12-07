@@ -152,7 +152,7 @@ def main():
     elif not same:
         shutil.copytree(os.path.join(HERE, "radio"), os.path.join(out, "radio"), dirs_exist_ok=True, copy_function=_radio_copy)  # Caw Radio player, playlist and mp3s
     rp = os.path.join(out, "radio", "tracks.json")  # only publish songs whose mp3 is really there
-    rl = json.load(open(rp)); rl["tracks"] = [t for t in rl["tracks"] if os.path.exists(os.path.join(HERE if check else out, t["file"]))]
+    rl = json.load(open(rp)); rl["tracks"] = rl["tracks"] if rl.get("audio_base") else [t for t in rl["tracks"] if os.path.exists(os.path.join(HERE if check else out, t["file"]))]  # songs live in the thecaw-radio repo when audio_base is set
     json.dump(rl, open(rp, "w"), ensure_ascii=False, indent=1); print("radio: %d songs" % len(rl["tracks"]))
     fdir = os.path.join(HERE, "fonts")  # self-hosted fonts: no requests to Google
     if not same and not check: shutil.copytree(fdir, os.path.join(out, "fonts"), dirs_exist_ok=True)
