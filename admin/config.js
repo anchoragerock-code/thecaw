@@ -3,5 +3,5 @@ window.CAW_ADMIN = {
   repo: 'anchoragerock-code/thecaw',
   base: 'main',
   // address of the small sign-in helper (worker/oauth-worker.js on Cloudflare); empty = sign-in button is hidden
-  loginWorker: ''
+  loginWorker: 'https://caw-editor.thecaw.workers.dev'
 };
