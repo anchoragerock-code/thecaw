@@ -14,7 +14,7 @@ import glob, json, os, shutil, subprocess, sys, time
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 HERE = os.path.dirname(TOOLS)  # repository root: the site files (index.html, radio/, fonts/ ...) live here
 ISSUES = os.path.join(HERE, "issues")
-STATIC = ["index.html", "i18n.js", "privacy.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "musicians.html"]  # caw.ics was removed from the site 2026-12-04 (calendar reminder replaced by push)
+STATIC = ["index.html", "i18n.js", "css/base.css", "css/extras.css", "css/welcome.css", "js/relang.js", "js/app.js", "privacy.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "musicians.html"]  # caw.ics was removed from the site 2026-12-04 (calendar reminder replaced by push)
 
 # --- link whitelist (audit 2026-12-04c) -------------------------------------
 # Every link in an issue must lead to a registrable domain from the 0+ whitelist
@@ -93,6 +93,7 @@ def main():
         import tempfile; out = tempfile.mkdtemp(prefix="caw-build-")
     same = os.path.realpath(out) == os.path.realpath(HERE)  # building in place: nothing to copy
     def _cp(s, d):
+        os.makedirs(os.path.dirname(d), exist_ok=True)
         if os.path.realpath(s) != os.path.realpath(d): shutil.copyfile(s, d)
     published_only = "--published-only" in sys.argv
     os.makedirs(out, exist_ok=True)
@@ -158,11 +159,11 @@ def main():
     if not same and not check: shutil.copytree(fdir, os.path.join(out, "fonts"), dirs_exist_ok=True)
     fonts = ["fonts/" + n for n in sorted(os.listdir(fdir))]
     # 2026-12-04 (audit): the repo is the source of truth for what changed on the site. Never lose these when building INTO a clone of the repo:
-    # - const CAW_BUILD in index.html is stamped by .github/workflows/version.yml together with version.json; keep the stamp that is already there
+    # - const CAW_BUILD in js/app.js is stamped by .github/workflows/version.yml together with version.json; keep the stamp that is already there
     # - about/, tests/, .github/, CNAME, README.md, version.json are not built here and are left alone (the build only adds and overwrites, never deletes)
-    ip = os.path.join(out, "index.html"); vp = os.path.join(out, "version.json")
+    ip = os.path.join(out, "js", "app.js"); vp = os.path.join(out, "version.json")
     src = open(ip).read()
-    if "\nconst CAW_BUILD='" not in src: sys.exit("build stopped: index.html has no const CAW_BUILD line")
+    if "\nconst CAW_BUILD='" not in src: sys.exit("build stopped: js/app.js has no const CAW_BUILD line")
     if os.path.exists(vp):
         import re
         v = json.load(open(vp)).get("v", "dev")
@@ -170,7 +171,7 @@ def main():
     # sw.js is no longer a template: the repository's own sw.js is edited by hand, and the build only rewrites its three data lines (CACHE, FILES, PHOTOS)
     import re
     sw = open(os.path.join(HERE, "sw.js")).read()
-    shell = ["./", "index.html", "i18n.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "privacy.html", "radio/radio.js"] + fonts
+    shell = ["./", "index.html", "i18n.js", "css/base.css", "css/extras.css", "css/welcome.css", "js/relang.js", "js/app.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "privacy.html", "radio/radio.js"] + fonts
     newest = sorted({f.split("/")[1] for f in files if f.startswith("issues/")})[-2:]  # audit 2026-12-04: pre-cache only the two newest issues' photos
     photos = [f for f in files if f.split("/")[1] in newest]
     old_files = json.loads(re.search(r"^const FILES = (\[.*?\]);", sw, re.M).group(1))
