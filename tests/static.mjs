@@ -18,8 +18,13 @@ let tr;
 try { tr = JSON.parse(fs.readFileSync('radio/tracks.json', 'utf8')).tracks; } catch (e) { fail('radio/tracks.json unreadable: ' + e.message); }
 if (tr) {
   Array.isArray(tr) && tr.length ? ok('tracks.json has ' + tr.length + ' tracks') : fail('tracks.json is empty');
-  const miss = tr.filter(t => !t.id || !t.title || !t.file || !fs.existsSync(t.file));
-  miss.length ? fail('tracks with missing mp3 or fields: ' + miss.map(t => t.id).join(', ')) : ok('every track has its mp3');
+  // the mp3s live in the separate thecaw-radio repository (audio_base); here only the list itself is checked
+  const base = JSON.parse(fs.readFileSync('radio/tracks.json', 'utf8')).audio_base;
+  /^https:\/\/anchoragerock-code\.github\.io\/thecaw-radio\/$/.test(base || '') ? ok('tracks.json audio_base points to thecaw-radio') : fail('radio/tracks.json: audio_base must be https://anchoragerock-code.github.io/thecaw-radio/');
+  const miss = tr.filter(t => !t.id || !t.title || !t.file || !/\.mp3$/.test(t.file));
+  miss.length ? fail('tracks with missing fields: ' + miss.map(t => t.id).join(', ')) : ok('every track has id, title and an mp3 name');
+  const names = tr.map(t => t.file.split('/').pop()), dup = names.filter((n, i) => names.indexOf(n) !== i);
+  dup.length ? fail('two tracks share a file name: ' + dup.join(', ')) : ok('track file names are unique');
 }
 
 try { new vm.Script(fs.readFileSync('data.js', 'utf8')); ok('data.js parses'); } catch (e) { fail('data.js: ' + e.message); }
