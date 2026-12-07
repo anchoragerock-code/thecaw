@@ -971,26 +971,6 @@
    "official": "https://freemusicarchive.org/music/jean-toba/"
   },
   {
-   "id": "le-chaos-entre-2-chaises-la-solea",
-   "title": "La Soleá",
-   "artist": "Le Chaos Entre 2 Chaises",
-   "file": "radio/le-chaos-entre-2-chaises-la-solea.mp3",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://freemusicarchive.org/music/le-chaos-entre-2-chaises/reflets/la-solea/",
-   "official": "https://freemusicarchive.org/music/le-chaos-entre-2-chaises/"
-  },
-  {
-   "id": "le-chaos-entre-2-chaises-la-migracion-de-las-cuerdas",
-   "title": "La Migración de las Cuerdas",
-   "artist": "Le Chaos Entre 2 Chaises",
-   "file": "radio/le-chaos-entre-2-chaises-la-migracion-de-las-cuerdas.mp3",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://freemusicarchive.org/music/le-chaos-entre-2-chaises/reflets/la-migracion-de-las-cuerdas/",
-   "official": "https://freemusicarchive.org/music/le-chaos-entre-2-chaises/"
-  },
-  {
    "id": "jean-toba-alhambra",
    "title": "Alhambra",
    "artist": "Jean Toba",
@@ -1218,16 +1198,6 @@
    "license": "Public domain",
    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "source": "https://archive.org/details/loc-jukebox-185944-sensation-rag",
-   "official": "https://www.loc.gov/collections/national-jukebox/"
-  },
-  {
-   "id": "dixie-tiger-rag",
-   "title": "Tiger rag (1918)",
-   "artist": "Original Dixieland Jazz Band",
-   "file": "radio/dixie-tiger-rag.mp3",
-   "license": "Public domain",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source": "https://archive.org/details/loc-jukebox-28588-tiger-rag",
    "official": "https://www.loc.gov/collections/national-jukebox/"
   },
   {
