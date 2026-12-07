@@ -99,6 +99,7 @@ body.crp .screen{padding-bottom:64px}
   function css() { if (!document.getElementById('cr-css')) { const s = document.createElement('style'); s.id = 'cr-css'; s.textContent = CSS; document.head.appendChild(s); } }
   const rnd = n => { try { const u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] % n; } catch (e) { return Math.floor(Math.random() * n); } };
   function shuffle(n) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  let audioBase = '', triedLocal = '';
   async function load() {
     if (tracks) return;
     /* audit 2026-12-04: a missing, broken or empty list must not crash the radio; it just says it can't play now and tries again next time */
@@ -108,6 +109,7 @@ body.crp .screen{padding-bottom:64px}
     const list = Array.isArray(j && j.tracks) ? j.tracks.filter(x => x && x.id && x.file) : [];
     if (!list.length) throw new Error('tracks.json is empty');
     tracks = list;
+    audioBase = typeof j.audio_base === 'string' && /^https:\/\/[^/]+\/.*\/$/.test(j.audio_base) ? j.audio_base : '';  /* songs live in the separate thecaw-radio site so this repo stays small; if it is not reachable the copy on our own site is tried */
     /* If the phone unloaded the app while the radio played, come back to the same song and spot:
        browsers won't start sound by themselves, so we offer a "Continue" button instead. */
     const sv = saved(), i = sv ? tracks.findIndex(t => t.id === sv.id) : -1;
@@ -153,6 +155,12 @@ body.crp .screen{padding-bottom:64px}
        (no internet) the radio stops instead of trying forever; the Play button starts it again */
     audio.addEventListener('error', () => {
       if (!audio.src || userStop) return;
+      const tr = cur();
+      if (audioBase && tr && triedLocal !== tr.id && audio.src.indexOf(audioBase) === 0) {  /* remote song failed: try the copy on our own site once */
+        triedLocal = tr.id; const at = audio.currentTime; audio.src = tr.file;
+        if (at > 0) audio.addEventListener('loadedmetadata', () => { try { audio.currentTime = at; } catch (e) {} }, { once: true });
+        audio.play().catch(() => {}); return;
+      }
       clearTimeout(errT);
       if (++errN >= 3) { errN = 0; userStop = true; resumable = false; audio.pause(); save(); paint(); msg(t('net')); return; }
       msg(t('err')); errT = setTimeout(() => { errT = 0; if (!userStop) next(); }, 1500);
@@ -174,7 +182,8 @@ body.crp .screen{padding-bottom:64px}
   }
   function setSrc() {
     const a = ensureAudio(), tr = cur();
-    a.src = tr.file;
+    triedLocal = '';
+    a.src = audioBase ? audioBase + tr.file.split('/').pop() : tr.file;
     if ('mediaSession' in navigator && window.MediaMetadata) {
       navigator.mediaSession.metadata = new MediaMetadata({ title: tr.title, artist: tr.artist, album: 'Caw Radio',
         artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] });
