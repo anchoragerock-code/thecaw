@@ -22,3 +22,7 @@ Build in place with `python3 tools/build.py --out .`; CI runs `python3 tools/bui
 
 The `test` workflow runs all three on every pull request. The `version` workflow, which stamps a new build after a merge to `main`, runs the same tests first and stamps only when they are green, so the app never asks readers to update to a build that fails its tests.
 GitHub Pages itself publishes whatever is on `main`, so to stop a red pull request from being merged, require the check **test** in the rules for `main` (Settings, Rules, Rulesets, "Require status checks to pass").
+
+## Radio songs
+
+The mp3 files are published from the separate repository `anchoragerock-code/thecaw-radio` (GitHub Pages) so this repository stays small. `radio/tracks.json` has `audio_base` (where the songs are); the player falls back to the copy in `radio/` if the remote file fails. The CSP allows that host in `media-src` only.
