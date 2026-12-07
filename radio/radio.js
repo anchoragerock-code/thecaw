@@ -10,17 +10,17 @@
           on: 'Play radio', off: 'Stop radio', skip: 'Next song', prev: 'Previous song', now: 'Now playing', ready: 'Ready when you are',
           music: 'Music', from: 'Where it comes from', official: 'Official page', load: 'Tuning in…',
           err: 'This song didn’t load, so here comes the next one!', net: 'The radio needs the internet. Turn it on again when you’re back online.', pill: 'Radio', stop: 'Stop', cont: 'Continue', paused: 'Paused here',
-          musicians: 'Are you a grown-up musician? Send us your music', grown: 'For grown-ups', air: 'On air' },
+          callH: 'Do you make music?', call: 'Send it to us and it could play on our radio! If you’re a musician with instrumental pieces, we’d love to hear your music. Write to', more: 'How it works', air: 'On air' },
     ru: { title: 'Caw Radio', sub: 'Спокойная музыка без слов: классика, джаз и лёгкие биты. Включай и читай дальше!',
           on: 'Включить', off: 'Выключить', skip: 'Следующая мелодия', prev: 'Предыдущая мелодия', now: 'Сейчас играет', ready: 'Включай, когда захочешь',
           music: 'Музыка', from: 'Откуда это', official: 'Официальная страница', load: 'Настраиваемся…',
           err: 'Эта мелодия не загрузилась, включаем следующую!', net: 'Радио нужен интернет. Включи его снова, когда интернет появится.', pill: 'Радио', stop: 'Стоп', cont: 'Продолжить', paused: 'Остановились здесь',
-          musicians: 'Вы взрослый музыкант? Пришлите нам свою музыку', grown: 'Для взрослых', air: 'В эфире' },
+          callH: 'Сочиняешь музыку?', call: 'Присылай её нам, и она может зазвучать на нашем радио! Если вы музыкант и у вас есть инструментальные композиции, мы ждём вашу музыку. Пишите на', more: 'Как это устроено', air: 'В эфире' },
     sr: { title: 'Caw Radio', sub: 'Mirna muzika bez reči: klasika, džez i opušteni ritmovi. Uključi je i čitaj dalje!',
           on: 'Uključi', off: 'Isključi', skip: 'Sledeća melodija', prev: 'Prethodna melodija', now: 'Sada svira', ready: 'Spremno kad god poželiš',
           music: 'Muzika', from: 'Odakle je', official: 'Zvanična stranica', load: 'Podešavamo…',
           err: 'Ova melodija se nije učitala, evo sledeće!', net: 'Radiju treba internet. Uključi ga ponovo kad internet proradi.', pill: 'Radio', stop: 'Stop', cont: 'Nastavi', paused: 'Stali smo ovde',
-          musicians: 'Da li ste odrasli muzičar? Pošaljite nam muziku', grown: 'Za odrasle', air: 'U etru' }
+          callH: 'Praviš muziku?', call: 'Pošalji nam je i možda će zasvirati na našem radiju! Ako ste muzičar i imate instrumentalne kompozicije, rado ćemo čuti vašu muziku. Pišite na', more: 'Kako to funkcioniše', air: 'U etru' }
   };
   const CSS = `
 .cr{padding:16px;max-width:720px;margin:0 auto}
@@ -74,7 +74,7 @@
 .cr .crmsg{font-size:13px;font-weight:700;min-height:1em}
 .cr .crcred{font-size:13px;line-height:1.5}
 .cr .crcred a{color:var(--ink);font-weight:700}
-.cr .crfoot{margin-top:18px;font-size:13px}.cr .crfoot a{color:var(--ink);font-weight:700}
+.cr .crcall{margin-top:18px;padding:14px 16px;border:2px dashed var(--ink);border-radius:16px;font-size:14px;line-height:1.4}.cr .crcall p{margin:6px 0}.cr .crcall a{color:var(--ink);font-weight:700}.cr .crmore{font-size:13px}
 #crpill{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--sun);color:var(--ink);border-radius:999px;padding:6px 6px 6px 12px;font:700 13px/1 'Libre Franklin',Arial,sans-serif}
 #crpill[hidden]{display:none}
 #crpill button{border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:inherit;font-weight:800;padding:8px 12px;display:flex;align-items:center;gap:6px;cursor:pointer}
@@ -273,7 +273,7 @@ body.crp .screen{padding-bottom:64px}
         <div class="rfeet" aria-hidden="true"><i></i><i></i></div>
       </div>
       <div class="crinfo"><div class="crmsg" aria-live="polite"></div><div class="crcred"></div></div>
-      <p class="crfoot">${t('grown')}: <a href="musicians.html" target="_blank" rel="noopener">${t('musicians')}</a></p></div>`;
+      <div class="crcall"><b>${t('callH')}</b><p>${t('call')} <a href="mailto:hello@thecaw.app">hello@thecaw.app</a></p><a class="crmore" href="musicians.html" target="_blank" rel="noopener">${t('more')}</a></div></div>`;
     el.querySelector('.crbig').onclick = () => playing() ? stop() : start();
     el.querySelector('.crnext').onclick = () => { if (tracks) next(); };
     el.querySelector('.crprev').onclick = prev;
