@@ -96,4 +96,11 @@ if (fs.existsSync('sitemap.xml')) {
   raw.length ? fail('css/*.css: raw hex colours in CSS, add them to the :root palette: ' + raw.join(', ')) : ok('css/*.css use palette variables only');
 }
 
+// favicon: Google wants /favicon.ico and an explicit PNG link (multiple of 48 px) on every page
+for (const p of ['index.html', 'privacy.html', 'musicians.html', 'en/index.html', 'ru/index.html', 'sr/index.html']) {
+  const h = fs.readFileSync(p, 'utf8');
+  /<link rel="icon" href="\/favicon\.ico"/.test(h) && /<link rel="icon" type="image\/png" href="\/icon-192\.png" sizes="192x192">/.test(h) && /rel="apple-touch-icon" href="\/apple-touch-icon\.png"/.test(h) ? ok(p + ' has favicon links') : fail(p + ': favicon links missing');
+}
+fs.existsSync('favicon.ico') ? ok('favicon.ico exists') : fail('favicon.ico missing');
+
 process.exit(bad ? 1 : 0);
