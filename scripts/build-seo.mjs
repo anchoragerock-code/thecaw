@@ -93,8 +93,9 @@ ${hreflang()}
 <meta name="twitter:description" content="${esc(t.desc)}">
 <meta name="twitter:image" content="${SITE}/og-image.png">
 <meta name="theme-color" content="#FFF4DC">
-<link rel="icon" href="../icon-192.png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>

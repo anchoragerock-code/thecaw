@@ -14,7 +14,7 @@ import glob, json, os, shutil, subprocess, sys, time
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 HERE = os.path.dirname(TOOLS)  # repository root: the site files (index.html, radio/, fonts/ ...) live here
 ISSUES = os.path.join(HERE, "issues")
-STATIC = ["index.html", "i18n.js", "css/base.css", "css/extras.css", "css/welcome.css", "js/relang.js", "js/app.js", "privacy.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "musicians.html"]  # caw.ics was removed from the site 2026-12-04 (calendar reminder replaced by push)
+STATIC = ["index.html", "i18n.js", "css/base.css", "css/extras.css", "css/welcome.css", "js/relang.js", "js/app.js", "privacy.html", "manifest.webmanifest", "favicon.ico", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "musicians.html"]  # caw.ics was removed from the site 2026-12-04 (calendar reminder replaced by push)
 
 # --- link whitelist (audit 2026-12-04c) -------------------------------------
 # Every link in an issue must lead to a registrable domain from the 0+ whitelist
@@ -171,7 +171,7 @@ def main():
     # sw.js is no longer a template: the repository's own sw.js is edited by hand, and the build only rewrites its three data lines (CACHE, FILES, PHOTOS)
     import re
     sw = open(os.path.join(HERE, "sw.js")).read()
-    shell = ["./", "index.html", "i18n.js", "css/base.css", "css/extras.css", "css/welcome.css", "js/relang.js", "js/app.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "privacy.html", "radio/radio.js"] + fonts
+    shell = ["./", "index.html", "i18n.js", "css/base.css", "css/extras.css", "css/welcome.css", "js/relang.js", "js/app.js", "data.js", "manifest.webmanifest", "favicon.ico", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "privacy.html", "radio/radio.js"] + fonts
     newest = sorted({f.split("/")[1] for f in files if f.startswith("issues/")})[-2:]  # audit 2026-12-04: pre-cache only the two newest issues' photos
     photos = [f for f in files if f.split("/")[1] in newest]
     old_files = json.loads(re.search(r"^const FILES = (\[.*?\]);", sw, re.M).group(1))
