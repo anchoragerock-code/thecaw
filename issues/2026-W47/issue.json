@@ -1,0 +1,923 @@
+{
+ "issue": "2026-W47",
+ "date": "2026-11-21",
+ "title": "The Caw, issue of November 21, 2026",
+ "status": "published",
+ "stories": [
+  {
+   "rubric": "animals",
+   "country": "Germany",
+   "headline": "Crows can make up their minds twice as fast as people",
+   "dek": "Scientists in Germany tested two crows with moving dots, and the birds answered in about a quarter of a second.",
+   "body": [
+    "Quick, which way are the dots moving? Scientists in Germany asked two carrion crows that question, and the birds gave their answer in about 235 milliseconds. That's less than a quarter of a second, which is roughly twice as fast as people and monkeys managed in the same kind of test.",
+    "Here's how it worked. At the University of Tübingen, a team showed the crows a cloud of moving dots on a touchscreen. The birds had to decide whether most of the dots were drifting left or right, then peck the matching side of the screen. Even when the dots were hard to read, the crows beat plain guessing, and when the dots were clear they were right almost every single time.",
+    "The researchers also listened in on the crows' brain cells while they worked. The busy spot is called the nidopallium caudolaterale, which is a mouthful, so think of it as the crow's decision zone. Just 70 milliseconds after the dots appeared, those cells already showed which way the bird was leaning, long before it moved a feather.",
+    "Why so quick? Bird brains are built very differently from ours, yet they seem to use the same kind of decision-making. The scientists think flying and foraging for food both demand fast eyes and a fast beak, so speedy choices may have helped birds for millions of years. How their brains pull it off is still a mystery, and that's the next puzzle to solve."
+   ],
+   "word_helper": [
+    {
+     "word": "milliseconds",
+     "meaning": "thousandths of a second; there are 1,000 of them in one second"
+    },
+    {
+     "word": "foraging",
+     "meaning": "searching around for food"
+    }
+   ],
+   "crow_check": {
+    "q": "About how long did the crows take to choose?",
+    "options": [
+     "Less than a quarter of a second",
+     "About ten seconds",
+     "A whole minute"
+    ],
+    "answer": 0,
+    "para": 0
+   },
+   "quiz": {
+    "q": "How did the crows give their answers?",
+    "options": [
+     "By pecking left or right on a touchscreen",
+     "By flying to a branch",
+     "By cawing loudly"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261111005850.htm",
+    "title": "Crows can make decisions twice as fast as humans and monkeys"
+   },
+   "photo": {
+    "title": "File:Carrion crow (Corvus corone) head.jpg",
+    "caption": "A carrion crow, the same kind of bird that was in the study.",
+    "page": "https://commons.wikimedia.org/wiki/Carrion_crow_%28Corvus_corone%29_head.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Carrion_crow_%28Corvus_corone%29_head.jpg/330px-Carrion_crow_%28Corvus_corone%29_head.jpg",
+    "author": "Alexis Lours",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s01.jpg"
+   },
+   "review_notes": [
+    "ScienceDaily ran this on November 11, about 10 days before the issue date; the study is in the journal Science."
+   ]
+  },
+  {
+   "rubric": "space",
+   "country": "United States",
+   "headline": "NASA's Mars helicopter blades went faster than the speed of sound",
+   "dek": "Engineers spun the blades inside a giant chamber that copies Mars, and nothing broke.",
+   "body": [
+    "Mars is a very tough place to fly. Its air is only about 1 percent as thick as the air on Earth, so a helicopter's blades have very little to push against. NASA's answer is simple but bold: spin them faster.",
+    "At NASA's Jet Propulsion Laboratory in California, engineers set up a giant chamber, pumped out the air and added a little carbon dioxide to copy the thin air of Mars. Then they spun the new blades up to 3,750 rotations a minute while a fan blew winds at them. The blade tips went supersonic, which means faster than sound, and the blades didn't break. They could even lift about 30 percent more than before.",
+    "That matters because Ingenuity, the little helicopter that made history in April 2021 as the first aircraft to fly on another world, only had room for a camera. Stronger blades could carry heavier science tools and bigger batteries. The team had hoped to reach Mach 1.05, where Mach 1 is the speed of sound, and they got all the way to Mach 1.08.",
+    "The next step is a NASA project called SkyFall, which plans to carry three new helicopters to Mars in December 2028. They'll fly low over the surface to scout places that are hard for rovers to reach, and what they learn will help plan future visits by robots and by people."
+   ],
+   "word_helper": [
+    {
+     "word": "supersonic",
+     "meaning": "faster than the speed of sound"
+    },
+    {
+     "word": "rotations",
+     "meaning": "full turns around in a circle, like a spinning wheel"
+    }
+   ],
+   "crow_check": {
+    "q": "What happened when the blade tips went supersonic?",
+    "options": [
+     "The blades survived",
+     "The blades broke apart",
+     "The test was canceled"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "How many helicopters will SkyFall carry to Mars?",
+    "options": [
+     "Three",
+     "One",
+     "Ten"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261117033920.htm",
+    "title": "NASA tests Mars helicopter blades faster than the speed of sound"
+   },
+   "photo": {
+    "title": "File:NASA's Ingenuity helicopter on Mars by Perseverance Mastcam-Z, Sol 768 (53475637956).jpg",
+    "caption": "Ingenuity on Mars, the first helicopter to fly on another world.",
+    "page": "https://commons.wikimedia.org/wiki/NASA%27s_Ingenuity_helicopter_on_Mars_by_Perseverance_Mastcam-Z%2C_Sol_768_%2853475637956%29.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/NASA%27s_Ingenuity_helicopter_on_Mars_by_Perseverance_Mastcam-Z%2C_Sol_768_%2853475637956%29.jpg/500px-NASA%27s_Ingenuity_helicopter_on_Mars_by_Perseverance_Mastcam-Z%2C_Sol_768_%2853475637956%29.jpg",
+    "author": "semeion.photo Credit: NASA/JPL-Caltech/ASU/Simeon Schmauß",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s02.jpg"
+   },
+   "review_notes": [
+    "Material from NASA JPL via ScienceDaily (November 17)."
+   ]
+  },
+  {
+   "rubric": "kid_heroes",
+   "country": "United States",
+   "headline": "A teen's lawn business was robbed, so his whole town bought it all back",
+   "dek": "Sonny Gallardo's neighbors raised even more money than the stolen gear was worth.",
+   "body": [
+    "Sonny Gallardo of Prairie Village, Kansas, was in 6th grade when he started his own lawn company. He went door to door raking leaves after school, using supplies his grandpa dropped off. Four years later, his business, Sunnyside Jobs, had grown so much that he owned enough equipment for a five-person crew.",
+    "Then, the night before Halloween, someone unhooked Sonny's 10-foot trailer with all five of his lawn mowers on it and drove away. About $20,000 worth of gear was gone. Worse, he was still getting insurance, and the paperwork wasn't finished yet, so nothing would pay him back.",
+    "His neighbors didn't shrug it off. Someone set up a GoFundMe page for him, and the donations kept rolling in until they reached about $37,000, which was far more than the stolen equipment cost. One pair of donors wrote that the world would be a much better place with more people like him, and that they were cheering him on.",
+    "Now Sonny can replace everything with the best gear he can find, and he's learned a lesson along the way: get your insurance sorted out fast. That's a smart tip for any business owner, young or old."
+   ],
+   "word_helper": [
+    {
+     "word": "insurance",
+     "meaning": "a plan that pays you back if something of yours is stolen or broken"
+    },
+    {
+     "word": "donations",
+     "meaning": "gifts of money to help someone"
+    }
+   ],
+   "crow_check": {
+    "q": "Why couldn't insurance pay Sonny back?",
+    "options": [
+     "It wasn't set up yet",
+     "He forgot to ask",
+     "He didn't own any mowers"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "About how much money did the community raise?",
+    "options": [
+     "$37,000",
+     "$370",
+     "$3 million"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/community-steps-up-to-replace-teen-business-owners-stolen-landscaping-equipment/",
+    "title": "Community steps up to replace teen business owner's stolen landscaping equipment"
+   },
+   "photo": {
+    "title": "File:Toro 22 Inch Recycler Walk Behind Lawn Mower.jpg",
+    "caption": "A walk-behind lawn mower. This is not Sonny's equipment.",
+    "page": "https://commons.wikimedia.org/wiki/Toro_22_Inch_Recycler_Walk_Behind_Lawn_Mower.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Toro_22_Inch_Recycler_Walk_Behind_Lawn_Mower.jpg/500px-Toro_22_Inch_Recycler_Walk_Behind_Lawn_Mower.jpg",
+    "author": "Garylittlewood",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s03.jpg"
+   },
+   "review_notes": [
+    "The story involves a theft; told lightly, with the focus on the helpful neighbors.",
+    "Video is a local TV report from KMBC 9 (Kansas City). I checked that it plays, but could not open its description, so please watch it once to be sure it is about Sonny."
+   ],
+   "video": {
+    "youtube_id": "D25hRa6KL1U",
+    "channel": "KMBC 9",
+    "title": "Equipment from teen's lawn business stolen"
+   }
+  },
+  {
+   "rubric": "ocean",
+   "country": "United States",
+   "headline": "Scientists filmed a fish with a see-through head in 4K",
+   "dek": "The barreleye is so rare that this was only the 11th time in nearly 40 years that one has been spotted.",
+   "body": [
+    "Imagine a fish whose head is see-through, with two tube-shaped eyes tucked inside like a pair of tiny flashlights. That's the barreleye, and scientists from the Monterey Bay Aquarium Research Institute, or MBARI, just filmed one about 1,970 feet below the surface, around 55 miles off the coast of California.",
+    "Why the strange head? The barreleye's eyes normally point straight up, so the fish can watch for the faint shadows of animals swimming overhead. When something tasty shows up, the eyes swivel around inside the clear dome of tissue on its head, keeping the snack in view while the fish turns to grab it. In between, it can hover almost perfectly still, using its big fins to stay steady.",
+    "The dome may also act like a helmet. Barreleyes are known to steal small crustaceans out of the stinging tentacles of siphonophores, which are long, stringy animals related to jellyfish, and the clear cover helps protect those delicate eyes.",
+    "When the barreleye floated into view, people dropped everything. Scientists who were busy in the lab hurried back to the control room, and crew members crowded in to watch. They got about 20 minutes with the fish and recorded the first 4K video ever of this species, even though MBARI has made some 7,000 robot dives over the years. Their sighting count for the barreleye is now just 11."
+   ],
+   "word_helper": [
+    {
+     "word": "crustaceans",
+     "meaning": "animals with hard shells and lots of legs, like crabs and shrimp"
+    },
+    {
+     "word": "siphonophores",
+     "meaning": "long, stringy animals made of many tiny parts, related to jellyfish"
+    }
+   ],
+   "crow_check": {
+    "q": "What can the barreleye do with its eyes?",
+    "options": [
+     "Swivel them inside its clear head",
+     "Pop them out",
+     "Close them like doors"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "About how long did scientists get to watch the fish?",
+    "options": [
+     "20 minutes",
+     "2 hours",
+     "20 seconds"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261117033917.htm",
+    "title": "Scientists capture rare 4K footage of a deep-sea fish with a transparent head"
+   },
+   "photo": {
+    "title": "File:Macropinna microstoma illustration.png",
+    "caption": "A drawing of a barreleye. Look for the clear dome around its head.",
+    "page": "https://commons.wikimedia.org/wiki/Macropinna_microstoma_illustration.png",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Macropinna_microstoma_illustration.png/960px-Macropinna_microstoma_illustration.png",
+    "author": "J. Hlidberg (Jon?), K. and E. Hjørne",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s04.jpg"
+   },
+   "review_notes": [
+    "Material from MBARI via ScienceDaily (November 17). Used a drawing because no free photo of the fish was found."
+   ]
+  },
+  {
+   "rubric": "dinosaurs",
+   "country": "United States",
+   "headline": "Dinosaurs may have snacked on beach buffets after storms",
+   "dek": "Clues in fossil teeth suggest that food from the sea helped feed animals on land.",
+   "body": [
+    "Picture a dinosaur wandering along a beach after a big storm, snacking on whatever washed up. A new study says something like that may have happened about 100 million years ago, during the Cretaceous Period, when dinosaurs and sea creatures shared the coast.",
+    "Scientists even have a name for it: marine subsidization. It's what happens today when storms dump seaweed and other ocean stuff on the shore, giving land animals a bonus meal. It's especially handy when food on land is hard to find, like in a drought.",
+    "To look for clues, Dr. Clayton Forster from the University of Arkansas and his team checked the tooth enamel of dinosaurs, crocodiles, turtles and fish. Teeth keep a chemical fingerprint of what an animal ate. Fossils from places near the sea, including the shore of a giant inland ocean that once split North America in two, had a different fingerprint than fossils from far inland. That fits with ocean food in their diets.",
+    "The finding also helps solve an old puzzle about why dinosaur teeth have such odd numbers. It looks like ocean food was passed up the food chain, from the animals that ate it to the animals that ate them. So even a dinosaur that never touched seaweed may have gotten a little of the sea in its dinner."
+   ],
+   "word_helper": [
+    {
+     "word": "Cretaceous",
+     "meaning": "the last part of the age of dinosaurs, a time ending about 66 million years ago"
+    },
+    {
+     "word": "enamel",
+     "meaning": "the hard, shiny outer layer of a tooth"
+    }
+   ],
+   "crow_check": {
+    "q": "Where did the scientists find their clues?",
+    "options": [
+     "In fossil teeth",
+     "In dinosaur footprints",
+     "In old nests"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "quiz": {
+    "q": "What does marine subsidization mean in this story?",
+    "options": [
+     "Land animals getting extra food from the ocean",
+     "Dinosaurs learning to swim",
+     "Seaweed growing on mountains"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261112230502.htm",
+    "title": "Dinosaurs may have eaten seaweed and other food washed up from the ocean"
+   },
+   "photo": {
+    "title": "File:Seaweed on dune at Grotto Beach, South Africa.jpg",
+    "caption": "Seaweed on a modern beach. This is not from the dinosaur study.",
+    "page": "https://commons.wikimedia.org/wiki/Seaweed_on_dune_at_Grotto_Beach%2C_South_Africa.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Seaweed_on_dune_at_Grotto_Beach%2C_South_Africa.jpg/960px-Seaweed_on_dune_at_Grotto_Beach%2C_South_Africa.jpg",
+    "author": "Olga Ernst",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s05.jpg"
+   },
+   "review_notes": [
+    "Study is in Frontiers in Ecology and Evolution; the article says dinosaurs 'may have' eaten ocean food, so the text uses 'may' on purpose."
+   ]
+  },
+  {
+   "rubric": "good_news",
+   "country": "India",
+   "headline": "A father and daughter turn rhino dung into notebooks",
+   "dek": "Their paper business gives villagers a reason to protect the rhinos next door.",
+   "body": [
+    "Here's a business idea that sounds silly until you hear the whole story: paper made from rhino dung. It's real, and it was dreamed up by Mahesh Chandra Bora, a retired mining engineer in Assam, India. He read about making paper from dung in a desert region of his country, and wondered why not do it where the rhinos live?",
+    "His first tests happened in the kitchen, using his wife's blender. Then his daughter Nisha left her office job of 17 years to join him, and in 2014 their company, Elrhino, was born. Today the dung is collected by people who live near rhino reserves, washed and boiled until the plant fibers can be saved, then mixed with recycled paper or cotton waste, pressed into sheets and dried.",
+    "The smart part is who benefits. Assam is home to around 2,900 greater one-horned rhinos, and sometimes they wander into farms and trample crops. Now that villagers get paid for the dung, a visiting rhino can mean extra income instead of just trouble, which gives them a reason to look out for the animals.",
+    "Elrhino's paper turns into notebooks, journals, paper bags, lampshades and even playing cards. It's a great example of conservation that works because everyone wins: the rhinos, the villagers and anyone who likes a good notebook."
+   ],
+   "word_helper": [
+    {
+     "word": "conservation",
+     "meaning": "protecting animals, plants and nature"
+    },
+    {
+     "word": "fibers",
+     "meaning": "thin threads, like the ones that plants are made of"
+    }
+   ],
+   "crow_check": {
+    "q": "Why can a visiting rhino now help villagers?",
+    "options": [
+     "They get paid for the dung",
+     "Rhinos plow the fields",
+     "Rhinos scare away thieves"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "quiz": {
+    "q": "Where did Mahesh first test his paper?",
+    "options": [
+     "In his kitchen with a blender",
+     "In a giant factory",
+     "At a school"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/father-daughter-business-sells-paper-and-stationery-made-from-rhino-dung/",
+    "title": "Father-daughter business sells paper and stationery made from rhino dung"
+   },
+   "photo": {
+    "title": "File:Greater one-horned Rhinoceros from Kaziranga, Assam.jpg",
+    "caption": "A greater one-horned rhino in Kaziranga, Assam.",
+    "page": "https://commons.wikimedia.org/wiki/Greater_one-horned_Rhinoceros_from_Kaziranga%2C_Assam.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Greater_one-horned_Rhinoceros_from_Kaziranga%2C_Assam.jpg/960px-Greater_one-horned_Rhinoceros_from_Kaziranga%2C_Assam.jpg",
+    "author": "Madhumita7",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s06.jpg"
+   },
+   "review_notes": [
+    "The source story ends with a crude joke; it was left out."
+   ]
+  },
+  {
+   "rubric": "food",
+   "country": "Italy",
+   "headline": "A farmer found strange seeds in his attic and grew a 'miracle' wheat",
+   "dek": "Each stalk grew seven ears instead of one, and scientists say the plant is thousands of years old.",
+   "body": [
+    "Claudio Grossi, a farmer near Parma, Italy, wasn't sure the shriveled wheat seeds he found in his attic would grow into anything at all. Out of curiosity, he tossed them onto a pile of manure and waited to see what would happen.",
+    "What happened was amazing. The plants shot up taller than his regular wheat, and each stalk had seven ears instead of one: a big tall ear in the middle, surrounded by six thinner ones in different colors. Grossi had farmed wheat his whole life and had never seen anything like it. One Sunday at church he even heard a Bible reading that mentioned seven ears of grain on a single stalk.",
+    "Scientists at the University of Parma figured out it's an ancient kind of wheat that people once grew around the Mediterranean Sea. Farmers stopped planting it because the tall stalks snap in wind, rain and hail, and the dough doesn't rise well. Grossi's great-grandfather bought the farm in 1915, so the old seeds had probably been waiting in that attic for a very long time.",
+    "Grossi calls it his miracle wheat. It's tall enough to shade out weeds, handles a drought well, needs less fertilizer and has more iron than many wheats. Today he sells flour for bread and pastries, and he's still experimenting with growing smaller grains between the tall stalks to help hold them up in bad weather."
+   ],
+   "word_helper": [
+    {
+     "word": "ancient",
+     "meaning": "very, very old, from long ago"
+    },
+    {
+     "word": "drought",
+     "meaning": "a long time with very little rain"
+    }
+   ],
+   "crow_check": {
+    "q": "How many ears grew on each strange stalk?",
+    "options": [
+     "Seven",
+     "Two",
+     "Twelve"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "Where did Grossi find the old seeds?",
+    "options": [
+     "In his attic",
+     "In a museum",
+     "On a mountain"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/farmer-finds-unknown-seeds-in-his-attic-and-grows-an-ancient-miracle-grain/",
+    "title": "Farmer finds unknown seeds in his attic and grows an ancient 'miracle grain'"
+   },
+   "photo": {
+    "title": "File:Wheat close-up.JPG",
+    "caption": "A close-up of ordinary wheat. This is not Grossi's miracle wheat.",
+    "page": "https://commons.wikimedia.org/wiki/Wheat_close-up.JPG",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Wheat_close-up.JPG/1280px-Wheat_close-up.JPG",
+    "author": "Bluemoose",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s07.jpg"
+   },
+   "review_notes": [
+    "The article mentions the Bible (Book of Genesis) as the reason Grossi called it a miracle; kept as one light line."
+   ]
+  },
+  {
+   "rubric": "birthday",
+   "country": "Italy",
+   "headline": "Happy 200th birthday, Carlo Collodi, the storyteller behind Pinocchio",
+   "dek": "He was born on November 24, 1826, and the wooden puppet he invented is still telling fibs.",
+   "body": [
+    "On November 24, 1826, a baby named Carlo Lorenzini was born in Florence, Italy. He was the oldest of eleven children, and he spent a lot of his childhood in a small town with his grandmother. He grew up to write one of the most famous children's books in the world.",
+    "You probably don't know him as Lorenzini, though. He used the pen name Collodi, which is the town where his mother grew up and worked as a seamstress. As a young man he worked in a bookstore in Florence, and later he started a newspaper full of jokes about politics, which the local ruler promptly censored.",
+    "Then he switched to stories for kids. In 1875 he translated French fairy tales by Charles Perrault into Italian. A few years later he began writing the adventures of a wooden puppet who gets into all kinds of trouble, and the chapters appeared week by week in a children's magazine. That puppet was Pinocchio.",
+    "Pinocchio went on to star in Disney's 1940 movie, and there's a whole Pinocchio Park in the town of Collodi, which opened in 1956. Collodi died in 1890, but 200 years after his birthday his little puppet is still one of the best-loved characters around."
+   ],
+   "word_helper": [
+    {
+     "word": "pen name",
+     "meaning": "a made-up name that a writer uses instead of their real one"
+    },
+    {
+     "word": "seamstress",
+     "meaning": "a person who sews clothes for a living"
+    }
+   ],
+   "crow_check": {
+    "q": "Where did Collodi get his pen name?",
+    "options": [
+     "From his mother's hometown",
+     "From a puppet",
+     "From his school"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "How old would Carlo Collodi turn in 2026?",
+    "options": [
+     "200",
+     "100",
+     "50"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Carlo_Collodi",
+    "title": "Carlo Collodi"
+   },
+   "photo": {
+    "title": "File:Pinocchio by Collodi, first edition Paggi 1883.jpg",
+    "caption": "The first edition of Pinocchio, printed in Florence in 1883.",
+    "page": "https://commons.wikimedia.org/wiki/Pinocchio_by_Collodi%2C_first_edition_Paggi_1883.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Pinocchio_by_Collodi%2C_first_edition_Paggi_1883.jpg/330px-Pinocchio_by_Collodi%2C_first_edition_Paggi_1883.jpg",
+    "author": "Unknown (first edition, Paggi, Florence, 1883)",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/s08.jpg"
+   },
+   "review_notes": [
+    "No video this week: no official museum or publisher video was found.",
+    "Collodi's birthday is Tuesday, November 24, three days after this issue."
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "kind": "movie",
+   "age": "7+",
+   "headline": "Wallace & Gromit: The Curse of the Were-Rabbit is a funny monster movie for the whole family",
+   "dek": "A cheese-loving inventor, his clever dog and a giant bunny on the loose. Common Sense Media says 7+.",
+   "verdict": "A clever, silly comedy about a town gone bonkers over giant vegetables.",
+   "body": [
+    "Wallace is an inventor who loves cheese, and Gromit is his very smart dog who rolls his eyes at almost everything Wallace does. Together they run a business that keeps rabbits out of vegetable gardens, and the town's giant vegetable contest is coming up fast.",
+    "Then something huge starts munching the prize veggies at night. Is it a monster? A were-rabbit? The movie pokes fun at old-time scary films with lots of puns and sight gags, and director Nick Park and his team made every character from clay, moving them a tiny bit at a time, which is why it all looks so wonderfully handmade.",
+    "A few things to know before you watch. The were-rabbit's change is shown first in shadow, then up close with teeth, fur and paws, which can be a little spooky. The townspeople and a hunter chase the rabbit with guns and garden tools, in a cartoony way, and some grown-up jokes will sail right over your head.",
+    "Common Sense Media says it's good for ages 7 and up and calls it a funny, charming movie for the whole family. It's rated G and came out in 2005. If monsters bother you, watch with someone nearby and a snack of cheese."
+   ],
+   "word_helper": [
+    {
+     "word": "puns",
+     "meaning": "jokes that play with words that sound alike or have two meanings"
+    }
+   ],
+   "crow_check": {
+    "q": "What kind of things do Wallace and Gromit keep out of gardens?",
+    "options": [
+     "Rabbits",
+     "Birds",
+     "Snails"
+    ],
+    "answer": 0,
+    "para": 0
+   },
+   "quiz": {
+    "q": "How were the movie's characters made?",
+    "options": [
+     "From clay, moved a tiny bit at a time",
+     "With computers only",
+     "From paper cutouts"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/movie-reviews/wallace-gromit-the-curse-of-the-were-rabbit",
+    "title": "Wallace & Gromit: The Curse of the Were-Rabbit: Parents' Guide & Movie Review"
+   },
+   "review_notes": [
+    "Official poster via Wikipedia (non-free file there, small size); 'Official page' links to the Common Sense review because the studio site is not on the whitelist.",
+    "The clay-animation and business details come from general knowledge of the film, not from the Common Sense page."
+   ],
+   "photo": {
+    "kind": "product_art",
+    "image": "https://upload.wikimedia.org/wikipedia/en/f/f2/Wallace_gromit_were_rabbit_poster.jpg",
+    "page": "https://www.commonsensemedia.org/movie-reviews/wallace-gromit-the-curse-of-the-were-rabbit",
+    "author": "© Aardman Animations",
+    "license": "Official artwork, shown for review (via Wikipedia)",
+    "license_url": null,
+    "provider": "Wikipedia",
+    "caption": "The official movie poster. Gromit looks worried, as usual.",
+    "local": "photos/art-movie.jpg"
+   }
+  },
+  {
+   "kind": "album",
+   "age": "6+",
+   "headline": "The Encanto soundtrack is a Colombian dance party in your headphones",
+   "dek": "Songs by Lin-Manuel Miranda from Disney's magical family movie. Common Sense Media rates the film 6+.",
+   "verdict": "Catchy, colorful and made for singing along, even if you've heard about Bruno a few times already.",
+   "body": [
+    "Encanto is a Disney movie about the Madrigals, a magical family in Colombia where nearly everyone has a special gift. Mirabel is the only one who doesn't, and she sets out to save the family's enchanted house. The soundtrack gathers the songs from the movie, written by Lin-Manuel Miranda, with the score by Germaine Franco.",
+    "The music leans on cumbia, a lively dance music from Colombia, with plenty of accordion and percussion. Colombian stars like Carlos Vives and Sebastián Yatra are on it too. Common Sense Media picks three standouts: The Family Madrigal, We Don't Talk About Bruno, and All of You.",
+    "The songs are about family, courage and teamwork, and Common Sense says the movie also teaches empathy and honesty. The movie has a few sad and scary moments, but the album is just the music, so it's easy to enjoy on its own.",
+    "Common Sense Media recommends the movie for ages 6 and up, and a soundtrack from a movie that age is a good fit. Turn it up, learn the words and see if you can keep a straight face during the Bruno song."
+   ],
+   "word_helper": [
+    {
+     "word": "cumbia",
+     "meaning": "a lively dance music from Colombia"
+    },
+    {
+     "word": "percussion",
+     "meaning": "instruments you hit or shake, like drums"
+    }
+   ],
+   "crow_check": {
+    "q": "Which country is the Madrigal family from?",
+    "options": [
+     "Colombia",
+     "Mexico",
+     "Spain"
+    ],
+    "answer": 0,
+    "para": 0
+   },
+   "quiz": {
+    "q": "Who wrote the songs for Encanto?",
+    "options": [
+     "Lin-Manuel Miranda",
+     "Taylor Swift",
+     "Hans Zimmer"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/movie-reviews/encanto",
+    "title": "Encanto: Parents' Guide & Movie Review"
+   },
+   "review_notes": [
+    "Common Sense reviews the film, not the album; age 6+ is the film's rating.",
+    "Cover art from the Apple Music page; 'Official page' goes there."
+   ],
+   "photo": {
+    "kind": "product_art",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/94/4d/9a/944d9a8d-0549-f537-5706-5b083bd84a7d/21UM1IM38949.rgb.jpg/600x600bb.jpg",
+    "page": "https://music.apple.com/us/album/encanto-original-motion-picture-soundtrack/1594677532",
+    "author": "© Walt Disney Records",
+    "license": "Official artwork, shown for review (via Apple Music)",
+    "license_url": null,
+    "provider": "Apple Music",
+    "caption": "The official cover of the Encanto soundtrack.",
+    "local": "photos/art-album.jpg"
+   }
+  },
+  {
+   "kind": "book",
+   "age": "8+",
+   "headline": "The Wild Robot is a robot-versus-wilderness adventure on a faraway island",
+   "dek": "A shipwrecked robot learns to survive by befriending the animals. Common Sense Media says 8+.",
+   "verdict": "A touching, exciting story for readers who can handle a few sad and scary parts.",
+   "body": [
+    "Roz is a robot who washes up on a wild island after a shipwreck, with no people anywhere in sight. Nobody gave her instructions for this, so she learns by watching the animals and little by little figures out how to talk to them.",
+    "Roz slowly becomes part of the island, and she even ends up looking after a gosling. Common Sense Media calls the book a poignant survival tale. It was written and illustrated by Peter Brown, and its 288 pages are broken into short chapters with lots of pictures.",
+    "Here's a heads-up. Common Sense says 8 and up because some parts are intense. A goose is shot, robots with guns chase the animals, some animals freeze in a harsh winter, and Roz loses parts of her body. If that sounds like a lot, read it with a grown-up nearby.",
+    "The book came out in 2016, and a sequel called The Wild Robot Escapes followed, plus a third, The Wild Robot Protects. If you like animals and machines, this one is hard to put down."
+   ],
+   "word_helper": [
+    {
+     "word": "poignant",
+     "meaning": "touching in a way that feels a little sad and a little warm"
+    },
+    {
+     "word": "gosling",
+     "meaning": "a baby goose"
+    }
+   ],
+   "crow_check": {
+    "q": "How does Roz learn to live on the island?",
+    "options": [
+     "By watching the animals",
+     "By reading a manual",
+     "By asking people"
+    ],
+    "answer": 0,
+    "para": 0
+   },
+   "quiz": {
+    "q": "Who does Roz end up looking after?",
+    "options": [
+     "A gosling",
+     "A bear cub",
+     "A fox kit"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/book-reviews/the-wild-robot",
+    "title": "The Wild Robot: Parents' Guide & Book Review"
+   },
+   "review_notes": [
+    "The book has some intense moments (a goose is shot, robots with guns); the review names them honestly so parents can decide.",
+    "Cover art via Open Library; 'Official page' goes to its Open Library entry.",
+    "Sequel names and the 'written and illustrated' detail are general knowledge; the age, page count and summary come from Common Sense."
+   ],
+   "photo": {
+    "kind": "product_art",
+    "image": "https://covers.openlibrary.org/b/id/7443301-L.jpg",
+    "page": "https://openlibrary.org/works/OL17365087W",
+    "author": "© Peter Brown / Little, Brown Books for Young Readers",
+    "license": "Official artwork, shown for review (via Open Library)",
+    "license_url": null,
+    "provider": "Open Library",
+    "caption": "The cover of The Wild Robot.",
+    "local": "photos/art-book.jpg"
+   }
+  }
+ ],
+ "coming_up": [
+  {
+   "date": "2026-11-24",
+   "title": "Supermoon",
+   "text": "The full Moon is closer to Earth than usual, so it looks a little bigger and brighter. Look east around sunset and watch it rise, because it may look even bigger near the horizon.",
+   "country": "Worldwide",
+   "kind": "space",
+   "link": {
+    "name": "NASA",
+    "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-november-2026-skywatching-tips-from-nasa/"
+   }
+  },
+  {
+   "date": "2026-11-26",
+   "title": "Thanksgiving",
+   "text": "Families across the United States gather for a big dinner and say what they're thankful for.",
+   "country": "United States",
+   "kind": "holiday",
+   "link": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Thanksgiving_(United_States)"
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "title": "Finland's Independence Day",
+   "text": "Finland turns 109 years old. Many families light two candles in every window, and shops and bakeries decorate everything in the blue and white of the Finnish flag.",
+   "country": "Finland",
+   "kind": "holiday",
+   "link": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Independence_Day_(Finland)"
+   }
+  }
+ ],
+ "fun": [
+  {
+   "kind": "recipe",
+   "age": "6+",
+   "headline": "Ants on a log: a crunchy snack you can make in one minute",
+   "dek": "Celery, peanut butter and raisins make a tiny picnic where the ants are the best part.",
+   "time": "1 min",
+   "serves": "1 to 2",
+   "ingredients": [
+    "celery stalks",
+    "peanut butter",
+    "raisins"
+   ],
+   "steps": [
+    "Wash your hands with soap and water.",
+    "Cut the celery into pieces about 4 to 5 inches long. These are the logs.",
+    "Spread peanut butter along the top of each celery piece.",
+    "Place raisins on the peanut butter. These are the ants."
+   ],
+   "grown_up": "A grown-up cuts the celery.",
+   "allergens": [
+    "peanuts (check for peanut allergies before serving)"
+   ],
+   "source": {
+    "name": "Wikibooks Cookbook",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Ants_on_a_Log",
+    "title": "Cookbook:Ants on a Log"
+   },
+   "origin": "Recipe from the Wikibooks Cookbook (free, CC BY-SA). Steps as published, lightly reworded; the page gives no amounts, so none are listed here.",
+   "photo": {
+    "title": "File:Ants on a Log.jpg",
+    "caption": "Ants on a log, ready to crunch.",
+    "page": "https://commons.wikimedia.org/wiki/Ants_on_a_Log.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ants_on_a_Log.jpg/500px-Ants_on_a_Log.jpg",
+    "author": "cdantonio",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/f01.jpg"
+   },
+   "review_notes": [
+    "The Wikibooks page lists no ingredient amounts; I did not invent any. 'Wash your hands' is the house first step."
+   ]
+  },
+  {
+   "kind": "on_this_day",
+   "age": "7+",
+   "date": "1783-11-21",
+   "year": "1783",
+   "headline": "On this day: people flew free in a hot air balloon for the very first time",
+   "dek": "On November 21, 1783, two brave men floated over Paris with no rope holding them to the ground.",
+   "body": [
+    "On November 21, 1783, a huge balloon lifted off from the grounds of a château, a grand French country house, on the western edge of Paris. Under it rode two men: Pilâtre de Rozier and an army officer called the marquis d'Arlandes. It was the first time people ever flew free, with no rope tying them down.",
+    "Two months earlier, the balloon's first passengers had been a sheep named Montauciel, a duck and a rooster. They flew for about 8 minutes in front of King Louis XVI and Queen Marie Antoinette and landed safely, so the king agreed that people could try next.",
+    "The people's flight lasted about 25 minutes. They floated nearly 5.5 miles across the city and rose to around 3,000 feet. Along the way, burning embers drifted up from the fire and scorched the balloon's cloth, so the two men had to dab them out with wet sponges.",
+    "They landed safely among the windmills on the far edge of Paris, with enough fuel left to have gone four or five times as far. Modern hot air balloons are cousins of that very first one."
+   ],
+   "word_helper": [
+    {
+     "word": "embers",
+     "meaning": "glowing bits of burning wood or straw"
+    },
+    {
+     "word": "château",
+     "meaning": "a French castle or grand country house"
+    }
+   ],
+   "crow_check": {
+    "q": "Who were the balloon's passengers in September 1783?",
+    "options": [
+     "A sheep, a duck and a rooster",
+     "Two dogs",
+     "A cow"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "origin": "Real history, not made up: facts from Wikipedia's article on the Montgolfier brothers (first free human balloon flight, November 21, 1783).",
+   "photo": {
+    "title": "File:First human flight Montgolfier balloon - Nov. 21. 1783.jpg",
+    "caption": "An old picture of the first free balloon flight with people on board.",
+    "page": "https://commons.wikimedia.org/wiki/First_human_flight_Montgolfier_balloon_-_Nov._21._1783.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/First_human_flight_Montgolfier_balloon_-_Nov._21._1783.jpg/960px-First_human_flight_Montgolfier_balloon_-_Nov._21._1783.jpg",
+    "author": "N. De Launay",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/f02.jpg"
+   },
+   "review_notes": [
+    "Distance and height were converted from 9 km and 900 m."
+   ]
+  },
+  {
+   "kind": "joke",
+   "age": "6+",
+   "headline": "Riddles to stump the whole family",
+   "dek": "These classic riddles have been tricking people for ages. Can you beat them?",
+   "jokes": [
+    {
+     "q": "I'm tall when I'm young and short when I'm old. What am I?",
+     "a": "A candle."
+    },
+    {
+     "q": "What has a head and a tail but no body?",
+     "a": "A coin."
+    },
+    {
+     "q": "What gets bigger the more you take away?",
+     "a": "A hole."
+    },
+    {
+     "q": "What has a neck but no head?",
+     "a": "A bottle."
+    },
+    {
+     "q": "What building has the most stories?",
+     "a": "A library."
+    }
+   ],
+   "origin": "Traditional riddles, author unknown, passed down for generations.",
+   "photo": {
+    "title": "File:Candle flame closeup.jpg",
+    "caption": "A candle flame. That's the answer to riddle number one!",
+    "page": "https://commons.wikimedia.org/wiki/Candle_flame_closeup.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Candle_flame_closeup.jpg/500px-Candle_flame_closeup.jpg",
+    "author": "domdomegg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/f03.jpg"
+   },
+   "review_notes": [
+    "Different from the riddles in the W49 and W51 issues."
+   ]
+  },
+  {
+   "kind": "prank",
+   "age": "7+",
+   "year": "1835",
+   "where": "The Sun newspaper, New York, United States",
+   "headline": "The newspaper that said bat people lived on the Moon",
+   "dek": "In 1835 a New York paper told readers that a famous astronomer had spotted unicorns and winged people up there.",
+   "body": [
+    "On August 25, 1835, readers of The Sun, a New York newspaper, opened it to find an astonishing story. The famous astronomer Sir John Herschel, it said, had pointed an enormous new telescope at the Moon and discovered a whole world of living things. Over six articles, readers heard about unicorns, bison, two-legged beavers and winged people who looked like bats and built temples.",
+    "The articles claimed the telescope had a lens 24 feet wide that weighed seven tons. They also said the news came from Herschel's assistant, a Dr. Andrew Grant. But Grant never existed, and Herschel had no idea about any of it. The real author was most likely Richard Adams Locke, a reporter at The Sun, who admitted it five years later.",
+    "For weeks lots of people believed it. On September 16, 1835, The Sun finally owned up that the stories were made up. Herschel laughed at first and said his real discoveries could never be so exciting, but he later got tired of answering questions from people who thought it was true.",
+    "There's one more twist. The writer Edgar Allan Poe grumbled that the hoax copied his own story about a trip to the Moon in a balloon. And the popular tale that the hoax made The Sun sell a mountain of newspapers has probably been stretched over the years."
+   ],
+   "word_helper": [
+    {
+     "word": "astronomer",
+     "meaning": "a scientist who studies stars, planets and the Moon"
+    },
+    {
+     "word": "hoax",
+     "meaning": "a trick that makes people believe something that isn't true"
+    }
+   ],
+   "crow_check": {
+    "q": "Who did the articles say had discovered life on the Moon?",
+    "options": [
+     "Sir John Herschel",
+     "Edgar Allan Poe",
+     "Richard Adams Locke"
+    ],
+    "answer": 0,
+    "para": 0
+   },
+   "source": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Great_Moon_Hoax",
+    "title": "Great Moon Hoax"
+   },
+   "origin": "A real, documented prank, not made up: facts from Wikipedia's article 'Great Moon Hoax'. Retold by The Caw.",
+   "photo": {
+    "title": "File:Lunar animals and other objects Discovered by Sir John Herschel in his observatory at the Cape of Good Hope and copied from sketches in the Edinburgh Journal of Science. LCCN2003665049.jpg",
+    "caption": "A drawing of the imaginary Moon creatures, made in 1835.",
+    "page": "https://commons.wikimedia.org/wiki/Lunar_animals_and_other_objects_Discovered_by_Sir_John_Herschel_in_his_observatory_at_the_Cape_of_Good_Hope_and_copied_from_sketches_in_the_Edinburgh_Journal_of_Science._LCCN2003665049.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Lunar_animals_and_other_objects_Discovered_by_Sir_John_Herschel_in_his_observatory_at_the_Cape_of_Good_Hope_and_copied_from_sketches_in_the_Edinburgh_Journal_of_Science._LCCN2003665049.jpg/500px-Lunar_animals_and_other_objects_Discovered_by_Sir_John_Herschel_in_his_observatory_at_the_Cape_of_Good_Hope_and_copied_from_sketches_in_the_Edinburgh_Journal_of_Science._LCCN2003665049.jpg",
+    "author": "Day, Benjamin Henry, 1810-1889, copyright claimant",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/f04.jpg"
+   },
+   "review_notes": [
+    "New 'World's Best Pranks' card; not a how-to, kind, and nobody was hurt. Distances were left in feet as in the source."
+   ]
+  }
+ ],
+ "order": [
+  "s1",
+  "r1",
+  "s2",
+  "f1",
+  "s3",
+  "s4",
+  "f2",
+  "s5",
+  "r2",
+  "s6",
+  "f3",
+  "s7",
+  "r3",
+  "s8",
+  "f4"
+ ]
+}
