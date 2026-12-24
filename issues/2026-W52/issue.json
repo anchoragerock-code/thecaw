@@ -1,0 +1,914 @@
+{
+ "issue": "2026-W52",
+ "date": "2026-12-26",
+ "title": "The Caw, issue of December 26, 2026",
+ "status": "draft",
+ "stories": [
+  {
+   "rubric": "animals",
+   "country": "Kenya",
+   "headline": "A lost baby elephant got a joyful welcome from her family",
+   "dek": "Scientists in Kenya found the calf alone, tracked down her herd and watched them celebrate.",
+   "body": [
+    "A four-month-old elephant calf wandered into a tourist camp in northern Kenya all by herself, and the staff could tell she was in trouble. They kept her safe next to a tree and called for help. The call went to a team of scientists led by Professor George Wittemyer of Colorado State University, who has studied the elephants of that region for almost 30 years.",
+    "The team searched Samburu National Reserve to work out which elephant family was missing a baby. When they thought they had the right group, they gave the calf water and a cooling mud bath, drove her over on a bumpy truck ride, and watched with their fingers crossed. Would the family remember her?",
+    "One of her aunts, a female the scientists call Adelaide, spotted the calf and called out, and the baby answered. Then the whole family burst into rumbles and trumpets and crowded around her. Wittemyer says it's a greeting ceremony elephants perform when family members are reunited after a long time apart. Sadly, the calf's mother had died of natural causes, but her family was ready to welcome her.",
+    "Elephants are famous for family bonds that last a lifetime, and Wittemyer's team has even found evidence that elephants call each other by name. To protect the herds, the scientists keep careful family records and fit one elephant in each group with a solar-powered GPS collar that also records the herd's calls, which helps them learn which routes the elephants need to stay safe."
+   ],
+   "word_helper": [
+    {
+     "word": "reunited",
+     "meaning": "back together again after being apart"
+    },
+    {
+     "word": "collar",
+     "meaning": "a band that is worn around an animal's neck"
+    }
+   ],
+   "crow_check": {
+    "q": "How did the family greet the calf?",
+    "options": [
+     "With rumbles and trumpets",
+     "They ignored her",
+     "They ran away"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "quiz": {
+    "q": "What did the team give the calf before she met her family?",
+    "options": [
+     "Water and a mud bath",
+     "A bag of leaves",
+     "A ride in a helicopter"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/12/261212075410.htm",
+    "title": "Scientists returned an orphaned baby elephant to her family"
+   },
+   "photo": {
+    "title": "File:African Bush Elephant.jpg",
+    "caption": "An African elephant in the wild. This is not the calf from the story.",
+    "error": "No free licence found on Commons"
+   },
+   "review_notes": [
+    "Material from Colorado State University via ScienceDaily. The calf's mother's death is mentioned in one gentle sentence; remove it if you prefer.",
+    "PHOTO MISSING: the story needs a free-licence photo of an elephant calf. Commons search was rate-limited (429) during the build, and the one candidate (African Bush Elephant.jpg, Muhammad Mahdi Karim) is GFDL, not on the allowed list. Add a CC BY / CC BY-SA / PD photo before release."
+   ]
+  },
+  {
+   "rubric": "space",
+   "country": "United States",
+   "headline": "NASA's Curiosity rover set a Mars record and snapped a selfie to celebrate",
+   "dek": "It has now worked longer on the surface of Mars than any other mission.",
+   "body": [
+    "Since landing on Mars in 2012, NASA's Curiosity rover has worked for 5,112 Martian days. On December 23, 2026, that made it the longest-operating spacecraft ever on the surface of another world. It beat the old record, held by the Opportunity rover, by exactly one day.",
+    "A Martian day is a little longer than ours, 24 hours and 39 minutes, and scientists call each one a sol. To celebrate, Curiosity took its first selfie in five years. The picture shows the dusty rover in a valley nicknamed Valle Grande, with a butte called Cordillera looming behind it.",
+    "A rover selfie is harder than it sounds. The camera sits at the end of a robotic arm about 7 feet long, so the arm has to move to dozens of positions, and this selfie starts with 57 separate photos stitched together back on Earth. Engineers had saved the arm's brakes from wear for years by skipping selfies, so this one was a special treat.",
+    "Curiosity isn't just posing, though. It has been climbing Mount Sharp, a mountain about 3 miles high in the middle of Gale Crater, and it recently drilled into a rock where scientists spotted tiny flakes the size of rice grains. Its team says it's still collecting valuable science, longer than any other Mars surface mission."
+   ],
+   "word_helper": [
+    {
+     "word": "rover",
+     "meaning": "a robot vehicle that drives around on another planet"
+    },
+    {
+     "word": "sol",
+     "meaning": "one day on Mars"
+    }
+   ],
+   "crow_check": {
+    "q": "How long is one Martian day?",
+    "options": [
+     "24 hours and 39 minutes",
+     "12 hours",
+     "48 hours"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "Which rover held the old record?",
+    "options": [
+     "Opportunity",
+     "Spirit",
+     "Ingenuity"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+    "title": "NASA's Curiosity Mars Rover Becomes Longest-Operating Surface Mission"
+   },
+   "photo": {
+    "provider": "NASA Image and Video Library",
+    "title": "Curiosity Takes a Navcam Selfie",
+    "page": "https://images.nasa.gov/details/PIA26310",
+    "image": "https://images-assets.nasa.gov/image/PIA26310/PIA26310~medium.jpg",
+    "author": "NASA/JPL-Caltech",
+    "license": "Public domain (NASA)",
+    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "caption": "An earlier Curiosity selfie. This is not the new one from December 2026.",
+    "local": "photos/s02.jpg"
+   },
+   "review_notes": [
+    "NASA release of December 23-24; the photo is NASA's own (public domain)."
+   ]
+  },
+  {
+   "rubric": "kid_heroes",
+   "country": "United States",
+   "headline": "An 11-year-old threw a party that raised $12,000 for kids in foster care",
+   "dek": "Andrew Knudsen wants every child to have a family, so he planned a fundraiser and played the saxophone.",
+   "body": [
+    "Since second grade, Andrew Knudsen has had one big dream: helping kids in foster care find homes. The 11-year-old from Nevada knows how much it matters, because he was adopted himself. 'I want kids to have that kind of joy of having a family,' he told TIME for Kids.",
+    "Andrew had already tried lemonade stands and even selling seashells at the beach. Then, in karate class, his teacher asked what everyone's dream was, and Andrew said his out loud in front of the whole class. His dad, who is on the board of a group called Raise the Future, helped him find a restaurant to host a fundraiser. Andrew did the rest: he made a flyer, designed a T-shirt and invited his friends.",
+    "The party, called Andrew's Amazing Fundraiser, had live music, games and a visit from Stomper, the mascot of the Athletics baseball team. Andrew gave a short speech asking people to donate, then played his saxophone for the guests. He also handed jobs to the kids who came, like selling T-shirts and bringing water to the band, and switched them around every 10 to 15 minutes so everybody had a turn.",
+    "By the end of the day the event had brought in $12,000 for Raise the Future, which helps kids in foster care in Nevada. Andrew hopes to organize more fundraisers, and someday he'd like to work directly with children and families."
+   ],
+   "word_helper": [
+    {
+     "word": "fundraiser",
+     "meaning": "an event that collects money for a good cause"
+    },
+    {
+     "word": "foster care",
+     "meaning": "when kids who can't live with their parents stay with caring families for a while"
+    }
+   ],
+   "crow_check": {
+    "q": "What did Andrew play for the guests?",
+    "options": [
+     "The saxophone",
+     "The drums",
+     "The piano"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "quiz": {
+    "q": "How much money did the event bring in?",
+    "options": [
+     "$12,000",
+     "$120",
+     "$1 million"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "TIME for Kids",
+    "url": "https://www.timeforkids.com/g34/service-stars-future-focused-g3/",
+    "title": "Future-Focused"
+   },
+   "photo": {
+    "title": "File:Eight saxophone sizes smaller.png",
+    "caption": "A family of saxophones, from tiny to huge. This is not Andrew's.",
+    "page": "https://commons.wikimedia.org/wiki/Eight_saxophone_sizes_smaller.png",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Eight_saxophone_sizes_smaller.png/960px-Eight_saxophone_sizes_smaller.png",
+    "author": "Jonathanischoice",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s03.jpg"
+   },
+   "review_notes": [
+    "TIME for Kids profile (published December 16); the fundraiser itself took place in May.",
+    "No video: I could not find an official or trusted 0+ video about Andrew."
+   ]
+  },
+  {
+   "rubric": "ocean",
+   "country": "Mozambique",
+   "headline": "Drowned forests under the sea have turned into hidden reefs",
+   "dek": "Off the coast of Mozambique, scientists found 'peat reefs' with almost as many sea creatures as coral reefs.",
+   "body": [
+    "Thousands of years ago, forests and swamps grew along the coast of Mozambique, in Africa. Then the sea slowly rose and swallowed them. Now scientists have discovered that what's left of those ancient forests has become an underwater home for all kinds of sea life.",
+    "These places are called peat reefs. Peat is a dark, dense material made of old plant remains squished together, and the waves have washed away the sand that covered it, leaving solid platforms of peat on the seafloor. By using radiocarbon dating, the researchers worked out that the peat formed between about 300 and 5,000 years ago.",
+    "Even though no living coral grows on them, peat reefs are packed with life. Seagrass and seaweed grow right on top, while the cracks and ledges shelter spiny lobsters, oysters, barnacles and young fish like snappers and grunts. The scientists found that the variety of animals is similar to what lives on the coral reef next door.",
+    "The team, from an ocean observatory in the Bazaruto Archipelago, thinks there may be more peat reefs around the world. They also want to find out how much ancient carbon is locked up inside them, which could help us protect the ocean. For now, it's a reminder that the sea still has plenty of surprises."
+   ],
+   "word_helper": [
+    {
+     "word": "peat",
+     "meaning": "a dark, spongy material made of old plant remains pressed together"
+    },
+    {
+     "word": "archipelago",
+     "meaning": "a group of islands"
+    }
+   ],
+   "crow_check": {
+    "q": "What are peat reefs made from?",
+    "options": [
+     "Squished remains of ancient forests",
+     "Coral",
+     "Sunken ships"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "Which country's coast did scientists explore?",
+    "options": [
+     "Mozambique",
+     "Norway",
+     "Peru"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/12/261212075351.htm",
+    "title": "Ancient forests swallowed by the ocean have become thriving underwater reefs"
+   },
+   "photo": {
+    "title": "File:Zostera marina - National Museum of Nature and Science, Tokyo - DSC07663.JPG",
+    "caption": "Eelgrass, a kind of seagrass. This is not from Mozambique's peat reefs.",
+    "provider": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Zostera_marina_-_National_Museum_of_Nature_and_Science%2C_Tokyo_-_DSC07663.JPG",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Zostera_marina_-_National_Museum_of_Nature_and_Science%2C_Tokyo_-_DSC07663.JPG/1280px-Zostera_marina_-_National_Museum_of_Nature_and_Science%2C_Tokyo_-_DSC07663.JPG",
+    "author": "Daderot",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "photos/s04.jpg"
+   },
+   "review_notes": [
+    "Study is in Scientific Reports. The article says it is still unclear how much carbon these reefs store, so the text only says scientists want to find out."
+   ]
+  },
+  {
+   "rubric": "dinosaurs",
+   "country": "Hungary",
+   "headline": "A snail that lived with the dinosaurs had a seriously fancy hairdo",
+   "dek": "Scientists found it trapped in 99-million-year-old amber and named it after a rock singer with spiky hair.",
+   "body": [
+    "About 99 million years ago, during the age of dinosaurs, a tiny snail got stuck in sticky tree sap in what is now Myanmar. The sap hardened into amber, and the snail stayed inside, perfectly preserved, ever since. Now scientists have studied it, and it looks like no snail you've ever seen, because its shell is covered in hair-like fringes.",
+    "The scientists named it Archaeospirostoma flinti, in honor of Keith Flint, the late singer of the British band The Prodigy, whose spiky hairstyle the fringes reminded them of. Seen from above, its shell is a flat circle with a gentle spiral.",
+    "How do you study something so tiny and fragile without breaking it? With micro-CT scanning, which takes lots of X-ray pictures from every angle and builds a 3D model on a computer. The scans showed that the snail had a little door called an operculum for sealing up its shell, and this one was shaped like a cone, which is unique among snails found in Burmese amber.",
+    "Nobody knows yet why the door was cone-shaped. The find brings the number of species of this snail family in Burmese amber up to nine, and seven of them have hairs. Scientists say there's plenty more to learn about life in the time of the dinosaurs."
+   ],
+   "word_helper": [
+    {
+     "word": "amber",
+     "meaning": "hardened tree sap that can trap tiny creatures for millions of years"
+    },
+    {
+     "word": "operculum",
+     "meaning": "a little door that some snails use to close their shell"
+    }
+   ],
+   "crow_check": {
+    "q": "How did scientists study the snail without breaking it?",
+    "options": [
+     "With micro-CT scanning",
+     "By cutting the amber open",
+     "By melting the amber"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "quiz": {
+    "q": "Who is the snail named after?",
+    "options": [
+     "A rock singer with spiky hair",
+     "A famous painter",
+     "A dinosaur scientist"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/12/261210215153.htm",
+    "title": "This bizarre snail has been rocking the same hairdo for 99 million years"
+   },
+   "photo": {
+    "title": "File:Snail macro.jpg",
+    "caption": "A modern snail. This is not the amber one from the story.",
+    "page": "https://commons.wikimedia.org/wiki/File:Snail_macro.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Snail_macro.jpg/960px-Snail_macro.jpg",
+    "author": "Roger Heslop",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s05.jpg"
+   },
+   "review_notes": [
+    "Material from Eotvos Lorand University via ScienceDaily. The singer died in 2019; the text says 'late singer' and nothing more."
+   ]
+  },
+  {
+   "rubric": "arts",
+   "country": "Czech Republic",
+   "headline": "Prague turned kids' Christmas drawings into glowing street lights",
+   "dek": "Twelve designs drawn by kindergarteners now shine above the streets of one Prague neighborhood.",
+   "body": [
+    "Imagine drawing a reindeer in kindergarten and then seeing it glow above a street at night. That's what happened for kids in Prague's third district, in the Czech Republic, where the Christmas lights are copies of drawings made by local kindergarteners.",
+    "Seven new designs joined five from last year, so there are 12 in all. Each one came from a different kindergarten, and the makers took special care to copy the original drawings as faithfully as possible. The pictures include a reindeer, a snowman, Santa Claus, a present, an angel, a star and a bell.",
+    "Six of the lights hang along Seifertova Street, one of the most important streets in the historic neighborhood of Žižkov, and another six went up along Hartigova Street. Grown-ups helped out too, because residents were invited to vote on designs through the district's Facebook page and community groups.",
+    "District mayor Michal Vronský says the project gives kids a chance to see their imagination become part of the places where they live. The lights will stay up until Epiphany on January 6, so a brand-new Christmas tradition is in the making."
+   ],
+   "word_helper": [
+    {
+     "word": "district",
+     "meaning": "one part of a big city"
+    },
+    {
+     "word": "faithfully",
+     "meaning": "keeping everything exactly like the original"
+    }
+   ],
+   "crow_check": {
+    "q": "Where did the light designs come from?",
+    "options": [
+     "Drawings by local kindergarteners",
+     "A famous painter",
+     "A computer"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "How many designs are there in all?",
+    "options": [
+     "12",
+     "7",
+     "5"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/prague-reproduces-kindergarten-christmas-drawings-as-festive-lights-12-in-all/",
+    "title": "Prague Reproduces Kindergarten Christmas Drawings as Festive Lights"
+   },
+   "photo": {
+    "title": "File:Christmas Prague 2005 5645.JPG",
+    "caption": "Christmas in Prague. This is not one of the children's drawing lights.",
+    "page": "https://commons.wikimedia.org/wiki/File:Christmas_Prague_2005_5645.JPG",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Christmas_Prague_2005_5645.JPG/1280px-Christmas_Prague_2005_5645.JPG",
+    "author": "Hynek Moravec",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/s06.jpg"
+   },
+   "review_notes": [
+    "The source also lists a church and a priest among the drawings; I left those out to keep the list short."
+   ]
+  },
+  {
+   "rubric": "good_news",
+   "country": "Micronesia",
+   "headline": "A Christmas airlift dropped presents by parachute on 63 Pacific islands",
+   "dek": "For 75 years, crews have dropped boxes of food, school supplies and toys to faraway island communities.",
+   "body": [
+    "How does Santa reach islands that are hundreds of miles from anywhere? In the Pacific Ocean, he gets help from parachutes. For 75 Christmases, a mission called Operation Christmas Drop has delivered food, supplies and gifts to remote islands by air. It's the US military's longest-running humanitarian airlift, and this year it set a record.",
+    "The crews dropped 300 bundles to 63 islands spread across an area of ocean nearly as wide as the continental United States. The 75th run was finished on December 15, flown from Andersen Air Force Base on Guam, with help from an Australian plane too.",
+    "It all began in 1952, when the crew of a plane saw islanders waving from the island of Kapingamarangi and dropped a bundle of supplies with a parachute. Today volunteers on Guam collect donations for months, and riggers pack the bundles a week before the drops. Each box weighs about 440 pounds and holds fishing line, rice, school supplies, toys, books and clothes, and many are decorated with Christmas art.",
+    "A radio coordinator nicknamed Brother Bruce has helped run the drops for at least 40 years. He says that when a box comes out of the sky, the schools close and the whole community heads to the beach. 'It's Christmas Day when that box comes out,' he says."
+   ],
+   "word_helper": [
+    {
+     "word": "airlift",
+     "meaning": "delivering things by aircraft to places that are hard to reach"
+    },
+    {
+     "word": "riggers",
+     "meaning": "workers who pack cargo so it can be dropped safely"
+    }
+   ],
+   "crow_check": {
+    "q": "How many islands got bundles this year?",
+    "options": [
+     "63",
+     "6",
+     "630"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "About how much does each bundle weigh?",
+    "options": [
+     "About 440 pounds",
+     "About 4 pounds",
+     "About 4,400 pounds"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/operation-christmas-drop-record-300-bundles-remote-pacific-islands/",
+    "title": "Operation Christmas Drop: record 300 bundles to remote Pacific islands"
+   },
+   "photo": {
+    "title": "File:Cargo drops from a U.S. Air Force C-130 Hercules aircraft over the Pacific Ocean toward a landing zone on the shore of Kayangel Island during the 62nd annual Operation Christmas Drop Dec. 11, 2013 131211-F-NA975-171.jpg",
+    "caption": "A cargo drop from a C-130 during Operation Christmas Drop in 2013.",
+    "page": "https://commons.wikimedia.org/wiki/Cargo_drops_from_a_U.S._Air_Force_C-130_Hercules_aircraft_over_the_Pacific_Ocean_toward_a_landing_zone_on_the_shore_of_Kayangel_Island_during_the_62nd_annual_Operation_Christmas_Drop_Dec._11%2C_2013_131211-F-NA975-171.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Cargo_drops_from_a_U.S._Air_Force_C-130_Hercules_aircraft_over_the_Pacific_Ocean_toward_a_landing_zone_on_the_shore_of_Kayangel_Island_during_the_62nd_annual_Operation_Christmas_Drop_Dec._11%2C_2013_131211-F-NA975-171.jpg/960px-Cargo_drops_from_a_U.S._Air_Force_C-130_Hercules_aircraft_over_the_Pacific_Ocean_toward_a_landing_zone_on_the_shore_of_Kayangel_Island_during_the_62nd_annual_Operation_Christmas_Drop_Dec._11%2C_2013_131211-F-NA975-171.jpg",
+    "author": "SrA Marianique Santos",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/s07.jpg"
+   },
+   "review_notes": [
+    "This is a US Air Force humanitarian mission; the text keeps to the gifts and the helpers and leaves out anything military beyond the planes.",
+    "The story came to Good News Network from PassItOn.com."
+   ]
+  },
+  {
+   "rubric": "birthday",
+   "country": "France",
+   "headline": "Happy birthday, Louis Pasteur, the scientist who made milk safer",
+   "dek": "He was born on December 27, 1822, and his ideas about germs still protect us today.",
+   "body": [
+    "On December 27, 1822, Louis Pasteur was born in the town of Dole, in France. His father was a poor tanner, someone who works with animal hides, and young Louis loved fishing and drawing. He made lots of pastel portraits of his parents, friends and neighbors long before he became one of the most famous scientists in history.",
+    "As a scientist, Pasteur studied living things too tiny to see. He showed that yeast turns sugar into alcohol, and he helped prove that germs don't just appear out of nowhere, which supported the idea that germs cause diseases. He also found that gently heating liquids like milk and wine kills the germs that make them spoil. That trick is named after him and is called pasteurization.",
+    "Pasteur worked on vaccines too, which teach the body to fight a germ without getting sick. His early work on chicken cholera weakened germs so they could be used as a vaccine. In 1881 he held a public test on farm animals, and the vaccinated animals stayed healthy. Later he helped develop a vaccine against rabies, a disease people can catch from the bite of an infected animal.",
+    "In 1887 Pasteur started the Pasteur Institute in Paris, which opened in 1888 and is still a research center today. He died in 1895 at the age of 72, but every time you pour a glass of safe milk, you can thank him a little."
+   ],
+   "word_helper": [
+    {
+     "word": "vaccines",
+     "meaning": "medicines that teach your body to fight a germ before you ever get sick"
+    },
+    {
+     "word": "pasteurization",
+     "meaning": "heating food or drink just enough to kill harmful germs"
+    }
+   ],
+   "crow_check": {
+    "q": "What does pasteurization do to milk?",
+    "options": [
+     "It kills germs that make it spoil",
+     "It turns it into cheese",
+     "It makes it taste like chocolate"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "What did young Pasteur love to do?",
+    "options": [
+     "Fish and draw",
+     "Race horses",
+     "Build boats"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Louis_Pasteur",
+    "title": "Louis Pasteur"
+   },
+   "photo": {
+    "title": "File:Louis Pasteur, foto av Paul Nadar, Crisco edit.jpg",
+    "caption": "Louis Pasteur in a portrait by Paul Nadar.",
+    "page": "https://commons.wikimedia.org/wiki/Louis_Pasteur%2C_foto_av_Paul_Nadar%2C_Crisco_edit.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Louis_Pasteur%2C_foto_av_Paul_Nadar%2C_Crisco_edit.jpg/1280px-Louis_Pasteur%2C_foto_av_Paul_Nadar%2C_Crisco_edit.jpg",
+    "author": "Paul Nadar",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/s08.jpg"
+   },
+   "review_notes": [
+    "No video: nothing official or museum-made and clearly about Pasteur was found.",
+    "Not a round anniversary (204th); the birthday list for this week had no better kid-friendly scientist. The rabies story about a boy patient was left out on purpose."
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "kind": "movie",
+   "age": "6+",
+   "headline": "Klaus is a warm, funny story about how Santa's toy deliveries might have started",
+   "dek": "A grumpy mail carrier, a lonely toymaker and a town full of feuding families. Common Sense Media says 6+.",
+   "verdict": "Gorgeous animation and a big heart, though the dark start can be a lot for younger kids.",
+   "body": [
+    "Jesper is a spoiled mail carrier who gets sent to Smeerensburg, a remote island town, with one big job: to handle 6,000 pieces of mail. The town is gloomy because two families have been feuding for ages, and nobody is in the mood to write letters.",
+    "Then Jesper meets Klaus, a quiet toymaker who lives alone. Soon the two start delivering toys to the town's children, who write letters to Klaus in return. One small act of kindness leads to another, and little by little the movie shows how the legend of Santa might have begun.",
+    "A few things to know first. The beginning is a bit dark: the feuding families set traps and try to scare each other, characters almost fall to their deaths, and there are gross moments like a cockroach and a fish being cleaned. There's some name-calling like 'loser' and 'brat,' and the story deals with a character's death.",
+    "Common Sense Media says it's good for ages 6 and up, though parents suggest 7 and up. It came out in 2019, it's rated PG, and the voices include Jason Schwartzman, J.K. Simmons and Rashida Jones. With its themes of generosity, compassion and teamwork, it's a cozy pick for a quiet night after the holidays."
+   ],
+   "word_helper": [
+    {
+     "word": "feuding",
+     "meaning": "having a long, bitter fight with someone"
+    },
+    {
+     "word": "generosity",
+     "meaning": "being happy to give and share"
+    }
+   ],
+   "crow_check": {
+    "q": "What is Jesper's big job in Smeerensburg?",
+    "options": [
+     "Handling 6,000 pieces of mail",
+     "Opening a toy shop",
+     "Finding a lost reindeer"
+    ],
+    "answer": 0,
+    "para": 0
+   },
+   "quiz": {
+    "q": "Who writes letters to Klaus?",
+    "options": [
+     "The town's children",
+     "Santa's elves",
+     "Jesper's boss"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/movie-reviews/klaus",
+    "title": "Klaus: Parents' Guide & Movie Review"
+   },
+   "review_notes": [
+    "Official poster via Wikipedia (non-free file there); 'Official page' links to the Common Sense review because the studio site is not on the whitelist.",
+    "Common Sense also mentions a noose in the town square; the text does not, so please decide whether 6+ is right for your readers."
+   ],
+   "photo": {
+    "kind": "product_art",
+    "image": "https://upload.wikimedia.org/wikipedia/en/2/26/Klaus_poster.jpeg",
+    "page": "https://www.commonsensemedia.org/movie-reviews/klaus",
+    "author": "© Netflix / The SPA Studios",
+    "license": "Official artwork, shown for review (via Wikipedia)",
+    "license_url": null,
+    "provider": "Wikipedia",
+    "caption": "The official movie poster.",
+    "local": "photos/art-movie.jpg"
+   }
+  },
+  {
+   "kind": "album",
+   "age": "6+",
+   "headline": "The Moana soundtrack is an ocean adventure you can sing along to",
+   "dek": "Songs by Lin-Manuel Miranda, Opetaia Foa'i and Mark Mancina. Common Sense Media rates the movie 6+.",
+   "verdict": "Big, bouncy songs about daring to follow your own path.",
+   "body": [
+    "Moana is a Disney movie about a brave girl from a Pacific island who sails across the ocean to save her people, with help from a boastful demigod named Maui. The album gathers the songs and music from the film, which were written by Lin-Manuel Miranda, Mark Mancina and Opetaia Foa'i.",
+    "Common Sense Media points out two crowd-pleasers: 'You're Welcome' and 'Shiny,' which Jemaine Clement sings in the film. The music mixes Pacific Islander voices and rhythms with Broadway-style tunes, and Moana's own big song is 'How Far I'll Go,' sung by Auli'i Cravalho, who is Indigenous Pacific Islander.",
+    "The songs are about courage, trusting yourself and following your own path. The movie has some scary scenes, like a fiery lava monster, a giant glowing crab and a storm at sea, but the album is only the music, so you can enjoy the catchy tunes at your own pace.",
+    "Common Sense says the movie is good for ages 6 and up, so the soundtrack fits right in. The story is inspired by Polynesian myths, and the filmmakers asked a group of advisors from the Pacific Islands for help. Crank it up and see how long it takes for 'You're Welcome' to get stuck in your head."
+   ],
+   "word_helper": [
+    {
+     "word": "demigod",
+     "meaning": "a character who is part god and part human"
+    },
+    {
+     "word": "myths",
+     "meaning": "very old stories about gods and heroes that explain the world"
+    }
+   ],
+   "crow_check": {
+    "q": "Who is Maui?",
+    "options": [
+     "A boastful demigod",
+     "Moana's brother",
+     "A giant crab"
+    ],
+    "answer": 0,
+    "para": 0
+   },
+   "quiz": {
+    "q": "Who sings 'Shiny' in the movie?",
+    "options": [
+     "Jemaine Clement",
+     "Auli'i Cravalho",
+     "Lin-Manuel Miranda"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/movie-reviews/moana",
+    "title": "Moana: Parents' Guide & Movie Review"
+   },
+   "review_notes": [
+    "Common Sense reviews the film, not the album; age 6+ is the film's rating.",
+    "'How Far I'll Go' and the plot summary are general knowledge, not from the Common Sense page.",
+    "Cover art from the Apple Music page; 'Official page' goes there."
+   ],
+   "photo": {
+    "kind": "product_art",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/35/24/1b/35241b7c-a539-1cd1-a855-f656cb46f67d/16UMGIM75345.rgb.jpg/600x600bb.jpg",
+    "page": "https://music.apple.com/us/album/moana-original-motion-picture-soundtrack/1440634928",
+    "author": "© Walt Disney Records",
+    "license": "Official artwork, shown for review (via Apple Music)",
+    "license_url": null,
+    "provider": "Apple Music",
+    "caption": "The official cover of the Moana soundtrack.",
+    "local": "photos/art-album.jpg"
+   }
+  },
+  {
+   "kind": "book",
+   "age": "7+",
+   "headline": "Charlotte's Web is the classic about a pig, a spider and a very special friendship",
+   "dek": "A runt pig, a clever spider and a plan to save a life. Common Sense Media says 7+.",
+   "verdict": "A funny, warm classic that will make you laugh and, yes, make you cry.",
+   "body": [
+    "Fern saves a runt pig from her father and raises him as her own, naming him Wilbur. When Wilbur moves to her uncle's barn he feels lonely, until a spider named Charlotte becomes his friend.",
+    "Then Wilbur learns that he's meant to be eaten for Christmas dinner, and Charlotte comes up with a clever plan to keep him alive. It's a story about loyalty, kindness and how a small creature can make a big difference.",
+    "Common Sense Media warns about a few things. The story opens with Wilbur almost being killed, and a major character dies 'peacefully but alone.' They say that all children, and most adults, will cry. It's a sad part, but a beautiful one too.",
+    "E. B. White wrote it, and Garth Williams drew the pictures. It came out in 1952, has 184 pages and is rated 7+ by Common Sense Media. It's a great book to read aloud with someone, and it never hurts to keep a tissue nearby."
+   ],
+   "word_helper": [
+    {
+     "word": "runt",
+     "meaning": "the smallest, weakest animal in a litter"
+    },
+    {
+     "word": "barn",
+     "meaning": "a farm building for animals and hay"
+    }
+   ],
+   "crow_check": {
+    "q": "Who becomes Wilbur's friend in the barn?",
+    "options": [
+     "A spider named Charlotte",
+     "A horse",
+     "A cat"
+    ],
+    "answer": 0,
+    "para": 0
+   },
+   "quiz": {
+    "q": "Who drew the pictures in the book?",
+    "options": [
+     "Garth Williams",
+     "Quentin Blake",
+     "Dr. Seuss"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/book-reviews/charlottes-web",
+    "title": "Charlotte's Web: Parents' Guide & Book Review"
+   },
+   "review_notes": [
+    "The book has a sad scene (a main character dies); the review says so openly.",
+    "Cover art via Open Library; 'Official page' goes to its Open Library entry."
+   ],
+   "photo": {
+    "kind": "product_art",
+    "image": "https://covers.openlibrary.org/b/id/8461797-L.jpg",
+    "page": "https://openlibrary.org/works/OL483391W",
+    "author": "© E. B. White / Harper; art by Garth Williams",
+    "license": "Official artwork, shown for review (via Open Library)",
+    "license_url": null,
+    "provider": "Open Library",
+    "caption": "The cover of Charlotte's Web.",
+    "local": "photos/art-book.jpg"
+   }
+  }
+ ],
+ "coming_up": [
+  {
+   "date": "2027-01-03",
+   "end": "2027-01-04",
+   "title": "Quadrantid meteor shower",
+   "text": "The first shooting stars of the year peak in the night between January 3 and 4. The peak is short and the meteors are faint, so find a dark spot away from city lights and look up after midnight.",
+   "country": "Worldwide",
+   "kind": "space",
+   "link": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Quadrantids"
+   }
+  },
+  {
+   "date": "2027-01-06",
+   "title": "Three Kings' Day",
+   "text": "In Argentina, Paraguay and Uruguay, kids leave their shoes by the door the night before, along with grass and water for the camels, and hope to find gifts in the morning.",
+   "country": "South America",
+   "kind": "holiday",
+   "link": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Epiphany_(holiday)"
+   }
+  },
+  {
+   "date": "2027-01-07",
+   "title": "Christmas in Serbia",
+   "text": "Serbs celebrate Christmas on January 7 because their church uses the older Julian calendar. Families bring in an oak branch called a badnjak, and the Christmas bread has a coin hidden inside for good luck.",
+   "country": "Serbia",
+   "kind": "holiday",
+   "link": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Christmas_in_Serbia"
+   }
+  }
+ ],
+ "fun": [
+  {
+   "kind": "recipe",
+   "age": "6+",
+   "headline": "Lassi: a cool, creamy yogurt drink with just three ingredients",
+   "dek": "Whip it, mix it, sweeten it, and you have a drink that is perfect for a warm afternoon.",
+   "time": "Quick",
+   "serves": "Any amount",
+   "ingredients": [
+    "plain yogurt (called curd)",
+    "water (1 part water for every 4 parts yogurt)",
+    "sugar, to taste"
+   ],
+   "steps": [
+    "Wash your hands with soap and water.",
+    "Whip the yogurt in a bowl until it loosens.",
+    "Mix in the water, using 1 part water to 4 parts yogurt.",
+    "Sweeten with sugar to taste.",
+    "Serve cold."
+   ],
+   "grown_up": "A grown-up helps with the bowl and the whisk.",
+   "allergens": [
+    "milk (yogurt)"
+   ],
+   "source": {
+    "name": "Wikibooks Cookbook",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Plain_Lassi",
+    "title": "Cookbook:Plain Lassi"
+   },
+   "origin": "Recipe from the Wikibooks Cookbook (free, CC BY-SA). Steps as published, lightly reworded; the page gives only the water-to-yogurt ratio, so no other amounts are listed.",
+   "photo": {
+    "title": "File:Salt lassi.jpg",
+    "caption": "A glass of lassi. This one is the salty kind, and our recipe is plain.",
+    "page": "https://commons.wikimedia.org/wiki/Salt_lassi.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Salt_lassi.jpg/960px-Salt_lassi.jpg",
+    "author": "Raksanand",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/f01.jpg"
+   },
+   "review_notes": [
+    "The Wikibooks page gives no servings or time, so 'Quick' and 'Any amount' are mine. 'Curd' is explained as plain yogurt."
+   ]
+  },
+  {
+   "kind": "on_this_day",
+   "age": "7+",
+   "date": "1966-12-26",
+   "year": "1966",
+   "headline": "On this day: the very first Kwanzaa began",
+   "dek": "On December 26, 1966, a brand-new seven-day celebration of family, community and culture was born.",
+   "body": [
+    "On December 26, 1966, the very first Kwanzaa was celebrated. It was created by a professor named Maulana Karenga, and it runs for seven days every year, from December 26 to January 1.",
+    "The name comes from a Swahili phrase that means 'first fruits.' Each day honors one of seven principles, called the Nguzo Saba: unity, self-determination, working together, sharing and building together, purpose, creativity and faith.",
+    "Families light one candle a day in a special holder called a kinara, which holds seven candles known as the mishumaa saba. On December 31 there is usually a big community feast called Karamu, and people give small gifts called zawadi.",
+    "Experts in 2009 guessed that somewhere between 500,000 and 2 million Americans celebrate Kwanzaa. It all began on one day in 1966, and today it begins on the very day you're reading this."
+   ],
+   "word_helper": [
+    {
+     "word": "principles",
+     "meaning": "basic ideas that guide how you act"
+    },
+    {
+     "word": "feast",
+     "meaning": "a big, special meal for lots of people"
+    }
+   ],
+   "crow_check": {
+    "q": "How many days does Kwanzaa last?",
+    "options": [
+     "Seven",
+     "Three",
+     "Twelve"
+    ],
+    "answer": 0,
+    "para": 0
+   },
+   "origin": "Real history, not made up: facts from Wikipedia's articles on Kwanzaa and December 26 (first Kwanzaa, 1966).",
+   "photo": {
+    "title": "File:Kwanzaa-Myers.jpg",
+    "caption": "A kinara, the candleholder for the seven Kwanzaa candles.",
+    "page": "https://commons.wikimedia.org/wiki/Kwanzaa-Myers.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Kwanzaa-Myers.jpg/960px-Kwanzaa-Myers.jpg",
+    "author": "photo by Christopher Myers",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/f02.jpg"
+   },
+   "review_notes": [
+    "The Wikipedia article on Kwanzaa gives the year 1966; the exact date comes from its December 26 list."
+   ]
+  },
+  {
+   "kind": "story",
+   "age": "6+",
+   "headline": "The Crow and the Pitcher",
+   "dek": "A fable told for more than 2,000 years, about a thirsty crow who refused to give up.",
+   "body": [
+    "Once upon a time, in the middle of a long, hot summer, a crow was flying over the countryside, and he was so thirsty he could hardly flap his wings. He looked down at the dry fields and the dusty roads, and there wasn't a puddle in sight.",
+    "At last he spotted a pitcher standing in the shade. He swooped down and peeked inside, and sure enough, there was water in it, but only a little at the very bottom. He stretched his neck and poked in his beak, but he just couldn't reach it. He tried to knock the pitcher over, but it was far too heavy.",
+    "The crow sat down to think. Then he noticed some pebbles lying on the ground. One by one, he picked up a pebble and dropped it into the pitcher. Plink, plink, plink. With every pebble, the water rose a little higher.",
+    "At last the water reached the top, and the crow took a long, cool drink. The moral of the story is that where there's a will, there's a way, and that thinking things through beats brute strength."
+   ],
+   "crow_check": {
+    "q": "How did the crow make the water rise?",
+    "options": [
+     "He dropped in pebbles",
+     "He poured in more water",
+     "He tipped the pitcher over"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "origin": "One of Aesop's Fables (number 390 in the Perry Index), more than 2,000 years old and in the public domain. Retold by The Caw in simpler words, keeping the story the same.",
+   "photo": {
+    "title": "File:The Crow and the Pitcher - Project Gutenberg etext 19994.jpg",
+    "caption": "An old illustration of the fable.",
+    "page": "https://commons.wikimedia.org/wiki/The_Crow_and_the_Pitcher_-_Project_Gutenberg_etext_19994.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/The_Crow_and_the_Pitcher_-_Project_Gutenberg_etext_19994.jpg/1280px-The_Crow_and_the_Pitcher_-_Project_Gutenberg_etext_19994.jpg",
+    "author": "Project Gutenberg etext 19994",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "local": "photos/f03.jpg"
+   },
+   "review_notes": [
+    "Classic fable chosen because the main character is a crow. A real-life echo: in a 2009 study, rooks (relatives of crows) used stones to raise the water level, just like the crow in the story."
+   ]
+  },
+  {
+   "kind": "prank",
+   "age": "7+",
+   "year": "1985",
+   "where": "Sports Illustrated magazine, United States",
+   "headline": "The magazine that introduced a baseball pitcher who didn't exist",
+   "dek": "In 1985, a famous sports magazine told America about a rookie who could throw faster than anyone ever has.",
+   "body": [
+    "On April 1, 1985, Sports Illustrated, one of the most famous sports magazines in the country, published a story called 'The Curious Case of Sidd Finch.' It said the New York Mets had a new rookie named Sidd Finch who could throw a fastball at 168 miles per hour. The real record was about 104.",
+    "The story only got stranger. Finch, it said, pitched wearing just one shoe, a heavy hiking boot, and didn't need to warm up. He had supposedly grown up in an English orphanage, learned yoga in Tibet, and couldn't decide between baseball and playing the French horn. The photos showed a very tall man with his face turned away.",
+    "Plenty of readers believed every word. Mets fans flooded the magazine with letters asking for more, and two baseball general managers even phoned the head of baseball to ask about him. The man in the pictures was really Joe Berton, a junior high art teacher from Illinois.",
+    "On April 15 the magazine owned up that it was an April Fools' joke, and there had been a clue all along: the first letters of the last words in the story's subtitle spelled out 'Happy April Fools' Day, a(h) fib.' The writer, George Plimpton, liked the tale so much that he turned it into a novel in 1987."
+   ],
+   "word_helper": [
+    {
+     "word": "rookie",
+     "meaning": "a player in their very first season"
+    },
+    {
+     "word": "fastball",
+     "meaning": "a very fast pitch in baseball"
+    }
+   ],
+   "crow_check": {
+    "q": "What clue was hidden in the story?",
+    "options": [
+     "The first letters of the subtitle spelled out a joke",
+     "The cover said April 31",
+     "A picture of a clown"
+    ],
+    "answer": 0,
+    "para": 3
+   },
+   "source": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sidd_Finch",
+    "title": "Sidd Finch"
+   },
+   "origin": "A real, documented prank, not made up: facts from Wikipedia's article 'Sidd Finch'. Retold by The Caw.",
+   "photo": {
+    "title": "File:Clayton Kershaw on July 23, 2015 (2).jpg",
+    "caption": "A pitcher in a real game. This is not Sidd Finch, who never existed.",
+    "page": "https://commons.wikimedia.org/wiki/Clayton_Kershaw_on_July_23%2C_2015_%282%29.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Clayton_Kershaw_on_July_23%2C_2015_%282%29.jpg/1280px-Clayton_Kershaw_on_July_23%2C_2015_%282%29.jpg",
+    "author": "Arturo Pardavila III on Flickr",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "Wikimedia Commons",
+    "local": "photos/f04.jpg"
+   },
+   "review_notes": [
+    "'World's Best Pranks' card: kind, no one was hurt, not a how-to. The 104 mph figure is the 'real record' as the 1985 article stated it."
+   ]
+  }
+ ],
+ "order": [
+  "s1",
+  "r1",
+  "s2",
+  "f1",
+  "s3",
+  "s4",
+  "f2",
+  "s5",
+  "r2",
+  "s6",
+  "f3",
+  "s7",
+  "r3",
+  "s8",
+  "f4"
+ ]
+}
