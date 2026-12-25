@@ -28,6 +28,7 @@ EXTRA_DOMAINS = {
     "steampowered.com": "official game pages (reviews)",
     "nasa.gov": "NASA news and image libraries",
     "myplate.gov": "recipes", "usda.gov": "recipes", "minecraft.net": "Extra block",
+    "archive.org": "CC0 / public-domain photos from the Internet Archive (approved by Narek 2026-12-25)",
 }
 def _reg(host):
     parts = host.lower().rstrip(".").split(".")
