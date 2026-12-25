@@ -50,13 +50,19 @@
     "title": "Scientists returned an orphaned baby elephant to her family"
    },
    "photo": {
-    "title": "File:African Bush Elephant.jpg",
-    "caption": "An African elephant in the wild. This is not the calf from the story.",
-    "error": "No free licence found on Commons"
+    "provider": "Internet Archive",
+    "title": "Photo 67122 (baby elephant and its mother, India, 1958)",
+    "page": "https://archive.org/details/propix.27360347872",
+    "image": "https://archive.org/download/propix.27360347872/photo-67122_27360347872_o.jpg",
+    "author": "Photo Division, Government of India (via Internet Archive)",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "A baby elephant with its mother in India in 1958. This is not the calf from the story.",
+    "local": "photos/s01.jpg"
    },
    "review_notes": [
     "Material from Colorado State University via ScienceDaily. The calf's mother's death is mentioned in one gentle sentence; remove it if you prefer.",
-    "PHOTO MISSING: the story needs a free-licence photo of an elephant calf. Commons search was rate-limited (429) during the build, and the one candidate (African Bush Elephant.jpg, Muhammad Mahdi Karim) is GFDL, not on the allowed list. Add a CC BY / CC BY-SA / PD photo before release."
+    "Photo is a stand-in from the Internet Archive (CC0 per the archive record, 1958 Indian government photo), captioned as not from the story."
    ]
   },
   {
@@ -479,8 +485,14 @@
    },
    "review_notes": [
     "No video: nothing official or museum-made and clearly about Pasteur was found.",
-    "Not a round anniversary (204th); the birthday list for this week had no better kid-friendly scientist. The rabies story about a boy patient was left out on purpose."
-   ]
+    "Not a round anniversary (204th); the birthday list for this week had no better kid-friendly scientist. The rabies story about a boy patient was left out on purpose.",
+    "Video: Biography (A&E) Mini Bio on YouTube, oEmbed 200. Narek asked for any educational video; check it is kid-safe before release."
+   ],
+   "video": {
+    "youtube_id": "OXdbQ1JkX7c",
+    "channel": "Biography",
+    "title": "Louis Pasteur - Scientist | Mini Bio | BIO"
+   }
   }
  ],
  "reviews": [
