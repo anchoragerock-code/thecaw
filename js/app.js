@@ -926,7 +926,8 @@ function renderQuiz(){
 }
 
 let toastT;
-function toast(msg,D){const t=$('toast');t.innerHTML=crow(40,D||derive())+'<span>'+esc(msg)+'</span>';t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+const haptic=k=>{try{window.CawNative&&window.CawNative.haptic(k)}catch(e){}};
+function toast(msg,D){haptic('ok');const t=$('toast');t.innerHTML=crow(40,D||derive())+'<span>'+esc(msg)+'</span>';t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
 
 function render(){
   const D=derive();
@@ -975,10 +976,13 @@ const VAPID_PUBLIC='BODgQAOMY26uKE_I0_C5D07oxFeK61DRx8XVZwh4iQx6JTe70qyD1qFXPpI9
 const b64uBytes=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 async function pushReg(){if(!('serviceWorker' in navigator)||!('PushManager' in window))return null;return navigator.serviceWorker.ready}
 async function pushState(){const A=I18.about();const el=$('pushst'),b=$('pushbtn');if(!el||!b)return;
-  try{const r=await pushReg();const sub=r&&await r.pushManager.getSubscription();
+  try{const r=window.CawNative?null:await pushReg();const sub=window.CawNative?await CawNative.weeklyOn():(r&&await r.pushManager.getSubscription());
     if(sub){el.textContent=A.pushIsOn;b.textContent=A.pushOff;b.className='btn';b.removeAttribute('data-agate');b.onclick=pushOff}
     else{el.textContent='';b.textContent=A.pushOn;b.className='btn y';b.setAttribute('data-agate','push');b.onclick=null}}catch(e){}}
 async function pushOn(){const A=I18.about(),box=$('agate-push');const say=t=>{if(box)box.innerHTML=`<p class="gnote">${esc(t)}</p>`};
+  if(window.CawNative){/* inside the store app: a reminder made on the device itself, no server */
+    if(!(await CawNative.weeklyEnable())){say(A.pushDenied);return}
+    if(!st.pushPaid){st.pushPaid=true;st.bonus=(st.bonus||0)+5;save();render();toast(A.pushBonusT||A.pushDone)}else toast(A.pushDone);pushState();bellRefresh();return}
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(!('PushManager' in window)||!('Notification' in window)){say(ios&&!standalone?A.pushHome:A.pushNo);return}
   try{const p=await Notification.requestPermission();if(p!=='granted'){say(A.pushDenied);return}
@@ -991,11 +995,11 @@ async function pushOn(){const A=I18.about(),box=$('agate-push');const say=t=>{if
 /* tells the server to forget an address; true when the server answered ok. If it can't be reached the address is kept on this device (caw-push-unsub) and the call is repeated at the next start. */
 async function pushUnsubSend(ep){try{const r=await fetch(PUSH_URL+'/unsub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:ep})});return r.ok}catch(e){return false}}
 async function pushRetryUnsub(){try{const ep=localStorage.getItem('caw-push-unsub');if(!ep||!PUSH_URL)return;if(await pushUnsubSend(ep))localStorage.removeItem('caw-push-unsub')}catch(e){}}
-async function pushOff(){const A=I18.about();try{const r=await pushReg();const sub=r&&await r.pushManager.getSubscription();
+async function pushOff(){const A=I18.about();if(window.CawNative){await CawNative.weeklyDisable();toast(A.pushOffDone);pushState();bellRefresh();return}try{const r=await pushReg();const sub=r&&await r.pushManager.getSubscription();
   try{localStorage.removeItem('caw-push-want')}catch(e){}if(sub){const ep=sub.endpoint;const ok=await pushUnsubSend(ep);if(!ok){try{localStorage.setItem('caw-push-unsub',ep)}catch(e){}}await sub.unsubscribe()}
   toast(A.pushOffDone)}catch(e){}pushState();bellRefresh()}
 /* If notifications were on but the browser lost the subscription (iOS can drop it), quietly make a new one while permission is still granted; also re-announce an existing one to our server. */
-async function pushRestore(){try{if(!PUSH_URL||localStorage.getItem('caw-push-want')!=='1'||!('Notification' in window)||Notification.permission!=='granted')return;
+async function pushRestore(){try{if(window.CawNative||!PUSH_URL||localStorage.getItem('caw-push-want')!=='1'||!('Notification' in window)||Notification.permission!=='granted')return;
   const r=await pushReg();if(!r)return;let sub=await r.pushManager.getSubscription();
   if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uBytes(VAPID_PUBLIC)});
   await fetch(PUSH_URL+'/sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON()})});bellRefresh()}catch(e){}}
@@ -1172,10 +1176,10 @@ $('sheet').addEventListener('click',e=>{
   document.querySelectorAll('#rbody .txt p').forEach(p=>p.classList.remove('hl'));
   $('sheet').querySelectorAll('.ck').forEach(x=>x.disabled=true);
   const missed=missList().includes(cur);
-  if(j===c.answer){b.classList.add('ok');markRead();setTimeout(()=>{$('sheet').hidden=true;toast(missed?_t('foundIt'):_t('yes5'));goOn()},650)}
+  if(j===c.answer){haptic('ok');b.classList.add('ok');markRead();setTimeout(()=>{$('sheet').hidden=true;toast(missed?_t('foundIt'):_t('yes5'));goOn()},650)}
   else{
     // wrong: no second guess and no feathers for this one, straight back to the yellow part
-    b.classList.add('no');if(!missed){missList().push(cur);save()}
+    haptic('no');b.classList.add('no');if(!missed){missList().push(cur);save()}
     setTimeout(()=>toYellow(para(),'check'),450)}
 });
 $('next').onclick=()=>{
@@ -1187,7 +1191,7 @@ $('next').onclick=()=>{
 document.addEventListener('click',e=>{
   const lg=e.target.closest('[data-lang]');if(lg){if(lg.dataset.lang!==I18.LANG)I18.set(lg.dataset.lang);return}
   const qb=e.target.closest('[data-qa]');
-  if(qb){const Q=quizQs(),S=QS(),qa=S.a;const [i,j]=qb.dataset.qa.split(':').map(Number);if(qa[i]!==undefined||!Q[i])return;qa[i]=j;const won=quizHeal()>0;if(j!==Q[i].r){const k='n'+Q[i].s;if(!S.need.includes(k))S.need.push(k);save();if(won)render();renderQuiz();setTimeout(()=>quizYellow(Q[i]),500);return}save();if(won)render();renderQuiz();return}
+  if(qb){const Q=quizQs(),S=QS(),qa=S.a;const [i,j]=qb.dataset.qa.split(':').map(Number);if(qa[i]!==undefined||!Q[i])return;qa[i]=j;haptic(j===Q[i].r?'ok':'no');const won=quizHeal()>0;if(j!==Q[i].r){const k='n'+Q[i].s;if(!S.need.includes(k))S.need.push(k);save();if(won)render();renderQuiz();setTimeout(()=>quizYellow(Q[i]),500);return}save();if(won)render();renderQuiz();return}
   if(e.target.closest('#qagain')){st.qa[IS.id]={a:{},need:[],p:{}};save();renderQuiz();$('s-quiz').scrollTop=0;return}
   const qy=e.target.closest('[data-qy]');if(qy){quizYellow(quizQs()[+qy.dataset.qy]);return}
   const rt=e.target.closest('#qretry');if(rt){const Q=quizQs(),S=QS();if(S.need.length)return;Q.forEach((q,i)=>{if(S.a[i]!==undefined&&S.a[i]!==q.r){delete S.a[i];delete S.p[i]}});save();renderQuiz();$('s-quiz').scrollTop=0;return}
@@ -1236,10 +1240,10 @@ function holdGate(box,o){
   let t0=0,raf=0,src=null,done=false;
   const draw=f=>{arc.style.strokeDashoffset=(213.6*(1-f)).toFixed(1)};
   const stop=()=>{if(done||!src)return;src=null;cancelAnimationFrame(raf);hb.classList.remove('on');arc.style.transition='stroke-dashoffset .25s';draw(0);lab.textContent=_t('hBtn');st8.textContent=_t('hEarly')};
-  const win=()=>{done=true;cancelAnimationFrame(raf);hb.remove();g.querySelectorAll('small').forEach(x=>{if(x.textContent===_t('hKeys'))x.remove()});g.querySelector('span:not(.sr)').textContent=_t('hDone');
+  const win=()=>{haptic('ok');done=true;cancelAnimationFrame(raf);hb.remove();g.querySelectorAll('small').forEach(x=>{if(x.textContent===_t('hKeys'))x.remove()});g.querySelector('span:not(.sr)').textContent=_t('hDone');
     const ok=document.createElement('button');ok.type='button';ok.className='btn y';ok.textContent=o.okLabel;g.insertBefore(ok,g.querySelector('.grow'));ok.focus();ok.onclick=()=>{box.innerHTML='';o.onOk()}};
   const tick=()=>{const f=Math.min(1,(performance.now()-t0)/HOLD_MS);draw(f);if(f>=1){win();return}raf=requestAnimationFrame(tick)};
-  const start=k=>{if(done||src)return;src=k;t0=performance.now();arc.style.transition='none';hb.classList.add('on');lab.textContent=_t('hKeep');st8.textContent=_t('hKeep');raf=requestAnimationFrame(tick)};
+  const start=k=>{if(done||src)return;haptic('tap');src=k;t0=performance.now();arc.style.transition='none';hb.classList.add('on');lab.textContent=_t('hKeep');st8.textContent=_t('hKeep');raf=requestAnimationFrame(tick)};
   hb.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();try{hb.setPointerCapture(e.pointerId)}catch(_){}start('p')});
   ['pointerup','pointercancel','lostpointercapture'].forEach(n=>hb.addEventListener(n,()=>{if(src==='p')stop()}));
   hb.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)start('k')}});
@@ -1365,7 +1369,7 @@ async function cawCheck(){if(CAW_BUILD==='dev')return;const j=await cawVer();if(
   try{const rs=await navigator.serviceWorker.getRegistration();if(rs)await rs.update()}catch(e){}
   location.reload()}
 cawCheck();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cawCheck()});
-if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window){try{
+if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&!window.CawNative){try{
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});
 }catch(e){}}
 

@@ -96,4 +96,11 @@ if (fs.existsSync('sitemap.xml')) {
   raw.length ? fail('css/*.css: raw hex colours in CSS, add them to the :root palette: ' + raw.join(', ')) : ok('css/*.css use palette variables only');
 }
 
+// js/native.js must do nothing outside the store apps: running it with no Capacitor must not throw and must not create window.CawNative
+try {
+  const win = {}; const ctx = vm.createContext({ window: win, document: { readyState: 'complete', addEventListener() {} }, console });
+  vm.runInContext(fs.readFileSync('js/native.js', 'utf8'), ctx);
+  win.CawNative ? fail('js/native.js created CawNative outside the app') : ok('js/native.js is a no-op in a browser');
+} catch (e) { fail('js/native.js in a browser: ' + e.message); }
+
 process.exit(bad ? 1 : 0);
