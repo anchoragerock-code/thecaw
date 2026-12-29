@@ -18,6 +18,36 @@
     else P.Haptics.impact({style:'LIGHT'});
   }catch(e){}};
 
+  /* ---- fresh issues without a new app version ----
+     The app ships with the issues that existed when it was built. At every start it asks thecaw.app for the current data.js; if the list of issues
+     (week + status) differs, the new file is saved on the phone and the app restarts once with it. Photos that are not in the app are loaded from thecaw.app.
+     The saved copy is applied on the next starts before the app code runs; if it is ever older than what the app ships with, the shipped copy wins. */
+  var SITE='https://thecaw.app/',DKEY='caw-remote-data';
+  function sig(list){try{return (list||[]).map(function(i){return i.issue+':'+i.status}).join(',')}catch(e){return ''}}
+  function sigText(t){var m=[],r=/"issue":"([^"]+)"[^{}]{0,400}?"status":"([a-z]+)"/g,x;while((x=r.exec(t)))m.push(x[1]+':'+x[2]);return m.join(',')}
+  function runText(t){var el=document.createElement('script');el.textContent=t;document.head.appendChild(el);el.remove()}
+  var shipped=sig(window.CAW_ISSUES),applied=shipped;
+  try{var c=localStorage.getItem(DKEY);
+    if(c){var cs=sigText(c);var newer=cs.split(',').filter(Boolean).pop(),old=shipped.split(',').filter(Boolean).pop();
+      if(cs&&newer&&(!old||newer.split(':')[0]>=old.split(':')[0])){runText(c);applied=sig(window.CAW_ISSUES)}}}catch(e){}
+  N.refreshIssues=function(){
+    if(!window.fetch)return;
+    var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){ctl&&ctl.abort()},15000);
+    fetch(SITE+'data.js?'+Date.now(),{cache:'no-store',signal:ctl&&ctl.signal}).then(function(r){return r.ok?r.text():''}).then(function(t){
+      clearTimeout(to);
+      if(!t||t.indexOf('window.CAW_ISSUES')!==0)return;
+      var rs=sigText(t);if(!rs||rs===applied)return;
+      try{localStorage.setItem(DKEY,t)}catch(e){return}
+      try{if(sessionStorage.getItem('caw-dref')===rs)return;sessionStorage.setItem('caw-dref',rs)}catch(e){}
+      location.reload()}).catch(function(){})};
+  /* a photo that is not inside the app is taken from the site */
+  document.addEventListener('error',function(e){var im=e.target;
+    if(!im||im.tagName!=='IMG'||im.dataset.cawTried)return;
+    var u;try{u=new URL(im.src)}catch(_){return}
+    if(u.host==='thecaw.app'||!/^\/issues\//.test(u.pathname))return;
+    im.dataset.cawTried='1';im.src=SITE+u.pathname.slice(1)},true);
+  if(document.readyState==='complete')N.refreshIssues();else window.addEventListener('load',N.refreshIssues);
+
   /* ---- weekly reminder: every Saturday 9:00 on the device's clock ---- */
   var KEY='caw-weekly',ID=7001;
   var TXT={en:['A new Caw is out!','This week\'s issue is ready to read.'],

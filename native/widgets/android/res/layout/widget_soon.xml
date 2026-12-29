@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/soon_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/caw_widget_bg" android:padding="12dp">
+    <TextView android:id="@+id/soon_head" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#14132B" android:textSize="16sp" android:textStyle="bold" />
+    <TextView android:id="@+id/soon_next" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp" android:textColor="#4A4866" android:textSize="12sp" />
+    <TextView android:id="@+id/soon_1" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:maxLines="1" android:ellipsize="end" android:textColor="#14132B" android:textSize="13sp" />
+    <TextView android:id="@+id/soon_2" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:maxLines="1" android:ellipsize="end" android:textColor="#14132B" android:textSize="13sp" />
+    <TextView android:id="@+id/soon_3" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:maxLines="1" android:ellipsize="end" android:textColor="#14132B" android:textSize="13sp" />
+</LinearLayout>

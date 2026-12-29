@@ -20,14 +20,16 @@ npx cap open android  # Android Studio
 ## Things to set in the native projects (after `cap add`)
 - iOS `Info.plist`: `UIBackgroundModes` = `audio` (Caw Radio keeps playing when the screen locks). No camera, microphone or location keys: the app asks for none. Add a privacy manifest (`PrivacyInfo.xcprivacy`) listing UserDefaults access (reason CA92.1).
 - iOS Kids Category: age band 9-11 (check 6-8), no third-party SDKs for analytics or ads. Support URL https://thecaw.app, privacy URL https://thecaw.app/privacy.html.
-- Android: `POST_NOTIFICATIONS` (added by the notifications plugin), small notification icon `ic_stat_caw` (white crow silhouette, to be drawn). Target the API level Google requires at submission time. Families policy: declare audience 6-12, no ads.
+- Android: `POST_NOTIFICATIONS` (added by the notifications plugin), small notification icon `ic_stat_caw` (placeholder silhouette is in `native/widgets/android/res/drawable`). Target the API level Google requires at submission time. Families policy: declare audience 6-12, no ads.
 
-## Weekly content (open decision)
-`data.js` and the photos are copied into the app at build time, so a bundled app only knows the issues it shipped with. Options:
-1. Ship an app update every week (CI can do it, but each iOS update goes through review).
-2. Let `native.js` fetch fresh `data.js` and photos from thecaw.app when online and keep the bundle as the offline fallback (needs photo URLs made absolute; about a day of work). Recommended.
-3. Point the app at `https://thecaw.app` (`server.url`): always current, but it is a pure web wrapper and the likeliest to be rejected by Apple (4.2).
-Not built yet; decide before the first TestFlight build.
+## Weekly content (done)
+The app ships with the issues that existed at build time. At every start `js/native.js` fetches `https://thecaw.app/data.js`; if the list of issues (week and status) differs, it saves the new file on the phone and restarts once. Photos missing inside the app are loaded from thecaw.app (the page's CSP allows `https://thecaw.app` for images and requests). Offline, the saved or shipped copy is used. Only our own site is contacted, no personal data is sent.
+
+## Widgets (Android, first draft)
+`tools/build.py` writes `latest.json` (newest published issue: headline, photo and credit, next issue date, three "Coming up" items, in en/ru/sr) next to `data.js`; CI checks it is up to date. Widgets read it over HTTPS.
+`native/widgets/android/` holds three widgets in plain Java and RemoteViews (no extra Gradle setup): News (headline and photo), Crow (placeholder: app icon until the redesign, feather count and costume will come through a small plugin), Soon (days to the next issue and Coming up). The language follows the phone, because widgets cannot see the app's own language setting.
+`node native/apply-android.mjs` copies them into `native/android` after `npx cap add android` and registers them in the manifest. The workflow `native-android.yml` does all of this on GitHub and builds a debug APK (artifact `thecaw-debug-apk`), so the native code is compiled on every change. Not yet tried on a phone.
+iOS widgets (WidgetKit) come after the Android build is accepted by Google.
 
 ## Not done yet
-Widgets (WidgetKit and Glance), icons and splash for the stores, replacing the "hold 3 seconds" check with a harder one if Apple asks, the vibration on/off switch in About, store listing for iOS.
+iOS widgets, final crow artwork for the widgets, icons and splash for the stores, replacing the "hold 3 seconds" check with a harder one if Apple asks, the vibration on/off switch in About, store listing for iOS.
