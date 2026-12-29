@@ -5,3 +5,4 @@ native/www/
 native/node_modules/
 native/ios/
 native/android/
+.cache/

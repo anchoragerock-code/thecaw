@@ -1,0 +1,39 @@
+# Publishes the site to GitHub Pages on every merge to main, after all tests are green.
+# The build stamp (version.json and `const CAW_BUILD` in js/app.js) is written into the published copy only,
+# never committed: main is protected (the "test" check is required), so a bot cannot push a stamp commit there.
+# One-time setup: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stamp the build (in this copy only)
+        run: |
+          V="$(date -u +'%Y-%m-%d %H:%M') $(git rev-parse --short HEAD)"
+          printf '{"v":"%s"}\n' "$V" > version.json
+          sed -i "s/^const CAW_BUILD='[^']*';/const CAW_BUILD='$V';/" js/app.js
+          grep -q "^const CAW_BUILD='$V';" js/app.js || { echo "::error::CAW_BUILD line not found in js/app.js"; exit 1; }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

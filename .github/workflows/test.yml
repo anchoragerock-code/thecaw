@@ -1,5 +1,5 @@
 # All checks that must be green before anything is released: static, unit and browser (e2e).
-# Runs on every pull request, and is reused by the version workflow so a merge to main is only stamped as a new build when it is green.
+# Runs on every pull request, and is reused by the pages workflow so a merge to main is only published as a new build when it is green.
 # To make the gate hard, require the check named "test" in the branch protection / ruleset of main (see README, "Releasing").
 name: test
 on:
