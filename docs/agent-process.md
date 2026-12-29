@@ -58,7 +58,7 @@ Where tokens go in a weekly issue today (rough order, biggest first):
 6. One extra archive issue each week on top of the new one.
 
 Cuts, biggest saving first:
-1. **Stop the weekly archive build.** It was a test-phase decision (build one old issue per week for testing). Now there are W47-W52. Stop it unless Narek wants more archive. Saves up to half of the weekly cost.
+1. **Stop the weekly archive build.** DONE 2026-12-29 (Narek): RUNBOOK updated, the scheduled task builds only the coming Saturday's issue. Saves up to half of the weekly cost.
 2. **Scout step.** A script pre-filters (blocklist, dedupe, freshness, kid-safe flag, rubric balance) and role 2 (tier S) trims to ~30 items. The Author sees ~30 short records instead of 300 KB.
 3. **Trim articles before reading.** `article.py` returns only the main text, capped at about 1,500 words, with no navigation or comments.
 4. **Shorter standing prompt.** The Author prompt = `AGENTS.md` (about 1,500 tokens) + a 1-page task card. The long RUNBOOK is for humans and the orchestrator only. A fixed prefix is also cached, so repeated runs pay less.
@@ -73,7 +73,7 @@ Cuts, biggest saving first:
 Expected effect (estimate): about 40-60% less per week after cuts 1-4 alone, with no loss in quality because the strong model only does writing.
 
 ## 6. Rollout plan for the weekly pipeline (`tools/`)
-Do in this order, each as a small PR:
+Narek said go on 2026-12-29 for steps 1-4 (done in this PR: `runlog.py`, `prefilter.py`, `article.py`, `check_issue.py`) and stopped archive issues. Steps 5-8 are still to do. Order:
 1. Add logging: every run writes `issues/<week>/run-log.json` (role, model tier, input/output tokens if available, minutes). Needed to replace estimates with numbers.
 2. `tools/pipeline/prefilter.py`: dedupe, blocklist, freshness, rubric balance, top ~40 items, short records. Output `candidates.short.json`. (Script, no model.)
 3. `tools/pipeline/article.py`: strip to main text, cap about 1,500 words, cache.
@@ -84,7 +84,6 @@ Do in this order, each as a small PR:
 8. Update the project memory notes (`weekly-pipeline`) to point at `AGENTS.md` and these cards, and drop duplicated rules from memory.
 
 ## 7. What Narek needs to do
-1. Decide: stop the weekly archive build (recommended), yes or no.
-2. Confirm that the Thursday task may use the tiers in section 2 (this changes only which model runs each step).
-3. Say "go" for rollout steps 1-4 (cheapest and most valuable first). Steps 5-7 follow.
-4. Unclear points to confirm: "Bb" in the notes (not understood); what "two different generations in one" means for the character artist (read here as two separate drafts merged); a friend's recording or screenshots would settle these.
+1. Archive stopped and steps 1-4 approved (2026-12-29). Done.
+2. Next: say "go" for steps 5-7 (agent prompt cards, visual test script, dry run on the next issue).
+3. Open and dropped by Narek: what "Bb" in the notes means.

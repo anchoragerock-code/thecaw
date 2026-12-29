@@ -8,27 +8,20 @@ Every week Claude assembles a DRAFT issue of 15 feed items (8 news + 7 others) f
 Schedule: draft built on Thursday evening (Europe/Belgrade), editor reviews
 Friday, issue goes out Saturday morning (Saturday quiz = Quiz Crow badge).
 
-## Archive issues
+## Archive issues: STOPPED (Narek 2026-12-29)
 
-Narek 2026-12-03, changed 2026-12-04: the scheduled task "The Caw weekly issue
-build" runs ONCE a week, Thursday 19:43 Europe/Belgrade, and builds ONE issue:
-the coming Saturday's issue if it is missing (step 0), otherwise one archive
-issue going back week by week.
-- Target: the Saturday one week before the OLDEST existing issue in ../issues
-  (W48 = 2026-11-28 was the first; next W47 = 2026-11-21, then W46 ...).
-- `python3 tools/pipeline/collect.py --issue <that Saturday> --archive --days 10`: news from
-  the real week before that date (feeds reach back a few weeks). It also skips
-  any story already used in another issue. If too few candidates are left,
-  use the oldest available news and say so in review_notes and to Narek.
-- issue.json: "status": "published", no "number", title
-  "The Caw, issue of <Month D, YYYY>"; optional "theme" for holidays.
-- Birthdays, on this day and coming_up are counted from that Saturday
-  (coming_up = exactly 3 events in the 2-3 weeks after it, by hand; the
-  launch API only knows future launches).
-- Everything else as below: 15 items, kid_heroes, reviews rotation by ISO week,
-  never invent, voice, photos, art, ru + sr translations with 0 problems.
-- Then publish review.html as a new artifact, message the app thread
-  (rebuild the app + add to the kids test kit) and post the link to Narek.
+No more archive issues. The weekly task builds ONLY the coming Saturday's issue (current dates). If that
+issue folder already has `issue.json`, remind the editor of its review link and stop; do not build anything else.
+(`collect.py --archive` still exists for a one-off request from Narek, never on a schedule.)
+
+## Cost-aware flow (2026-12-29, see docs/agent-process.md)
+
+After step 2 run `python3 tools/pipeline/prefilter.py issues/<week>`: the Author reads `candidates.short.json`
+(about 40 short records), NOT the 300 KB `candidates.json`. `article.py` returns only the main text (cap about
+1,500 words) and caches it. Before any model review run `python3 tools/pipeline/check_issue.py issues/<week>`
+and fix every ERROR first. After each agent step log it:
+`python3 tools/pipeline/runlog.py add issues/<week> --role <role> --tier S|M|L --model <id> --tokens-in N --tokens-out N --minutes N`
+(`runlog.py summary issues/<week>` prints the cost table). Rules for all agents: `AGENTS.md`.
 
 ## Steps
 
