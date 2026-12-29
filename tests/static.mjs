@@ -38,7 +38,7 @@ for (const m of html.matchAll(/<(?:script src|link rel="stylesheet" href)="((?:j
   if (!fs.existsSync(m[1])) { fail('index.html links a missing file: ' + m[1]); continue; }
   if (m[1].endsWith('.js')) { try { new vm.Script(fs.readFileSync(m[1], 'utf8')); ok(m[1] + ' parses'); } catch (e) { fail(m[1] + ': ' + e.message); } }
 }
-/^const CAW_BUILD='[^']*';/m.test(fs.readFileSync('js/app.js', 'utf8')) ? ok('js/app.js has the CAW_BUILD stamp line') : fail('js/app.js: no const CAW_BUILD line (the version workflow stamps it)');
+/^const CAW_BUILD='[^']*';/m.test(fs.readFileSync('js/app.js', 'utf8')) ? ok('js/app.js has the CAW_BUILD stamp line') : fail('js/app.js: no const CAW_BUILD line (the pages workflow stamps it)');
 scripts.forEach((s, i) => { try { new vm.Script(s); } catch (e) { fail('index.html inline script #' + i + ': ' + e.message); } });
 ok('index.html inline scripts parse (' + scripts.length + ')');
 

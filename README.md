@@ -22,7 +22,7 @@ Build in place with `python3 tools/build.py --out .`; CI runs `python3 tools/bui
 - **e2e** (`tests/e2e.mjs`, Playwright): progress, backups, radio, auto-update, language switch, CSP.
 - **admin** (`tests/admin.mjs`, Playwright): the editor page: demo mode, link whitelist blocks sending, behind-translation warning, nothing reaches GitHub without signing in.
 
-The `test` workflow runs all three on every pull request. The `version` workflow, which stamps a new build after a merge to `main`, runs the same tests first and stamps only when they are green, so the app never asks readers to update to a build that fails its tests.
+The `test` workflow runs all three on every pull request. The `pages` workflow, which publishes the site after a merge to `main`, runs the same tests first and publishes (with a fresh build stamp) only when they are green, so the app never asks readers to update to a build that fails its tests. The stamp is written into the published copy only, not committed.
 GitHub Pages itself publishes whatever is on `main`, so to stop a red pull request from being merged, require the check **test** in the rules for `main` (Settings, Rules, Rulesets, "Require status checks to pass").
 
 ## Radio songs
@@ -31,4 +31,4 @@ The mp3 files are published from the separate repository `anchoragerock-code/the
 
 ## Where the app's code lives
 
-`index.html` is only the page shell (head, markup, script tags). Styles are in `css/` (`base.css`, `extras.css`, `welcome.css`, loaded in that order) and the app's code is in `js/app.js` (plus `js/relang.js`, the language switch without reload). The build stamp `const CAW_BUILD` is in `js/app.js` and is written by the version workflow. A new file the app loads must be added to the `FILES` list in `sw.js` (run `python3 tools/build.py --out .`, which does it) and to `STATIC` in `tools/build.py`.
+`index.html` is only the page shell (head, markup, script tags). Styles are in `css/` (`base.css`, `extras.css`, `welcome.css`, loaded in that order) and the app's code is in `js/app.js` (plus `js/relang.js`, the language switch without reload). The build stamp `const CAW_BUILD` is in `js/app.js` and is written by the pages workflow at publish time (the value in git is only a placeholder). A new file the app loads must be added to the `FILES` list in `sw.js` (run `python3 tools/build.py --out .`, which does it) and to `STATIC` in `tools/build.py`.
