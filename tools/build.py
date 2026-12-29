@@ -160,7 +160,7 @@ def main():
     if not same and not check: shutil.copytree(fdir, os.path.join(out, "fonts"), dirs_exist_ok=True)
     fonts = ["fonts/" + n for n in sorted(os.listdir(fdir))]
     # 2026-12-04 (audit): the repo is the source of truth for what changed on the site. Never lose these when building INTO a clone of the repo:
-    # - const CAW_BUILD in js/app.js is stamped by .github/workflows/version.yml together with version.json; keep the stamp that is already there
+    # - const CAW_BUILD in js/app.js is stamped by .github/workflows/pages.yml at publish time together with version.json; keep the stamp that is already there
     # - about/, tests/, .github/, CNAME, README.md, version.json are not built here and are left alone (the build only adds and overwrites, never deletes)
     ip = os.path.join(out, "js", "app.js"); vp = os.path.join(out, "version.json")
     src = open(ip).read()
