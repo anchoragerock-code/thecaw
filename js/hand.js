@@ -10,7 +10,20 @@
   if(b)b.innerHTML='<span class="bx">'+img('bell','bp')+img('bell-bow','bm')+'</span>';
   [['t-today','ni-today'],['t-badges','ni-crow'],['t-about','ni-about'],['t-radio','ni-radio']].forEach(function(p){
    var el=document.getElementById(p[0]),s=el&&el.querySelector('svg');if(s)s.outerHTML=img(p[1],'ni')})}
- window.PEN={apply:apply,garland:garland,setVars:setVars};
+/* Hand-lettered headings: the words drawn in Recraft (img/ui/h-<lang>-<key>.webp, hn- = bolder for tiny sizes).
+  Real reading text stays a font. The words stay in the page as alt text. */
+ var HK={navToday:['today',1],navCrow:['crow',1],navAbout:['about',1],navRadio:['radio',1],navShop:['shop',1],badgesH:['badges',1],
+  myCrow:['crow'],feathersH:['feathers'],mapH:['map'],comingH:['coming'],cowH:['cow'],moreIssues:['more'],shopH:['shopsec']};
+ var HW={"h-en-about":[150,46],"h-en-badges":[116,46],"h-en-coming":[171,46],"h-en-cow":[324,46],"h-en-crow":[192,46],"h-en-feathers":[179,46],"h-en-map":[299,46],"h-en-more":[218,46],"h-en-radio":[152,46],"h-en-shop":[81,46],"h-en-shopsec":[166,46],"h-en-today":[240,46],"h-ru-about":[190,46],"h-ru-badges":[188,46],"h-ru-coming":[197,46],"h-ru-cow":[219,46],"h-ru-crow":[180,46],"h-ru-feathers":[154,46],"h-ru-map":[396,74],"h-ru-more":[235,46],"h-ru-radio":[134,46],"h-ru-shop":[156,46],"h-ru-shopsec":[253,46],"h-ru-today":[238,46],"h-sr-about":[186,46],"h-sr-badges":[220,63],"h-sr-coming":[277,46],"h-sr-cow":[249,46],"h-sr-crow":[238,46],"h-sr-feathers":[110,46],"h-sr-map":[322,36],"h-sr-more":[198,46],"h-sr-radio":[166,46],"h-sr-shop":[268,46],"h-sr-shopsec":[329,35],"h-sr-today":[247,46],"hn-en-about":[183,56],"hn-en-badges":[141,56],"hn-en-crow":[233,56],"hn-en-radio":[184,56],"hn-en-shop":[99,56],"hn-en-today":[266,51],"hn-ru-about":[232,56],"hn-ru-badges":[229,56],"hn-ru-crow":[219,56],"hn-ru-radio":[163,56],"hn-ru-shop":[190,56],"hn-ru-today":[269,52],"hn-sr-about":[227,56],"hn-sr-badges":[220,63],"hn-sr-crow":[269,52],"hn-sr-radio":[202,56],"hn-sr-shop":[268,46],"hn-sr-today":[269,50]};
+ function heads(root){root=root||document;
+  var L=(window.CAW_I18N&&CAW_I18N.LANG)||'en';
+  root.querySelectorAll('[data-t]').forEach(function(el){var k=HK[el.dataset.t];if(!k)return;
+   var tag=el.tagName,ok=tag==='H1'||tag==='H2'||(el.closest&&el.closest('.nav,#bseg'));if(!ok)return;
+   var txt=el.textContent.trim();if(!txt)return;
+   var f=(k[1]?'hn-':'h-')+L+'-'+k[0];
+   var d=HW[f]||[200,60];
+   el.innerHTML='<img class="hw" style="--w:'+d[0]+';--h:'+d[1]+'" width="'+d[0]+'" height="'+d[1]+'" src="'+U+f+'.webp" alt="'+txt.replace(/"/g,'&quot;')+'" draggable="false">';el.classList.add('hwd')})}
+ window.PEN={apply:apply,garland:garland,setVars:setVars,heads:heads};
  setVars();
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
 })();
