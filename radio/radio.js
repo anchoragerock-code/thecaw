@@ -24,7 +24,7 @@
   };
   const CSS = `
 .cr{padding:16px;max-width:720px;margin:0 auto}
-.cr h2{font-family:Comfortaa,Nunito,sans-serif;font-size:30px;margin:4px 0 4px}
+.cr h2{font-family:'Pangolin','PT Serif',serif;font-size:30px;margin:4px 0 4px}
 .cr .crsub{color:var(--muted);margin:0 0 14px;font-size:15px}
 .cr .rwrap{position:relative;padding-top:112px;margin-top:10px}
 .cr .rcrow{position:absolute;left:50%;margin-left:-64px;top:6px;width:128px;height:128px;transform-origin:50% 90%;z-index:2;pointer-events:none}
@@ -49,10 +49,10 @@
 .cr .rbezel{display:grid}.cr .rdial{height:100%;box-sizing:border-box;border-radius:15px;padding:8px 8px 9px;text-align:center;display:grid;align-content:center;gap:3px;background:linear-gradient(#5A3A1C,#3A2410);color:#A18B63;box-shadow:inset 0 3px 8px rgba(0,0,0,.6);transition:background .6s,color .6s}
 .cr .crnow.on .rdial{background:radial-gradient(ellipse at 50% 35%,#FFF0B0,#FFD560 70%,#F2B53A);color:var(--ink)}
 .cr .rdial small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:9px}
-.cr .rnums{display:flex;justify-content:space-between;font:700 8px/1 Nunito,sans-serif;padding:0 3px}
+.cr .rnums{display:flex;justify-content:space-between;font:700 8px/1 'Pangolin','PT Serif',serif;padding:0 3px}
 .cr .rscale{position:relative;height:12px;margin:0 3px 2px;background:repeating-linear-gradient(90deg,currentColor 0 1.4px,transparent 1.4px 8px) 0 100%/100% 6px no-repeat,repeating-linear-gradient(90deg,currentColor 0 1.4px,transparent 1.4px 32px) 0 100%/100% 10px no-repeat}
 .cr .rscale b{position:absolute;top:-3px;left:calc(var(--n,.3) * 100%);width:3px;height:17px;margin-left:-1.5px;border-radius:2px;background:#D6261B;box-shadow:0 0 5px rgba(214,38,27,.7);transition:left .8s ease}
-.cr .crt{font-family:Comfortaa,Nunito,sans-serif;font-size:15px;line-height:1.15;overflow-wrap:anywhere;color:inherit}
+.cr .crt{font-family:'Pangolin','PT Serif',serif;font-size:15px;line-height:1.15;overflow-wrap:anywhere;color:inherit}
 .cr .cra{font-weight:700;font-size:12px}
 .cr .crwave{display:flex;gap:3px;justify-content:center;height:10px;align-items:flex-end}
 .cr .crwave i{width:4px;border-radius:2px;background:currentColor;height:3px}
@@ -60,7 +60,7 @@
 .cr .crwave i:nth-child(2){animation-delay:.2s}.cr .crwave i:nth-child(3){animation-delay:.4s}.cr .crwave i:nth-child(4){animation-delay:.6s}.cr .crwave i:nth-child(5){animation-delay:.8s}
 @keyframes crw{0%,100%{height:3px}50%{height:10px}}
 .cr .rkeys{display:grid;grid-template-columns:1fr 2.1fr 1fr;gap:8px;padding:7px;border-radius:22px;background:#4A2D16;box-shadow:inset 0 3px 7px rgba(0,0,0,.6),0 1px 0 rgba(255,232,180,.45)}
-.cr .rkeys button{height:46px;border:0;border-radius:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font:800 16px/1 Nunito,sans-serif;color:#3A2210;white-space:nowrap;
+.cr .rkeys button{height:46px;border:0;border-radius:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font:800 16px/1 'Pangolin','PT Serif',serif;color:#3A2210;white-space:nowrap;
  background:linear-gradient(#F7E8BC,#DDC283);box-shadow:0 4px 0 #8C6733,0 6px 7px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s,box-shadow .08s}
 .cr .rkeys button svg{width:20px;height:20px;fill:currentColor;flex:none}
 .cr .rkeys .crbig{background:linear-gradient(#FFD84A,#F2AE00)}
@@ -75,11 +75,28 @@
 .cr .crcred{font-size:13px;line-height:1.5}
 .cr .crcred a{color:var(--ink);font-weight:700}
 .cr .crcall{margin-top:18px;padding:14px 16px;border:2px dashed var(--ink);border-radius:16px;font-size:14px;line-height:1.4}.cr .crcall p{margin:6px 0}.cr .crcall a{color:var(--ink);font-weight:700}.cr .crmore{font-size:13px}
-#crpill{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--sun);color:var(--ink);border-radius:999px;padding:6px 6px 6px 12px;font:700 13px/1 Nunito,sans-serif}
+#crpill{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--sun);color:var(--ink);border-radius:999px;padding:6px 6px 6px 12px;font:700 13px/1 'Pangolin','PT Serif',serif}
 #crpill[hidden]{display:none}
 #crpill button{border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:inherit;font-weight:800;padding:8px 12px;display:flex;align-items:center;gap:6px;cursor:pointer}
 #crpill svg{width:12px;height:12px;fill:currentColor}
 body.crp .screen{padding-bottom:64px}
+/* radio redrawn by hand in Recraft: the picture is the body, live parts sit in its windows */
+.cr .rwrap{padding-top:92px}
+.cr .rcrow{width:150px;height:auto;margin-left:-75px;top:-2px}.cr .rcrow img{width:100%;height:auto;display:block}
+.cr .crnow{position:static;border:0;border-radius:0;padding:0;background:none;box-shadow:none;display:block}
+.cr .rscrew,.cr .rtop,.cr .rgrille,.cr .rfeet,.cr .rnums,.cr .rscale{display:none}
+.cr .rmain{position:relative;display:block;aspect-ratio:730/460;background:url(img/radio.webp) center/100% 100% no-repeat}
+.cr .rright{position:absolute;left:49.5%;top:23.5%;width:42%;height:41%}
+.cr .rbezel{padding:0;background:none;box-shadow:none;height:100%}
+.cr .rdial{background:none!important;color:var(--ink)!important;box-shadow:none;padding:2px 4px;border-radius:8px;gap:1px;align-content:center}
+.cr .crnow.on .rdial{background:rgba(255,203,71,.5)!important}
+.cr .rdial small{font-size:10px}.cr .crt{font-size:14px}.cr .cra{font-size:11px}
+.cr .rkeys{margin-top:10px;background:none;box-shadow:none;padding:0}
+.cr .rkeys button{background:var(--cream);border:3px solid var(--ink);box-shadow:none;border-radius:999px;color:var(--ink)}
+.cr .rkeys .crbig{background:var(--sun)}
+.cr .crnow.on .rkeys .crbig{box-shadow:none;transform:none;background:var(--butter)}
+.cr .rkeys button:active{transform:translateY(2px);box-shadow:none}
+
 @media (prefers-reduced-motion:reduce){.cr .crwave.on i{animation:none;height:7px}.cr .rcrow.on{animation:none}.cr .rscale b{transition:none}.cr .rkeys button{transition:none}}
 `;
   const ICON = {
@@ -265,7 +282,7 @@ body.crp .screen{padding-bottom:64px}
   async function render(el, lng) {
     lang = lng || 'en'; root = el; css();
     let crowSvg = '';
-    try { if (typeof window.crow === 'function') { crowSvg = window.crow(132, null, false, true); crowSvg = crowSvg.replace(/<ellipse cx="58" cy="120"[\s\S]*?<path d="M3\.4 5\.8 H25"[^>]*\/><\/g>/, ''); } } catch (e) { crowSvg = ''; }
+    try { if (true) { crowSvg = '<img src="img/crow-sit.webp" alt="">'; } } catch (e) { crowSvg = ''; }
     el.innerHTML = `<div class="cr"><h2>${t('title')}</h2><p class="crsub">${t('sub')}</p>
       <div class="rwrap">
         <div class="rcrow">${crowSvg}</div>

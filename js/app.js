@@ -157,7 +157,7 @@ const T={
  joke:{l:'JOKES',bg:'var(--gold)',fg:'var(--night)',k:'Giggle break!'},
  story:{l:'FUNNY STORY',bg:'var(--k-aqua)',fg:'var(--white)',k:'Story time!'},
  prank:{l:'BEST PRANKS',bg:'var(--k-lime)',fg:'var(--night)',k:'World\'s Best Pranks'},
- on_this_day:{l:'ON THIS DAY',bg:'var(--k-indigo)',fg:'var(--white)',k:'On this day!'},
+ on_this_day:{l:'ON THIS DAY',bg:'var(--butter)',fg:'var(--ink)',k:'On this day!'},
  minecraft:{l:'MINECRAFT',bg:'var(--k-grass)',fg:'var(--white)'},
  ai:{l:'ROBOTS & AI',bg:'var(--k-cyan)',fg:'var(--white)'},
  screen:{l:'SCREEN',bg:'var(--purple)',fg:'var(--white)'},
@@ -285,6 +285,8 @@ function derive(){
 
 function bigCrow(){return `<img class="bigcrow" src="img/crow-big${IS&&IS.theme==='christmas'?'-santa':''}.webp" alt="">`}
 function crow(size,o,sleep,nobg,flip){const eq=IS&&IS.theme==='christmas'&&!st.eq.hat&&!st.eq.costume?Object.assign({},st.eq,{hat:'santa'}):st.eq;return `<span class="crow" style="width:${size}px;height:${size}px">${crowSVG(eq,{sleep,flip,bg:size>=90&&!nobg})}</span>`}
+/* hand-drawn digits (Recraft sprite img/ui/digits.webp) */
+const HN=n=>`<span class="hn" aria-hidden="true">${String(n).replace(/\d/g,d=>`<i class="dg" style="--d:${d}"></i>`)}</span><span class="sr">${n}</span>`;
 const FI='<img class="fi" src="img/ui/feather.webp" alt="" aria-hidden="true">';
 const mins=s=>Math.max(1,Math.round((s.body||[]).join(' ').split(/\s+/).length/100));
 
@@ -333,7 +335,7 @@ function renderFeed(D){
     return `<div class="ev"><span class="evd" style="background:${k.bg};color:${k.fg}"><small>${isNaN(d)?'':I18.mon3(d.getMonth())}</small><b${day.length>3?' style="font-size:17px"':''}>${day}</b></span><span class="evb"><span class="row"><span class="chip" style="background:${k.bg};color:${k.fg}">${k.l}</span><span class="place">${esc(I18.country(e.country||''))}</span></span><h3>${esc(e.title)}</h3><p>${esc(e.text||'')}</p>${e.link&&e.link.url?`<a href="${esc(e.link.url)}" target="_blank" rel="noopener noreferrer">${esc(_t('moreOn',e.link.name||dom(e.link.url)))}</a>`:''}</span></div>`}).join('');
   const qs=quizQs(),open=quizOpen(),passed=st.quiz[IS.id];
   $('quizcard').classList.toggle('locked',!open);
-  $('qprize').innerHTML=FI+'<b>+'+QUIZ_F+'</b>';$('qprize').classList.toggle('got',!!passed);$('qprize').setAttribute('aria-label',_t('quizPrize',QUIZ_F));
+  $('qprize').innerHTML=FI+'<b>+'+HN(QUIZ_F)+'</b>';$('qprize').classList.toggle('got',!!passed);$('qprize').setAttribute('aria-label',_t('quizPrize',QUIZ_F));
   $('qtext').textContent=passed?_t('quizPassed'):open?_t('quizOpenTxt',qs.length):_t('quizLocked');
   $('extraw').hidden=!IS.extra.length;
   if(IS.extra.length){$('extrah').textContent=_t('extraH');$('extrasub').textContent=passed?_t('extraGot'):_t('extraSub');
@@ -388,7 +390,7 @@ function cover(I,j){const r=(st.read[I.id]||[]).filter(k=>k[0]==='n').length,n=I
 function renderBadges(D){
   $('bcrow').innerHTML=crow(150,D);
   $('bsub').textContent=_t('bsub',nNews(),IS.news.length);syncNick();
-  $('wallet').innerHTML=FI+D.bal+'<span style="font-family:PT Serif,serif;font-size:14px;font-weight:700;color:var(--muted)">'+esc(_t('wallet',D.bal))+'</span>';
+  $('wallet').innerHTML=FI+HN(D.bal)+'<span style="font-family:PT Serif,serif;font-size:14px;font-weight:700;color:var(--muted)">'+esc(_t('wallet',D.bal))+'</span>';
   const nb=D.B.filter(b=>!b.on).sort((a,b)=>(b.v/b.m)-(a.v/a.m)||a.m-b.m)[0];
   $('nextb').textContent=nb?_t('nextb',nb.n,nb.r,nb.v,nb.m,nb.f):'';
   $('bcount').textContent=_t('bcount',D.got);
@@ -403,10 +405,10 @@ function renderBadges(D){
 }
 
 function renderShop(D){
-  $('purse').innerHTML=FI+D.bal;
+  $('purse').innerHTML=FI+HN(D.bal);
   $('slots').innerHTML=SLOTS.map(([k,n])=>`<button role="tab" aria-selected="${k===slot}" data-slot="${k}">${esc(I18.slot(k,n))}</button>`).join('');
   $('sgrid').innerHTML=ITEMS.filter(it=>it.slot===slot&&(!it.gone||st.own.includes(it.id))).map(it=>{const own=st.own.includes(it.id),worn=st.eq[it.slot]===it.id,poor=!own&&D.bal<it.p;
-    return `<button class="item${pick===it.id?' sel':''}${own?' own':''}${poor?' poor':''}" data-item="${it.id}">${crowSVG(withItem(st.eq,it),{bg:true})}<b>${esc(I18.item(it.id,it.n))}</b><span>${worn?_t('wearing'):own?_t('yours'):FI+it.p}</span></button>`}).join('');
+    return `<button class="item${pick===it.id?' sel':''}${own?' own':''}${poor?' poor':''}" data-item="${it.id}">${crowSVG(withItem(st.eq,it),{bg:true})}<b>${esc(I18.item(it.id,it.n))}</b><span>${worn?_t('wearing'):own?_t('yours'):FI+HN(it.p)}</span></button>`}).join('');
   const it=ITEMS.find(x=>x.id===pick);
   $('bigcrow').innerHTML=crowSVG(it?withItem(st.eq,it):st.eq,{bg:true});
   const b=$('buy');b.disabled=false;
@@ -471,12 +473,12 @@ const ABOUT_FAM={en:'The family behind The Caw',ru:'Семья, которая �
 const ABOUT_IMGS=['about/snip.jpg','about/gol1.jpg','about/gol5.jpg'];
 function aboutGal(){const c=ABOUT_PAPERS[I18.LANG]||ABOUT_PAPERS.en,f=ABOUT_FAM[I18.LANG]||ABOUT_FAM.en,o=ABOUT_OLD[I18.LANG]||ABOUT_OLD.en;return `<figure class="afam"><img src="about/family.jpg" alt="${esc(f)}" loading="lazy" decoding="async"><figcaption>${esc(f)}</figcaption></figure><figure class="afam aold"><img src="about/family-old.jpg" alt="${esc(o)}" loading="lazy" decoding="async"><figcaption>${esc(o)}</figcaption></figure><div class="agal">`+ABOUT_IMGS.map((u,i)=>`<figure><button type="button" data-apaper="${i}" aria-label="${esc(c[i])}"><img src="${u}" alt="${esc(c[i])}" loading="lazy" decoding="async"></button><figcaption>${esc(c[i])}</figcaption></figure>`).join('')+`</div>`}
 function aboutZoom(i){const c=ABOUT_PAPERS[I18.LANG]||ABOUT_PAPERS.en,d=document.createElement('div');d.className='albox';d.setAttribute('role','dialog');d.innerHTML=`<img src="${ABOUT_IMGS[i]}" alt="${esc(c[i])}"><p>${esc(c[i])}</p><button type="button">${esc(c[3])}</button>`;d.onclick=()=>d.remove();document.body.appendChild(d)}
-const ICO_COIN='<svg viewBox="0 0 56 48" aria-hidden="true"><path d="M10 33v6c0 3.9 8 7 18 7s18-3.1 18-7v-6" fill="#D9A21B" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><ellipse cx="28" cy="33" rx="18" ry="7" fill="#F2C230" stroke="#14132B" stroke-width="2"/><path d="M10 24v6c0 3.9 8 7 18 7s18-3.1 18-7v-6" fill="#D9A21B" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><ellipse cx="28" cy="24" rx="18" ry="7" fill="#F2C230" stroke="#14132B" stroke-width="2"/><path d="M10 15v6c0 3.9 8 7 18 7s18-3.1 18-7v-6" fill="#D9A21B" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><ellipse cx="28" cy="15" rx="18" ry="7" fill="#FFD95A" stroke="#14132B" stroke-width="2"/><ellipse cx="28" cy="15" rx="10" ry="3.6" fill="none" stroke="#B9830F" stroke-width="1.8"/></svg>';
+const ICO_COIN='<img src="img/ui/feather.webp" alt="" style="width:100%;height:100%;object-fit:contain">';
 const ICO_MAIL='<svg viewBox="0 0 56 48" aria-hidden="true"><rect x="6" y="10" width="44" height="31" rx="6" fill="#FFF4DC" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 37.5l15-12M47.5 37.5l-15-12" fill="none" stroke="#B9830F" stroke-width="1.8" stroke-linecap="round"/><path d="M8.6 13.4c-.4-1.2.4-2.4 1.7-2.4h35.4c1.3 0 2.1 1.2 1.7 2.4-.3.8-.9 1.5-1.7 2L31.4 25.2a6.4 6.4 0 0 1-6.8 0L10.3 15.4c-.8-.5-1.4-1.2-1.7-2z" fill="#F2C230" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><circle cx="28" cy="27.5" r="4.4" fill="#C8102E" stroke="#14132B" stroke-width="1.8"/><path d="M26.2 27.2a1.8 1.8 0 0 1 1.8-1.4" fill="none" stroke="#FF8A9A" stroke-width="1.2" stroke-linecap="round"/></svg>';
 const icoBell=()=>'<img src="img/ui/bell.webp" alt="" style="width:100%;height:100%;object-fit:contain">';
 const ahd=(h,ico,cls)=>`<div class="ahead"><h2>${esc(h)}</h2><span class="aico ${cls||''}" aria-hidden="true">${ico}</span></div>`;
 function renderAbout(){const A=I18.about(),mail='<a href="mailto:hello@thecaw.app">hello@thecaw.app</a>',pv=`<a href="privacy.html">${esc(A.privacy)}</a>`;
-  $('about').innerHTML=`<div class="ahd">${crow(52,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div><div class="ab">`+`<section><h2>${esc(A.blocks[0][0])}</h2>${A.blocks.map(([h,p])=>`<p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p>`).join('')}</section></div>`+
+  $('about').innerHTML=`<div class="ahd">${crow(52,derive(),false,true)}<div><h1><img src="img/ui/masthead.webp" alt="The Caw" style="height:38px;width:auto;display:block"></h1><p class="asub">${esc(A.sub)}</p></div></div><div class="ab">`+`<section><h2>${esc(A.blocks[0][0])}</h2>${A.blocks.map(([h,p])=>`<p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p>`).join('')}</section></div>`+
   `<section class="awho"><h2>${A.whoH}</h2><p>${A.whoP}</p>${aboutGal()}</section><section class="asup">${ahd(A.supH,ICO_COIN)}<p>${esc(A.supP)}</p><button class="btn y" data-agate="don">${esc(A.supBtn)}</button><div id="agate-don"></div></section>`+
   (PUSH_URL?`<section id="pushsec" class="psec">${ahd(A.pushH,icoBell(),bellXmas()?'xm':'')}<p>${esc(A.pushP)}</p><p id="pushst" class="meta2"></p><button class="btn y" id="pushbtn" data-agate="push">${esc(A.pushOn)}</button><div id="agate-push"></div></section>`:'')+
   `<section>${ahd(A.colH,ICO_MAIL)}<p>${esc(A.colP)}</p><button class="btn" data-agate="col">${esc(A.colBtn)}</button><div id="agate-col"></div></section><p id="cawver" class="meta2" style="text-align:center;font-size:11px;opacity:.7;margin:18px 0 6px">${esc(cawVerLabel())}</p>`;if(typeof CAW_VER!=='undefined')setTimeout(cawVerShow,0)}
@@ -831,7 +833,7 @@ function setNick(a,b,n){st.nick=a+b+n;save();syncNick()}
 function syncNick(){const l=$('lnick');if(l)l.textContent=myNick();const b=$('bnick');if(b)b.textContent=myNick()}
 function renderWelcome(){
   const [a,b,n]=nickParts();
-  $('welcome').innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${bigCrow()}</span>
+  $('welcome').innerHTML=`<div class="wel"><div class="wmast"><img src="img/ui/masthead.webp" alt="The Caw"></div><span class="wcrow">${bigCrow()}</span>
    <h1>${esc(_t('wH'))}</h1><p class="wtxt">${esc(_t('wTxt'))}</p>
    <div class="wbox"><b>${esc(_t('wLang'))}</b><div class="wlangs" role="group" aria-label="${esc(_t('wLang'))}">${I18.LANGS.map(([k,nm])=>`<button type="button" data-lang="${k}" lang="${k==='sr'?'sr-Latn':k}" aria-pressed="${k===I18.LANG}">${nm}</button>`).join('')}</div></div>
    <div class="wbox"><b>${esc(_t('wNick'))}</b><div class="wnick" dir="ltr"><button type="button" class="wchip n" id="wna" aria-label="${esc(a)}">${esc(a)}</button><button type="button" class="wchip n" id="wnb" aria-label="${esc(b)}">${esc(b)}</button><span class="wnum">${esc(n)}</span></div>
@@ -858,8 +860,8 @@ let nwT=0,nwRestored=false;
 function closeNews(){clearTimeout(nwT);const w=$('welcome');if(!w.classList.contains('nws'))return;const fresh_=w.dataset.fresh==='1';w.classList.remove('nws');w.hidden=true;w.innerHTML='';
   if(!nwRestored||fresh_){show('today');$('s-today').scrollTo({top:0})}nwRestored=false}
 /* Launch screen for returning readers (Narek 2026-12-04): shown on every cold start and after 30+ minutes away, never mid-story/quiz or while the radio plays. New readers get the normal welcome instead. */
-function openNews(preview){const w=$('welcome');const isNew=newsSeen()!==IS.id&&!(st.read[IS.id]||[]).length;if(!preview)newsMark();w.classList.add('nws');w.dataset.fresh=isNew?'1':'0';
-  w.innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${bigCrow()}</span><span class="nwcaw">${esc(_t('nwCaw'))}</span><h1>${esc(_t('nwH'))}</h1><p class="wtxt">${esc(_t(isNew?'nwTxt':'nwTxt2'))}</p><button type="button" class="wgo" id="nwgo">${esc(_t('nwCont'))}</button></div>`;
+function openNews(preview){const LL=['ru','sr'].includes(I18.LANG)?I18.LANG:'en';const w=$('welcome');const isNew=newsSeen()!==IS.id&&!(st.read[IS.id]||[]).length;if(!preview)newsMark();w.classList.add('nws');w.dataset.fresh=isNew?'1':'0';
+  w.innerHTML=`<div class="wel nw2"><div class="wmast"><img src="img/ui/masthead.webp" alt="The Caw"></div><div class="nwstage"><img class="nwfly" src="img/start-fly.webp" alt=""><span class="nwland"><img src="img/shop/b/classic.webp" alt="">${IS&&IS.theme==='christmas'?'<img src="img/shop/santa.webp" alt="">':''}</span><span class="nwbub"><img src="img/start-bubble.webp" alt=""><img class="lt" src="img/ui/st-bub-${LL}.webp" alt="${esc(_t('nwCaw'))}"></span></div><h1><img src="img/ui/st-h1-${LL}.webp" alt="${esc(_t('nwH'))}"></h1><button type="button" class="wgo" id="nwgo" aria-label="${esc(_t('nwCont'))}"><img src="img/ui/st-btn-${LL}.webp" alt=""></button></div>`;
   w.hidden=false;w.scrollTop=0;const g=$('nwgo');if(g)g.focus()}
 $('welcome').addEventListener('click',e=>{if(e.target.closest('#nwgo'))closeNews()});
 let nwHiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')nwHiddenAt=Date.now();else if(nwHiddenAt&&Date.now()-nwHiddenAt>30*60*1000&&!needWelcome()&&!newsBusy()){nwHiddenAt=0;nwRestored=false;openNews()}});
