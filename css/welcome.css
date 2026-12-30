@@ -260,3 +260,7 @@ h2.sec{color:var(--ink);font-size:19px}
 .btn:nth-child(6n+5),.next:nth-child(6n+5),.open:nth-child(6n+5),.wel .wgo:nth-child(6n+5){background-image:url(../img/ui/pw5-o.webp);-webkit-mask-image:url(../img/ui/pw5-m.webp);mask-image:url(../img/ui/pw5-m.webp);transform:rotate(-.6deg)}
 .langs button:nth-child(6n+6),.seg button:nth-child(6n+6),.pfil button:nth-child(6n+6),.past button:nth-child(6n+6),.slots button:nth-child(6n+6),.q button:nth-child(6n+6),.wel .wchip:nth-child(6n+6),.wel .wlangs button:nth-child(6n+6){background-image:url(../img/ui/pc6-o.webp);-webkit-mask-image:url(../img/ui/pc6-m.webp);mask-image:url(../img/ui/pc6-m.webp);transform:rotate(.3deg)}
 .btn:nth-child(6n+6),.next:nth-child(6n+6),.open:nth-child(6n+6),.wel .wgo:nth-child(6n+6){background-image:url(../img/ui/pw6-o.webp);-webkit-mask-image:url(../img/ui/pw6-m.webp);mask-image:url(../img/ui/pw6-m.webp);transform:rotate(.3deg)}
+
+/* active tab: hand-coloured yellow marker blob instead of a CSS pill */
+.nav button[aria-current="page"]{background:url(../img/ui/blob-1.webp) center/100% 100% no-repeat;border-radius:0}
+.nav button:nth-child(even)[aria-current="page"]{background-image:url(../img/ui/blob-2.webp)}
