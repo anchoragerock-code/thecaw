@@ -365,3 +365,37 @@ body{line-height:1.5}
 .dateline,.dateline *{font-style:normal;font-weight:400;font-size:14px}
 .langs button,.wel .wchip,.wel .wlangs button,.wel .wgo,.nick,.wel .wbox h2,.wel .wbox h3,.cat,.card .cat{font-family:'Pangolin','PT Serif',serif;font-weight:400}
 .langs button,.wel .wlangs button{font-size:16px}
+
+/* round 5 (2026-12-30): one-line pen frames, varied garland, bigger date line, tab bar and captions */
+#feed .card .thumb{--pf:url(../img/ui/frame-a.webp)}
+#feed .card:nth-child(even) .thumb{--pf:url(../img/ui/frame-b.webp)}
+#feed .card.lead .thumb{--pf:url(../img/ui/frame-b.webp)}
+#feed .card .thumb,#feed .card.lead .thumb{margin:14px 12px}
+#feed .card .thumb img,#feed .card.lead .thumb img{-webkit-mask:none;mask:none;left:0;top:0;width:100%;height:100%}
+#feed .card .thumb::after,#feed .card.lead .thumb::after{inset:-9px -10px}
+#feed .card:nth-child(3n) .thumb::after{transform:scaleX(-1) rotate(.6deg)}
+#feed .card:nth-child(3n+1) .thumb::after{transform:rotate(-.5deg)}
+.garland,.phone.xmas .garland{background:url(../img/ui/garland-new.webp) center/100% 100% no-repeat;height:68px;margin:-2px 0 4px}
+.dateline,.dateline *{font-size:17px;line-height:1.25}
+.dateline{padding:14px 2px 12px}
+.langs{gap:8px}
+.langs button,.wel .wlangs button{min-height:44px;min-width:44px;font-size:17px;padding:4px 18px}
+#feed .card .chip,.card .cat,.cat{font-size:13px}
+.sub,.wel .wtxt,#s-radio .sub,#s-radio>div>p:first-of-type,.about section:first-child p,.panel>p:first-of-type{font-size:17px;line-height:1.5}
+.nav button .ni{width:46px;height:42px}
+.nav button .hw{--k:.36}.nav button[aria-current="page"] .hw{--k:.38}.nav button{min-width:0;overflow:visible}.wide .nav button .hw{--k:.4}
+.nav{padding-top:22px}
+.nav button{height:64px}
+.quizcard{border-image:url(../img/ui/frame-b.webp) 70/14px/0 stretch;background-clip:padding-box;padding:16px 18px}
+.quizcard b{font-size:22px}
+.meta,.cap small,.cow small,.sbox small{font-size:14px}
+#feed .xcard .xk,#feed .xcard .xk *{font-size:13px;letter-spacing:.06em}
+/* game / fun plaques: a drawn frame with a light tint, not a blob */
+#feed .xcard::after{inset:6px 2px 0;-webkit-mask:none;mask:none;border:14px solid transparent;border-image:url(../img/ui/frame-a.webp) 60/14px stretch;background:color-mix(in srgb,var(--xb) 22%,transparent);background-clip:border-box;border-radius:6px 14px 8px 12px/12px 7px 14px 8px}
+#feed .xcard:nth-child(even)::after{border-image-source:url(../img/ui/frame-b.webp)}
+#feed .xcard{padding:22px 14px 18px}
+#feed .xcard .xp img{-webkit-mask:none;mask:none;left:0;top:0;width:100%;height:100%}
+#feed .xcard .xp::after{inset:-6px -7px;background-image:url(../img/ui/frame-a.webp)}
+#feed .card .meta,#feed .card .src,#feed .xcard .xd,#feed .xcard .xm,.sm{font-size:14px}
+#feed{padding-bottom:84px}
+.nav button .ni{filter:contrast(1.15)}
