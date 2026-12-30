@@ -44,7 +44,7 @@ Everything must be safe for a 7-year-old (0+ sources only).
 2. Work in your own git worktree and your own branch `claude/<topic>`. One task, one branch, one PR. Never push to `main`. Narek merges.
 3. Do not touch frozen things: prototype v1, `version.json` (the workflow stamps it), `CNAME`, git history (no rewrite or compress without Narek's explicit yes).
 4. Weekly build may change only `data.js`, `issues/<week>/*`, `sw.js`, `radio/tracks.json`, SEO files (`en/ ru/ sr/ sitemap.xml`). If `index.html`, `i18n.js`, `privacy.html` or `radio.js` show as changed, STOP.
-5. Before any PR: `npm test` (or at least `node tests/static.mjs`) and `python3 tools/build.py --check`. Report failures as they are. Never skip or delete a test to get green.
+5. Before any PR: `node tests/static.mjs`, `node --test tests/unit.mjs tests/workers.mjs` and `python3 tools/build.py --check`. The browser tests (e2e) run in CI on every PR: run them locally only to debug a failure CI reported. Report failures as they are. Never skip or delete a test to get green.
 6. Radio: only CC0, CC-BY, CC-BY-SA, public domain or permission; instrumental only; files live in `thecaw-radio`, not here.
 7. Secrets (Cloudflare tokens, OAuth secrets) never go into the repo, issues or logs.
 
@@ -52,5 +52,5 @@ Everything must be safe for a 7-year-old (0+ sources only).
 1. The author of a piece of work never approves it. A different agent checks (see `docs/agent-process.md`), and Narek has the last word.
 2. Connect a model only to the job listed for it in the routing table. If a task needs a bigger model, say so in your report instead of silently doing a bad job.
 3. Irreversible steps (publishing, push notifications, deleting, spending money, messages outside the project) need Narek's explicit "yes".
-4. Cut cost: read only what you need, use the scripts in `tools/` before asking a model, and do not re-run a green test when nothing changed.
+4. Cut cost: read only what you need (not whole big files: use grep and line ranges), use the scripts in `tools/` before asking a model, do not re-run a green test when nothing changed, and keep task threads short (a long conversation is re-read on every turn).
 5. Reports to Narek: Russian, short, result first. Instructions to Narek: detailed numbered lists, all steps at once.
