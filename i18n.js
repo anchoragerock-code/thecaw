@@ -176,7 +176,7 @@ const MON={en:['January','February','March','April','May','June','July','August'
 const MON3={en:['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],ru:['ЯНВ','ФЕВ','МАР','АПР','МАЙ','ИЮН','ИЮЛ','АВГ','СЕН','ОКТ','НОЯ','ДЕК'],sr:['JAN','FEB','MAR','APR','MAJ','JUN','JUL','AVG','SEP','OKT','NOV','DEC']};
 const ordn=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
 function fmtDate(d){const x=new Date(d+'T12:00:00');if(isNaN(x))return d;const m=x.getMonth(),day=x.getDate(),y=x.getFullYear();
-  return LANG==='ru'?day+' '+MON.ru[m]+' '+y:LANG==='sr'?day+'. '+MON.sr[m]+' '+y+'.':MON.en[m]+' '+ordn(day)+', '+y}
+  return LANG==='ru'?day+' '+MON.ru[m]+' '+y:LANG==='sr'?day+'. '+MON.sr[m]+' '+y+'.':MON.en[m]+' '+day+', '+y}
 
 function t(k,...a){let s=(S[LANG]&&S[LANG][k]!==undefined)?S[LANG][k]:S.en[k];if(typeof s==='function')s=s(...a);return s==null?k:s}
 
