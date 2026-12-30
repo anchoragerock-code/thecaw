@@ -90,7 +90,7 @@ body.crp .screen{padding-bottom:64px}
 .cr .rbezel{padding:0;background:none;box-shadow:none;height:100%}
 .cr .rdial{background:none!important;color:var(--ink)!important;box-shadow:none;padding:2px 4px;border-radius:8px;gap:1px;align-content:center}
 .cr .crnow.on .rdial{background:rgba(255,203,71,.5)!important}
-.cr .rdial small{font-size:9px}.cr .crt{font-size:12px}.cr .cra{font-size:10px}
+.cr .rdial small,.cr .cra{display:none}.cr .crt{font-size:26px;line-height:1;text-align:center;transform:rotate(-6deg)}.cr .crsong{font-family:'Shantell Sans','PT Serif',serif;font-size:17px;line-height:1.25;margin:0 0 6px;text-align:center;transform:rotate(-.8deg);overflow-wrap:anywhere}.cr .crsong:empty{display:none}.cr .crsong small{display:block;font-size:13px;opacity:.75}
 .cr .rkeys{margin-top:10px;background:none;box-shadow:none;padding:0}
 .cr .rkeys button{background:var(--cream);border:3px solid var(--ink);box-shadow:none;border-radius:999px;color:var(--ink)}
 .cr .rkeys .crbig{background:var(--sun)}
@@ -263,14 +263,15 @@ body.crp .screen{padding-bottom:64px}
     if (!root || !root.isConnected || !root.querySelector('.crnow') || !tracks) return;
     const on = playing(), started = !!(audio && audio.src && (on || audio.currentTime > 0));
     root.querySelector('.crlab').textContent = started ? t('now') : t('ready');
-    root.querySelector('.crt').textContent = started ? cur().title : '♪';
+    root.querySelector('.crt').textContent = '♪';
+    root.querySelector('.crsong').innerHTML = started ? esc(cur().title) + '<small>' + esc(cur().artist) + '</small>' : '';
     root.querySelector('.cra').textContent = started ? cur().artist : '';
     root.querySelector('.crwave').classList.toggle('on', on);
     const rc = root.querySelector('.rcrow'); if (rc) rc.classList.toggle('on', on);
     const cab = root.querySelector('.crnow'); if (cab) cab.classList.toggle('on', on);
     const nd = root.querySelector('.rdial'); if (nd && tracks.length > 1) nd.style.setProperty('--n', (0.06 + 0.88 * curI / (tracks.length - 1)).toFixed(3));
     const b = root.querySelector('.crbig'); b.innerHTML = (on ? ICON.stop : ICON.play) + (on ? t('off') : resumable ? t('cont') : t('on'));
-    if (resumable && !on) { root.querySelector('.crlab').textContent = t('paused'); root.querySelector('.crt').textContent = cur().title; root.querySelector('.cra').textContent = cur().artist; }
+    if (resumable && !on) { root.querySelector('.crlab').textContent = t('paused'); root.querySelector('.crsong').innerHTML = esc(cur().title) + '<small>' + esc(cur().artist) + '</small>'; }
     root.querySelector('.crprev').disabled = !started || (hpos <= 0 && !(audio && audio.currentTime > 5));
     root.querySelector('.crnext').disabled = !started;
     const tr = cur();
@@ -283,7 +284,7 @@ body.crp .screen{padding-bottom:64px}
     lang = lng || 'en'; root = el; css();
     let crowSvg = '';
     try { if (true) { crowSvg = '<img src="img/crow-sit.webp" alt="">'; } } catch (e) { crowSvg = ''; }
-    el.innerHTML = `<div class="cr"><h2>${t('title')}</h2><p class="crsub">${t('sub')}</p>
+    el.innerHTML = `<div class="cr">${window.PEN&&PEN.title?PEN.title('radiot',t('title')):`<h2>${t('title')}</h2>`}<p class="crsub">${t('sub')}</p>
       <div class="rwrap">
         <div class="rcrow">${crowSvg}</div>
         <div class="crnow">
@@ -298,8 +299,8 @@ body.crp .screen{padding-bottom:64px}
         </div>
         <div class="rfeet" aria-hidden="true"><i></i><i></i></div>
       </div>
-      <div class="crinfo"><div class="crmsg" aria-live="polite"></div><div class="crcred"></div></div>
-      <div class="crcall"><b>${t('callH')}</b><p>${t('call')} <a href="mailto:hello@thecaw.app">hello@thecaw.app</a></p><a class="crmore" href="musicians.html" target="_blank" rel="noopener">${t('more')}</a></div></div>`;
+      <div class="crinfo"><div class="crsong" aria-live="off"></div><div class="crmsg" aria-live="polite"></div><div class="crcred"></div></div>
+      <div class="crcall">${window.PEN&&PEN.title?PEN.title('music',t('callH'),'b'):`<b>${t('callH')}</b>`}<p>${t('call')} <a href="mailto:hello@thecaw.app">hello@thecaw.app</a></p><a class="crmore" href="musicians.html" target="_blank" rel="noopener">${t('more')}</a></div></div>`;
     el.querySelector('.crbig').onclick = () => playing() ? stop() : start();
     el.querySelector('.crnext').onclick = () => { if (tracks) next(); };
     el.querySelector('.crprev').onclick = prev;
