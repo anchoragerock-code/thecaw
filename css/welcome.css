@@ -323,3 +323,10 @@ body{line-height:1.5}
 @media(max-height:640px){.wel .wcrow{margin-bottom:12px}}
 .screen .pad{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
 @media(min-width:800px){.wel .wcrow{margin-left:auto;margin-right:auto}}
+/* round 2: type and tilt */
+.sub{color:#3a3a2e;font-weight:500;font-size:15.5px}
+.meta,.dateline{color:#3a3a2e}.meta{font-size:13.5px}
+.panel p,.about p{color:#2a2a22}
+#feed .card:nth-child(4n+1){transform:rotate(-.6deg)}#feed .card:nth-child(4n+2){transform:rotate(.5deg)}#feed .card:nth-child(4n+3){transform:rotate(-.3deg)}#feed .card:nth-child(4n+4){transform:rotate(.9deg)}
+@media(prefers-reduced-motion:reduce){#feed .card{transform:none!important}}
+.screen{scroll-padding-bottom:90px}
