@@ -238,7 +238,7 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .seg button[aria-selected="true"]{background:var(--ink);color:var(--cream)}
 .stage2{margin:14px 18px 0;padding:12px;border:2px solid var(--ink);border-radius:20px;background:var(--card);display:flex;gap:12px;align-items:center}
 .stage2 #bigcrow{flex:none;width:150px;height:150px}
-.stage2 #bigcrow svg{width:100%;height:100%}
+.stage2 #bigcrow .cl{width:100%;height:100%}
 /* Narek 2026-12-04: the try-on panel with the Buy/Wear button stays pinned at the top while the list scrolls, and shrinks */
 .stage2{position:sticky;top:0;z-index:3;box-shadow:0 -14px 0 0 var(--paper)}.stage2 #bigcrow{transition:width .2s,height .2s}.shopmini .stage2{padding:8px 12px}.shopmini .stage2 #bigcrow{width:84px;height:84px}.shopmini .stage2 #picks{display:none}
 .pick{display:flex;flex-direction:column;gap:6px;flex:1}
@@ -250,7 +250,7 @@ h2.sec{margin:24px 18px 12px;font-size:20px}
 .slots button[aria-selected="true"]{background:var(--ink);color:var(--cream)}
 .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .item{border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:6px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
-.item>svg{width:100%;max-width:170px;height:auto;aspect-ratio:1}
+.item>.cl{width:100%;max-width:170px;height:auto;aspect-ratio:1}
 .item b{font-size:14px;line-height:1.2}
 .item span{font-size:14px;font-weight:800;display:flex;align-items:center;gap:3px}
 .item.sel{outline:3px solid var(--blue);outline-offset:1px}
