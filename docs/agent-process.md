@@ -28,6 +28,9 @@ Prices, USD per million tokens, from the official pricing page (platform.claude.
 | 8 | Code reviewer | Reviews the coder's PR (bugs, rules in AGENTS.md, kid-safety of UI) | M, or L for risky changes | Never the same session as the coder. |
 | 9 | Character artist | Crow and costumes, icons. Two separate generations (for example a calm pose and an energetic pose) merged by the artist for contrast, motion and rhythm | M for code (SVG), image tools as needed | Follows the mascot rules in `AGENTS.md`. Output is checked by the visual tester. |
 | 10 | Visual tester | Only looks. Screenshots: phone and tablet, EN/RU/SR, key screens, plus the review page of an issue. Returns a pass or fail report with pictures. Fixes nothing | M (needs vision) | Runs Playwright (preinstalled) for screenshots. |
+| 11 | Researcher | Finds primary sources, checks every claim and every fun-card origin against the opened page | M | Added 2026-12-30. Never invents a source or url. |
+| 12 | Educator | Reads as a 7-12 year old and a teacher: level, hooks, quiz, tone | M | Returns a list. |
+| 13 | Editor | Literary editor who edits issue text and UI strings directly, en/ru/sr, facts untouched | M (L on request) | Added 2026-12-30. Runs the check scripts after editing. |
 
 Handoff rule: Author -> Checker -> (fixes by the Author) -> Translator -> Checker (ru/sr pass) -> Asset agent -> Visual tester -> Narek.
 Coder -> Reviewer + tests -> Visual tester (if UI) -> PR -> Narek merges.
