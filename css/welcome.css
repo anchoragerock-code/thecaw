@@ -275,7 +275,7 @@ h2.sec.hwd .hw{--k:.42;transform:rotate(-1.2deg);transform-origin:0 60%}
 .panel h2.hwd,.about h2.hwd{margin:0 0 10px}
 .panel h2.hwd .hw{--k:.5;transform:rotate(-.8deg)}
 .panel:nth-child(even) h2.hwd .hw{transform:rotate(.9deg)}
-.bhead h1.hwd .hw{--k:.48;transform:rotate(-1.5deg);transform-origin:0 60%}
+.bhead h1.hwd .hw{--k:.42;transform:rotate(-1.5deg);transform-origin:0 60%}
 .nav button .hw{--k:.31;margin:1px auto 0}
 .nav button[aria-current="page"] .hw{--k:.34}
 #bseg button .hw{--k:.37;margin:0 auto}
