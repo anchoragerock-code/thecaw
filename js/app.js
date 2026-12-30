@@ -874,7 +874,7 @@ function cover(I,j){const r=(st.read[I.id]||[]).filter(k=>k[0]==='n').length,n=I
 function renderBadges(D){
   $('bcrow').innerHTML=crow(150,D);
   $('bsub').textContent=_t('bsub',nNews(),IS.news.length);syncNick();
-  $('wallet').innerHTML=FI+D.bal+'<span style="font-family:Nunito,sans-serif;font-size:14px;font-weight:700;color:var(--muted)">'+esc(_t('wallet',D.bal))+'</span>';
+  $('wallet').innerHTML=FI+D.bal+'<span style="font-family:PT Serif,serif;font-size:14px;font-weight:700;color:var(--muted)">'+esc(_t('wallet',D.bal))+'</span>';
   const nb=D.B.filter(b=>!b.on).sort((a,b)=>(b.v/b.m)-(a.v/a.m)||a.m-b.m)[0];
   $('nextb').textContent=nb?_t('nextb',nb.n,nb.r,nb.v,nb.m,nb.f):'';
   $('bcount').textContent=_t('bcount',D.got);
@@ -959,7 +959,7 @@ function aboutGal(){const c=ABOUT_PAPERS[I18.LANG]||ABOUT_PAPERS.en,f=ABOUT_FAM[
 function aboutZoom(i){const c=ABOUT_PAPERS[I18.LANG]||ABOUT_PAPERS.en,d=document.createElement('div');d.className='albox';d.setAttribute('role','dialog');d.innerHTML=`<img src="${ABOUT_IMGS[i]}" alt="${esc(c[i])}"><p>${esc(c[i])}</p><button type="button">${esc(c[3])}</button>`;d.onclick=()=>d.remove();document.body.appendChild(d)}
 const ICO_COIN='<svg viewBox="0 0 56 48" aria-hidden="true"><path d="M10 33v6c0 3.9 8 7 18 7s18-3.1 18-7v-6" fill="#D9A21B" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><ellipse cx="28" cy="33" rx="18" ry="7" fill="#F2C230" stroke="#14132B" stroke-width="2"/><path d="M10 24v6c0 3.9 8 7 18 7s18-3.1 18-7v-6" fill="#D9A21B" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><ellipse cx="28" cy="24" rx="18" ry="7" fill="#F2C230" stroke="#14132B" stroke-width="2"/><path d="M10 15v6c0 3.9 8 7 18 7s18-3.1 18-7v-6" fill="#D9A21B" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><ellipse cx="28" cy="15" rx="18" ry="7" fill="#FFD95A" stroke="#14132B" stroke-width="2"/><ellipse cx="28" cy="15" rx="10" ry="3.6" fill="none" stroke="#B9830F" stroke-width="1.8"/></svg>';
 const ICO_MAIL='<svg viewBox="0 0 56 48" aria-hidden="true"><rect x="6" y="10" width="44" height="31" rx="6" fill="#FFF4DC" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 37.5l15-12M47.5 37.5l-15-12" fill="none" stroke="#B9830F" stroke-width="1.8" stroke-linecap="round"/><path d="M8.6 13.4c-.4-1.2.4-2.4 1.7-2.4h35.4c1.3 0 2.1 1.2 1.7 2.4-.3.8-.9 1.5-1.7 2L31.4 25.2a6.4 6.4 0 0 1-6.8 0L10.3 15.4c-.8-.5-1.4-1.2-1.7-2z" fill="#F2C230" stroke="#14132B" stroke-width="2" stroke-linejoin="round"/><circle cx="28" cy="27.5" r="4.4" fill="#C8102E" stroke="#14132B" stroke-width="1.8"/><path d="M26.2 27.2a1.8 1.8 0 0 1 1.8-1.4" fill="none" stroke="#FF8A9A" stroke-width="1.2" stroke-linecap="round"/></svg>';
-const icoBell=()=>{const b=$('bell'),sv=b&&b.querySelector('svg');return sv?sv.outerHTML:''};
+const icoBell=()=>'<img src="img/ui/bell.webp" alt="" style="width:100%;height:100%;object-fit:contain">';
 const ahd=(h,ico,cls)=>`<div class="ahead"><h2>${esc(h)}</h2><span class="aico ${cls||''}" aria-hidden="true">${ico}</span></div>`;
 function renderAbout(){const A=I18.about(),mail='<a href="mailto:hello@thecaw.app">hello@thecaw.app</a>',pv=`<a href="privacy.html">${esc(A.privacy)}</a>`;
   $('about').innerHTML=`<div class="ahd">${crow(52,derive(),false,true)}<div><h1>The Caw</h1><p class="asub">${esc(A.sub)}</p></div></div><div class="ab">`+`<section><h2>${esc(A.blocks[0][0])}</h2>${A.blocks.map(([h,p])=>`<p>${esc(p).replace('{mail}',mail).replace('{privacy}',pv)}</p>`).join('')}</section></div>`+
