@@ -375,7 +375,7 @@ body{line-height:1.5}
 #feed .card .thumb::after,#feed .card.lead .thumb::after{inset:-9px -10px}
 #feed .card:nth-child(3n) .thumb::after{transform:scaleX(-1) rotate(.6deg)}
 #feed .card:nth-child(3n+1) .thumb::after{transform:rotate(-.5deg)}
-.garland,.phone.xmas .garland{background:url(../img/ui/garland-new.webp) center/100% 100% no-repeat;height:68px;margin:-2px 0 4px}
+.garland,.phone.xmas .garland{background:url(../img/ui/garland-new.webp) center/100% 100% no-repeat;height:92px;margin:-2px 0 2px}
 .dateline,.dateline *{font-size:17px;line-height:1.25}
 .dateline{padding:14px 2px 12px}
 .langs{gap:8px}
@@ -399,3 +399,5 @@ body{line-height:1.5}
 #feed .card .meta,#feed .card .src,#feed .xcard .xd,#feed .xcard .xm,.sm{font-size:14px}
 #feed{padding-bottom:84px}
 .nav button .ni{filter:contrast(1.15)}
+/* round 6: one thin crossed-corner marker frame for some photos; its crossings sit outside the picture */
+#feed .card:nth-child(3n+2):not(.lead) .thumb::after{background-image:url(../img/ui/frame-c.webp);inset:-13px -14px}
