@@ -281,7 +281,7 @@ h2.sec.hwd .hw{--k:.5;transform:rotate(-1.2deg);transform-origin:0 60%}
 #bseg button .hw{--k:.37;margin:0 auto}
 #bseg button[aria-selected="true"] .hw{filter:invert(1) brightness(1.05)}
 /* hand-drawn tab bar: a pen-and-marker strip instead of a rounded slab */
-.nav{background:var(--paper,#FBF0D6) url(../img/ui/navbar.webp) 0 -2px/100% 22px no-repeat;border-radius:0;padding-top:20px}
+.nav{background:var(--paper) url(../img/ui/navbar.webp) 0 -2px/100% 22px no-repeat;border-radius:0;padding-top:20px}
 .nav::before{display:none}
 .nav button .ni{width:40px;height:36px;transform:rotate(-2deg)}
 .nav button:nth-child(2) .ni{transform:rotate(2deg)}.nav button:nth-child(3) .ni{transform:rotate(-1deg)}.nav button:nth-child(4) .ni{transform:rotate(2.5deg)}
