@@ -206,3 +206,10 @@ h2.sec{color:var(--ink);font-size:19px}
 .nav .ni{width:36px;height:32px}
 .nav button{gap:0;padding-bottom:2px}
 .nav button{color:var(--ink);font-size:12px}
+
+/* About: each paragraph is its own card, alternating colours instead of one wall of text */
+.about .ab section{margin:0 0 10px}
+.about .ab section:nth-child(4n+1){background:var(--card)}
+.about .ab section:nth-child(4n+2){background:var(--butter)}
+.about .ab section:nth-child(4n+3){background:var(--sky-pale)}
+.about .ab section:nth-child(4n){background:var(--mint)}
