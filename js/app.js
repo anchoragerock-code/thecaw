@@ -769,6 +769,7 @@ function derive(){
   return {issues,stories,topics,countries,B,got,earned,spent,bal:earned-spent};
 }
 
+function bigCrow(){return `<img class="bigcrow" src="img/crow-big${IS&&IS.theme==='christmas'?'-santa':''}.webp" alt="">`}
 function crow(size,o,sleep,nobg,flip){const eq=IS&&IS.theme==='christmas'&&!st.eq.hat&&!st.eq.costume?Object.assign({},st.eq,{hat:'santa'}):st.eq;return `<span class="crow" style="width:${size}px;height:${size}px">${crowSVG(eq,{sleep,flip,bg:size>=90&&!nobg})}</span>`}
 const FI='<svg class="fi" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2C5 8 4 18 9 26l3 4 3-4c5-8 4-18-3-24z" fill="#2F3FE0" stroke="#14132B" stroke-width="1.8"/><path d="M12 6v24M12 12l-4-3M12 17l-5-3M12 12l4-3M12 17l5-3" stroke="#14132B" stroke-width="1.3" fill="none"/></svg>';
 const mins=s=>Math.max(1,Math.round((s.body||[]).join(' ').split(/\s+/).length/100));
@@ -785,7 +786,7 @@ const PASS=()=>Math.ceil(quizQs().length*0.6);
 
 function renderFeed(D){
   const n=IS.news.length;
-  const CW=IS.cow;$('mcrow').innerHTML=CW?`<span class="crow cwh"><img src="${esc(CW.src)}" alt="${esc(_t('cowH'))}"></span>`:crow(116,D,false,true,true);
+  const CW=IS.cow;$('mcrow').innerHTML=CW?`<span class="crow cwh"><img src="${esc(CW.src)}" alt="${esc(_t('cowH'))}"></span>`:`<span class="crow cwh"><img src="img/${IS.theme==='christmas'?'crow-head-santa':'crow-head'}.webp" alt=""></span>`;
   $('cow').innerHTML=CW?`<img src="${esc(CW.src)}" alt=""><div><small>${esc(_t('cowH'))}</small><b>${esc(_t('cowBy',CW.by||'',CW.age||''))}</b><button class="lnk" id="cowsend">${esc(_t('cowSend'))}</button> · <button class="lnk" id="cowhow">${esc(_t('cowHow'))}</button></div>`:`${crow(96,D,false,true)}<div><small>${esc(_t('cowH'))}</small><p class="cownone">${esc(_t('cowNone'))}</p><button class="lnk" id="cowsend">${esc(_t('cowSend'))}</button> · <button class="lnk" id="cowhow">${esc(_t('cowHow'))}</button></div>`;$('qcrow').innerHTML=crow(64,D);$('ecrow').innerHTML=crow(110,D,true);$('rcrow').innerHTML=crow(34,D)+'The Caw';
   $('hcnt').textContent=nNews()+'/'+n;
   $('dl-no').textContent=issueLabel(IS);
@@ -798,18 +799,19 @@ function renderFeed(D){
   const xn=IS.reviews.length+IS.fun.length;
   $('hsub').textContent=_t('hsub',n,xn);
   let xi=0;
-  $('feed').innerHTML=IS.order.map((k,pos)=>{const s=item(k),c=T[s.t],i=+k.slice(1);
-   if(k[0]==='n')return `<button class="card${isRead(s.key)?' read':''}${i===0?' lead':''}" data-k="${s.key}">
+  const FP=IS.order.map((k,pos)=>{const s=item(k),c=T[s.t],i=+k.slice(1);
+   if(k[0]==='n')return {n:1,lead:i===0,h:`<button class="card${isRead(s.key)?' read':''}${i===0?' lead':''}" data-k="${s.key}">
     <span class="thumb">${s.img?`<img src="${esc(s.img)}" alt="" loading="lazy">`:''}<span class="num" style="background:${c.bg};color:${c.fg}">${i+1}</span></span>
     <span class="body"><span class="row"><span class="chip" style="background:${c.bg};color:${c.fg}">${c.l}</span><span class="place">${esc(I18.country(s.country))}</span></span>
     <h3>${esc(s.headline)}</h3>
-    <span class="meta">${esc(s.source&&s.source.name)} · ${mins(s)} ${_t('min')}${isRead(s.key)?'<span class="done">'+_t('readTag')+'</span>':''}</span></span></button>`;
+    <span class="meta">${esc(s.source&&s.source.name)} · ${mins(s)} ${_t('min')}${isRead(s.key)?'<span class="done">'+_t('readTag')+'</span>':''}</span></span></button>`};
    const kick=c.k||(k[0]==='r'?I18.kick(s.t,(c.l.charAt(0)+c.l.slice(1).toLowerCase())+' pick!'):_t('funKick'));
    const sub=s.t==='on_this_day'?(s.year?_t('inYear',s.year):''):s.t==='prank'&&s.year?[s.year,s.where].filter(Boolean).join(' · '):s.t==='recipe'?[s.time,s.serves?_t('serves',s.serves):''].filter(Boolean).join(' · '):s.t==='joke'?_t('jokesN',(s.jokes||[]).length):s.age?_t('age',s.age):'';
-   return `<button class="xcard${isRead(s.key)?' read':''}${xi++%2?' tl':' tr'}" data-k="${s.key}" style="--xb:${c.bg};--xf:${c.fg}">
+   return {n:0,h:`<button class="xcard${isRead(s.key)?' read':''}${xi++%2?' tl':' tr'}" data-k="${s.key}" style="--xb:${c.bg};--xf:${c.fg}">
     <span class="xk">${esc(kick)}</span>
     <span class="xrow"><span class="xb"><h3>${esc(String(s.headline).replace(/^(Movie|Book|App|Game|Album|Music) pick:\s*|^On this day:\s*/i,'').replace(/^./,c=>c.toUpperCase()))}</h3>${s.dek?`<span class="xd">${esc(s.dek)}</span>`:''}<span class="xm">${esc(sub)}${isRead(s.key)?' <b>'+_t('doneTag')+'</b>':''}</span></span>
-    ${s.img?`<span class="xp"><img src="${esc(s.img)}" alt="" loading="lazy"></span>`:''}</span></button>`}).join('');
+    ${s.img?`<span class="xp"><img src="${esc(s.img)}" alt="" loading="lazy"></span>`:''}</span></button>`}});
+  let fh='',grp='';const flush=()=>{if(grp){fh+=`<div class="ncols">${grp}</div>`;grp=''}};FP.forEach(p=>{if(p.n&&!p.lead)grp+=p.h;else{flush();fh+=p.h;if(p.lead)fh+='<img class="sitcrow" src="img/crow-sit.webp" alt="">'}});flush();$('feed').innerHTML=fh;
 
   $('comingw').hidden=!IS.coming.length;
   $('coming').innerHTML=IS.coming.map(e=>{const k=CK[e.kind]||CK.other,d=new Date(e.date+'T12:00:00'),d2=e.end?new Date(e.end+'T12:00:00'):null;
@@ -1315,7 +1317,7 @@ function setNick(a,b,n){st.nick=a+b+n;save();syncNick()}
 function syncNick(){const l=$('lnick');if(l)l.textContent=myNick();const b=$('bnick');if(b)b.textContent=myNick()}
 function renderWelcome(){
   const [a,b,n]=nickParts();
-  $('welcome').innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${crow(150,fresh(),false,true)}</span>
+  $('welcome').innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${bigCrow()}</span>
    <h1>${esc(_t('wH'))}</h1><p class="wtxt">${esc(_t('wTxt'))}</p>
    <div class="wbox"><b>${esc(_t('wLang'))}</b><div class="wlangs" role="group" aria-label="${esc(_t('wLang'))}">${I18.LANGS.map(([k,nm])=>`<button type="button" data-lang="${k}" lang="${k==='sr'?'sr-Latn':k}" aria-pressed="${k===I18.LANG}">${nm}</button>`).join('')}</div></div>
    <div class="wbox"><b>${esc(_t('wNick'))}</b><div class="wnick" dir="ltr"><button type="button" class="wchip n" id="wna" aria-label="${esc(a)}">${esc(a)}</button><button type="button" class="wchip n" id="wnb" aria-label="${esc(b)}">${esc(b)}</button><span class="wnum">${esc(n)}</span></div>
@@ -1343,7 +1345,7 @@ function closeNews(){clearTimeout(nwT);const w=$('welcome');if(!w.classList.cont
   if(!nwRestored||fresh_){show('today');$('s-today').scrollTo({top:0})}nwRestored=false}
 /* Launch screen for returning readers (Narek 2026-12-04): shown on every cold start and after 30+ minutes away, never mid-story/quiz or while the radio plays. New readers get the normal welcome instead. */
 function openNews(preview){const w=$('welcome');const isNew=newsSeen()!==IS.id&&!(st.read[IS.id]||[]).length;if(!preview)newsMark();w.classList.add('nws');w.dataset.fresh=isNew?'1':'0';
-  w.innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${crow(150,fresh(),false,true)}</span><span class="nwcaw">${esc(_t('nwCaw'))}</span><h1>${esc(_t('nwH'))}</h1><p class="wtxt">${esc(_t(isNew?'nwTxt':'nwTxt2'))}</p><button type="button" class="wgo" id="nwgo">${esc(_t('nwCont'))}</button></div>`;
+  w.innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${bigCrow()}</span><span class="nwcaw">${esc(_t('nwCaw'))}</span><h1>${esc(_t('nwH'))}</h1><p class="wtxt">${esc(_t(isNew?'nwTxt':'nwTxt2'))}</p><button type="button" class="wgo" id="nwgo">${esc(_t('nwCont'))}</button></div>`;
   w.hidden=false;w.scrollTop=0;const g=$('nwgo');if(g)g.focus()}
 $('welcome').addEventListener('click',e=>{if(e.target.closest('#nwgo'))closeNews()});
 let nwHiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')nwHiddenAt=Date.now();else if(nwHiddenAt&&Date.now()-nwHiddenAt>30*60*1000&&!needWelcome()&&!newsBusy()){nwHiddenAt=0;nwRestored=false;openNews()}});

@@ -53,19 +53,40 @@ h2.sec{color:var(--ink);font-size:19px}
 .txt p{font-weight:600}
 .thumb{overflow:visible}.thumb img{border-radius:50%}
 
-/* Strip layout (Narek 2026-12-30, variant 1 "Полоса"): news are a newspaper column: ruled lines instead of boxes, the first story is a big lead */
-#feed .card{background:none!important;border:0!important;border-top:1px solid var(--ink)!important;border-radius:0;box-shadow:none;padding:12px 2px;gap:12px}
-#feed .card .thumb{width:84px;height:84px;border-radius:12px;box-shadow:none;overflow:hidden}
+/* Strip layout (Narek 2026-12-30, variant 1 "Strip"): a newspaper page. Ruled lines instead of boxes, a big lead story, notes in two columns with a vertical rule, non-news cards as boxed notices with a rule above and below */
+.phone.xmas #s-today,#s-today{background-image:none}
+.dateline{border-radius:0;background:none;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:6px 0;font-style:italic}
+#feed{display:block}
+#feed .card{background:none!important;border:0!important;box-shadow:none;border-radius:0;text-align:left}
+#feed .card .thumb{overflow:hidden;box-shadow:none;border-radius:12px}
 #feed .card .thumb img{border-radius:12px}
 #feed .card .thumb .num{display:none}
 #feed .card .chip{background:none!important;padding:0;border-radius:0;font-size:11px;letter-spacing:.08em;color:var(--pink)!important}
-#feed .card h3{font-size:17px;line-height:1.2}
 #feed .card.lead{flex-direction:column;border-top:3px double var(--ink)!important;padding:12px 2px 16px;gap:8px}
 #feed .card.lead .thumb{width:100%;height:210px;border-radius:14px}
 #feed .card.lead .thumb img{border-radius:14px}
 #feed .card.lead .thumb .num{display:flex;left:8px;top:8px;border-radius:50%}
 #feed .card.lead h3{font-size:27px;line-height:1.1;font-weight:700}
+.sitcrow{display:block;position:relative;z-index:1;width:64px;height:auto;margin:-30px 6px -30px auto;transform:rotate(-3deg);pointer-events:none}
+.ncols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--ink);margin-bottom:14px}
+.ncols .card{flex-direction:column;gap:6px;padding:10px 10px 12px 0;border-bottom:1px solid var(--ink)!important;overflow-wrap:anywhere}
+.ncols .card:nth-child(even){padding:10px 0 12px 10px;border-left:1px solid var(--ink)!important}
+.ncols .card .body{order:1;display:block;width:100%}.ncols .card .thumb{order:2;width:100%;height:74px;border-radius:10px}
+.ncols .card h3{font-size:15px;line-height:1.18;margin:3px 0}
+.ncols .card .meta{font-size:11px}
+.ncols .card .row{display:block}.ncols .card .place{display:none}
 #feed .card.read{opacity:.6}
-.wide #feed>.card.lead{grid-column:1/-1}
-.wide #feed .card.lead .thumb{height:320px}
-.wide #feed .card.lead h3{font-size:34px}
+#feed .xcard{background:color-mix(in srgb,var(--xb) 20%,transparent)!important;color:var(--ink)!important;border:0;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);border-radius:0;margin:14px 0;padding:12px 6px 14px}
+#feed .xcard .xk{color:var(--pink);background:none;letter-spacing:.08em;text-transform:uppercase;font-size:11px;padding:0}
+#feed .xcard h3{font-size:19px;color:var(--ink)}
+#feed .xcard .xd,#feed .xcard .xm{color:var(--ink);opacity:.85}
+#feed .xcard .xp{border-radius:10px}#feed .xcard .xp img{border-radius:10px}
+.wide #feed{display:block}.wide #feed .card.lead .thumb{height:320px}.wide #feed .card.lead h3{font-size:34px}
+.wide .ncols{grid-template-columns:repeat(3,minmax(0,1fr))}.wide .ncols .card,.wide .ncols .card:nth-child(even){padding:10px 12px 12px;border-left:0!important}.wide .ncols .card+.card{border-left:1px solid var(--ink)!important}
+#mcrow .cwh{height:64px;width:auto;margin:0}#mcrow .cwh img{height:64px;width:auto;max-width:none;border-radius:0}
+.wide #mcrow .cwh,.wide #mcrow .cwh img{height:90px}
+.ncols>.card:only-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding:10px 0 12px;border-left:0!important}
+.ncols>.card:only-child .body{order:0;flex:1}.ncols>.card:only-child .thumb{order:1;width:96px;height:78px;flex:none}
+.ncols>.card:only-child .row{display:block}
+#mcrow .cwh,#mcrow .cwh img{height:56px}#mcrow{margin:-2px 0 -4px 0}
+.bigcrow{display:block;height:190px;width:auto;margin:0 auto}
