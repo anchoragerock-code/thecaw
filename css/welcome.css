@@ -442,9 +442,9 @@ body{line-height:1.5}
 #feed .xcard:nth-child(3n){background:url(../img/ui/note-3.webp) 60% 100%/38px auto no-repeat!important}
 
 /* hand-lettered extras: radio title, about intro, musicians call; blocks tilt a little (rows themselves stay level) */
-.cr h2.hwd .hw{--k:.62;transform:rotate(-1.2deg);transform-origin:0 60%}
-.cr .crcall b.hwd{display:flex;margin-bottom:6px}.cr .crcall b.hwd .hw{--k:.5;transform:rotate(-1deg);transform-origin:0 60%}
-.about h2.hwd .hw{--k:.5;transform:rotate(-1deg);transform-origin:0 60%}
+.cr h2.hwd .hw{--k:.55;transform:rotate(-1.2deg);transform-origin:0 60%}
+.cr .crcall b.hwd{display:flex;margin-bottom:6px}.cr .crcall b.hwd .hw{--k:.55;transform:rotate(-1deg);transform-origin:0 60%}
+.about h2.hwd .hw{--k:.68;transform:rotate(-1deg);transform-origin:0 60%}
 #s-today,#s-badges,#s-about,#s-radio{overflow-x:hidden}
 .about section:nth-child(odd),.panel:nth-child(odd){transform:rotate(-.35deg)}
 .about section:nth-child(even),.panel:nth-child(even){transform:rotate(.4deg)}
@@ -452,3 +452,8 @@ body{line-height:1.5}
 .hello{transform:rotate(-.7deg);transform-origin:0 60%}
 #newsh{transform:rotate(.6deg);transform-origin:0 60%}
 @media(prefers-reduced-motion:reduce){.hello,#newsh{transform:none}}
+/* About: three different hand-drawn frames, so the blocks are not clones; a pen squiggle under the first heading */
+.about .ab section:nth-child(3n+2){border-image:url(../img/ui/frame-b.webp) 70/14px/0 stretch;background-clip:padding-box}
+.about .ab section:nth-child(3n){border-image:url(../img/ui/frame-a.webp) 60/14px/0 stretch;background-clip:padding-box}
+.about h2.hwd::after{content:"";display:block;width:90px;height:18px;margin:2px 0 0 4px;background:url(../img/ui/doodle-wave.webp) no-repeat left/contain;transform:rotate(-2deg)}
+.about h2.hwd{flex-wrap:wrap}
