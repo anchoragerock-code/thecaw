@@ -791,7 +791,7 @@ function renderFeed(D){
   $('hcnt').textContent=nNews()+'/'+n;
   $('dl-no').textContent=issueLabel(IS);
   $('phone').classList.toggle('xmas',IS.theme==='christmas');
-  if(IS.theme==='christmas'&&!$('garland').innerHTML){let g='<path d="M0 4 Q48 22 97 4 Q146 22 195 4 Q244 22 292 4 Q341 22 390 4" fill="none" stroke="#1E6B3A" stroke-width="3"/>';const C=['#C8102E','#D9A21B','#1E6B3A','#2F3FE0'];for(let k=0;k<16;k++){const x=12+k*24.4,t=(x%97.5)/97.5,y=4+36*t*(1-t);g+=`<rect x="${x-2.6}" y="${y-1.2}" width="5.2" height="4.6" rx="1" fill="#3E3C55" stroke="#14132B" stroke-width="1"/><ellipse cx="${x}" cy="${y+8.4}" rx="4" ry="5.5" fill="${C[k%4]}" stroke="#14132B" stroke-width="1.2"/>`}$('garland').innerHTML=g}
+  if(IS.theme==='christmas'&&!$('garland').innerHTML){$('garland').outerHTML=PEN.garland(390,34)}
   $('dl-date').textContent=fmtDate(IS.date);
   $('dl-n').textContent=_t('storiesN',n);
   $('draft').hidden=IS.status!=='draft';$('enonly').hidden=!(I18.LANG!=='en'&&IS.lang==='en');

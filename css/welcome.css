@@ -57,7 +57,7 @@ h2.sec{color:var(--ink);font-size:19px}
 .phone.xmas #s-today,#s-today{background-image:none}
 .dateline{border-radius:0;background:none;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:6px 0;font-style:italic}
 #feed{display:block}
-#feed .card{background:none!important;border:0!important;box-shadow:none;border-radius:0;text-align:left}
+#feed .card{background-color:transparent!important;background-image:none;border:0!important;box-shadow:none;border-radius:0;text-align:left}
 #feed .card .thumb{overflow:hidden;box-shadow:none;border-radius:12px}
 #feed .card .thumb img{border-radius:12px}
 #feed .card .thumb .num{display:none}
@@ -102,3 +102,17 @@ h2.sec{color:var(--ink);font-size:19px}
 .wide #feed .card.lead h3{font-size:34px}
 .wide .sitcrow{width:84px;margin:-40px 10px -36px auto}
 @media(max-width:430px){#mcrow{width:92px;height:68px}}
+
+/* Hand-drawn rules (Narek 2026-12-30): lines come from js/hand.js as stretched SVG ribbons */
+.dateline,.phone.xmas .dateline{position:relative;border:0;padding:12px 0 10px}
+.dateline::before,#s-today>.mast::after,#feed .card.lead::before,#feed .xcard::before,.nav::before{content:"";position:absolute;left:0;right:0;height:10px;background:var(--hr-d) 0 0/100% 100% no-repeat;pointer-events:none}
+.dateline::before{top:0}.dateline::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--hr-s) 0 0/100% 100% no-repeat}
+#s-today>.mast::after{border:0;background:var(--hr-d) 0 0/100% 100% no-repeat;height:10px;left:18px;right:18px;bottom:-1px;position:absolute}
+#s-today>.mast{overflow:visible}
+#feed .card.lead{border-top:0!important;position:relative;padding-top:18px}#feed .card.lead::before{top:0}
+#feed .xcard{border:0!important;position:relative;padding-top:18px}#feed .xcard::before{top:0}
+.ncols{border-top:0;position:relative;padding-top:6px}.ncols::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--hr-s) 0 0/100% 100% no-repeat}
+.ncols .card{border:0!important;position:relative}.ncols .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--hr-s2) 0 0/100% 100% no-repeat}
+.ncols .card:nth-child(even){border-left:0!important;background-image:var(--hr-v)!important;background-repeat:no-repeat;background-size:6px 100%;background-position:0 0}
+.nav{border-top:0!important;position:relative}.nav::before{top:-2px}
+.nav button svg{width:26px;height:26px}
