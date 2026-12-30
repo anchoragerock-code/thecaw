@@ -410,3 +410,10 @@ body{line-height:1.5}
 .nav button{height:64px;justify-content:center}
 .nav button .ni,.nav button .hw{transform-origin:center}
 #s-today>.mast{background:var(--paper)}
+/* round 8: every tab label the same height; tighter gap under the intro */
+.nav button .hw,.nav button[aria-current="page"] .hw,.wide .nav button .hw{width:auto;height:20px;max-width:76px;object-fit:contain;margin:2px auto 0}
+.nav button .ni{width:44px;height:40px}
+#s-today .sub{margin-bottom:0}
+#s-today h2.sec.hwd,#s-today h2.sec{margin-top:6px}
+#s-today::before{top:344px}
+#s-today h2.sec.hwd,#s-today h2.sec{margin-top:-12px}
