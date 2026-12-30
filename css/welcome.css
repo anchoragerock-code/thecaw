@@ -355,3 +355,5 @@ body{line-height:1.5}
 .nav button[aria-current=page]{background:url(../img/ui/blob-1.webp) center/88% 90% no-repeat}
 .nav button:nth-child(even)[aria-current=page]{background-image:url(../img/ui/blob-2.webp)}
 .nav button:not([aria-current=page]){opacity:.9}
+/* round 2: card fill stops at the hand-drawn line instead of leaking past it */
+.card,.quizcard,.about section,.item,.panel,.stats,.cow,.ev,.badge,.sbox,.gnote,.qres,.wel .wbox{background-clip:padding-box!important}
