@@ -459,5 +459,6 @@ body{line-height:1.5}
 .about h2.hwd{flex-wrap:wrap}
 
 /* 2026-12-30: pen hatching must not fight the letters: paler texture, and the text gets a soft paper halo */
-#feed .xcard::after{background:color-mix(in srgb,var(--xb) 17%,transparent)}
+#feed .xcard::after{background:color-mix(in srgb,var(--xb) 10%,transparent)}
 #feed .xcard h3,#feed .xcard .xd,#feed .xcard .xm,#feed .xcard .xk{text-shadow:0 0 3px var(--paper),0 0 6px var(--paper),0 0 9px var(--paper)}
+#feed .xcard .xd,#feed .xcard .xm{opacity:1;color:var(--ink)}
