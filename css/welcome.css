@@ -213,3 +213,10 @@ h2.sec{color:var(--ink);font-size:19px}
 .about .ab section:nth-child(4n+2){background:var(--butter)}
 .about .ab section:nth-child(4n+3){background:var(--sky-pale)}
 .about .ab section:nth-child(4n){background:var(--mint)}
+
+/* readability pass: bigger headings and text on About, calmer type hierarchy */
+.about h2{font-size:23px;margin:0 0 8px}
+.about p{font-size:16px;line-height:1.5}
+.about .asub{font-size:14px}
+.about .ab section{padding:14px 16px}
+.phone.xmas .garland{height:52px}
