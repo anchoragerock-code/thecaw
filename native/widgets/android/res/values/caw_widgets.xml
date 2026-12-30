@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="caw_widget_news">The headline and photo of the newest issue</string>
+    <string name="caw_widget_soon">Days to the next issue and what is coming up</string>
+    <string name="caw_widget_crow">The Caw crow</string>
+</resources>

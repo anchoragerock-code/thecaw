@@ -1,0 +1,10 @@
+{
+  "appId": "app.thecaw",
+  "appName": "The Caw",
+  "webDir": "www",
+  "backgroundColor": "#FFF7E3",
+  "ios": { "contentInset": "always" },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_caw" }
+  }
+}

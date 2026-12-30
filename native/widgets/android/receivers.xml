@@ -1,0 +1,12 @@
+        <receiver android:name="app.thecaw.widgets.NewsWidget" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/news_info" />
+        </receiver>
+        <receiver android:name="app.thecaw.widgets.CrowWidget" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/crow_info" />
+        </receiver>
+        <receiver android:name="app.thecaw.widgets.SoonWidget" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/soon_info" />
+        </receiver>

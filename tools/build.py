@@ -9,12 +9,13 @@ a static site to DIR (default ./dist): index.html, data.js, sw.js,
 manifest.webmanifest, icons, issues/<week>/photos/*. Upload DIR to any static
 host (GitHub Pages, Netlify, Cloudflare Pages) to install The Caw on a phone.
 """
+import datetime
 import glob, json, os, shutil, subprocess, sys, time
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 HERE = os.path.dirname(TOOLS)  # repository root: the site files (index.html, radio/, fonts/ ...) live here
 ISSUES = os.path.join(HERE, "issues")
-STATIC = ["index.html", "i18n.js", "css/base.css", "css/extras.css", "css/welcome.css", "js/relang.js", "js/app.js", "privacy.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "musicians.html"]  # caw.ics was removed from the site 2026-12-04 (calendar reminder replaced by push)
+STATIC = ["index.html", "i18n.js", "css/base.css", "css/extras.css", "css/welcome.css", "js/relang.js", "js/native.js", "js/app.js", "privacy.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "musicians.html"]  # caw.ics was removed from the site 2026-12-04 (calendar reminder replaced by push)
 
 # --- link whitelist (audit 2026-12-04c) -------------------------------------
 # Every link in an issue must lead to a registrable domain from the 0+ whitelist
@@ -144,6 +145,21 @@ def main():
         print("%s: %d stories, %d reviews, status=%s, languages=%s" % (week, n, r, d.get("status"), ",".join(["en"] + sorted(d.get("i18n", {})))))
     with open(os.path.join(out, "data.js"), "w") as f:
         f.write("window.CAW_ISSUES=" + json.dumps(issues, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    # 2026-12-29: latest.json is what the home-screen widgets read (no personal data, public site only): the newest PUBLISHED issue in three languages
+    pub = [i for i in issues if i.get("status") == "published"]
+    latest = {}
+    if pub:
+        d = pub[-1]; tr = d.get("i18n", {}); st0 = d["stories"][0]; ph = st0.get("photo") or {}
+        def L(key, en):
+            return {"en": en, **{lg: tr[lg][key] for lg in ("ru", "sr") if lg in tr and key in tr[lg]}}
+        latest = {"issue": d["issue"], "number": d.get("number"), "date": d["date"],
+                  "next_date": (datetime.date.fromisoformat(d["date"]) + datetime.timedelta(days=7)).isoformat(),
+                  "headline": L("stories.0.headline", st0["headline"]), "dek": L("stories.0.dek", st0.get("dek", "")),
+                  "photo": "%s/%s" % (d["_dir"], ph["local"]) if ph.get("local") else "",
+                  "photo_credit": " ".join(x for x in (ph.get("author"), ph.get("license")) if x),
+                  "coming_up": [{"date": c.get("date"), "title": L("coming_up.%d.title" % k, c.get("title", ""))} for k, c in enumerate(d.get("coming_up", [])[:3])]}
+    with open(os.path.join(out, "latest.json"), "w") as f:
+        json.dump(latest, f, ensure_ascii=False, indent=1); f.write("\n")
     for name in STATIC:
         _cp(os.path.join(HERE, name), os.path.join(out, name))
     def _radio_copy(s, d):  # 2026-12-04: the mp3s already in the site folder win (they were re-tagged in the repo); only new songs are copied
@@ -172,7 +188,7 @@ def main():
     # sw.js is no longer a template: the repository's own sw.js is edited by hand, and the build only rewrites its three data lines (CACHE, FILES, PHOTOS)
     import re
     sw = open(os.path.join(HERE, "sw.js")).read()
-    shell = ["./", "index.html", "i18n.js", "css/base.css", "css/extras.css", "css/welcome.css", "js/relang.js", "js/app.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "privacy.html", "radio/radio.js"] + fonts
+    shell = ["./", "index.html", "i18n.js", "css/base.css", "css/extras.css", "css/welcome.css", "js/relang.js", "js/native.js", "js/app.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "privacy.html", "radio/radio.js"] + fonts
     newest = sorted({f.split("/")[1] for f in files if f.startswith("issues/")})[-2:]  # audit 2026-12-04: pre-cache only the two newest issues' photos
     photos = [f for f in files if f.split("/")[1] in newest]
     old_files = json.loads(re.search(r"^const FILES = (\[.*?\]);", sw, re.M).group(1))
@@ -185,6 +201,7 @@ def main():
         # the build must reproduce what is committed: same issues in data.js (sw.js differs only by its timestamp)
         committed = open(os.path.join(HERE, "data.js")).read()
         if committed != open(os.path.join(out, "data.js")).read(): bad.append("data.js in the repository is out of date: run `python3 tools/build.py --out .` and commit")
+        if not os.path.exists(os.path.join(HERE, "latest.json")) or open(os.path.join(HERE, "latest.json")).read() != open(os.path.join(out, "latest.json")).read(): bad.append("latest.json in the repository is out of date: run `python3 tools/build.py --out .` and commit")
         shutil.rmtree(out, ignore_errors=True)
     if bad: sys.exit("build stopped: %d problem(s) above" % len(bad))
     print("built", out)
