@@ -355,3 +355,13 @@ body{line-height:1.5}
 .nav button[aria-current=page]{background:url(../img/ui/blob-1.webp) center/88% 90% no-repeat}
 .nav button:nth-child(even)[aria-current=page]{background-image:url(../img/ui/blob-2.webp)}
 .nav button:not([aria-current=page]){opacity:.9}
+/* round 2: card fill stops at the hand-drawn line instead of leaking past it */
+.card,.quizcard,.about section,.item,.panel,.stats,.cow,.ev,.badge,.sbox,.gnote,.qres,.wel .wbox{background-clip:padding-box!important}
+/* round 2: half-handwritten voice for intros and captions (Pangolin, already loaded); long reading stays PT Serif */
+.sub,.wel .wtxt,#s-radio .sub,#s-radio>div>p:first-of-type,.meta,.dateline,.about section p:first-of-type,.panel>p:first-of-type{font-family:'Pangolin','PT Serif',serif;font-weight:400;letter-spacing:.1px}
+.sub,.wel .wtxt{font-size:17px;line-height:1.3}
+.about section:first-child p{font-size:17px}
+.meta{font-size:14px}
+.dateline,.dateline *{font-style:normal;font-weight:400;font-size:14px}
+.langs button,.wel .wchip,.wel .wlangs button,.wel .wgo,.nick,.wel .wbox h2,.wel .wbox h3,.cat,.card .cat{font-family:'Pangolin','PT Serif',serif;font-weight:400}
+.langs button,.wel .wlangs button{font-size:16px}
