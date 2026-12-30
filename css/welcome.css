@@ -403,3 +403,10 @@ body{line-height:1.5}
 #feed .card:nth-child(3n+2):not(.lead) .thumb::after{background-image:url(../img/ui/frame-c.webp);inset:-13px -14px}
 #feed .card.lead .thumb{margin:14px 18px}
 #s-today .sub{padding-right:56px}
+/* round 7: ragged pencil-patch plaques and a scribbled ring behind the active tab (all Recraft) */
+#feed .xcard::after{-webkit-mask:var(--pl) 0 0/100% 100% no-repeat;mask:var(--pl) 0 0/100% 100% no-repeat;border:0;border-image:none;inset:4px -4px -6px;background:color-mix(in srgb,var(--xb) 34%,transparent);border-radius:0}
+#feed .xcard:nth-child(3n+1){--pl:url(../img/ui/pl-1.webp)}#feed .xcard:nth-child(3n+2){--pl:url(../img/ui/pl-2.webp)}#feed .xcard:nth-child(3n){--pl:url(../img/ui/pl-3.webp)}
+.nav button[aria-current=page],.nav button:nth-child(even)[aria-current=page]{background:url(../img/ui/tab-ring.webp) center/96% 100% no-repeat}
+.nav button{height:64px;justify-content:center}
+.nav button .ni,.nav button .hw{transform-origin:center}
+#s-today>.mast{background:var(--paper)}
