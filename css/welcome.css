@@ -220,3 +220,9 @@ h2.sec{color:var(--ink);font-size:19px}
 .about .asub{font-size:14px}
 .about .ab section{padding:14px 16px}
 .phone.xmas .garland{height:52px}
+
+/* lead photo: taped, hand-drawn marker frame */
+#feed .card.lead .thumb{overflow:visible;border-radius:0;box-shadow:none;position:relative;margin:6px 8px}
+#feed .card.lead .thumb img{border-radius:0;position:relative;z-index:0;width:100%;height:100%}
+#feed .card.lead .thumb::after{content:"";position:absolute;inset:-14px -16px;background:url(../img/ui/photo-frame.webp) center/100% 100% no-repeat;pointer-events:none;z-index:1}
+#feed .card.lead .thumb .num{z-index:2}
