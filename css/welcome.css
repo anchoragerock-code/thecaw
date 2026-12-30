@@ -192,3 +192,5 @@ h2.sec{color:var(--ink);font-size:19px}
 .phone.xmas .mast .name img{filter:none}
 .hn{font-size:1.45em}.wallet .hn{font-size:34px}.purse .hn{font-size:26px}.fi{width:20px;height:20px}.wallet .fi{width:30px;height:30px}.purse .fi{width:22px;height:22px}
 .item .hn{font-size:2em}.item .fi{width:20px;height:22px}
+.item .fi{width:26px;height:28px}.wallet .fi{width:36px;height:38px}.purse .fi{width:28px;height:30px}
+.bell{width:48px;height:48px}.mast .bell{width:48px;height:48px}
