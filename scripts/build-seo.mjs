@@ -114,7 +114,7 @@ li{margin:6px 0}
 </head>
 <body>
 <main>
-<div class="mast"><img src="../crow-head.svg" alt="" width="104" height="80"><span class="name">The Caw</span><span></span></div>
+<div class="mast"><img src="../crow-head.svg" alt="" width="104" height="80"><span class="name"><img src="../img/ui/masthead.webp" alt="The Caw" style="height:44px;width:auto;display:block"></span><span></span></div>
 <div class="dateline"><span>${esc(t.issueOf)} ${esc(dateStr(lang, latest.date))}</span><span>${esc(t.langs)}</span></div>
 <h1>${esc(t.h1)}</h1>
 <p>${esc(t.lead)}</p>

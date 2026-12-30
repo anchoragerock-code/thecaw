@@ -186,3 +186,7 @@ h2.sec{color:var(--ink);font-size:19px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wallet .hn{font-size:30px}.purse .hn{font-size:22px}
 .hn{font-size:1.2em}.fi{width:16px;height:21px}
+
+/* drawn masthead in the app header */
+.mast .name img{display:block;height:44px;width:auto}.wide .mast .name img{height:56px}@media(max-width:390px){.mast .name img{height:38px}}
+.phone.xmas .mast .name img{filter:none}
