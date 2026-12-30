@@ -427,3 +427,8 @@ body{line-height:1.5}
 #feed .card .thumb::after{opacity:.6}
 #feed .xcard:nth-child(3n+2)::after{-webkit-mask-size:240px 240px,100% 100%;mask-size:240px 240px,100% 100%}
 #feed .xcard:nth-child(3n)::after{-webkit-mask-size:380px 380px,100% 100%;mask-size:380px 380px,100% 100%;-webkit-mask-position:30px 120px,0 0;mask-position:30px 120px,0 0}
+/* round 10: hand-drawn dividers (Recraft) vary per card; a second, finer hatch for every other plaque */
+#feed .xcard::before{height:22px;top:-6px;background:url(../img/ui/dv-1.webp) 0 50%/100% 100% no-repeat}
+#feed .xcard:nth-child(3n+2)::before{background-image:url(../img/ui/dv-2.webp)}
+#feed .xcard:nth-child(3n)::before{background-image:url(../img/ui/dv-3.webp)}
+#feed .xcard:nth-child(even)::after{-webkit-mask-image:url(../img/ui/hatch-2.webp),var(--pl);mask-image:url(../img/ui/hatch-2.webp),var(--pl)}
