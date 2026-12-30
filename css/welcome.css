@@ -3,7 +3,7 @@
 #welcome[hidden]{display:none}
 #welcome.nws .wcrow{transform-origin:50% 92%;animation:nwsway 1.5s ease-in-out infinite}
 #welcome.nws .wel h1,#welcome.nws .wel .wtxt{animation:nwsin .6s ease-out both}#welcome.nws .wel .wtxt{animation-delay:.15s}#welcome.nws .wgo{animation:nwsin .6s ease-out .35s both}
-.nwcaw{font-family:'Comfortaa','Nunito',sans-serif;font-weight:700;font-size:20px;background:var(--gold);border:2px solid var(--ink);border-radius:18px;padding:3px 14px;animation:nwspop 1.5s ease-in-out infinite;transform-origin:50% 100%}
+.nwcaw{font-family:'Shantell Sans','PT Serif',serif;font-weight:700;font-size:20px;background:var(--gold);border:2px solid var(--ink);border-radius:18px;padding:3px 14px;animation:nwspop 1.5s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes nwsway{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-7px) rotate(2.5deg)}}
 @keyframes nwspop{0%,55%,100%{transform:scale(.9);opacity:.0}65%,90%{transform:scale(1);opacity:1}}
 @keyframes nwsin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -12,7 +12,7 @@
 .wel{width:100%;max-width:460px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .wel .wmast{font-family:UnifrakturMaguntia,serif;font-size:44px;line-height:1;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:8px 0 6px;width:100%}
 .wel .wcrow{width:150px;height:150px;flex:none;display:block}.wel .wcrow .crow{width:100%!important;height:100%!important}
-.wel h1{margin:0;font-family:'Comfortaa','Nunito',sans-serif;font-weight:700;font-size:26px;line-height:1.15}
+.wel h1{margin:0;font-family:'Shantell Sans','PT Serif',serif;font-weight:700;font-size:26px;line-height:1.15}
 .wel .wtxt{margin:0;font-size:17px;line-height:1.45;font-weight:600}
 .wel .wbox{width:100%;border:2px solid var(--ink);border-radius:20px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:10px;align-items:center}
 .wel .wbox>b{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
@@ -57,7 +57,7 @@ h2.sec{color:var(--ink);font-size:19px}
 .phone.xmas #s-today,#s-today{background-image:none}
 .dateline{border-radius:0;background:none;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:6px 0;font-style:italic}
 #feed{display:block}
-#feed .card{background:none!important;border:0!important;box-shadow:none;border-radius:0;text-align:left}
+#feed .card{background-color:transparent!important;background-image:none;border:0!important;box-shadow:none;border-radius:0;text-align:left}
 #feed .card .thumb{overflow:hidden;box-shadow:none;border-radius:12px}
 #feed .card .thumb img{border-radius:12px}
 #feed .card .thumb .num{display:none}
@@ -102,3 +102,50 @@ h2.sec{color:var(--ink);font-size:19px}
 .wide #feed .card.lead h3{font-size:34px}
 .wide .sitcrow{width:84px;margin:-40px 10px -36px auto}
 @media(max-width:430px){#mcrow{width:92px;height:68px}}
+
+/* Hand-drawn rules (Narek 2026-12-30): lines come from js/hand.js as stretched SVG ribbons */
+.dateline,.phone.xmas .dateline{position:relative;border:0;padding:12px 0 10px}
+.dateline::before,#s-today>.mast::after,#feed .card.lead::before,#feed .xcard::before,.nav::before{content:"";position:absolute;left:0;right:0;height:10px;background:var(--hr-d) 0 0/100% 100% no-repeat;pointer-events:none}
+.dateline::before{top:0}.dateline::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--hr-s) 0 0/100% 100% no-repeat}
+#s-today>.mast::after{border:0;background:var(--hr-d) 0 0/100% 100% no-repeat;height:10px;left:18px;right:18px;bottom:-1px;position:absolute}
+#s-today>.mast{overflow:visible}
+#feed .card.lead{border-top:0!important;position:relative;padding-top:18px}#feed .card.lead::before{top:0}
+#feed .xcard{border:0!important;position:relative;padding-top:18px}#feed .xcard::before{top:0}
+.ncols{border-top:0;position:relative;padding-top:6px}.ncols::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--hr-s) 0 0/100% 100% no-repeat}
+.ncols .card{border:0!important;position:relative}.ncols .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--hr-s2) 0 0/100% 100% no-repeat}
+.ncols .card:nth-child(even){border-left:0!important;background-image:var(--hr-v)!important;background-repeat:no-repeat;background-size:6px 100%;background-position:0 0}
+.nav{border-top:0!important;position:relative}.nav::before{top:-2px}
+.nav button svg{width:26px;height:26px}
+
+/* Recraft-drawn UI pieces (img/ui) */
+.bell .bx{display:block;width:100%;height:100%;transform-origin:50% 8%}
+.bell .bx img{display:block;width:100%;height:100%;object-fit:contain}
+.bell .bm{display:none}.bell.xm .bm{display:block}.bell.xm .bp{display:none}
+.bell:active .bx{transform:rotate(-12deg)}
+.bell.ring .bx{transform-origin:50% 8%}
+.garland{background:url(../img/ui/garland.webp) repeat-x 0 50%/auto 100%}
+.nav .ni{display:block;width:30px;height:28px;object-fit:contain;margin:0 auto}
+.ncols .card:nth-child(even){background-size:9px 100%}
+.ncols .card:nth-child(even){padding-left:14px}
+
+/* shop art from Recraft: image layers stacked in one square */
+.cl{position:relative;display:block;width:100%;height:100%}
+.cl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.cl .sbg{border-radius:14px;object-fit:cover}
+.cl .stree{width:62%;height:auto;left:-4%;right:auto;top:auto;bottom:0}
+.cl.fl{transform:scaleX(-1)}
+.cl.zz .sb,.cl.zz .sl{filter:saturate(.55) brightness(.9)}
+
+
+/* hand-drawn frames (Recraft): the pen scribble replaces the plain CSS outline */
+.card,.quizcard,.about section,.item,.panel,.stats,.cow,.ev,.badge,.sbox,.gnote,.qres,.wel .wbox{border-image:url(../img/ui/frame-card.webp) 40/12px/0 stretch}
+.btn,.next,.open,.langs button,.seg button,.slots button,.q button,.past button,.pfil button,.wel .wchip,.wel .wgo,.wel .wlangs button{border-image:url(../img/ui/frame-pill.webp) 34/10px/0 stretch}
+
+/* drawn badges and feather */
+.badge .ic.bimg{width:64px;height:64px;border:0;background:none;border-radius:0}
+.badge .ic.bimg img{width:100%;height:100%;object-fit:contain}
+.badge.off .ic.bimg img{filter:grayscale(1);opacity:.45}
+.fi{object-fit:contain}
+@keyframes fsway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(9deg) translateY(-1px)}}
+.wallet .fi,.purse .fi{transform-origin:50% 90%;animation:fsway 3.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.wallet .fi,.purse .fi{animation:none}}
