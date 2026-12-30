@@ -12,13 +12,15 @@ routing, one set of rules for all models). Goals: fewer merge conflicts, higher 
 6. Scripts first, models second. Anything a script can check (schema, i18n, links, licenses, tests) is a script, not a prompt.
 
 ## 2. Roles and models
-Tiers: S = small and cheap (Haiku 5.5), M = middle (Sonnet 5.6), L = strong (Opus 5.6 or Fable 5.2). Names change, tiers stay.
+Tiers: S = small and cheap (Haiku 5.5), M = middle (Sonnet 5.6), L = strong (Opus 5.6). Names change, tiers stay.
+Prices, USD per million tokens, from the official pricing page (platform.claude.com/docs/en/about-claude/pricing, read 2026-12-30): Haiku 5.5 input 0.10 / output 0.50 (up to 100k-token prompts); Sonnet 5.6 and 5.5 input 2 / output 10; Opus 5.6 input 4 / output 20; Fable 5.2 input 8 / output 40. Cache reads are about 0.05x of input (Sonnet 0.10, Opus 0.20), Batch is 50% off. So: S is 20x cheaper than M, L is 2x M, Fable is 4x M.
+**2026-12-30 decision (cost):** the Author stays on M (Sonnet), the same family that wrote the issues Narek approved. L (Opus) only if Narek says the text is not good enough. Fable is not used. Subagents are started with the Agent tool's `model` parameter (`haiku` or `sonnet`); the cards say which.
 
 | # | Role | Does | Tier | Notes |
 |---|------|------|------|-------|
-| 1 | Orchestrator | Splits the task, creates worktrees, sends tasks, collects results, talks to Narek | M | Needs no L: it routes, it does not write. Use L only for a rare unclear or risky task. |
+| 1 | Orchestrator | Splits the task, creates worktrees, sends tasks, collects results, talks to Narek | M | It routes, it does not write. Keep its own context small. |
 | 2 | Scout (candidate filter) | Reads `candidates.json`, drops unsafe and off-topic items, returns the top ~30 with a one-line reason | S | Replaces loading ~300 KB of candidates into a strong model. |
-| 3 | Author (editor-writer) | Picks 8 stories, retells, writes reviews and fun cards, headlines, quiz | L | The only place where voice quality matters most. |
+| 3 | Author (editor-writer) | Picks 8 stories, retells, writes reviews and fun cards, headlines, quiz | M (L only on request) | The only place where voice quality matters most. |
 | 4 | Translator | ru and sr adaptation from the final English | M | Adaptation, not machine translation. `i18n.py check` is the gate. |
 | 5 | Fact and safety checker | Compares each retelling with the source, checks the no-invent rule, 0+ safety, whitelist, dates, style rules | M (not the author's model run) | Returns a list of defects. Fixes nothing. |
 | 6 | Asset agent | Photos, licenses, product art, YouTube oEmbed checks, captions | S | Mostly script calls (`photos.py`, `curl`). Escalates unclear licenses to the checker. |
@@ -71,6 +73,12 @@ Cuts, biggest saving first:
 11. **One review loop.** The Author fixes once after the Checker. A second round only for factual errors.
 12. **Visual tester runs once per PR**, on a fixed screen list, not after every edit.
 Expected effect (estimate): about 40-60% less per week after cuts 1-4 alone, with no loss in quality because the strong model only does writing.
+
+## 5b. Measured numbers (2026-12-30, from the session records)
+- The weekly-build session has run since December 2 in ONE persistent conversation: estimated cost 53.57 USD, of which 118M cache-read tokens (it re-reads a context of up to 180k tokens on every turn) against 0.7M fresh input and 0.7M output. Model: Sonnet 5.5, effort medium. The biggest lever is therefore context size, not the model: start every role fresh with a short card.
+- The coordinator chat and this thread also run on Sonnet (effort low / medium). A thread of 220k tokens costs about 3.6 USD so far, almost all cache re-reads. Long threads and many wake-ups (one per CI event) make each turn dearer: use a new thread for a new task.
+- The five-hour usage limit showed "allowed_warning" on 2026-12-30.
+- Script instead of model (added 2026-12-30): `check_copy.py` (copied sentences), clipped-text and overflow detection in `visual_test.mjs`, contact sheets (6 overview images instead of 38), `check_issue.py` (rules), `prefilter.py` (candidates), `article.py` cache.
 
 ## 6. Rollout plan for the weekly pipeline (`tools/`)
 Narek said go on 2026-12-29 for steps 1-4 (done in this PR: `runlog.py`, `prefilter.py`, `article.py`, `check_issue.py`) and stopped archive issues. Steps 5 and 6 are done too (2026-12-30, Narek "go"): agent cards in `tools/agents/`, screenshot script `tools/agents/visual_test.mjs`. Step 7 is the Thursday 2026-12-31 run (W53) itself, with the new flow and run-log. Step 8 is the memory update. Order:
