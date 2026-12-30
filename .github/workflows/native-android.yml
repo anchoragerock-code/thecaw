@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - 'native/**'
+      - 'tools/build.py'
       - 'js/**'
       - 'index.html'
       - '.github/workflows/native-android.yml'
@@ -37,6 +38,12 @@ jobs:
       - name: Build debug APK
         working-directory: native/android
         run: ./gradlew assembleDebug --no-daemon
+      - name: Check that a signed release bundle can be built (throw-away key made here and discarded)
+        working-directory: native/android
+        run: |
+          keytool -genkeypair -keystore "$RUNNER_TEMP/t.keystore" -storepass testtest -keypass testtest -alias t -keyalg RSA -keysize 2048 -validity 2 -dname "CN=test"
+          CAW_KEYSTORE="$RUNNER_TEMP/t.keystore" CAW_KEYSTORE_PASSWORD=testtest CAW_KEY_ALIAS=t CAW_KEY_PASSWORD=testtest CAW_VERSION_CODE=1 ./gradlew bundleRelease --no-daemon
+          rm -f "$RUNNER_TEMP/t.keystore"
       - uses: actions/upload-artifact@v4
         with:
           name: thecaw-debug-apk
