@@ -215,6 +215,11 @@ and fix every ERROR first. After each agent step log it:
    Add it ONLY when the editor (Narek) picked a reader's drawing from the mail
    for this issue. Never pick, generate or invent one yourself; otherwise leave
    the field out. Details in project memory: caw-readers-and-tablets.
+6e. EDITOR PASS (also run `python3 tools/pipeline/lint_style.py issues/<week>`, it must print 0 flagged) (mandatory, Narek 2026-12-30; before this step the Editor was never called and clumsy cards went live).
+   Follow `tools/agents/editor.md`. For en, ru and sr run `python3 tools/pipeline/editor_dump.py issues/<week> <lang>`,
+   read EVERY line (headlines, deks, chips like time/serves, steps, verdicts, coming_up, captions, quiz options) and fix
+   the files on the spot. Facts, numbers, sources and invented-story rules stay untouched. Then rerun the checks and put
+   "Editor pass: N strings changed in en/ru/sr" into the summary for Narek. No Editor pass, no review.html.
 7. `python3 tools/pipeline/render.py issues/<week>` -> downloads photos, fills in
    author/licence, builds `review.html`. Any story marked NO PHOTO must be
    fixed or replaced.

@@ -457,3 +457,7 @@ body{line-height:1.5}
 .about .ab section:nth-child(3n){border-image:url(../img/ui/frame-a.webp) 60/14px/0 stretch;background-clip:padding-box}
 .about h2.hwd::after{content:"";display:block;width:90px;height:18px;margin:2px 0 0 4px;background:url(../img/ui/doodle-wave.webp) no-repeat left/contain;transform:rotate(-2deg)}
 .about h2.hwd{flex-wrap:wrap}
+
+/* 2026-12-30: pen hatching must not fight the letters: paler texture, and the text gets a soft paper halo */
+#feed .xcard::after{background:color-mix(in srgb,var(--xb) 17%,transparent)}
+#feed .xcard h3,#feed .xcard .xd,#feed .xcard .xm,#feed .xcard .xk{text-shadow:0 0 3px var(--paper),0 0 6px var(--paper),0 0 9px var(--paper)}
