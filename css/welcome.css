@@ -176,3 +176,4 @@ h2.sec{color:var(--ink);font-size:19px}
 .wel .wgo img{display:block;width:100%;height:auto;transition:transform .15s}.wel .wgo:active img{transform:scale(.96) rotate(-1deg)}
 .wel .wgo:focus,.wel .wgo:focus-visible{outline:0}
 .wel .wgo:focus-visible img{filter:drop-shadow(0 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink))}
+.wel .wgo{width:min(90%,350px)}
