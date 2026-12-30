@@ -799,7 +799,7 @@ function renderFeed(D){
   $('hsub').textContent=_t('hsub',n,xn);
   let xi=0;
   $('feed').innerHTML=IS.order.map((k,pos)=>{const s=item(k),c=T[s.t],i=+k.slice(1);
-   if(k[0]==='n')return `<button class="card${isRead(s.key)?' read':''}" data-k="${s.key}">
+   if(k[0]==='n')return `<button class="card${isRead(s.key)?' read':''}${i===0?' lead':''}" data-k="${s.key}">
     <span class="thumb">${s.img?`<img src="${esc(s.img)}" alt="" loading="lazy">`:''}<span class="num" style="background:${c.bg};color:${c.fg}">${i+1}</span></span>
     <span class="body"><span class="row"><span class="chip" style="background:${c.bg};color:${c.fg}">${c.l}</span><span class="place">${esc(I18.country(s.country))}</span></span>
     <h3>${esc(s.headline)}</h3>

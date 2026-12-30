@@ -52,3 +52,20 @@ h2.sec{color:var(--ink);font-size:19px}
 .word,.orig{border-radius:24px;border:2px solid var(--leaf-line);background:var(--mint)}
 .txt p{font-weight:600}
 .thumb{overflow:visible}.thumb img{border-radius:50%}
+
+/* Strip layout (Narek 2026-12-30, variant 1 "Полоса"): news are a newspaper column: ruled lines instead of boxes, the first story is a big lead */
+#feed .card{background:none!important;border:0!important;border-top:1px solid var(--ink)!important;border-radius:0;box-shadow:none;padding:12px 2px;gap:12px}
+#feed .card .thumb{width:84px;height:84px;border-radius:12px;box-shadow:none;overflow:hidden}
+#feed .card .thumb img{border-radius:12px}
+#feed .card .thumb .num{display:none}
+#feed .card .chip{background:none!important;padding:0;border-radius:0;font-size:11px;letter-spacing:.08em;color:var(--pink)!important}
+#feed .card h3{font-size:17px;line-height:1.2}
+#feed .card.lead{flex-direction:column;border-top:3px double var(--ink)!important;padding:12px 2px 16px;gap:8px}
+#feed .card.lead .thumb{width:100%;height:210px;border-radius:14px}
+#feed .card.lead .thumb img{border-radius:14px}
+#feed .card.lead .thumb .num{display:flex;left:8px;top:8px;border-radius:50%}
+#feed .card.lead h3{font-size:27px;line-height:1.1;font-weight:700}
+#feed .card.read{opacity:.6}
+.wide #feed>.card.lead{grid-column:1/-1}
+.wide #feed .card.lead .thumb{height:320px}
+.wide #feed .card.lead h3{font-size:34px}
