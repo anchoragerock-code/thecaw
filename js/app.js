@@ -831,7 +831,7 @@ function setNick(a,b,n){st.nick=a+b+n;save();syncNick()}
 function syncNick(){const l=$('lnick');if(l)l.textContent=myNick();const b=$('bnick');if(b)b.textContent=myNick()}
 function renderWelcome(){
   const [a,b,n]=nickParts();
-  $('welcome').innerHTML=`<div class="wel"><div class="wmast">The Caw</div><span class="wcrow">${bigCrow()}</span>
+  $('welcome').innerHTML=`<div class="wel"><div class="wmast"><img src="img/ui/masthead.webp" alt="The Caw"></div><span class="wcrow">${bigCrow()}</span>
    <h1>${esc(_t('wH'))}</h1><p class="wtxt">${esc(_t('wTxt'))}</p>
    <div class="wbox"><b>${esc(_t('wLang'))}</b><div class="wlangs" role="group" aria-label="${esc(_t('wLang'))}">${I18.LANGS.map(([k,nm])=>`<button type="button" data-lang="${k}" lang="${k==='sr'?'sr-Latn':k}" aria-pressed="${k===I18.LANG}">${nm}</button>`).join('')}</div></div>
    <div class="wbox"><b>${esc(_t('wNick'))}</b><div class="wnick" dir="ltr"><button type="button" class="wchip n" id="wna" aria-label="${esc(a)}">${esc(a)}</button><button type="button" class="wchip n" id="wnb" aria-label="${esc(b)}">${esc(b)}</button><span class="wnum">${esc(n)}</span></div>
@@ -858,8 +858,8 @@ let nwT=0,nwRestored=false;
 function closeNews(){clearTimeout(nwT);const w=$('welcome');if(!w.classList.contains('nws'))return;const fresh_=w.dataset.fresh==='1';w.classList.remove('nws');w.hidden=true;w.innerHTML='';
   if(!nwRestored||fresh_){show('today');$('s-today').scrollTo({top:0})}nwRestored=false}
 /* Launch screen for returning readers (Narek 2026-12-04): shown on every cold start and after 30+ minutes away, never mid-story/quiz or while the radio plays. New readers get the normal welcome instead. */
-function openNews(preview){const w=$('welcome');const isNew=newsSeen()!==IS.id&&!(st.read[IS.id]||[]).length;if(!preview)newsMark();w.classList.add('nws');w.dataset.fresh=isNew?'1':'0';
-  w.innerHTML=`<div class="wel nw2"><div class="wmast">The Caw</div><div class="nwstage"><img class="nwfly" src="img/start-fly.webp" alt=""><span class="nwland"><img src="img/shop/b/classic.webp" alt="">${IS&&IS.theme==='christmas'?'<img src="img/shop/santa.webp" alt="">':''}</span><span class="nwbub"><img src="img/start-bubble.webp" alt=""><b>${esc(_t('nwCaw'))}</b></span></div><h1>${esc(_t('nwH'))}</h1><p class="wtxt">${esc(_t(isNew?'nwTxt':'nwTxt2'))}</p><button type="button" class="wgo" id="nwgo">${esc(_t('nwCont'))}</button></div>`;
+function openNews(preview){const LL=['ru','sr'].includes(I18.LANG)?I18.LANG:'en';const w=$('welcome');const isNew=newsSeen()!==IS.id&&!(st.read[IS.id]||[]).length;if(!preview)newsMark();w.classList.add('nws');w.dataset.fresh=isNew?'1':'0';
+  w.innerHTML=`<div class="wel nw2"><div class="wmast"><img src="img/ui/masthead.webp" alt="The Caw"></div><div class="nwstage"><img class="nwfly" src="img/start-fly.webp" alt=""><span class="nwland"><img src="img/shop/b/classic.webp" alt="">${IS&&IS.theme==='christmas'?'<img src="img/shop/santa.webp" alt="">':''}</span><span class="nwbub"><img src="img/start-bubble.webp" alt=""><img class="lt" src="img/ui/st-bub-${LL}.webp" alt="${esc(_t('nwCaw'))}"></span></div><h1><img src="img/ui/st-h1-${LL}.webp" alt="${esc(_t('nwH'))}"></h1><button type="button" class="wgo" id="nwgo" aria-label="${esc(_t('nwCont'))}"><img src="img/ui/st-btn-${LL}.webp" alt=""></button></div>`;
   w.hidden=false;w.scrollTop=0;const g=$('nwgo');if(g)g.focus()}
 $('welcome').addEventListener('click',e=>{if(e.target.closest('#nwgo'))closeNews()});
 let nwHiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')nwHiddenAt=Date.now();else if(nwHiddenAt&&Date.now()-nwHiddenAt>30*60*1000&&!needWelcome()&&!newsBusy()){nwHiddenAt=0;nwRestored=false;openNews()}});
