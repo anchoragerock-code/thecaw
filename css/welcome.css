@@ -273,7 +273,7 @@ h1.hwd,h2.hwd{display:flex;align-items:center}
 h2.sec.hwd{margin:30px 18px 10px;min-height:38px}
 h2.sec.hwd .hw{--k:.5;transform:rotate(-1.2deg);transform-origin:0 60%}
 .panel h2.hwd,.about h2.hwd{margin:0 0 10px}
-.panel h2.hwd .hw{--k:.45;transform:rotate(-.8deg)}
+.panel h2.hwd .hw{--k:.55;transform:rotate(-.8deg)}
 .panel:nth-child(even) h2.hwd .hw{transform:rotate(.9deg)}
 .bhead h1.hwd .hw{--k:.7;transform:rotate(-1.5deg);transform-origin:0 60%}
 .nav button .hw{--k:.31;margin:1px auto 0}
@@ -442,9 +442,9 @@ body{line-height:1.5}
 #feed .xcard:nth-child(3n){background:url(../img/ui/note-3.webp) 60% 100%/38px auto no-repeat!important}
 
 /* hand-lettered extras: radio title, about intro, musicians call; blocks tilt a little (rows themselves stay level) */
-.cr h2.hwd .hw{--k:.5;transform:rotate(-1.2deg);transform-origin:0 60%}
-.cr .crcall b.hwd{display:flex;margin-bottom:6px}.cr .crcall b.hwd .hw{--k:.6;transform:rotate(-1deg);transform-origin:0 60%}
-.about h2.hwd .hw{--k:.6;transform:rotate(-1deg);transform-origin:0 60%}
+.cr h2.hwd .hw{--k:.62;transform:rotate(-1.2deg);transform-origin:0 60%}
+.cr .crcall b.hwd{display:flex;margin-bottom:6px}.cr .crcall b.hwd .hw{--k:.5;transform:rotate(-1deg);transform-origin:0 60%}
+.about h2.hwd .hw{--k:.5;transform:rotate(-1deg);transform-origin:0 60%}
 #s-today,#s-badges,#s-about,#s-radio{overflow-x:hidden}
 .about section:nth-child(odd),.panel:nth-child(odd){transform:rotate(-.35deg)}
 .about section:nth-child(even),.panel:nth-child(even){transform:rotate(.4deg)}
