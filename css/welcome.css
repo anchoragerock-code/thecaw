@@ -10,7 +10,7 @@
 @media(prefers-reduced-motion:reduce){#welcome.nws .wcrow,.nwcaw,#welcome.nws .wel h1,#welcome.nws .wel .wtxt,#welcome.nws .wgo{animation:none}.nwcaw{opacity:1;transform:none}}
 
 .wel{width:100%;max-width:460px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.wel .wmast{font-family:UnifrakturMaguntia,serif;font-size:44px;line-height:1;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:8px 0 6px;width:100%}
+.wel .wmast{font-family:'Pangolin','PT Serif',serif;font-size:44px;line-height:1;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:8px 0 6px;width:100%}
 .wel .wcrow{width:150px;height:150px;flex:none;display:block}.wel .wcrow .crow{width:100%!important;height:100%!important}
 .wel h1{margin:0;font-family:'Pangolin','PT Serif',serif;font-weight:700;font-size:26px;line-height:1.15}
 .wel .wtxt{margin:0;font-size:17px;line-height:1.45;font-weight:600}
@@ -281,7 +281,7 @@ h2.sec.hwd .hw{--k:.5;transform:rotate(-1.2deg);transform-origin:0 60%}
 #bseg button .hw{--k:.37;margin:0 auto}
 #bseg button[aria-selected="true"] .hw{filter:invert(1) brightness(1.05)}
 /* hand-drawn tab bar: a pen-and-marker strip instead of a rounded slab */
-.nav{background:url(../img/ui/bar-1.webp) 0 0/100% 46px no-repeat,linear-gradient(var(--sage),var(--sage)) 0 40px/100% calc(100% - 40px) no-repeat;border-radius:0;padding-top:14px}
+.nav{background:var(--paper,#FBF0D6) url(../img/ui/navbar.webp) 0 -2px/100% 22px no-repeat;border-radius:0;padding-top:20px}
 .nav::before{display:none}
 .nav button .ni{width:40px;height:36px;transform:rotate(-2deg)}
 .nav button:nth-child(2) .ni{transform:rotate(2deg)}.nav button:nth-child(3) .ni{transform:rotate(-1deg)}.nav button:nth-child(4) .ni{transform:rotate(2.5deg)}
@@ -347,3 +347,11 @@ body{line-height:1.5}
 .how li:nth-child(2) b{border-image-source:url(../img/ui/chip-2.webp)!important;transform:rotate(2deg)}
 .how li:nth-child(1) b{transform:rotate(-2.5deg)}
 .how li.big b{border-image-source:url(../img/ui/chip-3.webp)!important;transform:rotate(1deg)}
+
+/* 2026-12-30 round 4: smaller, rounder bell; calmer bottom bar */
+.bell,.mast .bell,#s-today>.mast .bell{width:36px;height:40px}
+.bell .bx img{object-fit:contain}
+.nav{box-shadow:none}.nav::before{display:none}
+.nav button[aria-current=page]{background:url(../img/ui/blob-1.webp) center/88% 90% no-repeat}
+.nav button:nth-child(even)[aria-current=page]{background-image:url(../img/ui/blob-2.webp)}
+.nav button:not([aria-current=page]){opacity:.9}
