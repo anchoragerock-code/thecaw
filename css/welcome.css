@@ -443,8 +443,8 @@ body{line-height:1.5}
 
 /* hand-lettered extras: radio title, about intro, musicians call; blocks tilt a little (rows themselves stay level) */
 .cr h2.hwd .hw{--k:.5;transform:rotate(-1.2deg);transform-origin:0 60%}
-.cr .crcall b.hwd{display:flex;margin-bottom:6px}.cr .crcall b.hwd .hw{--k:.4;transform:rotate(-1deg);transform-origin:0 60%}
-.about h2.hwd .hw{--k:.5;transform:rotate(-1deg);transform-origin:0 60%}
+.cr .crcall b.hwd{display:flex;margin-bottom:6px}.cr .crcall b.hwd .hw{--k:.6;transform:rotate(-1deg);transform-origin:0 60%}
+.about h2.hwd .hw{--k:.6;transform:rotate(-1deg);transform-origin:0 60%}
 #s-today,#s-badges,#s-about,#s-radio{overflow-x:hidden}
 .about section:nth-child(odd),.panel:nth-child(odd){transform:rotate(-.35deg)}
 .about section:nth-child(even),.panel:nth-child(even){transform:rotate(.4deg)}
