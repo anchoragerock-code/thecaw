@@ -362,3 +362,6 @@ body{line-height:1.5}
 .sub,.wel .wtxt{font-size:17px;line-height:1.3}
 .about section:first-child p{font-size:17px}
 .meta{font-size:14px}
+.dateline,.dateline *{font-style:normal;font-weight:400;font-size:14px}
+.langs button,.wel .wchip,.wel .wlangs button,.wel .wgo,.nick,.wel .wbox h2,.wel .wbox h3,.cat,.card .cat{font-family:'Pangolin','PT Serif',serif;font-weight:400}
+.langs button,.wel .wlangs button{font-size:16px}
