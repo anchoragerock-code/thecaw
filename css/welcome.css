@@ -318,3 +318,8 @@ body{line-height:1.5}
 #feed .xcard .xp img{position:absolute;left:-10px;top:-8px;width:calc(100% + 20px);height:calc(100% + 16px);border-radius:0;-webkit-mask:var(--pm) 0 0/100% 100% no-repeat;mask:var(--pm) 0 0/100% 100% no-repeat}
 #feed .xcard .xp::after{content:"";position:absolute;inset:-8px -10px;background:var(--pf) 0 0/100% 100% no-repeat;pointer-events:none}
 .wide .nav button .hw{--k:.4}.wide .nav button[aria-current="page"] .hw{--k:.44}.wide h2.sec.hwd .hw{--k:.62}.wide .panel h2.hwd .hw{--k:.56}.wide .bhead h1.hwd .hw{--k:.85}.wide #bseg button .hw{--k:.46}
+/* round 2: layout fixes */
+.wel .wcrow{margin-bottom:24px}.wel h1{position:relative;z-index:2;background:none}
+@media(max-height:640px){.wel .wcrow{margin-bottom:12px}}
+.screen .pad{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+@media(min-width:800px){.wel .wcrow{margin-left:auto;margin-right:auto}}
