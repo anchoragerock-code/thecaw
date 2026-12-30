@@ -85,12 +85,12 @@ body.crp .screen{padding-bottom:64px}
 .cr .rcrow{width:150px;height:auto;margin-left:-75px;top:-2px}.cr .rcrow img{width:100%;height:auto;display:block}
 .cr .crnow{position:static;border:0;border-radius:0;padding:0;background:none;box-shadow:none;display:block}
 .cr .rscrew,.cr .rtop,.cr .rgrille,.cr .rfeet,.cr .rnums,.cr .rscale{display:none}
-.cr .rmain{position:relative;display:block;aspect-ratio:730/460;background:url(img/radio.webp) center/100% 100% no-repeat}
-.cr .rright{position:absolute;left:49.5%;top:23.5%;width:42%;height:41%}
+.cr .rmain{position:relative;display:block;aspect-ratio:800/474;background:url(img/radio.webp) center/100% 100% no-repeat}
+.cr .rright{position:absolute;left:56.5%;top:21%;width:29%;height:21%}
 .cr .rbezel{padding:0;background:none;box-shadow:none;height:100%}
 .cr .rdial{background:none!important;color:var(--ink)!important;box-shadow:none;padding:2px 4px;border-radius:8px;gap:1px;align-content:center}
 .cr .crnow.on .rdial{background:rgba(255,203,71,.5)!important}
-.cr .rdial small{font-size:10px}.cr .crt{font-size:14px}.cr .cra{font-size:11px}
+.cr .rdial small{font-size:9px}.cr .crt{font-size:12px}.cr .cra{font-size:10px}
 .cr .rkeys{margin-top:10px;background:none;box-shadow:none;padding:0}
 .cr .rkeys button{background:var(--cream);border:3px solid var(--ink);box-shadow:none;border-radius:999px;color:var(--ink)}
 .cr .rkeys .crbig{background:var(--sun)}
