@@ -54,3 +54,4 @@ Everything must be safe for a 7-year-old (0+ sources only).
 3. Irreversible steps (publishing, push notifications, deleting, spending money, messages outside the project) need Narek's explicit "yes".
 4. Cut cost: read only what you need (not whole big files: use grep and line ranges), use the scripts in `tools/` before asking a model, do not re-run a green test when nothing changed, and keep task threads short (a long conversation is re-read on every turn).
 5. Reports to Narek: Russian, short, result first. Instructions to Narek: detailed numbered lists, all steps at once.
+6. Every visual (art, animation, icons, shop, app screens) goes through the taste critic (`tools/agents/taste-critic.md`, Sonnet) before Narek sees it. REDO means redo strictly in Recraft. No AI traces, ever; hand-drawn spirit of Lennon, Narek's father and "Diary of a Wimpy Kid".
