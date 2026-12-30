@@ -285,6 +285,8 @@ function derive(){
 
 function bigCrow(){return `<img class="bigcrow" src="img/crow-big${IS&&IS.theme==='christmas'?'-santa':''}.webp" alt="">`}
 function crow(size,o,sleep,nobg,flip){const eq=IS&&IS.theme==='christmas'&&!st.eq.hat&&!st.eq.costume?Object.assign({},st.eq,{hat:'santa'}):st.eq;return `<span class="crow" style="width:${size}px;height:${size}px">${crowSVG(eq,{sleep,flip,bg:size>=90&&!nobg})}</span>`}
+/* hand-drawn digits (Recraft sprite img/ui/digits.webp) */
+const HN=n=>`<span class="hn" aria-hidden="true">${String(n).replace(/\d/g,d=>`<i class="dg" style="--d:${d}"></i>`)}</span><span class="sr">${n}</span>`;
 const FI='<img class="fi" src="img/ui/feather.webp" alt="" aria-hidden="true">';
 const mins=s=>Math.max(1,Math.round((s.body||[]).join(' ').split(/\s+/).length/100));
 
@@ -333,7 +335,7 @@ function renderFeed(D){
     return `<div class="ev"><span class="evd" style="background:${k.bg};color:${k.fg}"><small>${isNaN(d)?'':I18.mon3(d.getMonth())}</small><b${day.length>3?' style="font-size:17px"':''}>${day}</b></span><span class="evb"><span class="row"><span class="chip" style="background:${k.bg};color:${k.fg}">${k.l}</span><span class="place">${esc(I18.country(e.country||''))}</span></span><h3>${esc(e.title)}</h3><p>${esc(e.text||'')}</p>${e.link&&e.link.url?`<a href="${esc(e.link.url)}" target="_blank" rel="noopener noreferrer">${esc(_t('moreOn',e.link.name||dom(e.link.url)))}</a>`:''}</span></div>`}).join('');
   const qs=quizQs(),open=quizOpen(),passed=st.quiz[IS.id];
   $('quizcard').classList.toggle('locked',!open);
-  $('qprize').innerHTML=FI+'<b>+'+QUIZ_F+'</b>';$('qprize').classList.toggle('got',!!passed);$('qprize').setAttribute('aria-label',_t('quizPrize',QUIZ_F));
+  $('qprize').innerHTML=FI+'<b>+'+HN(QUIZ_F)+'</b>';$('qprize').classList.toggle('got',!!passed);$('qprize').setAttribute('aria-label',_t('quizPrize',QUIZ_F));
   $('qtext').textContent=passed?_t('quizPassed'):open?_t('quizOpenTxt',qs.length):_t('quizLocked');
   $('extraw').hidden=!IS.extra.length;
   if(IS.extra.length){$('extrah').textContent=_t('extraH');$('extrasub').textContent=passed?_t('extraGot'):_t('extraSub');
@@ -388,7 +390,7 @@ function cover(I,j){const r=(st.read[I.id]||[]).filter(k=>k[0]==='n').length,n=I
 function renderBadges(D){
   $('bcrow').innerHTML=crow(150,D);
   $('bsub').textContent=_t('bsub',nNews(),IS.news.length);syncNick();
-  $('wallet').innerHTML=FI+D.bal+'<span style="font-family:PT Serif,serif;font-size:14px;font-weight:700;color:var(--muted)">'+esc(_t('wallet',D.bal))+'</span>';
+  $('wallet').innerHTML=FI+HN(D.bal)+'<span style="font-family:PT Serif,serif;font-size:14px;font-weight:700;color:var(--muted)">'+esc(_t('wallet',D.bal))+'</span>';
   const nb=D.B.filter(b=>!b.on).sort((a,b)=>(b.v/b.m)-(a.v/a.m)||a.m-b.m)[0];
   $('nextb').textContent=nb?_t('nextb',nb.n,nb.r,nb.v,nb.m,nb.f):'';
   $('bcount').textContent=_t('bcount',D.got);
@@ -403,10 +405,10 @@ function renderBadges(D){
 }
 
 function renderShop(D){
-  $('purse').innerHTML=FI+D.bal;
+  $('purse').innerHTML=FI+HN(D.bal);
   $('slots').innerHTML=SLOTS.map(([k,n])=>`<button role="tab" aria-selected="${k===slot}" data-slot="${k}">${esc(I18.slot(k,n))}</button>`).join('');
   $('sgrid').innerHTML=ITEMS.filter(it=>it.slot===slot&&(!it.gone||st.own.includes(it.id))).map(it=>{const own=st.own.includes(it.id),worn=st.eq[it.slot]===it.id,poor=!own&&D.bal<it.p;
-    return `<button class="item${pick===it.id?' sel':''}${own?' own':''}${poor?' poor':''}" data-item="${it.id}">${crowSVG(withItem(st.eq,it),{bg:true})}<b>${esc(I18.item(it.id,it.n))}</b><span>${worn?_t('wearing'):own?_t('yours'):FI+it.p}</span></button>`}).join('');
+    return `<button class="item${pick===it.id?' sel':''}${own?' own':''}${poor?' poor':''}" data-item="${it.id}">${crowSVG(withItem(st.eq,it),{bg:true})}<b>${esc(I18.item(it.id,it.n))}</b><span>${worn?_t('wearing'):own?_t('yours'):FI+HN(it.p)}</span></button>`}).join('');
   const it=ITEMS.find(x=>x.id===pick);
   $('bigcrow').innerHTML=crowSVG(it?withItem(st.eq,it):st.eq,{bg:true});
   const b=$('buy');b.disabled=false;

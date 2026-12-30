@@ -177,3 +177,12 @@ h2.sec{color:var(--ink);font-size:19px}
 .wel .wgo:focus,.wel .wgo:focus-visible{outline:0}
 .wel .wgo:focus-visible img{filter:drop-shadow(0 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink))}
 .wel .wgo{width:min(90%,350px)}
+/* thin light halo so black legs and feathers stay visible on dark shop backgrounds */
+.cl .sbg~.sb{filter:drop-shadow(0 0 1.2px var(--cream)) drop-shadow(0 0 1px var(--cream))}
+
+/* hand-drawn digits */
+.hn{display:inline-flex;vertical-align:-.12em;line-height:1}
+.dg{display:inline-block;width:.68em;height:1.02em;margin:0 -.04em;background:url(../img/ui/digits.webp) calc(var(--d)*11.1111%) 0/1000% 100% no-repeat}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wallet .hn{font-size:30px}.purse .hn{font-size:22px}
+.hn{font-size:1.2em}.fi{width:16px;height:21px}
