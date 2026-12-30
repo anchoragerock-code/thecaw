@@ -194,3 +194,10 @@ h2.sec{color:var(--ink);font-size:19px}
 .item .hn{font-size:2em}.item .fi{width:20px;height:22px}
 .item .fi{width:26px;height:28px}.wallet .fi{width:36px;height:38px}.purse .fi{width:28px;height:30px}
 .bell{width:48px;height:48px}.mast .bell{width:48px;height:48px}
+
+/* art-director pass: nothing clipped, palette only */
+.slots{flex-wrap:wrap;overflow:visible}
+.quizcard,.quizcard .qprize{background:var(--sun);color:var(--ink)}.quizcard *{color:var(--ink)}
+.how li.big{background:var(--sun);color:var(--ink)}
+.about .awho{background:var(--mint)}
+.garland{margin-bottom:8px}
