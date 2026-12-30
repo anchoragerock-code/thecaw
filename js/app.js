@@ -891,7 +891,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===wind
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});
 }catch(e){}}
 
-document.querySelectorAll('[data-t]').forEach(e=>e.textContent=_t(e.dataset.t));document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=_t(e.dataset.th));
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=_t(e.dataset.t));document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=_t(e.dataset.th));if(window.PEN){PEN.apply();PEN.heads()}
 $('aa').setAttribute('aria-label',_t('bigger'));$('langs').setAttribute('aria-label',_t('lang'));
 $('langs').innerHTML=I18.LANGS.map(([k,n])=>`<button data-lang="${k}" lang="${k==='sr'?'sr-Latn':k}" aria-pressed="${k===I18.LANG}">${n}</button>`).join('');
 /* grown-up test gift: #gift=<code> adds feathers on this device only, once. Only the SHA-256 of the code is here. */

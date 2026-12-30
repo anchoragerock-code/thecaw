@@ -9,7 +9,7 @@
 --blue:#2F3FE0;--blue-deep:#1F3FB8;--sky:#BFE6FF;--sky-pale:#D5EAF7;--sky-line:#9CC8E3;--purple:#7B2FE0;--purple-soft:#8E6BD9;
 /* story-type chips */
 --k-teal:#007A74;--k-navy:#1B2A6B;--k-brown:#8A5A00;--k-orange:#E35205;--k-plum:#A0186B;--k-olive:#5C8A00;--k-ocean:#0277BD;--k-violet:#6A1B9A;--k-cyan:#0A7F9E;--k-rose:#B8327A;--k-cobalt:#0A63D1;--k-aqua:#12A4A4;--k-lime:#7CB518;--k-indigo:#3949AB;--k-grass:#3F8F2F;
---back:#E9DFC6;--cap:var(--plum)}
+--sage:#E6EAD0;--back:#E9DFC6;--cap:var(--plum)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--back:var(--night-bg);--cap:var(--lilac-grey)}}
 :root[data-theme="dark"]{--back:var(--night-bg);--cap:var(--lilac-grey)}
 html{touch-action:manipulation}
