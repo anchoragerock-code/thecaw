@@ -201,3 +201,8 @@ h2.sec{color:var(--ink);font-size:19px}
 .how li.big{background:var(--sun);color:var(--ink)}
 .about .awho{background:var(--mint)}
 .garland{margin-bottom:8px}
+
+/* marker pass: bigger tab icons, darker labels */
+.nav .ni{width:36px;height:32px}
+.nav button{gap:0;padding-bottom:2px}
+.nav button{color:var(--ink);font-size:12px}
