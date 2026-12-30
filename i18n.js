@@ -37,7 +37,7 @@ en:{
  costsHave:(p,b)=>'It costs '+fe(p)+' and you have '+b,buyFor:p=>'Buy for '+fe(p),costsEarn:p=>'It costs '+fe(p)+', so read a few more stories to earn them',needMore:n=>'Need '+n+' more '+F.en(n),
  wearing:'Wearing',yours:'Yours',noIssue:'No issue yet because the crow is still out collecting news',
  storiesN:n=>n+' '+pl(n,'story','stories'),newsh:n=>"This week's "+n+' '+pl(n,'story','stories'),
- hsub:(n,x)=>n+' news '+pl(n,'story','stories')+(x?' plus '+x+' fun '+pl(x,'page','pages'):'')+', fresh from the crow and ready whenever you are',
+ hsub:(n,x)=>n+' news '+pl(n,'story','stories')+(x?' plus '+x+' fun '+pl(x,'page','pages'):'')+', fresh from the crow and waiting for you',
  min:'min',readTag:'Read',doneTag:'✓ Done',funKick:'Fun page!',inYear:y=>'In '+y,serves:s=>'serves '+s,jokesN:n=>n+' '+pl(n,'joke','jokes'),age:a=>'Age '+a,
  moreOn:n=>'More on '+n+' ↗',quizPassed:"You crushed this week's quiz! Want another go?",quizOpenTxt:n=>n+" questions about this week's stories, and there's no timer",
  quizLocked:"It opens on Saturday, so read the stories first and you'll ace it!",endFull:'Wow, you read the whole issue!',endNot:"That's all for this week, folks!",

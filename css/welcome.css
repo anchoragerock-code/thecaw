@@ -417,3 +417,13 @@ body{line-height:1.5}
 #s-today h2.sec.hwd,#s-today h2.sec{margin-top:6px}
 #s-today::before{top:344px}
 #s-today h2.sec.hwd,#s-today h2.sec{margin-top:-12px}
+
+/* round 9: plaques are uneven pen hatching (Recraft texture) clipped to the ragged patch; one even tab label scale */
+#feed .xcard::after{-webkit-mask:url(../img/ui/hatch.webp) 0 0/300px 300px repeat,var(--pl) 0 0/100% 100% no-repeat;mask:url(../img/ui/hatch.webp) 0 0/300px 300px repeat,var(--pl) 0 0/100% 100% no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect;background:color-mix(in srgb,var(--xb) 42%,transparent)}
+#feed .xcard:nth-child(even)::after{-webkit-mask-position:90px 40px,0 0;mask-position:90px 40px,0 0}
+.nav button .hw,.nav button[aria-current="page"] .hw,.wide .nav button .hw{--k:.27;width:calc(var(--w)*var(--k)*1px);height:auto;max-width:96%;object-fit:contain;margin:2px auto 0}
+.wide .nav button .hw{--k:.34}
+#feed .card.lead .thumb::after,#feed .card:nth-child(3n+1):not(.lead) .thumb::after{background-image:url(../img/ui/frame-c.webp);inset:-13px -14px}
+#feed .card .thumb::after{opacity:.6}
+#feed .xcard:nth-child(3n+2)::after{-webkit-mask-size:240px 240px,100% 100%;mask-size:240px 240px,100% 100%}
+#feed .xcard:nth-child(3n)::after{-webkit-mask-size:380px 380px,100% 100%;mask-size:380px 380px,100% 100%;-webkit-mask-position:30px 120px,0 0;mask-position:30px 120px,0 0}
