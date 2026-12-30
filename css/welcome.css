@@ -330,3 +330,16 @@ body{line-height:1.5}
 #feed .card:nth-child(4n+1){transform:rotate(-.6deg)}#feed .card:nth-child(4n+2){transform:rotate(.5deg)}#feed .card:nth-child(4n+3){transform:rotate(-.3deg)}#feed .card:nth-child(4n+4){transform:rotate(.9deg)}
 @media(prefers-reduced-motion:reduce){#feed .card{transform:none!important}}
 .screen{scroll-padding-bottom:90px}
+
+/* Round 3: margin doodles (one per screen) and handwritten body text */
+.about p,.panel p,.panel li,.secsub,.wel p,#radio p,.about li{font-family:'Pangolin','PT Serif',serif;font-size:16px;line-height:1.4;color:var(--body)}
+.panel p.nextb,.panel .how b{font-family:'Pangolin','PT Serif',serif}
+.screen{position:relative}
+#s-today::before,#s-badges::before,#s-about::before,#s-radio::before{content:"";position:absolute;pointer-events:none;z-index:3;background:no-repeat center/contain}
+#s-today::before{background-image:url(../img/ui/doodle-arrow.webp);width:64px;height:48px;right:22px;top:368px;transform:rotate(100deg)}
+#s-badges::before{background-image:url(../img/ui/doodle-star.webp);width:42px;height:42px;right:14px;top:18px;transform:rotate(-12deg)}
+#s-about::before{background-image:url(../img/ui/doodle-blot.webp);width:46px;height:54px;right:10px;top:70px;transform:rotate(8deg)}
+#s-radio::before{background-image:url(../img/ui/doodle-spark.webp);width:44px;height:44px;right:34px;top:12px;transform:rotate(-8deg)}
+#s-today .sec::after{content:"";display:block;width:110px;height:22px;margin-top:-2px;background:url(../img/ui/doodle-wave.webp) no-repeat left/contain;transform:rotate(-1.5deg)}
+.panel:nth-of-type(2n)::after{content:"";position:absolute;right:10px;top:-10px;width:30px;height:30px;background:url(../img/ui/doodle-spark.webp) no-repeat center/contain}
+.panel{position:relative}
