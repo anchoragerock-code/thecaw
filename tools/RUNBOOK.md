@@ -21,7 +21,7 @@ After step 2 run `python3 tools/pipeline/prefilter.py issues/<week>`: the Author
 1,500 words) and caches it. Before any model review run `python3 tools/pipeline/check_issue.py issues/<week>`
 and fix every ERROR first. After each agent step log it:
 `python3 tools/pipeline/runlog.py add issues/<week> --role <role> --tier S|M|L --model <id> --tokens-in N --tokens-out N --minutes N`
-(`runlog.py summary issues/<week>` prints the cost table). Rules for all agents: `AGENTS.md`.
+(`runlog.py summary issues/<week>` prints the cost table). Rules for all agents: `AGENTS.md`. One card per role (what to read, what to produce, what not to do): `tools/agents/`. Screenshots of the whole app for the Visual tester: `node tools/agents/visual_test.mjs /tmp/caw-visual`.
 
 ## Steps
 

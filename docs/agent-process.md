@@ -73,7 +73,7 @@ Cuts, biggest saving first:
 Expected effect (estimate): about 40-60% less per week after cuts 1-4 alone, with no loss in quality because the strong model only does writing.
 
 ## 6. Rollout plan for the weekly pipeline (`tools/`)
-Narek said go on 2026-12-29 for steps 1-4 (done in this PR: `runlog.py`, `prefilter.py`, `article.py`, `check_issue.py`) and stopped archive issues. Steps 5-8 are still to do. Order:
+Narek said go on 2026-12-29 for steps 1-4 (done in this PR: `runlog.py`, `prefilter.py`, `article.py`, `check_issue.py`) and stopped archive issues. Steps 5 and 6 are done too (2026-12-30, Narek "go"): agent cards in `tools/agents/`, screenshot script `tools/agents/visual_test.mjs`. Step 7 is the Thursday 2026-12-31 run (W53) itself, with the new flow and run-log. Step 8 is the memory update. Order:
 1. Add logging: every run writes `issues/<week>/run-log.json` (role, model tier, input/output tokens if available, minutes). Needed to replace estimates with numbers.
 2. `tools/pipeline/prefilter.py`: dedupe, blocklist, freshness, rubric balance, top ~40 items, short records. Output `candidates.short.json`. (Script, no model.)
 3. `tools/pipeline/article.py`: strip to main text, cap about 1,500 words, cache.
