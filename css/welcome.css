@@ -106,13 +106,13 @@ h2.sec{color:var(--ink);font-size:19px}
 /* Hand-drawn rules (Narek 2026-12-30): lines come from js/hand.js as stretched SVG ribbons */
 .dateline,.phone.xmas .dateline{position:relative;border:0;padding:12px 0 10px}
 .dateline::before,#s-today>.mast::after,#feed .card.lead::before,#feed .xcard::before,.nav::before{content:"";position:absolute;left:0;right:0;height:10px;background:var(--hr-d) 0 0/100% 100% no-repeat;pointer-events:none}
-.dateline::before{top:0}.dateline::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--hr-s) 0 0/100% 100% no-repeat}
+.dateline::before{top:0}.dateline::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--hr-s) 0 0/100% 100% no-repeat!important}
 #s-today>.mast::after{border:0;background:var(--hr-d) 0 0/100% 100% no-repeat;height:10px;left:18px;right:18px;bottom:-1px;position:absolute}
 #s-today>.mast{overflow:visible}
 #feed .card.lead{border-top:0!important;position:relative;padding-top:18px}#feed .card.lead::before{top:0}
 #feed .xcard{border:0!important;position:relative;padding-top:18px}#feed .xcard::before{top:0}
-.ncols{border-top:0;position:relative;padding-top:6px}.ncols::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--hr-s) 0 0/100% 100% no-repeat}
-.ncols .card{border:0!important;position:relative}.ncols .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--hr-s2) 0 0/100% 100% no-repeat}
+.ncols{border-top:0;position:relative;padding-top:6px}.ncols::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--hr-s) 0 0/100% 100% no-repeat!important}
+.ncols .card{border:0!important;position:relative}.ncols .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--hr-s2) 0 0/100% 100% no-repeat!important}
 .ncols .card:nth-child(even){border-left:0!important;background-image:var(--hr-v)!important;background-repeat:no-repeat;background-size:6px 100%;background-position:0 0}
 .nav{border-top:0!important;position:relative}.nav::before{top:-2px}
 .nav button svg{width:26px;height:26px}
@@ -182,7 +182,7 @@ h2.sec{color:var(--ink);font-size:19px}
 
 /* hand-drawn digits */
 .hn{display:inline-flex;vertical-align:-.12em;line-height:1}
-.dg{display:inline-block;width:.68em;height:1.02em;margin:0 -.04em;background:url(../img/ui/digits.webp) calc(var(--d)*11.1111%) 0/1000% 100% no-repeat}
+.dg{display:inline-block;width:.68em;height:1.02em;margin:0 -.04em;background:url(../img/ui/digits.webp) calc(var(--d)*11.1111%) 0/1000% 100% no-repeat!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wallet .hn{font-size:30px}.purse .hn{font-size:22px}
 .hn{font-size:1.2em}.fi{width:16px;height:21px}
@@ -239,12 +239,12 @@ h2.sec{color:var(--ink);font-size:19px}
 .nav button:nth-child(odd)[aria-current=page]{border-radius:24px 20px 26px 22px/22px 26px 20px 24px}.nav button:nth-child(even)[aria-current=page]{border-radius:20px 26px 22px 24px/26px 22px 24px 20px}
 
 /* buttons and chips: hand-drawn outline image over the element's own colour, clipped by a matching mask (no offset, text unchanged) */
-.langs button:nth-child(3n+1),.seg button:nth-child(3n+1),.pfil button:nth-child(3n+1),.past button:nth-child(3n+1),.slots button:nth-child(3n+1),.q button:nth-child(3n+1),.wel .wchip:nth-child(3n+1),.wel .wlangs button:nth-child(3n+1){border:4px solid transparent;border-radius:0;transform:none;background-image:url(../img/ui/pc1-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;-webkit-mask:url(../img/ui/pc1-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pc1-m.webp) center/100% 100% no-repeat}
-.btn:nth-child(3n+1),.next:nth-child(3n+1),.open:nth-child(3n+1),.wel .wgo:nth-child(3n+1){border:4px solid transparent;border-radius:0;transform:none;background-image:url(../img/ui/pw1-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;-webkit-mask:url(../img/ui/pw1-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pw1-m.webp) center/100% 100% no-repeat}
-.langs button:nth-child(3n+2),.seg button:nth-child(3n+2),.pfil button:nth-child(3n+2),.past button:nth-child(3n+2),.slots button:nth-child(3n+2),.q button:nth-child(3n+2),.wel .wchip:nth-child(3n+2),.wel .wlangs button:nth-child(3n+2){border:4px solid transparent;border-radius:0;transform:none;background-image:url(../img/ui/pc2-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;-webkit-mask:url(../img/ui/pc2-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pc2-m.webp) center/100% 100% no-repeat}
-.btn:nth-child(3n+2),.next:nth-child(3n+2),.open:nth-child(3n+2),.wel .wgo:nth-child(3n+2){border:4px solid transparent;border-radius:0;transform:none;background-image:url(../img/ui/pw2-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;-webkit-mask:url(../img/ui/pw2-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pw2-m.webp) center/100% 100% no-repeat}
-.langs button:nth-child(3n+3),.seg button:nth-child(3n+3),.pfil button:nth-child(3n+3),.past button:nth-child(3n+3),.slots button:nth-child(3n+3),.q button:nth-child(3n+3),.wel .wchip:nth-child(3n+3),.wel .wlangs button:nth-child(3n+3){border:4px solid transparent;border-radius:0;transform:none;background-image:url(../img/ui/pc3-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;-webkit-mask:url(../img/ui/pc3-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pc3-m.webp) center/100% 100% no-repeat}
-.btn:nth-child(3n+3),.next:nth-child(3n+3),.open:nth-child(3n+3),.wel .wgo:nth-child(3n+3){border:4px solid transparent;border-radius:0;transform:none;background-image:url(../img/ui/pw3-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;-webkit-mask:url(../img/ui/pw3-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pw3-m.webp) center/100% 100% no-repeat}
+.langs button:nth-child(3n+1),.seg button:nth-child(3n+1),.pfil button:nth-child(3n+1),.past button:nth-child(3n+1),.slots button:nth-child(3n+1),.q button:nth-child(3n+1),.wel .wchip:nth-child(3n+1),.wel .wlangs button:nth-child(3n+1){border:4px solid transparent;border-radius:0;transform:none;background-image:url(../img/ui/pc1-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;-webkit-mask:url(../img/ui/pc1-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pc1-m.webp) center/100% 100% no-repeat!important}
+.btn:nth-child(3n+1),.next:nth-child(3n+1),.open:nth-child(3n+1),.wel .wgo:nth-child(3n+1){border:4px solid transparent;border-radius:0;transform:none;background-image:url(../img/ui/pw1-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;-webkit-mask:url(../img/ui/pw1-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pw1-m.webp) center/100% 100% no-repeat!important}
+.langs button:nth-child(3n+2),.seg button:nth-child(3n+2),.pfil button:nth-child(3n+2),.past button:nth-child(3n+2),.slots button:nth-child(3n+2),.q button:nth-child(3n+2),.wel .wchip:nth-child(3n+2),.wel .wlangs button:nth-child(3n+2){border:4px solid transparent;border-radius:0;transform:none;background-image:url(../img/ui/pc2-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;-webkit-mask:url(../img/ui/pc2-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pc2-m.webp) center/100% 100% no-repeat!important}
+.btn:nth-child(3n+2),.next:nth-child(3n+2),.open:nth-child(3n+2),.wel .wgo:nth-child(3n+2){border:4px solid transparent;border-radius:0;transform:none;background-image:url(../img/ui/pw2-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;-webkit-mask:url(../img/ui/pw2-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pw2-m.webp) center/100% 100% no-repeat!important}
+.langs button:nth-child(3n+3),.seg button:nth-child(3n+3),.pfil button:nth-child(3n+3),.past button:nth-child(3n+3),.slots button:nth-child(3n+3),.q button:nth-child(3n+3),.wel .wchip:nth-child(3n+3),.wel .wlangs button:nth-child(3n+3){border:4px solid transparent;border-radius:0;transform:none;background-image:url(../img/ui/pc3-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;-webkit-mask:url(../img/ui/pc3-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pc3-m.webp) center/100% 100% no-repeat!important}
+.btn:nth-child(3n+3),.next:nth-child(3n+3),.open:nth-child(3n+3),.wel .wgo:nth-child(3n+3){border:4px solid transparent;border-radius:0;transform:none;background-image:url(../img/ui/pw3-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;-webkit-mask:url(../img/ui/pw3-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pw3-m.webp) center/100% 100% no-repeat!important}
 .nav button[aria-current=page]{border-radius:24px 20px 26px 22px/22px 26px 20px 24px}
 
 /* six variants, small tilts, so neighbours never match */
@@ -294,7 +294,7 @@ h2.sec.hwd .hw{--k:.5;transform:rotate(-1.2deg);transform-origin:0 60%}
 #feed .card.lead .thumb{--pf:url(../img/ui/pf-2-o.webp);--pm:url(../img/ui/pf-2-m.webp)}
 #feed .card .thumb,#feed .card.lead .thumb{overflow:visible;border-radius:0;box-shadow:none;background:none;margin:12px 14px}
 #feed .card .thumb img,#feed .card.lead .thumb img{position:absolute;left:-12px;top:-10px;width:calc(100% + 24px);height:calc(100% + 20px);border-radius:0;z-index:0;
- -webkit-mask:var(--pm) 0 0/100% 100% no-repeat;mask:var(--pm) 0 0/100% 100% no-repeat}
+ -webkit-mask:var(--pm) 0 0/100% 100% no-repeat;mask:var(--pm) 0 0/100% 100% no-repeat!important}
 #feed .card .thumb::after,#feed .card.lead .thumb::after{content:"";position:absolute;inset:-10px -12px;background:var(--pf) 0 0/100% 100% no-repeat;pointer-events:none;z-index:1}
 #feed .card.lead .thumb .num{background:url(../img/ui/blob-2.webp) center/100% 100% no-repeat!important;color:var(--ink)!important;border-radius:0;width:38px;height:36px;left:-14px;top:-14px;z-index:2;font-size:19px}
 .ncols .card .thumb{height:84px;width:calc(100% - 28px)}
@@ -315,7 +315,7 @@ body{line-height:1.5}
 #feed .xcard{background:none!important;isolation:isolate}
 #feed .xcard::after{content:"";position:absolute;inset:8px -3px -3px;z-index:-1;background:color-mix(in srgb,var(--xb) 24%,transparent);-webkit-mask:var(--wm) 0 0/100% 100% no-repeat;mask:var(--wm) 0 0/100% 100% no-repeat;pointer-events:none}
 #feed .xcard .xp{position:relative;overflow:visible;border:0;border-radius:0;background:none;margin:8px 12px 8px 14px;width:84px;height:84px}
-#feed .xcard .xp img{position:absolute;left:-10px;top:-8px;width:calc(100% + 20px);height:calc(100% + 16px);border-radius:0;-webkit-mask:var(--pm) 0 0/100% 100% no-repeat;mask:var(--pm) 0 0/100% 100% no-repeat}
+#feed .xcard .xp img{position:absolute;left:-10px;top:-8px;width:calc(100% + 20px);height:calc(100% + 16px);border-radius:0;-webkit-mask:var(--pm) 0 0/100% 100% no-repeat;mask:var(--pm) 0 0/100% 100% no-repeat!important}
 #feed .xcard .xp::after{content:"";position:absolute;inset:-8px -10px;background:var(--pf) 0 0/100% 100% no-repeat;pointer-events:none}
 .wide .nav button .hw{--k:.4}.wide .nav button[aria-current="page"] .hw{--k:.44}.wide h2.sec.hwd .hw{--k:.62}.wide .panel h2.hwd .hw{--k:.56}.wide .bhead h1.hwd .hw{--k:.85}.wide #bseg button .hw{--k:.46}
 /* round 2: layout fixes */
@@ -352,7 +352,7 @@ body{line-height:1.5}
 .bell,.mast .bell,#s-today>.mast .bell{width:36px;height:40px}
 .bell .bx img{object-fit:contain}
 .nav{box-shadow:none}.nav::before{display:none}
-.nav button[aria-current=page]{background:url(../img/ui/blob-1.webp) center/88% 90% no-repeat}
+.nav button[aria-current=page]{background:url(../img/ui/blob-1.webp) center/88% 90% no-repeat!important}
 .nav button:nth-child(even)[aria-current=page]{background-image:url(../img/ui/blob-2.webp)}
 .nav button:not([aria-current=page]){opacity:.9}
 /* round 2: card fill stops at the hand-drawn line instead of leaking past it */
@@ -406,7 +406,7 @@ body{line-height:1.5}
 /* round 7: ragged pencil-patch plaques and a scribbled ring behind the active tab (all Recraft) */
 #feed .xcard::after{-webkit-mask:var(--pl) 0 0/100% 100% no-repeat;mask:var(--pl) 0 0/100% 100% no-repeat;border:0;border-image:none;inset:4px -4px -6px;background:color-mix(in srgb,var(--xb) 34%,transparent);border-radius:0}
 #feed .xcard:nth-child(3n+1){--pl:url(../img/ui/pl-1.webp)}#feed .xcard:nth-child(3n+2){--pl:url(../img/ui/pl-2.webp)}#feed .xcard:nth-child(3n){--pl:url(../img/ui/pl-3.webp)}
-.nav button[aria-current=page],.nav button:nth-child(even)[aria-current=page]{background:url(../img/ui/tab-ring.webp) center/96% 100% no-repeat}
+.nav button[aria-current=page],.nav button:nth-child(even)[aria-current=page]{background:url(../img/ui/tab-ring.webp) center/96% 100% no-repeat!important}
 .nav button{height:64px;justify-content:center}
 .nav button .ni,.nav button .hw{transform-origin:center}
 #s-today>.mast{background:var(--paper)}
@@ -428,7 +428,15 @@ body{line-height:1.5}
 #feed .xcard:nth-child(3n+2)::after{-webkit-mask-size:240px 240px,100% 100%;mask-size:240px 240px,100% 100%}
 #feed .xcard:nth-child(3n)::after{-webkit-mask-size:380px 380px,100% 100%;mask-size:380px 380px,100% 100%;-webkit-mask-position:30px 120px,0 0;mask-position:30px 120px,0 0}
 /* round 10: hand-drawn dividers (Recraft) vary per card; a second, finer hatch for every other plaque */
-#feed .xcard::before{height:22px;top:-6px;background:url(../img/ui/dv-1.webp) 0 50%/100% 100% no-repeat}
+#feed .xcard::before{height:22px;top:-6px;background:url(../img/ui/dv-1.webp) 0 50%/100% 100% no-repeat!important}
 #feed .xcard:nth-child(3n+2)::before{background-image:url(../img/ui/dv-2.webp)}
 #feed .xcard:nth-child(3n)::before{background-image:url(../img/ui/dv-3.webp)}
 #feed .xcard:nth-child(even)::after{-webkit-mask-image:url(../img/ui/hatch-2.webp),var(--pl);mask-image:url(../img/ui/hatch-2.webp),var(--pl)}
+/* round 11: three different pen frames, a third hatch direction, margin-note arrows (Recraft) */
+#feed .card .thumb::after,#feed .card.lead .thumb::after{background-image:url(../img/ui/fr-x1.webp);inset:-12px -14px;opacity:1}
+#feed .card:nth-child(3n+2) .thumb::after,#feed .card.lead .thumb::after{background-image:url(../img/ui/fr-x2.webp)}
+#feed .card:nth-child(3n) .thumb::after{background-image:url(../img/ui/fr-x3.webp)}
+#feed .xcard:nth-child(3n)::after{-webkit-mask-image:url(../img/ui/hatch-3.webp),var(--pl);mask-image:url(../img/ui/hatch-3.webp),var(--pl)}
+#feed .xcard:nth-child(3n+1){background:url(../img/ui/note-1.webp) 56% 100%/46px auto no-repeat!important}
+#feed .xcard:nth-child(3n+2){background:url(../img/ui/note-2.webp) 6% 100%/42px auto no-repeat!important}
+#feed .xcard:nth-child(3n){background:url(../img/ui/note-3.webp) 60% 100%/38px auto no-repeat!important}
