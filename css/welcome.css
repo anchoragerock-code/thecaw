@@ -271,11 +271,11 @@ h2.sec{color:var(--ink);font-size:19px}
 .hw{--k:.42;display:block;width:calc(var(--w)*var(--k)*1px);height:calc(var(--h)*var(--k)*1px);max-width:100%;pointer-events:none;-webkit-user-select:none;user-select:none}
 h1.hwd,h2.hwd{display:flex;align-items:center}
 h2.sec.hwd{margin:30px 18px 10px;min-height:38px}
-h2.sec.hwd .hw{--k:.5;transform:rotate(-1.2deg);transform-origin:0 60%}
+h2.sec.hwd .hw{--k:.42;transform:rotate(-1.2deg);transform-origin:0 60%}
 .panel h2.hwd,.about h2.hwd{margin:0 0 10px}
-.panel h2.hwd .hw{--k:.55;transform:rotate(-.8deg)}
+.panel h2.hwd .hw{--k:.5;transform:rotate(-.8deg)}
 .panel:nth-child(even) h2.hwd .hw{transform:rotate(.9deg)}
-.bhead h1.hwd .hw{--k:.7;transform:rotate(-1.5deg);transform-origin:0 60%}
+.bhead h1.hwd .hw{--k:.6;transform:rotate(-1.5deg);transform-origin:0 60%}
 .nav button .hw{--k:.31;margin:1px auto 0}
 .nav button[aria-current="page"] .hw{--k:.34}
 #bseg button .hw{--k:.37;margin:0 auto}
@@ -444,7 +444,7 @@ body{line-height:1.5}
 /* hand-lettered extras: radio title, about intro, musicians call; blocks tilt a little (rows themselves stay level) */
 .cr h2.hwd .hw{--k:.55;transform:rotate(-1.2deg);transform-origin:0 60%}
 .cr .crcall b.hwd{display:flex;margin-bottom:6px}.cr .crcall b.hwd .hw{--k:.55;transform:rotate(-1deg);transform-origin:0 60%}
-.about h2.hwd .hw{--k:.68;transform:rotate(-1deg);transform-origin:0 60%}
+.about h2.hwd .hw{--k:.5;transform:rotate(-1deg);transform-origin:0 60%}
 #s-today,#s-badges,#s-about,#s-radio{overflow-x:hidden}
 .about section:nth-child(odd),.panel:nth-child(odd){transform:rotate(-.35deg)}
 .about section:nth-child(even),.panel:nth-child(even){transform:rotate(.4deg)}
