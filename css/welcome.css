@@ -401,3 +401,5 @@ body{line-height:1.5}
 .nav button .ni{filter:contrast(1.15)}
 /* round 6: one thin crossed-corner marker frame for some photos; its crossings sit outside the picture */
 #feed .card:nth-child(3n+2):not(.lead) .thumb::after{background-image:url(../img/ui/frame-c.webp);inset:-13px -14px}
+#feed .card.lead .thumb{margin:14px 18px}
+#s-today .sub{padding-right:56px}
