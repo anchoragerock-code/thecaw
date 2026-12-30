@@ -7,6 +7,8 @@ const src = path.join(here, 'widgets', 'android');
 const app = path.join(here, 'android', 'app', 'src', 'main');
 if (!fs.existsSync(app)) throw new Error('run `npx cap add android` first');
 fs.cpSync(path.join(src, 'java'), path.join(app, 'java'), { recursive: true });
+// the approved crow artwork first (launcher icons, splash, notification icon, widget crow), then the widgets' own resources
+fs.cpSync(path.join(here, 'assets', 'android', 'res'), path.join(app, 'res'), { recursive: true });
 fs.cpSync(path.join(src, 'res'), path.join(app, 'res'), { recursive: true });
 const mf = path.join(app, 'AndroidManifest.xml');
 let x = fs.readFileSync(mf, 'utf8');
