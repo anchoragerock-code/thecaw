@@ -22,6 +22,9 @@ npx cap open android  # Android Studio
 - iOS Kids Category: age band 9-11 (check 6-8), no third-party SDKs for analytics or ads. Support URL https://thecaw.app, privacy URL https://thecaw.app/privacy.html.
 - Android: `POST_NOTIFICATIONS` (added by the notifications plugin), small notification icon `ic_stat_caw` (placeholder silhouette is in `native/widgets/android/res/drawable`). Target the API level Google requires at submission time. Families policy: declare audience 6-12, no ads.
 
+## Artwork (2026-12-30)
+Approved crow drawings are in `native/assets/src`; `python3 native/make-assets.py` turns them into `native/assets/android/res` (adaptive and legacy launcher icons on teal #317F98, cream splash with the crow, white notification icon, widget crow) and `native/assets/store` (1024 px icon for the App Store, 512 px icon and 1024x500 feature graphic for Google Play). `apply-android.mjs` copies the Android part into the project. If the design thread publishes a different final icon, replace the files in `assets/src` and run the script again.
+
 ## Weekly content (done)
 The app ships with the issues that existed at build time. At every start `js/native.js` fetches `https://thecaw.app/data.js`; if the list of issues (week and status) differs, it saves the new file on the phone and restarts once. Photos missing inside the app are loaded from thecaw.app (the page's CSP allows `https://thecaw.app` for images and requests). Offline, the saved or shipped copy is used. Only our own site is contacted, no personal data is sent.
 
@@ -32,4 +35,4 @@ The app ships with the issues that existed at build time. At every start `js/nat
 iOS widgets (WidgetKit) come after the Android build is accepted by Google.
 
 ## Not done yet
-iOS widgets, final crow artwork for the widgets, icons and splash for the stores, replacing the "hold 3 seconds" check with a harder one if Apple asks, the vibration on/off switch in About, store listing for iOS.
+iOS widgets, iOS icon and splash wiring (the 1024 px icon is in assets/store), replacing the "hold 3 seconds" check with a harder one if Apple asks, the vibration on/off switch in About, store listing for iOS.

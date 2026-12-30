@@ -6,8 +6,8 @@ import android.content.Context;
 import android.widget.RemoteViews;
 import app.thecaw.R;
 
-/** Widget 2: the crow. For now the crow is the app icon; the final drawing, costume and feather count come with the crow redesign
- *  (the app will write them to shared preferences "caw_widgets" through a small plugin). */
+/** Widget 2: the crow. The crow is the approved drawing with the newspaper (drawable crow_widget); the costume and feather count will be added
+ *  later (the app will write them to shared preferences "caw_widgets" through a small plugin). */
 public class CrowWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) {
