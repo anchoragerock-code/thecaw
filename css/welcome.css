@@ -343,3 +343,7 @@ body{line-height:1.5}
 #s-today .sec::after{content:"";display:block;width:110px;height:22px;margin-top:-2px;background:url(../img/ui/doodle-wave.webp) no-repeat left/contain;transform:rotate(-1.5deg)}
 .panel:nth-of-type(2n)::after{content:"";position:absolute;right:10px;top:-10px;width:30px;height:30px;background:url(../img/ui/doodle-spark.webp) no-repeat center/contain}
 .panel{position:relative}
+.how b{border:0!important;border-radius:0!important;background:var(--sun)!important;padding:6px 14px!important;border-image:url(../img/ui/chip-1.webp) 40/10px stretch!important}
+.how li:nth-child(2) b{border-image-source:url(../img/ui/chip-2.webp)!important;transform:rotate(2deg)}
+.how li:nth-child(1) b{transform:rotate(-2.5deg)}
+.how li.big b{border-image-source:url(../img/ui/chip-3.webp)!important;transform:rotate(1deg)}
