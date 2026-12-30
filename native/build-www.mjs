@@ -12,7 +12,7 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 const copy = (rel) => { const s = path.join(root, rel); if (!fs.existsSync(s)) throw new Error('missing ' + rel); fs.cpSync(s, path.join(out, rel), { recursive: true }); };
 for (const f of ['index.html', 'i18n.js', 'data.js', 'privacy.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'crow-head.svg']) copy(f);
-for (const d of ['css', 'js', 'fonts', 'about']) copy(d);
+for (const d of ['css', 'js', 'fonts', 'about', 'img']) copy(d);
 copy('radio/radio.js'); copy('radio/tracks.json');
 // issues: the text of every issue is inside data.js; only the photos are copied (issue.json, translations and review pages stay out).
 // The service worker is not shipped: the app itself is the offline copy.
