@@ -140,3 +140,12 @@ h2.sec{color:var(--ink);font-size:19px}
 /* hand-drawn frames (Recraft): the pen scribble replaces the plain CSS outline */
 .card,.quizcard,.about section,.item,.panel,.stats,.cow,.ev,.badge,.sbox,.gnote,.qres,.wel .wbox{border-image:url(../img/ui/frame-card.webp) 40/12px/0 stretch}
 .btn,.next,.open,.langs button,.seg button,.slots button,.q button,.past button,.pfil button,.wel .wchip,.wel .wgo,.wel .wlangs button{border-image:url(../img/ui/frame-pill.webp) 34/10px/0 stretch}
+
+/* drawn badges and feather */
+.badge .ic.bimg{width:64px;height:64px;border:0;background:none;border-radius:0}
+.badge .ic.bimg img{width:100%;height:100%;object-fit:contain}
+.badge.off .ic.bimg img{filter:grayscale(1);opacity:.45}
+.fi{object-fit:contain}
+@keyframes fsway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(9deg) translateY(-1px)}}
+.wallet .fi,.purse .fi{transform-origin:50% 90%;animation:fsway 3.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.wallet .fi,.purse .fi{animation:none}}

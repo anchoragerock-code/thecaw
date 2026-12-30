@@ -107,6 +107,7 @@ function crowSVG(eq,o){
   }
   return `<span class="cl${o.sleep?' zz':''}${o.flip?' fl':''}">${h}</span>`;
 }
+const BN={first:1,nest:2,bookworm:3,raven:4,explorer:5,globe:6,hunter:7,quiz:8};
 const ICON={
  first:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/>',
  nest:'<path d="M3 13h18c0 4-4 7-9 7s-9-3-9-7z"/><ellipse cx="9" cy="11" rx="2.2" ry="2.8"/><ellipse cx="14" cy="10.5" rx="2.2" ry="2.8"/>',
@@ -118,7 +119,7 @@ const ICON={
  feather:'<path d="M20 4C10 4 5 10 5 19l2 1c1-6 5-10 11-12-5 3-8 6-9 10 7 0 11-6 11-14z"/>',
  quiz:'<path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 1-1 1.7V15"/><path d="M12 18.5v.5"/>'
 };
-const FEATHER='<svg width="22" height="30" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2C5 8 4 18 9 26l3 4 3-4c5-8 4-18-3-24z" fill="#2F3FE0" stroke="#14132B" stroke-width="1.6"/><path d="M12 6v24M12 12l-4-3M12 17l-5-3M12 12l4-3M12 17l5-3" stroke="#14132B" stroke-width="1.2" fill="none"/></svg>';
+const FEATHER='<img class="fi" src="img/ui/feather.webp" alt="" aria-hidden="true">';
 function mapSVG(cs){
   const land=[
    '15,25 40,20 85,18 120,30 125,40 100,65 83,73 98,82 75,68 62,58 55,42 30,32',
@@ -284,7 +285,7 @@ function derive(){
 
 function bigCrow(){return `<img class="bigcrow" src="img/crow-big${IS&&IS.theme==='christmas'?'-santa':''}.webp" alt="">`}
 function crow(size,o,sleep,nobg,flip){const eq=IS&&IS.theme==='christmas'&&!st.eq.hat&&!st.eq.costume?Object.assign({},st.eq,{hat:'santa'}):st.eq;return `<span class="crow" style="width:${size}px;height:${size}px">${crowSVG(eq,{sleep,flip,bg:size>=90&&!nobg})}</span>`}
-const FI='<svg class="fi" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2C5 8 4 18 9 26l3 4 3-4c5-8 4-18-3-24z" fill="#2F3FE0" stroke="#14132B" stroke-width="1.8"/><path d="M12 6v24M12 12l-4-3M12 17l-5-3M12 12l4-3M12 17l5-3" stroke="#14132B" stroke-width="1.3" fill="none"/></svg>';
+const FI='<img class="fi" src="img/ui/feather.webp" alt="" aria-hidden="true">';
 const mins=s=>Math.max(1,Math.round((s.body||[]).join(' ').split(/\s+/).length/100));
 
 /* Saturday quiz: 5 questions from this week's news (spread over the issue), pass with 3. */
@@ -392,7 +393,7 @@ function renderBadges(D){
   $('nextb').textContent=nb?_t('nextb',nb.n,nb.r,nb.v,nb.m,nb.f):'';
   $('bcount').textContent=_t('bcount',D.got);
   $('bgrid').innerHTML=D.B.map(b=>`<div class="badge${b.on?'':' off'}">
-    <span class="ic" style="background:${b.on?'#FFC400':'var(--card)'}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[b.id]}</svg></span>
+    <span class="ic bimg"><img src="img/ui/badge-${BN[b.id]}.webp" alt="" loading="lazy"></span>
     <b>${b.n}</b><span>${b.r}</span>
     <span class="got" style="color:var(--muted)">${_t('plusF',b.f)}</span>${b.on?`<span class="got">${_t('gotIt')}</span>`:(b.m>1?`<span class="pb"><i style="width:${b.v/b.m*100}%"></i></span><span>${_t('vOfM',b.v,b.m)}</span>`:'<span>'+_t('notYet')+'</span>')}</div>`).join('');
   const cs=[...D.countries];
