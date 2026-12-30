@@ -10,7 +10,10 @@ After every step the agent (or the orchestrator) logs it: `python3 tools/pipelin
 | `orchestrator.md` | M | runs the flow |
 | `scout.md` | S | 1 |
 | `author.md` | L | 2 |
+| `researcher.md` | M | before 2 (finds sources) and with 3 (deep check of doubtful claims) |
 | `checker.md` | M | 3 (and again after translation) |
+| `educator.md` | M | after 3 (children's-teacher read: level, hooks, quiz) |
+| `editor.md` | M | after the educator, and over ru/sr after translation: edits the text itself |
 | `translator.md` | M | 4 |
 | `assets.md` | S | 5 |
 | `visual-tester.md` | M (vision) | 6 |
