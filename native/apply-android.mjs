@@ -24,8 +24,9 @@ console.log('widgets applied to', mf);
 const gp = path.join(app, '..', '..', 'build.gradle');
 let g = fs.readFileSync(gp, 'utf8');
 if (!g.includes('CAW_KEYSTORE')) {
-  g = g.replace('versionCode 1', "versionCode (System.getenv('CAW_VERSION_CODE') ?: '1') as int")
-       .replace('versionName "1.0"', "versionName (System.getenv('CAW_VERSION_NAME') ?: '1.0')")
+  g = g.replace('versionCode 1', 'versionCode cawVersionCode')
+       .replace('versionName "1.0"', 'versionName cawVersionName')
+       .replace('android {', "def cawVersionCode = Integer.parseInt(System.getenv('CAW_VERSION_CODE') ?: '1')\ndef cawVersionName = System.getenv('CAW_VERSION_NAME') ?: '1.0'\n\nandroid {")
        .replace('    buildTypes {', `    signingConfigs {
         release {
             if (System.getenv('CAW_KEYSTORE')) {
@@ -38,6 +39,6 @@ if (!g.includes('CAW_KEYSTORE')) {
     }
     buildTypes {`)
        .replace('        release {\n            minifyEnabled false', "        release {\n            if (System.getenv('CAW_KEYSTORE')) { signingConfig signingConfigs.release }\n            minifyEnabled false");
-  if (!g.includes('signingConfigs.release') || !g.includes('CAW_VERSION_CODE')) throw new Error('build.gradle did not match the expected template');
+  if (!g.includes('signingConfigs.release') || !g.includes('cawVersionCode')) throw new Error('build.gradle did not match the expected template');
   fs.writeFileSync(gp, g);
 }
