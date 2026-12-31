@@ -521,3 +521,6 @@ body{line-height:1.5}
 .hero figcaption,.pick span,.word small,.orig small{font-size:13.5px}
 .slots button:nth-child(odd),.seg button:nth-child(odd){transform:rotate(-.9deg)}.slots button:nth-child(even),.seg button:nth-child(even){transform:rotate(.7deg)}
 .orig .open{padding-top:4px;padding-bottom:4px}
+
+/* long rubric names (ru/sr "Dinosaurs and ancient world") must wrap inside the card, not run past the screen */
+.shit .chip,#feed .card .chip{white-space:normal;max-width:100%;overflow-wrap:anywhere}

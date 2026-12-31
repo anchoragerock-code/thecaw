@@ -17,6 +17,7 @@ After every step the agent (or the orchestrator) logs it: `python3 tools/pipelin
 | `translator.md` | M | 4 |
 | `assets.md` | S | 5 |
 | `visual-tester.md` | M (vision) | 6 |
+| `typesetter.md` | M (vision) | after every weekly build and every UI change: walks all issues x languages x devices and fixes layout |
 | `taste-critic.md` | M (vision) | before ANY visual goes to Narek (art, animation, app screens) |
 | `coder.md`, `code-reviewer.md` | M | app changes, separate flow |
 | `character-artist.md` | M | mascot and costume changes only |
