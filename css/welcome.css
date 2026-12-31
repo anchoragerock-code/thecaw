@@ -499,7 +499,7 @@ body{line-height:1.5}
 .crcall{border:14px solid transparent;border-image:url(../img/ui/fr-1.webp) 36/12px/0 stretch;border-radius:0;background-clip:padding-box}
 .crprev,.crnext{border:4px solid transparent;border-radius:0;box-shadow:none;background-color:var(--paper);background-image:url(../img/ui/pc3-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;-webkit-mask:url(../img/ui/pc3-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pc3-m.webp) center/100% 100% no-repeat}
 /* round 6b: filled buttons are scribbled marker pills drawn in Recraft */
-.rbar .dark,.safe,#s-read .row .chip{background:url(../img/ui/pill-green.webp) center/100% 100% no-repeat!important;-webkit-mask:none!important;mask:none!important;border:0;color:var(--paper)!important;text-shadow:0 0 3px #123}
+.rbar .dark,.safe,#s-read .row .chip{background:url(../img/ui/pill-green.webp) center/100% 100% no-repeat!important;-webkit-mask:none!important;mask:none!important;border:0;color:var(--paper)!important;text-shadow:0 0 3px var(--ink)}
 .rbar .dark{padding:0 20px 0 14px}.safe{padding:6px 14px}#s-read .row .chip{padding:5px 16px}
 .next:not([disabled]),.open{background:url(../img/ui/pill-yellow.webp) center/100% 100% no-repeat!important;-webkit-mask:none!important;mask:none!important;border:0!important;padding-left:22px;padding-right:22px}
 .rbar .dark,.safe,#s-read .row .chip{background:url(../img/ui/pill-green.webp) center/100% 100% no-repeat,var(--leaf)!important;-webkit-mask:url(../img/ui/pc2-m.webp) center/100% 100% no-repeat!important;mask:url(../img/ui/pc2-m.webp) center/100% 100% no-repeat!important}
