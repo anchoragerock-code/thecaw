@@ -524,3 +524,29 @@ body{line-height:1.5}
 
 /* long rubric names (ru/sr "Dinosaurs and ancient world") must wrap inside the card, not run past the screen */
 .shit .chip,#feed .card .chip{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+
+/* layout-guard 2026-12-31: no overlaps, fills stay inside the pen frame, text keeps off the frame, no dead gaps */
+/* the colour fill starts inside the pen line (border 8px) and has no rounded corner of its own, so it cannot spill out of a hand-drawn frame */
+.card,.quizcard,.about section,.item,.panel,.stats,.cow,.ev,.badge,.sbox,.gnote,.qres,.wel .wbox{border-width:14px!important;border-radius:4px!important;background-clip:padding-box!important}
+.cow,.ev,.sbox{padding:2px 6px}
+.quizcard{padding:4px 6px;margin:6px 18px 0}
+.phone.xmas .quizcard{background:color-mix(in srgb,var(--red) 22%,var(--paper))!important;color:var(--ink)}
+.phone.xmas .quizcard *{color:var(--ink)}
+.end{margin-top:10px}#coming{padding-bottom:4px}
+/* headings never creep under the block above */
+#s-today h2.sec.hwd,#s-today h2.sec{margin-top:18px}
+#cowbox h2.sec.hwd,#cowbox h2.sec{margin-top:16px}
+/* the heading "Crow of the week" is already above the card: no second label inside it */
+.cow small{display:none}
+/* a short line like "1 мин" or "20 мин · 1 тарелка" is never torn apart; margin-note arrows get their own strip under the text */
+#feed .xm,#feed .card .meta{overflow-wrap:normal}
+#feed .xcard{padding-bottom:40px}
+#feed .xcard:nth-child(3n+1){background-size:34px auto!important}#feed .xcard:nth-child(3n+2){background-size:32px auto!important}#feed .xcard:nth-child(3n){background-size:26px auto!important}
+#feed .xcard:nth-child(3n+1){background-position:92% 100%!important}#feed .xcard:nth-child(3n+2){background-position:88% 100%!important}#feed .xcard:nth-child(3n){background-position:94% 100%!important}
+/* two-column rows: long rubric names wrap inside their own column */
+.ncols .card{min-width:0}.ncols .card .row{display:block;max-width:100%}.ncols .card .chip{display:block;white-space:normal;overflow-wrap:anywhere;hyphens:auto;line-height:1.2}
+.ncols .card .meta{display:block}
+#feed{padding-bottom:14px}
+#sinput,input[type=search],#s-today input{text-overflow:ellipsis}
+#s-today input::placeholder{text-overflow:ellipsis;font-size:15px}
+#srch{text-overflow:ellipsis;min-width:0;font-size:15px}#srch::placeholder{text-overflow:ellipsis;font-size:14px}

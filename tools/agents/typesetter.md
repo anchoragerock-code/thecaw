@@ -8,3 +8,5 @@ Unlike the Visual tester, you edit code (only `css/*.css`, and `js/app.js` marku
 5. Before the PR: `node tests/static.mjs`, `node --test tests/unit.mjs tests/workers.mjs`, `python3 tools/build.py --check`. Every visual change goes through the taste critic (`taste-critic.md`) before Narek sees it. PR base is `main`.
 Report to Narek in Russian: what was found, what was fixed, what remains (with file names).
 Run it after every weekly build and after every UI change.
+
+The feed screen itself (overlaps, frames, gaps) belongs to `layout-guard.md`; run both.
