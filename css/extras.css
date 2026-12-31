@@ -128,3 +128,4 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 .about .btn,.about a{font-weight:400}
 .about p,.about figcaption{font-weight:400}
 .about h2{font-size:22px}
+.about .ab p,.about section p{font-size:16px;line-height:1.4}.about .btn{font-size:16px}.about figcaption{font-size:13.5px}
