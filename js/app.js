@@ -300,6 +300,8 @@ function quizQs(I){
 const quizOpen=()=>{const d=new Date(IS.date+'T00:00:00');return isNaN(d)||Date.now()>=d.getTime()||st.early};
 const PASS=()=>Math.ceil(quizQs().length*0.6);
 
+/* glue a number to the word after it, and a one-letter word to the next one, so lines never break between them */
+function nbText(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);for(let n;(n=w.nextNode());){const t=n.textContent;if(t.length<3)continue;const u=t.replace(/(\d\.?)[ ](?=[^\s\d])/g,'$1\u00A0').replace(/(^|[ \u00A0])([A-Za-zА-Яа-яЁё])[ ](?=\S)/g,'$1$2\u00A0');if(u!==t)n.textContent=u}}
 function renderFeed(D){
   const n=IS.news.length;
   const CW=IS.cow;$('mcrow').innerHTML=CW?`<span class="crow cwh"><img src="${esc(CW.src)}" alt="${esc(_t('cowH'))}"></span>`:`<span class="crow cwh"><img src="img/${IS.theme==='christmas'?'crow-head-santa':'crow-head'}.webp" alt=""></span>`;
@@ -320,14 +322,14 @@ function renderFeed(D){
     <span class="thumb">${s.img?`<img src="${esc(s.img)}" alt="" loading="lazy">`:''}<span class="num" style="background:${c.bg};color:${c.fg}">${i+1}</span></span>
     <span class="body"><span class="row"><span class="chip" style="background:${c.bg};color:${c.fg}">${c.l}</span><span class="place">${esc(I18.country(s.country))}</span></span>
     <h3>${esc(s.headline)}</h3>
-    <span class="meta">${esc(s.source&&s.source.name)} · ${mins(s)} ${_t('min')}${isRead(s.key)?'<span class="done">'+_t('readTag')+'</span>':''}</span></span></button>`};
+    <span class="meta">${esc(s.source&&s.source.name)} · ${mins(s)}\u00A0${_t('min')}${isRead(s.key)?'<span class="done">'+_t('readTag')+'</span>':''}</span></span></button>`};
    const kick=c.k||(k[0]==='r'?I18.kick(s.t,(c.l.charAt(0)+c.l.slice(1).toLowerCase())+' pick!'):_t('funKick'));
    const sub=s.t==='on_this_day'?(s.year?_t('inYear',s.year):''):s.t==='prank'&&s.year?[s.year,s.where].filter(Boolean).join(' · '):s.t==='recipe'?[s.time,s.serves?_t('serves',s.serves):''].filter(Boolean).join(' · '):s.t==='joke'?_t('jokesN',(s.jokes||[]).length):s.age?_t('age',s.age):'';
    return {n:0,h:`<button class="xcard${isRead(s.key)?' read':''}${xi++%2?' tl':' tr'}" data-k="${s.key}" style="--xb:${c.bg};--xf:${c.fg}">
     <span class="xk">${esc(kick)}</span>
-    <span class="xrow"><span class="xb"><h3>${esc(String(s.headline).replace(/^(Movie|Book|App|Game|Album|Music) pick:\s*|^On this day:\s*/i,'').replace(/^./,c=>c.toUpperCase()))}</h3>${s.dek?`<span class="xd">${esc(s.dek)}</span>`:''}<span class="xm">${esc(sub)}${isRead(s.key)?' <b>'+_t('doneTag')+'</b>':''}</span></span>
+    <span class="xrow"><span class="xb"><h3>${esc(String(s.headline).replace(/^(Movie|Book|App|Game|Album|Music) pick:\s*|^On this day:\s*/i,'').replace(/^./,c=>c.toUpperCase()))}</h3>${s.dek?`<span class="xd">${esc(s.dek)}</span>`:''}<span class="xm">${esc(String(sub).replace(/(\d)\s+(?=\S)/g,'$1\u00A0'))}${isRead(s.key)?' <b>'+_t('doneTag')+'</b>':''}</span></span>
     ${s.img?`<span class="xp"><img src="${esc(s.img)}" alt="" loading="lazy"></span>`:''}</span></button>`}});
-  let fh='',grp='';const flush=()=>{if(grp){fh+=`<div class="ncols">${grp}</div>`;grp=''}};FP.forEach(p=>{if(p.n&&!p.lead)grp+=p.h;else{flush();fh+=p.h;if(p.lead)fh+='<img class="sitcrow" src="img/crow-sit.webp" alt="">'}});flush();$('feed').innerHTML=fh;
+  let fh='',grp='';const flush=()=>{if(grp){fh+=`<div class="ncols">${grp}</div>`;grp=''}};FP.forEach(p=>{if(p.n&&!p.lead)grp+=p.h;else{flush();fh+=p.h;if(p.lead)fh+='<img class="sitcrow" src="img/crow-sit.webp" alt="">'}});flush();$('feed').innerHTML=fh;nbText($('feed'));
 
   $('comingw').hidden=!IS.coming.length;
   $('coming').innerHTML=IS.coming.map(e=>{const k=CK[e.kind]||CK.other,d=new Date(e.date+'T12:00:00'),d2=e.end?new Date(e.end+'T12:00:00'):null;
@@ -341,7 +343,7 @@ function renderFeed(D){
   if(IS.extra.length){$('extrah').textContent=_t('extraH');$('extrasub').textContent=passed?_t('extraGot'):_t('extraSub');
    $('extra').innerHTML=passed?IS.extra.map((s,i)=>{const c=T[s.t];return `<button class="xtra${isRead(s.key)?' read':''}" data-k="${s.key}">
     <span class="xtk"><span class="chip" style="background:${c.bg};color:${c.fg}">${c.l}</span> ${esc(_t('extraOf',i+1,IS.extra.length))}${isRead(s.key)?' <b>'+_t('doneTag')+'</b>':''}</span>
-    <span class="xtr"><span class="xtb"><h3>${esc(s.headline)}</h3>${s.dek?`<span class="xd">${esc(s.dek)}</span>`:''}<span class="xm">${esc(s.source&&s.source.name||'')} · ${mins(s)} ${_t('min')}</span></span>${s.img?`<span class="xtp"><img src="${esc(s.img)}" alt="" loading="lazy"></span>`:''}</span></button>`}).join('')
+    <span class="xtr"><span class="xtb"><h3>${esc(s.headline)}</h3>${s.dek?`<span class="xd">${esc(s.dek)}</span>`:''}<span class="xm">${esc(s.source&&s.source.name||'')} · ${mins(s)}\u00A0${_t('min')}</span></span>${s.img?`<span class="xtp"><img src="${esc(s.img)}" alt="" loading="lazy"></span>`:''}</span></button>`}).join('')
    :`<button class="xtra locked" data-go="quiz"><span class="xtk">${esc(_t('extraH'))}</span><span class="xtb"><h3>${esc(_t('extraLocked'))}</h3></span></button>`}
   const full=isFull(IS);
   $('endh').textContent=full?_t('endFull'):_t('endNot');
@@ -453,7 +455,7 @@ function render(){
   nb.forEach(b=>st.seen.push(b.id));
   st.seen=st.seen.filter(id=>D.B.find(b=>b.id===id&&b.on));
   if(nb.length)toast(_t('newBadge',nb.map(b=>b.n).join(', '),nb.reduce((a,b)=>a+b.f,0)),D);
-  save();renderFeed(D);renderBadges(D);renderShop(D);
+  save();renderFeed(D);nbText($('s-today'));renderBadges(D);renderShop(D);
 }
 
 /* Support and collaboration: both open only after a small grown-up check. Set DONATE_URL when the donation page exists. */

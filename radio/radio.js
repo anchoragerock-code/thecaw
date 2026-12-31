@@ -94,16 +94,35 @@ body.crp .screen{padding-bottom:64px}
 .cr .rkeys{margin-top:10px;background:none;box-shadow:none;padding:0}
 .cr .rkeys button{background:var(--cream);border:3px solid var(--ink);box-shadow:none;border-radius:999px;color:var(--ink)}
 .cr .rkeys .crbig{background:var(--sun)}
-.cr .crnow.on .rkeys .crbig{box-shadow:none;transform:none;background:var(--butter)}
+.cr .crnow.on .rkeys .crbig{box-shadow:none;transform:none}
 .cr .rkeys button:active{transform:translateY(2px);box-shadow:none}
 
-@media (prefers-reduced-motion:reduce){.cr .crwave.on i{animation:none;height:7px}.cr .rcrow.on{animation:none}.cr .rscale b{transition:none}.cr .rkeys button{transition:none}}
+/* equalizer and player keys are pen drawings (Recraft), the window of the radio holds the bars, nothing is a CSS shape */
+.cr .crt{display:none}
+.cr .crnow.on .rdial,.cr .rdial{background:none!important}
+.cr .rdial{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:5% 7% 4%}
+.cr .crwave{position:relative;display:block;width:100%;height:100%}
+.cr .crwave img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:100%;object-fit:contain;transform:translateX(-50%);transform-origin:50% 100%}
+.cr .crwave img{filter:drop-shadow(0 0 .7px var(--ink)) drop-shadow(0 0 .7px var(--ink))}.cr .crwave .eqb{opacity:0}.cr .crwave .eqa{opacity:1}
+.cr .crwave.on .eqa{animation:eqa .9s steps(1,end) infinite}.cr .crwave.on .eqb{animation:eqb .9s steps(1,end) infinite}
+@keyframes eqa{0%{opacity:1;transform:translateX(-50%) scaleY(1)}33%{opacity:0}66%{opacity:1;transform:translateX(-50%) scaleY(.78)}}
+@keyframes eqb{0%{opacity:0}33%{opacity:1;transform:translateX(-50%) scaleY(.92)}66%{opacity:0}}
+.cr .rkeys{gap:10px;align-items:center}
+.cr .rkeys button{height:62px;border:5px solid transparent;border-radius:0;box-shadow:none;background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;color:var(--ink);font:400 18px/1 'Pangolin','PT Serif',serif}
+.cr .rkeys .crprev{background-color:var(--cream);background-image:url(img/ui/pc3-o.webp);-webkit-mask:url(img/ui/pc3-m.webp) center/100% 100% no-repeat;mask:url(img/ui/pc3-m.webp) center/100% 100% no-repeat}
+.cr .rkeys .crnext{background-color:var(--cream);background-image:url(img/ui/pc3-o.webp);-webkit-mask:url(img/ui/pc3-m.webp) center/100% 100% no-repeat;mask:url(img/ui/pc3-m.webp) center/100% 100% no-repeat}
+.cr .rkeys .crbig{background-color:var(--sun);background-image:url(img/ui/pc3-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;-webkit-mask:url(img/ui/pc3-m.webp) center/100% 100% no-repeat;mask:url(img/ui/pc3-m.webp) center/100% 100% no-repeat}
+.cr .crnow.on .rkeys .crbig{background-color:var(--butter)}
+.cr .rkeys button .ri{width:auto;height:24px;flex:none;display:block;pointer-events:none}
+.cr .rkeys button:disabled{opacity:.7}
+
+@media (prefers-reduced-motion:reduce){.cr .crwave.on .eqa,.cr .crwave.on .eqb{animation:none}.cr .rcrow.on{animation:none}.cr .rscale b{transition:none}.cr .rkeys button{transition:none}}
 `;
   const ICON = {
-    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
-    stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>',
-    next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l9 6-9 6zM15 6h3v12h-3z"/></svg>',
-    prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6l-9 6 9 6zM6 6h3v12H6z"/></svg>'
+    play: '<img class="ri" src="img/ui/rp-play.webp" alt="" draggable="false">',
+    stop: '<img class="ri" src="img/ui/rp-stop.webp" alt="" draggable="false">',
+    next: '<img class="ri" src="img/ui/rp-next.webp" alt="" draggable="false">',
+    prev: '<img class="ri" src="img/ui/rp-prev.webp" alt="" draggable="false">'
   };
   /* Full shuffle without repeats. Tracks marked "feature" (DaVinci's Carousel) get every 5th slot,
      and the rest fill the other four, each pool reshuffling only when it runs out. */
@@ -293,7 +312,7 @@ body.crp .screen{padding-bottom:64px}
           <div class="rmain"><div class="rgrille" aria-hidden="true"></div>
             <div class="rright"><div class="rbezel"><div class="rdial"><small class="crlab">${t('ready')}</small>
               <div class="rnums" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div><div class="rscale" aria-hidden="true"><b></b></div>
-              <div><div class="crt">♪</div><div class="cra"></div></div><div class="crwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+              <div><div class="crt">♪</div><div class="cra"></div></div><div class="crwave" aria-hidden="true"><img class="eqa" src="img/ui/eq-1.webp" alt="" draggable="false"><img class="eqb" src="img/ui/eq-2.webp" alt="" draggable="false"></div></div></div>
             </div></div>
           <div class="rkeys"><button class="crprev" aria-label="${t('prev')}">${ICON.prev}</button><button class="crbig">${ICON.play}${t('on')}</button><button class="crnext" aria-label="${t('skip')}">${ICON.next}</button></div>
         </div>
