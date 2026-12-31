@@ -123,3 +123,8 @@ details.grown a,.note a{color:var(--ink);font-weight:700}
 .phone.xmas .end{border-color:var(--forest);background:var(--sand)}
 .phone.xmas .nav button[aria-current="page"] svg{fill:var(--gold-deep)}
 
+/* About page: one live-text family (Pangolin), no PT Serif mix */
+.about,.about p,.about a,.about h2,.about button,.about .btn,.about figcaption,.albox p,.albox button{font-family:'Pangolin','PT Serif',serif}
+.about .btn,.about a{font-weight:400}
+.about p,.about figcaption{font-weight:400}
+.about h2{font-size:22px}
