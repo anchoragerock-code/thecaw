@@ -301,7 +301,7 @@ const quizOpen=()=>{const d=new Date(IS.date+'T00:00:00');return isNaN(d)||Date.
 const PASS=()=>Math.ceil(quizQs().length*0.6);
 
 /* glue a number to the word after it, and a one-letter word to the next one, so lines never break between them */
-function nbText(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);for(let n;(n=w.nextNode());){const t=n.textContent;if(t.length<3)continue;const u=t.replace(/(\d)[ ](?=[^\s\d])/g,'$1\u00A0').replace(/(^|[ \u00A0])([A-Za-zА-Яа-яЁё])[ ](?=\S)/g,'$1$2\u00A0');if(u!==t)n.textContent=u}}
+function nbText(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);for(let n;(n=w.nextNode());){const t=n.textContent;if(t.length<3)continue;const u=t.replace(/(\d\.?)[ ](?=[^\s\d])/g,'$1\u00A0').replace(/(^|[ \u00A0])([A-Za-zА-Яа-яЁё])[ ](?=\S)/g,'$1$2\u00A0');if(u!==t)n.textContent=u}}
 function renderFeed(D){
   const n=IS.news.length;
   const CW=IS.cow;$('mcrow').innerHTML=CW?`<span class="crow cwh"><img src="${esc(CW.src)}" alt="${esc(_t('cowH'))}"></span>`:`<span class="crow cwh"><img src="img/${IS.theme==='christmas'?'crow-head-santa':'crow-head'}.webp" alt=""></span>`;

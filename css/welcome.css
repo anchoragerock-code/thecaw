@@ -550,3 +550,8 @@ body{line-height:1.5}
 #sinput,input[type=search],#s-today input{text-overflow:ellipsis}
 #s-today input::placeholder{text-overflow:ellipsis;font-size:15px}
 #srch{text-overflow:ellipsis;min-width:0;font-size:15px}#srch::placeholder{text-overflow:ellipsis;font-size:14px}
+/* layout-guard round 2 */
+.cow,.ev,.sbox{padding:8px 8px 10px}
+#s-today>.mast .cnt>span{display:block;margin-top:3px;position:relative;top:3px}
+#feed .card.lead .thumb{width:calc(100% - 20px);margin:0 10px 0 6px;height:200px}
+.phone.xmas .quizcard{background:color-mix(in srgb,var(--red) 14%,var(--paper))!important}
