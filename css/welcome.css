@@ -504,3 +504,11 @@ body{line-height:1.5}
 .next:not([disabled]),.open{background:url(../img/ui/pill-yellow.webp) center/100% 100% no-repeat!important;-webkit-mask:none!important;mask:none!important;border:0!important;padding-left:22px;padding-right:22px}
 .rbar .dark,.safe,#s-read .row .chip{background:url(../img/ui/pill-green.webp) center/100% 100% no-repeat,var(--leaf)!important;-webkit-mask:url(../img/ui/pc2-m.webp) center/100% 100% no-repeat!important;mask:url(../img/ui/pc2-m.webp) center/100% 100% no-repeat!important}
 .safe{background-color:var(--ok)!important}
+/* round 6c: last dashed CSS boxes, progress bars, chips */
+.cr .crcall,.end,.gate,.draft,.xtra,.snone,details.grown{border:14px solid transparent!important;border-image:url(../img/ui/fr-1.webp) 36/12px/0 stretch!important;border-radius:0!important;background-clip:padding-box}
+.end{border-image-source:url(../img/ui/fr-3.webp)!important}.xtra{border-image-source:url(../img/ui/fr-4.webp)!important}
+.draft{border-width:10px!important;border-image-width:8px!important}
+.badge .pb{height:14px;border:0;border-radius:0;background:url(../img/ui/rule-1.webp) 0 50%/100% 8px no-repeat;position:relative}
+.badge .pb i{height:100%;border-radius:0;background:url(../img/ui/rule-3.webp) 0 50%/100% 100% no-repeat}
+.how b,.how li b{font-family:'Pangolin','PT Serif',serif;font-weight:400}
+.how li.big{border:12px solid transparent!important;border-image:url(../img/ui/fr-2.webp) 36/10px/0 stretch!important;border-radius:0!important;background-clip:padding-box}
