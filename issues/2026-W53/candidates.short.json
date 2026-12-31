@@ -1,0 +1,2443 @@
+{
+ "issue": "2026-W53",
+ "broken_feeds": [
+  "https://www.positive.news/feed/",
+  "https://news.un.org/feed/subscribe/en/news/topic/climate-change/feed/rss.xml",
+  "https://www.slj.com/feed",
+  "onthisday 01-05"
+ ],
+ "candidates": [
+  {
+   "id": "c118",
+   "rubric": [
+    "animals",
+    "arts",
+    "good_news",
+    "invention",
+    "kid_heroes",
+    "nature",
+    "records",
+    "sports"
+   ],
+   "source": "BBC Newsround",
+   "title": "The rare 'wave clouds' spotted on Northern Ireland's coast",
+   "summary": "Known as Kelvin-Helmholtz clouds, their distinctive shape is caused by different layers of air travelling at different speeds.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c6lyywe327j9o?at_medium=RSS&at_campaign=rss",
+   "published": "2026-12-31"
+  },
+  {
+   "id": "c122",
+   "rubric": [
+    "animals",
+    "arts",
+    "good_news",
+    "invention",
+    "kid_heroes",
+    "nature",
+    "records",
+    "sports"
+   ],
+   "source": "BBC Newsround",
+   "title": "Who got a New Year Honour and how do they work?",
+   "summary": "The creator of Wallace and Gromit Nick Park and author Frank Cottrell-Boyce are just some of those who have made the list for 2027, which honours people who've made important contributions to society. Find out more here.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cw1llmq5g31yo?at_medium=RSS&at_campaign=rss",
+   "published": "2026-12-31"
+  },
+  {
+   "id": "c125",
+   "rubric": [
+    "animals",
+    "arts",
+    "good_news",
+    "invention",
+    "kid_heroes",
+    "nature",
+    "records",
+    "sports"
+   ],
+   "source": "BBC Newsround",
+   "title": "Will there be snow this New Year's Eve?",
+   "summary": "Is it going to snow for New Year's Eve? Will you need an umbrella to see the fireworks and just how cold will it get where you live? BBC Weather's Matt Taylor tells us just what to expect and if there's a chance of a whi",
+   "link": "https://www.bbc.co.uk/newsround/articles/cwe998l89e4lo?at_medium=RSS&at_campaign=rss",
+   "published": "2026-12-30"
+  },
+  {
+   "id": "c120",
+   "rubric": [
+    "animals",
+    "arts",
+    "good_news",
+    "invention",
+    "kid_heroes",
+    "nature",
+    "records",
+    "sports"
+   ],
+   "source": "BBC Newsround",
+   "title": "Hawaii's Kilauea volcano breaks record with latest eruption",
+   "summary": "It's been erupting for over two years and dramatic pictures like this are often captured by the US Geological Survey (USGS), who monitor the volcano.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c6x22xe9xzpjo?at_medium=RSS&at_campaign=rss",
+   "published": "2026-12-30"
+  },
+  {
+   "id": "c119",
+   "rubric": [
+    "animals",
+    "arts",
+    "good_news",
+    "invention",
+    "kid_heroes",
+    "nature",
+    "records",
+    "sports"
+   ],
+   "source": "BBC Newsround",
+   "title": "Three spacewalks in six days for astronauts on festive fix-it mission",
+   "summary": "Some big spacewalks have just taken place outside the International Space Station. Find out more about spacewalks, what they are and why they happen.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cwm22d6v3klxo?at_medium=RSS&at_campaign=rss",
+   "published": "2026-12-30"
+  },
+  {
+   "id": "c132",
+   "rubric": [
+    "music"
+   ],
+   "source": "Film Music Reporter",
+   "title": "Jamie Jackson & Waz Scoring NBC’s ‘The Rockford Files’ Reboot",
+   "summary": "Jamie Jackson & Waz (aka WAZ-JACKSON) (Cougar Town, Bad Monkey, Motor City, Bluff City Law, Undateable, Life Sentence, Surviving Jack, Rush Hour, Egg) are composing the original score for the new NBC drama The Rockford F",
+   "link": "https://filmmusicreporter.com/2026/12/31/jamie-jackson-waz-scoring-nbcs-the-rockford-files-reboot/",
+   "published": "2026-12-31"
+  },
+  {
+   "id": "c001",
+   "rubric": [
+    "space"
+   ],
+   "source": "NASA News",
+   "title": "What’s Up: January 2027 Skywatching Tips from NASA",
+   "summary": "A Supermoon, a Meteor Shower, and a Comet Find Venus near the crescent Moon, catch the Quadrantid meteor shower, and explore two craters on the year’s closest full Moon. Then, look for comet Encke! Skywatching Highlights",
+   "link": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
+   "published": "2026-12-31"
+  },
+  {
+   "id": "c064",
+   "rubric": [
+    "space"
+   ],
+   "source": "ScienceDaily",
+   "title": "NASA’s Webb reveals what happened inside a star just hours before it exploded",
+   "summary": "NASA’s James Webb Space Telescope has uncovered evidence that a massive star underwent a dramatic internal transformation possibly just hours before exploding. Chemical fingerprints hidden in its scattered remains are al",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261215010430.htm",
+   "published": "2026-12-31"
+  },
+  {
+   "id": "c002",
+   "rubric": [
+    "space"
+   ],
+   "source": "NASA News",
+   "title": "Artemis III SLS Short Stack Rolls Out",
+   "summary": "NASA’s Artemis III SLS (Space Launch System) rocket is seen in this Dec. 28, 2026, photo in its short stack configuration as it rolls out of the Vehicle Assembly Building to Launch Complex 39B at NASA’s Kennedy Space Cen",
+   "link": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
+   "published": "2026-12-31"
+  },
+  {
+   "id": "c134",
+   "rubric": [
+    "music"
+   ],
+   "source": "Film Music Reporter",
+   "title": "‘Pendulum’ Soundtrack Album Details",
+   "summary": "Lakeshore Records will release the official soundtrack album for the psychological horror thriller Pendulum. The album features the film’s original music composed by Ben Lovett (The Night House, The Ritual, Hellraiser, T",
+   "link": "https://filmmusicreporter.com/2026/12/31/pendulum-soundtrack-album-details/",
+   "published": "2026-12-31"
+  },
+  {
+   "id": "c011",
+   "rubric": [
+    "space"
+   ],
+   "source": "European Space Agency",
+   "title": "Hera’s underlit view of rocky asteroids",
+   "summary": "This latest image from the European Space Agency’s Hera mission for planetary defence flips the standard view of its target Didymos and Dimorphos asteroids: underlighting from the Sun exaggerates every bump and wrinkle –",
+   "link": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-underlit-view-of-rocky-asteroids",
+   "published": "2026-12-31"
+  },
+  {
+   "id": "c135",
+   "rubric": [
+    "music"
+   ],
+   "source": "Film Music Reporter",
+   "title": "Soundtrack Album for Kasia Smutniak’s ‘Mustang’ Released",
+   "summary": "Radiofandango has released a soundtrack album for the Italian documentary Mustang. The album features the film’s original music composed by Lorenzo Tomio (Dampyr, Everything Calls for Salvation, Walls, Leoni). Also inclu",
+   "link": "https://filmmusicreporter.com/2026/12/31/soundtrack-album-for-kasia-smutniaks-mustang-released/",
+   "published": "2026-12-31"
+  },
+  {
+   "id": "c117",
+   "rubric": [
+    "good_news",
+    "nature"
+   ],
+   "source": "Reasons to be Cheerful",
+   "title": "The Year in Cheer",
+   "summary": "Happy New Year! At the end of each year, we look back at the many surprising, impressive, weird and wonderful ways the world has gotten better. So here it is, our epic list — may it bring you cheer, inspiration and hope ",
+   "link": "https://reasonstobecheerful.world/year-in-cheer-2026/",
+   "published": "2026-12-31"
+  },
+  {
+   "id": "c065",
+   "rubric": [
+    "space"
+   ],
+   "source": "ScienceDaily",
+   "title": "Explosive cosmic winds could solve one of James Webb’s biggest mysteries",
+   "summary": "Powerful ultraviolet radiation from young stars may explain why the James Webb Space Telescope has discovered so many unexpectedly bright galaxies in the early universe. The radiation generates explosive winds that sweep",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261214215238.htm",
+   "published": "2026-12-31"
+  },
+  {
+   "id": "c136",
+   "rubric": [
+    "music"
+   ],
+   "source": "Film Music Reporter",
+   "title": "‘Dawn of Soengsang’ Soundtrack Album Details",
+   "summary": "Tinnakorn Thadsri will release a soundtrack album for the Thai action/horror movie Dawn of Soengsang. The album features the composer’s original score from the film and will be released digitally tomorrow, December 31 an",
+   "link": "https://filmmusicreporter.com/2026/12/30/dawn-of-soengsang-soundtrack-album-details/",
+   "published": "2026-12-31"
+  },
+  {
+   "id": "c137",
+   "rubric": [
+    "music"
+   ],
+   "source": "Film Music Reporter",
+   "title": "‘Lin Chong’ Soundtrack Album Released",
+   "summary": "Roc Chen (Ne Zha 2, The Wandering Earth, 7 Guardians of the Tomb, Chinese Zodiac, Unexpected Family, Pegasus 3, Switch, Stoker Hills, Sacrifice) has released a soundtrack album for the Chinese animated feature Lin Chong ",
+   "link": "https://filmmusicreporter.com/2026/12/30/lin-chong-soundtrack-album-released/",
+   "published": "2026-12-31"
+  },
+  {
+   "id": "c142",
+   "rubric": [
+    "arts"
+   ],
+   "source": "Colossal",
+   "title": "January 2027 Opportunities: Open Calls, Residencies, and Grants for Artists",
+   "summary": "New year, new opportunities! Do stories and artists like this matter to you? Become a Colossal Member today and support independent arts publishing for as little as $7 per month. The article January 2027 Opportunities: O",
+   "link": "https://www.thisiscolossal.com/2026/12/january-2027-opportunities-open-calls-residencies-grants-for-artists/",
+   "published": "2026-12-30"
+  },
+  {
+   "id": "c128",
+   "rubric": [
+    "arts"
+   ],
+   "source": "Smithsonian Magazine",
+   "title": "Happy Public Domain Day! Starting in 2027, You Will Be Free to Summon Boris Karloff's 'Frankenstein' and Béla Lugosi's 'Dracula' From the Grave",
+   "summary": "On January 1, copyrights will expire for films, books, songs and artworks from 1931, as well as sound recordings from 1926",
+   "link": "https://www.smithsonianmag.com/arts-culture/happy-public-domain-day-starting-in-2027-you-will-be-free-to-summon-boris-karloffs-frankenstein-and-bela-lugosis-dracula-from-the-grave-180990117/",
+   "published": "2026-12-29"
+  },
+  {
+   "id": "c130",
+   "rubric": [
+    "dinosaurs"
+   ],
+   "source": "Smithsonian Magazine",
+   "title": "Ten Top Smithsonian Stories of 2026, From a Lock of Thomas Jefferson's Hair to a Covid Climate Mystery",
+   "summary": "The magazine's most-read articles of the year included a feature about a French couple's failed plot to steal Cambodian antiquities, a book excerpt that reveals new truths about a founding father and a profile of a teena",
+   "link": "https://www.smithsonianmag.com/history/ten-top-smithsonian-stories-of-2026-from-a-lock-of-thomas-jeffersons-hair-to-a-covid-climate-mystery-180990056/",
+   "published": "2026-12-28"
+  },
+  {
+   "id": "c076",
+   "rubric": [
+    "dinosaurs"
+   ],
+   "source": "ScienceDaily",
+   "title": "Rare 140,000-year-old bone reveals new secrets of a mysterious human relative",
+   "summary": "Scientists have discovered the first known Denisovan forearm bone alongside four other fossils in a cave in Southwest China. Its surprising blend of Neanderthal-like and modern human features offers fresh clues to how th",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261220235624.htm",
+   "published": "2026-12-28"
+  },
+  {
+   "id": "c078",
+   "rubric": [
+    "dinosaurs"
+   ],
+   "source": "ScienceDaily",
+   "title": "Archaeologists uncover a 3,800-year-old burial mystery on Spain’s coast",
+   "summary": "Ancient tombs discovered in southern Spain reveal that massive communal burial monuments remained in use far longer than previously understood. Researchers suspect these structures may have even been built during the Bro",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261215010446.htm",
+   "published": "2026-12-27"
+  }
+ ],
+ "birthdays": [
+  {
+   "date": "01-01",
+   "year": 1963,
+   "text": "Milo Aukerman, American singer and songwriter",
+   "description": "American singer and scientist",
+   "wiki": "https://en.wikipedia.org/wiki/Milo_Aukerman"
+  },
+  {
+   "date": "01-01",
+   "year": 1959,
+   "text": "Abdul Ahad Mohmand, Afghan colonel, pilot, and astronaut",
+   "description": "Afghan-German cosmonaut (1959–2026)",
+   "wiki": "https://en.wikipedia.org/wiki/Abdul_Ahad_Momand"
+  },
+  {
+   "date": "01-01",
+   "year": 1956,
+   "text": "Sergei Avdeyev, Russian engineer and astronaut",
+   "description": "Russian engineer and cosmonaut (born 1956)",
+   "wiki": "https://en.wikipedia.org/wiki/Sergey_Avdeev"
+  },
+  {
+   "date": "01-01",
+   "year": 1956,
+   "text": "Martin Plaza, Australian singer-songwriter and guitarist",
+   "description": "Musical artist",
+   "wiki": "https://en.wikipedia.org/wiki/Martin_Plaza"
+  },
+  {
+   "date": "01-01",
+   "year": 1954,
+   "text": "Dennis O'Driscoll, Irish poet and critic (died 2012)",
+   "description": "Irish poet, essayist, critic and editor (1954–2012)",
+   "wiki": "https://en.wikipedia.org/wiki/Dennis_O'Driscoll"
+  },
+  {
+   "date": "01-01",
+   "year": 1944,
+   "text": "Teresa Torańska, Polish journalist and author (died 2013)",
+   "description": "Polish journalist and writer",
+   "wiki": "https://en.wikipedia.org/wiki/Teresa_Tora%C5%84ska"
+  },
+  {
+   "date": "01-01",
+   "year": 1944,
+   "text": "Mati Unt, Estonian author, playwright, and director (died 2005)",
+   "description": "Estonian writer and theatre director (1944–2005)",
+   "wiki": "https://en.wikipedia.org/wiki/Mati_Unt"
+  },
+  {
+   "date": "01-01",
+   "year": 1943,
+   "text": "Don Novello, American comedian, screenwriter and producer",
+   "description": "American comedian and actor (born 1943)",
+   "wiki": "https://en.wikipedia.org/wiki/Don_Novello"
+  },
+  {
+   "date": "01-01",
+   "year": 1942,
+   "text": "Country Joe McDonald, American singer-songwriter and guitarist (died 2026)",
+   "description": "American musician (1942–2026)",
+   "wiki": "https://en.wikipedia.org/wiki/Country_Joe_McDonald"
+  },
+  {
+   "date": "01-01",
+   "year": 1942,
+   "text": "Gennadi Sarafanov, Russian pilot and cosmonaut (died 2005)",
+   "description": "Soviet cosmonaut (1942–2005)",
+   "wiki": "https://en.wikipedia.org/wiki/Gennady_Sarafanov"
+  },
+  {
+   "date": "01-01",
+   "year": 1933,
+   "text": "Joe Orton, English dramatist (died 1967)",
+   "description": "English playwright and author (1933–1967)",
+   "wiki": "https://en.wikipedia.org/wiki/Joe_Orton"
+  },
+  {
+   "date": "01-01",
+   "year": 1930,
+   "text": "Frederick Wiseman, American director and producer (died 2026)",
+   "description": "American filmmaker (1930–2026)",
+   "wiki": "https://en.wikipedia.org/wiki/Frederick_Wiseman"
+  },
+  {
+   "date": "01-01",
+   "year": 1929,
+   "text": "Larry L. King, American journalist, author, and playwright (died 2012)",
+   "description": "American journalist (1929–2012)",
+   "wiki": "https://en.wikipedia.org/wiki/Larry_L._King"
+  },
+  {
+   "date": "01-01",
+   "year": 1928,
+   "text": "Ernest Tidyman, American author and screenwriter (died 1984)",
+   "description": "American writer (1928–1984)",
+   "wiki": "https://en.wikipedia.org/wiki/Ernest_Tidyman"
+  },
+  {
+   "date": "01-01",
+   "year": 1928,
+   "text": "Gerhard Weinberg, German-American historian, author, and academic",
+   "description": "American historian of World War II and Nazi Germany",
+   "wiki": "https://en.wikipedia.org/wiki/Gerhard_Weinberg"
+  },
+  {
+   "date": "01-01",
+   "year": 1923,
+   "text": "Milt Jackson, American jazz vibraphonist and composer (died 1999)",
+   "description": "American jazz vibraphonist (1923–1999)",
+   "wiki": "https://en.wikipedia.org/wiki/Milt_Jackson"
+  },
+  {
+   "date": "01-01",
+   "year": 1920,
+   "text": "Osvaldo Cavandoli, Italian cartoonist (died 2007)",
+   "description": "Italian cartoonist (1920–2007)",
+   "wiki": "https://en.wikipedia.org/wiki/Osvaldo_Cavandoli"
+  },
+  {
+   "date": "01-01",
+   "year": 1919,
+   "text": "J. D. Salinger, American soldier and author (died 2010)",
+   "description": "American writer (1919–2010)",
+   "wiki": "https://en.wikipedia.org/wiki/J._D._Salinger"
+  },
+  {
+   "date": "01-01",
+   "year": 1912,
+   "text": "Boris Vladimirovich Gnedenko, Russian mathematician and historian (died 1995)",
+   "description": "Soviet-Russian mathematician (1912–1995)",
+   "wiki": "https://en.wikipedia.org/wiki/Boris_Vladimirovich_Gnedenko"
+  },
+  {
+   "date": "01-01",
+   "year": 1912,
+   "text": "Nikiforos Vrettakos, Greek poet and academic (died 1991)",
+   "description": "Greek poet",
+   "wiki": "https://en.wikipedia.org/wiki/Nikiforos_Vrettakos"
+  },
+  {
+   "date": "01-01",
+   "year": 1911,
+   "text": "Basil Dearden, English director, producer, and screenwriter (died 1971)",
+   "description": "English film director (1911–1971)",
+   "wiki": "https://en.wikipedia.org/wiki/Basil_Dearden"
+  },
+  {
+   "date": "01-01",
+   "year": 1911,
+   "text": "Audrey Wurdemann, American poet and author (died 1960)",
+   "description": "American writer",
+   "wiki": "https://en.wikipedia.org/wiki/Audrey_Wurdemann"
+  },
+  {
+   "date": "01-01",
+   "year": 1909,
+   "text": "Peggy Dennis, American-Russian journalist, author, and activist (died 1993)",
+   "description": null,
+   "wiki": null
+  },
+  {
+   "date": "01-01",
+   "year": 1906,
+   "text": "Manuel Silos, Filipino filmmaker and actor (died 1988)",
+   "description": "Filipino filmmaker",
+   "wiki": "https://en.wikipedia.org/wiki/Manuel_Silos"
+  },
+  {
+   "date": "01-01",
+   "year": 1905,
+   "text": "Stanisław Mazur, Ukrainian-Polish mathematician and theorist (died 1981)",
+   "description": "Polish mathematician (1905–1981)",
+   "wiki": "https://en.wikipedia.org/wiki/Stanis%C5%82aw_Mazur"
+  },
+  {
+   "date": "01-01",
+   "year": 1900,
+   "text": "Xavier Cugat, Spanish-American singer-songwriter and actor (died 1990)",
+   "description": "Catalan-American musician and bandleader (1900–1990)",
+   "wiki": "https://en.wikipedia.org/wiki/Xavier_Cugat"
+  },
+  {
+   "date": "01-01",
+   "year": 1894,
+   "text": "Satyendra Nath Bose, Indian physicist and mathematician (died 1974)",
+   "description": "Indian theoretical physicist (1894–1974)",
+   "wiki": "https://en.wikipedia.org/wiki/Satyendra_Nath_Bose"
+  },
+  {
+   "date": "01-01",
+   "year": 1892,
+   "text": "Mahadev Desai, Indian author and activist (died 1942)",
+   "description": "Personal secretary of Mahatma Gandhi",
+   "wiki": "https://en.wikipedia.org/wiki/Mahadev_Desai"
+  },
+  {
+   "date": "01-01",
+   "year": 1889,
+   "text": "Seabury Quinn, American author (died 1969)",
+   "description": "American lawyer, journalist, and author",
+   "wiki": "https://en.wikipedia.org/wiki/Seabury_Quinn"
+  },
+  {
+   "date": "01-01",
+   "year": 1888,
+   "text": "Chesley Bonestell, American painter, designer, and illustrator (died 1986)",
+   "description": "American science fiction and space illustrator (1888–1986)",
+   "wiki": "https://en.wikipedia.org/wiki/Chesley_Bonestell"
+  },
+  {
+   "date": "01-01",
+   "year": 1888,
+   "text": "John Garand, Canadian-American engineer, designed the M1 Garand rifle (died 1974)",
+   "description": "Canadian-American firearm designer (1888–1974)",
+   "wiki": "https://en.wikipedia.org/wiki/John_Garand"
+  },
+  {
+   "date": "01-01",
+   "year": 1879,
+   "text": "E. M. Forster, English author and playwright (died 1970)",
+   "description": "English novelist and writer (1879–1970)",
+   "wiki": "https://en.wikipedia.org/wiki/E._M._Forster"
+  },
+  {
+   "date": "01-01",
+   "year": 1879,
+   "text": "William Fox, Hungarian-American screenwriter and producer, founded the Fox Film Corporation and Fox Theatres (died 1952)",
+   "description": "Hungarian-born American film producer (1879–1952)",
+   "wiki": "https://en.wikipedia.org/wiki/William_Fox_(producer)"
+  },
+  {
+   "date": "01-01",
+   "year": 1878,
+   "text": "Agner Krarup Erlang, Danish mathematician, statistician, and engineer (died 1929)",
+   "description": "Danish mathematician, statistician and engineer",
+   "wiki": "https://en.wikipedia.org/wiki/Agner_Krarup_Erlang"
+  },
+  {
+   "date": "01-01",
+   "year": 1874,
+   "text": "Gustave Whitehead, German-American pilot and engineer (died 1927)",
+   "description": "German–American aviator (1874–1927)",
+   "wiki": "https://en.wikipedia.org/wiki/Gustave_Whitehead"
+  },
+  {
+   "date": "01-01",
+   "year": 1867,
+   "text": "Mary Acworth Evershed, English astronomer and scholar (died 1949)",
+   "description": "British astronomer, Dante scholar and plant collector",
+   "wiki": "https://en.wikipedia.org/wiki/Mary_Acworth_Evershed"
+  },
+  {
+   "date": "01-01",
+   "year": 1864,
+   "text": "Qi Baishi, Chinese painter (died 1957)",
+   "description": "Chinese painter (1864–1957)",
+   "wiki": "https://en.wikipedia.org/wiki/Qi_Baishi"
+  },
+  {
+   "date": "01-01",
+   "year": 1859,
+   "text": "Michael Joseph Owens, American inventor (died 1923)",
+   "description": "American inventor",
+   "wiki": "https://en.wikipedia.org/wiki/Michael_Joseph_Owens"
+  },
+  {
+   "date": "01-01",
+   "year": 1858,
+   "text": "Heinrich Rauchinger, Kraków-born painter (died 1942)",
+   "description": "Austrian painter (1858–1942)",
+   "wiki": "https://en.wikipedia.org/wiki/Heinrich_Rauchinger"
+  },
+  {
+   "date": "01-01",
+   "year": 1852,
+   "text": "Eugène-Anatole Demarçay, French chemist and academic (died 1904)",
+   "description": "French chemist",
+   "wiki": "https://en.wikipedia.org/wiki/Eug%C3%A8ne-Anatole_Demar%C3%A7ay"
+  },
+  {
+   "date": "01-01",
+   "year": 1839,
+   "text": "Ouida, English-Italian author and activist (died 1908)",
+   "description": "English novelist (1839–1908)",
+   "wiki": "https://en.wikipedia.org/wiki/Ouida"
+  },
+  {
+   "date": "01-01",
+   "year": 1834,
+   "text": "Ludovic Halévy, French author and playwright (died 1908)",
+   "description": "French writer (1834–1908)",
+   "wiki": "https://en.wikipedia.org/wiki/Ludovic_Hal%C3%A9vy"
+  },
+  {
+   "date": "01-01",
+   "year": 1833,
+   "text": "Robert Lawson, Scottish-New Zealand architect, designed the Otago Boys' High School and Knox Church (died 1902)",
+   "description": "19th-century New Zealand architect (1833–1902)",
+   "wiki": "https://en.wikipedia.org/wiki/Robert_Lawson_(architect)"
+  },
+  {
+   "date": "01-01",
+   "year": 1823,
+   "text": "Sándor Petőfi, Hungarian poet and activist (died 1849)",
+   "description": "Hungarian poet and liberal revolutionary",
+   "wiki": "https://en.wikipedia.org/wiki/S%C3%A1ndor_Pet%C5%91fi"
+  },
+  {
+   "date": "01-01",
+   "year": 1819,
+   "text": "Arthur Hugh Clough, English-Italian poet and academic (died 1861)",
+   "description": "English poet (1819–1861)",
+   "wiki": "https://en.wikipedia.org/wiki/Arthur_Hugh_Clough"
+  },
+  {
+   "date": "01-01",
+   "year": 1774,
+   "text": "André Marie Constant Duméril, French zoologist and academic (died 1860)",
+   "description": "French zoologist (1774–1860)",
+   "wiki": "https://en.wikipedia.org/wiki/Andr%C3%A9_Marie_Constant_Dum%C3%A9ril"
+  },
+  {
+   "date": "01-01",
+   "year": 1768,
+   "text": "Maria Edgeworth, Anglo-Irish author (died 1849)",
+   "description": "Anglo-Irish novelist (1768–1849)",
+   "wiki": "https://en.wikipedia.org/wiki/Maria_Edgeworth"
+  },
+  {
+   "date": "01-01",
+   "year": 1714,
+   "text": "Giovanni Battista Mancini, Italian soprano and author (died 1800)",
+   "description": "Italian soprano castrato and author",
+   "wiki": "https://en.wikipedia.org/wiki/Giovanni_Battista_Mancini"
+  },
+  {
+   "date": "01-01",
+   "year": 1714,
+   "text": "Kristijonas Donelaitis, Lithuanian pastor and poet (died 1780)",
+   "description": "Prussian Lithuanian poet and Lutheran pastor (1714–1780)",
+   "wiki": "https://en.wikipedia.org/wiki/Kristijonas_Donelaitis"
+  },
+  {
+   "date": "01-01",
+   "year": 1704,
+   "text": "Soame Jenyns, English author, poet, and politician (died 1787)",
+   "description": "English writer (1704–1787)",
+   "wiki": "https://en.wikipedia.org/wiki/Soame_Jenyns"
+  },
+  {
+   "date": "01-01",
+   "year": 1684,
+   "text": "Arnold Drakenborch, Dutch scholar and author (died 1748)",
+   "description": "Dutch classical scholar (1684-1748)",
+   "wiki": "https://en.wikipedia.org/wiki/Arnold_Drakenborch"
+  },
+  {
+   "date": "01-01",
+   "year": 1628,
+   "text": "Christoph Bernhard, German composer and theorist (died 1692)",
+   "description": "German Baroque composer and musician",
+   "wiki": "https://en.wikipedia.org/wiki/Christoph_Bernhard"
+  },
+  {
+   "date": "01-02",
+   "year": 1975,
+   "text": "Chris Cheney, Australian singer-songwriter, guitarist, and producer",
+   "description": "Australian musician (born 1975)",
+   "wiki": "https://en.wikipedia.org/wiki/Chris_Cheney"
+  },
+  {
+   "date": "01-02",
+   "year": 1975,
+   "text": "Dax Shepard, American actor",
+   "description": "American actor, comedian and filmmaker (born 1975)",
+   "wiki": "https://en.wikipedia.org/wiki/Dax_Shepard"
+  },
+  {
+   "date": "01-02",
+   "year": 1972,
+   "text": "Shiraz Minwalla, Indian theoretical physicist and string theorist",
+   "description": "Indian physicist",
+   "wiki": "https://en.wikipedia.org/wiki/Shiraz_Minwalla"
+  },
+  {
+   "date": "01-02",
+   "year": 1970,
+   "text": "Eric Whitacre, American composer and conductor",
+   "description": "American composer (born 1970)",
+   "wiki": "https://en.wikipedia.org/wiki/Eric_Whitacre"
+  },
+  {
+   "date": "01-02",
+   "year": 1961,
+   "text": "Todd Haynes, American film director, screenwriter, and producer",
+   "description": "American filmmaker (born 1961)",
+   "wiki": "https://en.wikipedia.org/wiki/Todd_Haynes"
+  },
+  {
+   "date": "01-02",
+   "year": 1954,
+   "text": "Évelyne Trouillot, Haitian playwright and author",
+   "description": null,
+   "wiki": "https://en.wikipedia.org/wiki/%C3%89velyne_Trouillot"
+  },
+  {
+   "date": "01-02",
+   "year": 1949,
+   "text": "Christopher Durang, American playwright and screenwriter (died 2024)",
+   "description": "American playwright (1949–2024)",
+   "wiki": "https://en.wikipedia.org/wiki/Christopher_Durang"
+  },
+  {
+   "date": "01-02",
+   "year": 1949,
+   "text": "Iris Marion Young, American political scientist and academic (died 2006)",
+   "description": "American political theorist and feminist (1949–2006)",
+   "wiki": "https://en.wikipedia.org/wiki/Iris_Marion_Young"
+  },
+  {
+   "date": "01-02",
+   "year": 1947,
+   "text": "Jack Hanna, American zoologist and author",
+   "description": "American zookeeper and wildlife conservationist",
+   "wiki": "https://en.wikipedia.org/wiki/Jack_Hanna"
+  },
+  {
+   "date": "01-02",
+   "year": 1947,
+   "text": "David Shapiro, American poet, historian, and critic (died 2024)",
+   "description": "American poet (1947–2024)",
+   "wiki": "https://en.wikipedia.org/wiki/David_Shapiro_(poet)"
+  },
+  {
+   "date": "01-02",
+   "year": 1944,
+   "text": "Péter Eötvös, Hungarian composer and conductor (died 2024)",
+   "description": "Hungarian composer, conductor and teacher (1944–2024)",
+   "wiki": "https://en.wikipedia.org/wiki/P%C3%A9ter_E%C3%B6tv%C3%B6s"
+  },
+  {
+   "date": "01-02",
+   "year": 1943,
+   "text": "Janet Akyüz Mattei, Turkish-American astronomer (died 2004)",
+   "description": "Turkish-American astronomer",
+   "wiki": "https://en.wikipedia.org/wiki/Janet_Aky%C3%BCz_Mattei"
+  },
+  {
+   "date": "01-02",
+   "year": 1938,
+   "text": "David Bailey, English photographer and painter",
+   "description": "British photographer (born 1938)",
+   "wiki": "https://en.wikipedia.org/wiki/David_Bailey"
+  },
+  {
+   "date": "01-02",
+   "year": 1938,
+   "text": "Lynn Conway, American computer scientist and electrical engineer (died 2024)",
+   "description": "American computer scientist and electrical engineer (1938–2024)",
+   "wiki": "https://en.wikipedia.org/wiki/Lynn_Conway"
+  },
+  {
+   "date": "01-02",
+   "year": 1938,
+   "text": "Robert Smithson, American sculptor and photographer (died 1973)",
+   "description": "20th-century American artist",
+   "wiki": "https://en.wikipedia.org/wiki/Robert_Smithson"
+  },
+  {
+   "date": "01-02",
+   "year": 1936,
+   "text": "Roger Miller, American singer-songwriter, musician, and actor (died 1992)",
+   "description": "American country musician (1936–1992)",
+   "wiki": "https://en.wikipedia.org/wiki/Roger_Miller"
+  },
+  {
+   "date": "01-02",
+   "year": 1929,
+   "text": "Charles Beaumont, screenwriter and American author of speculative fiction (died 1967)",
+   "description": "American author (1929–1967)",
+   "wiki": "https://en.wikipedia.org/wiki/Charles_Beaumont"
+  },
+  {
+   "date": "01-02",
+   "year": 1919,
+   "text": "Beatrice Hicks, American engineer (died 1979)",
+   "description": "Early woman engineer from the United States",
+   "wiki": "https://en.wikipedia.org/wiki/Beatrice_Hicks"
+  },
+  {
+   "date": "01-02",
+   "year": 1905,
+   "text": "Michael Tippett, English composer and conductor (died 1998)",
+   "description": "English composer (1905–1998)",
+   "wiki": "https://en.wikipedia.org/wiki/Michael_Tippett"
+  },
+  {
+   "date": "01-02",
+   "year": 1905,
+   "text": "Luigi Zampa, Italian director and screenwriter (died 1991)",
+   "description": "Italian film director (1905–1991)",
+   "wiki": "https://en.wikipedia.org/wiki/Luigi_Zampa"
+  },
+  {
+   "date": "01-02",
+   "year": 1904,
+   "text": "Walter Heitler, German physicist and chemist (died 1981)",
+   "description": "German physicist and physical chemist (1904–1981)",
+   "wiki": "https://en.wikipedia.org/wiki/Walter_Heitler"
+  },
+  {
+   "date": "01-02",
+   "year": 1896,
+   "text": "Dziga Vertov, Polish-Russian director and screenwriter (died 1954)",
+   "description": "Soviet-Jewish filmmaker (1896–1954)",
+   "wiki": "https://en.wikipedia.org/wiki/Dziga_Vertov"
+  },
+  {
+   "date": "01-02",
+   "year": 1896,
+   "text": "Lawrence Wackett, Australian commander and engineer (died 1982)",
+   "description": "Australian aviation pioneer",
+   "wiki": "https://en.wikipedia.org/wiki/Lawrence_Wackett"
+  },
+  {
+   "date": "01-02",
+   "year": 1891,
+   "text": "Giovanni Michelucci, Italian architect and urban planner, designed the Firenze Santa Maria Novella railway station (died 1990)",
+   "description": "Italian architect (1891–1990)",
+   "wiki": "https://en.wikipedia.org/wiki/Giovanni_Michelucci"
+  },
+  {
+   "date": "01-02",
+   "year": 1886,
+   "text": "Apsley Cherry-Garrard, English explorer and author (died 1959)",
+   "description": "English polar explorer (1886–1959)",
+   "wiki": "https://en.wikipedia.org/wiki/Apsley_Cherry-Garrard"
+  },
+  {
+   "date": "01-02",
+   "year": 1873,
+   "text": "Antonie Pannekoek, Dutch astronomer and theorist (died 1960)",
+   "description": "Dutch astronomer and Marxist theorist (1873–1960)",
+   "wiki": "https://en.wikipedia.org/wiki/Anton_Pannekoek"
+  },
+  {
+   "date": "01-02",
+   "year": 1870,
+   "text": "Ernst Barlach, German sculptor and playwright (died 1938)",
+   "description": "German expressionist sculptor, printmaker and writer (1870–1938)",
+   "wiki": "https://en.wikipedia.org/wiki/Ernst_Barlach"
+  },
+  {
+   "date": "01-02",
+   "year": 1860,
+   "text": "Dugald Campbell Patterson, Canadian engineer (died 1931)",
+   "description": null,
+   "wiki": "https://en.wikipedia.org/wiki/Dugald_Campbell_Patterson"
+  },
+  {
+   "date": "01-02",
+   "year": 1837,
+   "text": "Mily Balakirev, Russian pianist and composer (died 1910)",
+   "description": "Russian composer and pianist (1837–1910)",
+   "wiki": "https://en.wikipedia.org/wiki/Mily_Balakirev"
+  },
+  {
+   "date": "01-02",
+   "year": 1836,
+   "text": "Mendele Mocher Sforim, Russian author (died 1917)",
+   "description": "Belarusian-Ukrainian Jewish author",
+   "wiki": "https://en.wikipedia.org/wiki/Mendele_Mocher_Sforim"
+  },
+  {
+   "date": "01-02",
+   "year": 1822,
+   "text": "Rudolf Clausius, Polish-German physicist and mathematician (died 1888)",
+   "description": "German physicist and mathematician (1822–1888)",
+   "wiki": "https://en.wikipedia.org/wiki/Rudolf_Clausius"
+  },
+  {
+   "date": "01-02",
+   "year": 1803,
+   "text": "Guglielmo Libri Carucci dalla Sommaja, Italian mathematician and academic (died 1869)",
+   "description": "Italian count and mathematician (1803–1869)",
+   "wiki": "https://en.wikipedia.org/wiki/Guglielmo_Libri_Carucci_dalla_Sommaja"
+  },
+  {
+   "date": "01-02",
+   "year": 1732,
+   "text": "František Brixi, Czech organist and composer (died 1771)",
+   "description": "Czech composer (1732–1771)",
+   "wiki": "https://en.wikipedia.org/wiki/Franti%C5%A1ek_Brixi"
+  },
+  {
+   "date": "01-02",
+   "year": 1462,
+   "text": "Piero di Cosimo, Italian painter (died 1522)",
+   "description": "Italian painter (1462–1522)",
+   "wiki": "https://en.wikipedia.org/wiki/Piero_di_Cosimo"
+  },
+  {
+   "date": "01-03",
+   "year": 1975,
+   "text": "Thomas Bangalter, French DJ, musician, and producer",
+   "description": "French musician (born 1975)",
+   "wiki": "https://en.wikipedia.org/wiki/Thomas_Bangalter"
+  },
+  {
+   "date": "01-03",
+   "year": 1975,
+   "text": "Danica McKellar, American actress and mathematician",
+   "description": "American actress, mathematics writer, and education advocate (born 1975)",
+   "wiki": "https://en.wikipedia.org/wiki/Danica_McKellar"
+  },
+  {
+   "date": "01-03",
+   "year": 1973,
+   "text": "Dan Harmon, American television writer, producer, animator, and actor",
+   "description": "American screenwriter (born 1973)",
+   "wiki": "https://en.wikipedia.org/wiki/Dan_Harmon"
+  },
+  {
+   "date": "01-03",
+   "year": 1969,
+   "text": "James Carter, American musician",
+   "description": "American jazz musician (born 1969)",
+   "wiki": "https://en.wikipedia.org/wiki/James_Carter_(musician)"
+  },
+  {
+   "date": "01-03",
+   "year": 1963,
+   "text": "Alex Wheatle, English author and playwright (died 2025)",
+   "description": "British writer (1963–2025)",
+   "wiki": "https://en.wikipedia.org/wiki/Alex_Wheatle"
+  },
+  {
+   "date": "01-03",
+   "year": 1957,
+   "text": "Dave Dobbyn, New Zealand singer-songwriter and producer",
+   "description": "New Zealand musician and producer (born 1957)",
+   "wiki": "https://en.wikipedia.org/wiki/Dave_Dobbyn"
+  },
+  {
+   "date": "01-03",
+   "year": 1956,
+   "text": "Mel Gibson, American-Australian actor, director, producer, and screenwriter",
+   "description": "American actor and filmmaker (born 1956)",
+   "wiki": "https://en.wikipedia.org/wiki/Mel_Gibson"
+  },
+  {
+   "date": "01-03",
+   "year": 1953,
+   "text": "Justin Fleming, Australian playwright and author",
+   "description": "Australian playwright, screenwriter and author (born 1953)",
+   "wiki": "https://en.wikipedia.org/wiki/Justin_Fleming_(author)"
+  },
+  {
+   "date": "01-03",
+   "year": 1947,
+   "text": "Zulema, American singer-songwriter (died 2013)",
+   "description": "American singer",
+   "wiki": "https://en.wikipedia.org/wiki/Zulema"
+  },
+  {
+   "date": "01-03",
+   "year": 1946,
+   "text": "John Paul Jones, English bass player, songwriter, and producer",
+   "description": "English musician (born 1946)",
+   "wiki": "https://en.wikipedia.org/wiki/John_Paul_Jones_(musician)"
+  },
+  {
+   "date": "01-03",
+   "year": 1945,
+   "text": "Stephen Stills, American singer-songwriter, guitarist, and producer",
+   "description": "American musician (born 1945)",
+   "wiki": "https://en.wikipedia.org/wiki/Stephen_Stills"
+  },
+  {
+   "date": "01-03",
+   "year": 1944,
+   "text": "Blanche d'Alpuget, Australian author",
+   "description": "Australian writer and activist (1944–2026)",
+   "wiki": "https://en.wikipedia.org/wiki/Blanche_d'Alpuget"
+  },
+  {
+   "date": "01-03",
+   "year": 1944,
+   "text": "Doreen Massey, English geographer and political activist (died 2016)",
+   "description": "British social scientist and geographer (b.1944)",
+   "wiki": "https://en.wikipedia.org/wiki/Doreen_Massey_(geographer)"
+  },
+  {
+   "date": "01-03",
+   "year": 1943,
+   "text": "Van Dyke Parks, American singer-songwriter, musician, composer, author, and actor",
+   "description": "American musician (born 1943)",
+   "wiki": "https://en.wikipedia.org/wiki/Van_Dyke_Parks"
+  },
+  {
+   "date": "01-03",
+   "year": 1939,
+   "text": "Arik Einstein, Israeli singer-songwriter and actor (died 2013)",
+   "description": "Israeli musical artist",
+   "wiki": "https://en.wikipedia.org/wiki/Arik_Einstein"
+  },
+  {
+   "date": "01-03",
+   "year": 1937,
+   "text": "Glen A. Larson, American director, producer, and screenwriter, created Battlestar Galactica (died 2014)",
+   "description": "American television producer and writer (1937–2014)",
+   "wiki": "https://en.wikipedia.org/wiki/Glen_A._Larson"
+  },
+  {
+   "date": "01-03",
+   "year": 1933,
+   "text": "Anne Stevenson, American-English poet and author (died 2020)",
+   "description": "British-American poet (1933–2020)",
+   "wiki": "https://en.wikipedia.org/wiki/Anne_Stevenson"
+  },
+  {
+   "date": "01-03",
+   "year": 1930,
+   "text": "Stephen Fabian, American illustrator (died 2025)",
+   "description": "American illustrator (1930–2025)",
+   "wiki": "https://en.wikipedia.org/wiki/Stephen_Fabian"
+  },
+  {
+   "date": "01-03",
+   "year": 1929,
+   "text": "Sergio Leone, Italian director, producer, and screenwriter (died 1989)",
+   "description": "Italian filmmaker (1929–1989)",
+   "wiki": "https://en.wikipedia.org/wiki/Sergio_Leone"
+  },
+  {
+   "date": "01-03",
+   "year": 1929,
+   "text": "Ernst Mahle, German-Brazilian composer and conductor (died 2025)",
+   "description": "Brazilian composer (1929–2025)",
+   "wiki": "https://en.wikipedia.org/wiki/Ernst_Mahle"
+  },
+  {
+   "date": "01-03",
+   "year": 1926,
+   "text": "George Martin, English composer, conductor, and producer (died 2016)",
+   "description": "English record producer (1926–2016)",
+   "wiki": "https://en.wikipedia.org/wiki/George_Martin"
+  },
+  {
+   "date": "01-03",
+   "year": 1924,
+   "text": "André Franquin, Belgian author and illustrator (died 1997)",
+   "description": "Belgian comics artist (1924–1997)",
+   "wiki": "https://en.wikipedia.org/wiki/Andr%C3%A9_Franquin"
+  },
+  {
+   "date": "01-03",
+   "year": 1922,
+   "text": "Bill Travers, English actor, director, and screenwriter (died 1994)",
+   "description": "British actor and activist (1922–1994)",
+   "wiki": "https://en.wikipedia.org/wiki/Bill_Travers"
+  },
+  {
+   "date": "01-03",
+   "year": 1919,
+   "text": "Herbie Nichols, American pianist and composer (died 1963)",
+   "description": "American jazz pianist and composer (1919–1963)",
+   "wiki": "https://en.wikipedia.org/wiki/Herbie_Nichols"
+  },
+  {
+   "date": "01-03",
+   "year": 1917,
+   "text": "Albert Mol, Dutch author and actor (died 2004)[better source needed ]",
+   "description": "Dutch actor (1917–2004)",
+   "wiki": "https://en.wikipedia.org/wiki/Albert_Mol"
+  },
+  {
+   "date": "01-03",
+   "year": 1915,
+   "text": "Jack Levine, American painter and soldier (died 2010)",
+   "description": "American Social Realist painter and printmaker",
+   "wiki": "https://en.wikipedia.org/wiki/Jack_Levine"
+  },
+  {
+   "date": "01-03",
+   "year": 1912,
+   "text": "Armand Lohikoski, American-Finnish actor, director, and screenwriter (died 2005)",
+   "description": "Finnish American film director and screenwriter (1912–2005)",
+   "wiki": "https://en.wikipedia.org/wiki/Armand_Lohikoski"
+  },
+  {
+   "date": "01-03",
+   "year": 1905,
+   "text": "Dante Giacosa, Italian engineer (died 1996)",
+   "description": "Italian automobile designer (1905–1996)",
+   "wiki": "https://en.wikipedia.org/wiki/Dante_Giacosa"
+  },
+  {
+   "date": "01-03",
+   "year": 1898,
+   "text": "Carolyn Haywood, American author and illustrator (died 1990)",
+   "description": "American writer",
+   "wiki": "https://en.wikipedia.org/wiki/Carolyn_Haywood"
+  },
+  {
+   "date": "01-03",
+   "year": 1892,
+   "text": "J.R.R. Tolkien, English writer, poet, and philologist (died 1973)",
+   "description": "English writer and philologist (1892–1973)",
+   "wiki": "https://en.wikipedia.org/wiki/J._R._R._Tolkien"
+  },
+  {
+   "date": "01-03",
+   "year": 1887,
+   "text": "August Macke, German-French painter (died 1914)",
+   "description": "German painter (1887–1914)",
+   "wiki": "https://en.wikipedia.org/wiki/August_Macke"
+  },
+  {
+   "date": "01-03",
+   "year": 1886,
+   "text": "John Gould Fletcher, American poet and author (died 1950)",
+   "description": "American poet and winner of the Pulitzer",
+   "wiki": "https://en.wikipedia.org/wiki/John_Gould_Fletcher"
+  },
+  {
+   "date": "01-03",
+   "year": 1884,
+   "text": "Raoul Koczalski, Polish pianist and composer (died 1948)",
+   "description": "Polish pianist and composer",
+   "wiki": "https://en.wikipedia.org/wiki/Raoul_Koczalski"
+  },
+  {
+   "date": "01-03",
+   "year": 1870,
+   "text": "Henry Handel Richardson, Australian-English author (died 1946)",
+   "description": "Australian author (1870–1946)",
+   "wiki": "https://en.wikipedia.org/wiki/Henry_Handel_Richardson"
+  },
+  {
+   "date": "01-03",
+   "year": 1855,
+   "text": "Hubert Bland, English businessman (died 1914)",
+   "description": "English author",
+   "wiki": "https://en.wikipedia.org/wiki/Hubert_Bland"
+  },
+  {
+   "date": "01-03",
+   "year": 1853,
+   "text": "Sophie Elkan, Swedish writer (died 1921)",
+   "description": "Swedish writer and translator (1853-1921)",
+   "wiki": "https://en.wikipedia.org/wiki/Sophie_Elkan"
+  },
+  {
+   "date": "01-03",
+   "year": 1847,
+   "text": "Ettore Marchiafava, Italian physician (died 1935)",
+   "description": "Italian scientist (1847–1935)",
+   "wiki": "https://en.wikipedia.org/wiki/Ettore_Marchiafava"
+  },
+  {
+   "date": "01-03",
+   "year": 1831,
+   "text": "Savitribai Phule, Indian poet, educator, and activist (died 1897)",
+   "description": "Indian educator and social reformer (1831–1897)",
+   "wiki": "https://en.wikipedia.org/wiki/Savitribai_Phule"
+  },
+  {
+   "date": "01-03",
+   "year": 1819,
+   "text": "Charles Piazzi Smyth, Italian-Scottish astronomer and academic (died 1900)",
+   "description": "British astronomer (1819–1900)",
+   "wiki": "https://en.wikipedia.org/wiki/Charles_Piazzi_Smyth"
+  },
+  {
+   "date": "01-03",
+   "year": 1810,
+   "text": "Antoine Thomson d'Abbadie, French geographer, ethnologist, linguist, and astronomer (died 1897)",
+   "description": "Irish-born Basque explorer, geographer, ethnologist, linguist and astronomer",
+   "wiki": "https://en.wikipedia.org/wiki/Antoine_Thomson_d'Abbadie"
+  },
+  {
+   "date": "01-03",
+   "year": 1803,
+   "text": "Douglas William Jerrold, English journalist and playwright (died 1857)",
+   "description": "English dramatist and writer (1803–1857)",
+   "wiki": "https://en.wikipedia.org/wiki/Douglas_William_Jerrold"
+  },
+  {
+   "date": "01-03",
+   "year": 1722,
+   "text": "Fredrik Hasselqvist, Swedish biologist and explorer (died 1752)",
+   "description": "Swedish traveller and naturalist",
+   "wiki": "https://en.wikipedia.org/wiki/Fredrik_Hasselqvist"
+  },
+  {
+   "date": "01-03",
+   "year": 1698,
+   "text": "Pietro Metastasio, Italian poet and songwriter (died 1782)",
+   "description": "Italian poet and librettist (1698–1782)",
+   "wiki": "https://en.wikipedia.org/wiki/Pietro_Metastasio"
+  },
+  {
+   "date": "01-04",
+   "year": 1966,
+   "text": "Deana Carter, American singer-songwriter and guitarist",
+   "description": "American country singer-songwriter (born 1966)",
+   "wiki": "https://en.wikipedia.org/wiki/Deana_Carter"
+  },
+  {
+   "date": "01-04",
+   "year": 1965,
+   "text": "Beth Gibbons, English singer and songwriter",
+   "description": "British singer (born 1965)",
+   "wiki": "https://en.wikipedia.org/wiki/Beth_Gibbons"
+  },
+  {
+   "date": "01-04",
+   "year": 1963,
+   "text": "Till Lindemann, German singer, songwriter, and poet",
+   "description": "German singer (born 1963)",
+   "wiki": "https://en.wikipedia.org/wiki/Till_Lindemann"
+  },
+  {
+   "date": "01-04",
+   "year": 1961,
+   "text": "Graham McTavish, Scottish actor and author",
+   "description": "Scottish actor (born 1961)",
+   "wiki": "https://en.wikipedia.org/wiki/Graham_McTavish"
+  },
+  {
+   "date": "01-04",
+   "year": 1960,
+   "text": "Michael Stipe, American singer-songwriter and producer",
+   "description": "American singer (born 1960)",
+   "wiki": "https://en.wikipedia.org/wiki/Michael_Stipe"
+  },
+  {
+   "date": "01-04",
+   "year": 1957,
+   "text": "Patty Loveless, American singer-songwriter and guitarist",
+   "description": "American country music singer (born 1957)",
+   "wiki": "https://en.wikipedia.org/wiki/Patty_Loveless"
+  },
+  {
+   "date": "01-04",
+   "year": 1956,
+   "text": "Tom Borton, American jazz saxophonist, songwriter and composer (died 2011)",
+   "description": "American saxophonist (1956–2011)",
+   "wiki": "https://en.wikipedia.org/wiki/Tom_Borton"
+  },
+  {
+   "date": "01-04",
+   "year": 1956,
+   "text": "Ann Magnuson, American actress and performance artist",
+   "description": "American actress, performance artist, singer",
+   "wiki": "https://en.wikipedia.org/wiki/Ann_Magnuson"
+  },
+  {
+   "date": "01-04",
+   "year": 1956,
+   "text": "Bernard Sumner, English singer-songwriter, guitarist, and producer",
+   "description": "English musician (born 1956)",
+   "wiki": "https://en.wikipedia.org/wiki/Bernard_Sumner"
+  },
+  {
+   "date": "01-04",
+   "year": 1950,
+   "text": "Khondakar Ashraf Hossain, Bangladesh poet and academic (died 2013)",
+   "description": "Bangladeshi writer",
+   "wiki": "https://en.wikipedia.org/wiki/Khondakar_Ashraf_Hossain"
+  },
+  {
+   "date": "01-04",
+   "year": 1947,
+   "text": "Chris Cutler, English percussionist, lyricist and music theorist",
+   "description": "English percussionist, composer, lyricist and music theorist (born 1947)",
+   "wiki": "https://en.wikipedia.org/wiki/Chris_Cutler"
+  },
+  {
+   "date": "01-04",
+   "year": 1947,
+   "text": "Doc Neeson, Northern Irish-Australian singer songwriter (died 2014)",
+   "description": "Australian rock singer-songwriter and musician (1947–2014)",
+   "wiki": "https://en.wikipedia.org/wiki/Doc_Neeson"
+  },
+  {
+   "date": "01-04",
+   "year": 1946,
+   "text": "Arthur Conley, American singer-songwriter (died 2003)",
+   "description": "American soul singer (1946–2003)",
+   "wiki": "https://en.wikipedia.org/wiki/Arthur_Conley"
+  },
+  {
+   "date": "01-04",
+   "year": 1945,
+   "text": "Vesa-Matti Loiri, Finnish actor, musician and comedian (died 2022)",
+   "description": "Finnish actor and musician (1945–2022)",
+   "wiki": "https://en.wikipedia.org/wiki/Vesa-Matti_Loiri"
+  },
+  {
+   "date": "01-04",
+   "year": 1945,
+   "text": "Richard R. Schrock, American chemist and academic, Nobel Prize laureate",
+   "description": "American chemist and Nobel laureate (born 1945)",
+   "wiki": "https://en.wikipedia.org/wiki/Richard_R._Schrock"
+  },
+  {
+   "date": "01-04",
+   "year": 1943,
+   "text": "Doris Kearns Goodwin, American historian and author",
+   "description": "American biographer and historian (born 1943)",
+   "wiki": "https://en.wikipedia.org/wiki/Doris_Kearns_Goodwin"
+  },
+  {
+   "date": "01-04",
+   "year": 1943,
+   "text": "Hwang Sok-yong, South Korean author and educator",
+   "description": "South Korean novelist (born 1943)",
+   "wiki": "https://en.wikipedia.org/wiki/Hwang_Sok-yong"
+  },
+  {
+   "date": "01-04",
+   "year": 1942,
+   "text": "Bolaji Akinyemi, Nigerian political scientist, academic, and politician",
+   "description": "Nigerian professor of political science",
+   "wiki": "https://en.wikipedia.org/wiki/Bolaji_Akinyemi"
+  },
+  {
+   "date": "01-04",
+   "year": 1942,
+   "text": "Jim Downing, American race car driver and inventor",
+   "description": "American racing driver",
+   "wiki": "https://en.wikipedia.org/wiki/Jim_Downing"
+  },
+  {
+   "date": "01-04",
+   "year": 1942,
+   "text": "John McLaughlin, English guitarist and songwriter",
+   "description": "English jazz fusion guitarist (born 1942)",
+   "wiki": "https://en.wikipedia.org/wiki/John_McLaughlin_(musician)"
+  },
+  {
+   "date": "01-04",
+   "year": 1941,
+   "text": "George P. Cosmatos, Italian-Canadian director and screenwriter (died 2005)",
+   "description": "Greek-Italian film director and screenwriter (1941–2005)",
+   "wiki": "https://en.wikipedia.org/wiki/George_P._Cosmatos"
+  },
+  {
+   "date": "01-04",
+   "year": 1940,
+   "text": "Brian Josephson, Welsh physicist and academic, Nobel Prize laureate",
+   "description": "British physicist (born 1940)",
+   "wiki": "https://en.wikipedia.org/wiki/Brian_Josephson"
+  },
+  {
+   "date": "01-04",
+   "year": 1940,
+   "text": "Gao Xingjian, Chinese novelist, playwright, and critic, Nobel Prize laureate",
+   "description": "Chinese novelist, critic, playwright and Nobel laureate",
+   "wiki": "https://en.wikipedia.org/wiki/Gao_Xingjian"
+  },
+  {
+   "date": "01-04",
+   "year": 1938,
+   "text": "Eberhard Wagner, German academic, linguist and author",
+   "description": "German linguist and author (born 1938)",
+   "wiki": "https://en.wikipedia.org/wiki/Eberhard_Wagner"
+  },
+  {
+   "date": "01-04",
+   "year": 1937,
+   "text": "Dyan Cannon, American actress, director, producer, and screenwriter",
+   "description": "American actress and filmmaker (born 1937)",
+   "wiki": "https://en.wikipedia.org/wiki/Dyan_Cannon"
+  },
+  {
+   "date": "01-04",
+   "year": 1932,
+   "text": "Carlos Saura, Spanish director and screenwriter (died 2023)",
+   "description": "Spanish film director and photographer (1932–2023)",
+   "wiki": "https://en.wikipedia.org/wiki/Carlos_Saura"
+  },
+  {
+   "date": "01-04",
+   "year": 1931,
+   "text": "Nora Iuga, Romanian poet, writer and translator",
+   "description": "Romanian poet, writer and translator",
+   "wiki": "https://en.wikipedia.org/wiki/Nora_Iuga"
+  },
+  {
+   "date": "01-04",
+   "year": 1916,
+   "text": "Lionel Newman, American pianist and composer (died 1989)",
+   "description": "American composer, pianist and conductor (1916–1989)",
+   "wiki": "https://en.wikipedia.org/wiki/Lionel_Newman"
+  },
+  {
+   "date": "01-04",
+   "year": 1900,
+   "text": "James Bond, American ornithologist and zoologist (died 1989)",
+   "description": "American ornithologist and character namesake",
+   "wiki": "https://en.wikipedia.org/wiki/James_Bond_(ornithologist)"
+  },
+  {
+   "date": "01-04",
+   "year": 1896,
+   "text": "André Masson, French painter and illustrator (died 1987)",
+   "description": "French painter",
+   "wiki": "https://en.wikipedia.org/wiki/Andr%C3%A9_Masson"
+  },
+  {
+   "date": "01-04",
+   "year": 1895,
+   "text": "Leroy Grumman, American engineer and businessman, co-founded Grumman Aeronautical Engineering Co. (died 1982)",
+   "description": "American engineer and industrialist (1895-1982)",
+   "wiki": "https://en.wikipedia.org/wiki/Leroy_Grumman"
+  },
+  {
+   "date": "01-04",
+   "year": 1884,
+   "text": "Guy Pène du Bois, American painter, critic, and educator (died 1958)",
+   "description": "American painter (1884–1958)",
+   "wiki": "https://en.wikipedia.org/wiki/Guy_P%C3%A8ne_du_Bois"
+  },
+  {
+   "date": "01-04",
+   "year": 1883,
+   "text": "Max Eastman, American author and poet (died 1969)",
+   "description": "American writer and political activist (1883–1969)",
+   "wiki": "https://en.wikipedia.org/wiki/Max_Eastman"
+  },
+  {
+   "date": "01-04",
+   "year": 1878,
+   "text": "A. E. Coppard, English poet and short story writer (died 1957)",
+   "description": "English writer",
+   "wiki": "https://en.wikipedia.org/wiki/A._E._Coppard"
+  },
+  {
+   "date": "01-04",
+   "year": 1878,
+   "text": "Augustus John, Welsh painter and illustrator (died 1961)",
+   "description": "Welsh painter (1878–1961)",
+   "wiki": "https://en.wikipedia.org/wiki/Augustus_John"
+  },
+  {
+   "date": "01-04",
+   "year": 1877,
+   "text": "Marsden Hartley, American painter and poet (died 1943)",
+   "description": "American Modernist painter (1877–1943)",
+   "wiki": "https://en.wikipedia.org/wiki/Marsden_Hartley"
+  },
+  {
+   "date": "01-04",
+   "year": 1874,
+   "text": "Josef Suk, Czech violinist and composer (died 1935)",
+   "description": "Czech composer and violinist (1874–1935)",
+   "wiki": "https://en.wikipedia.org/wiki/Josef_Suk_(composer)"
+  },
+  {
+   "date": "01-04",
+   "year": 1864,
+   "text": "Clara Emilia Smitt, Swedish doctor and author (died 1928)",
+   "description": "Swedish doctor and author",
+   "wiki": "https://en.wikipedia.org/wiki/Clara_Emilia_Smitt"
+  },
+  {
+   "date": "01-04",
+   "year": 1839,
+   "text": "Carl Humann, German archaeologist, architect, and engineer (died 1896)",
+   "description": "German engineer, architect and archaeologist",
+   "wiki": "https://en.wikipedia.org/wiki/Carl_Humann"
+  },
+  {
+   "date": "01-04",
+   "year": 1809,
+   "text": "Louis Braille, French educator, invented Braille (died 1852)",
+   "description": "French educator and inventor of braille (1809–1852)",
+   "wiki": "https://en.wikipedia.org/wiki/Louis_Braille"
+  },
+  {
+   "date": "01-04",
+   "year": 1737,
+   "text": "Louis-Bernard Guyton de Morveau, chemist (died 1816)",
+   "description": "French chemist (1737–1816)",
+   "wiki": "https://en.wikipedia.org/wiki/Louis-Bernard_Guyton_de_Morveau"
+  },
+  {
+   "date": "01-04",
+   "year": 1720,
+   "text": "Johann Friedrich Agricola, German organist and composer (died 1774)",
+   "description": "German composer, organist, singer, pedagogue, and writer",
+   "wiki": "https://en.wikipedia.org/wiki/Johann_Friedrich_Agricola"
+  },
+  {
+   "date": "01-04",
+   "year": 1710,
+   "text": "Giovanni Battista Pergolesi, Italian composer, violinist, and organist (died 1736)",
+   "description": "Italian composer, violinist and organist (1710–1736)",
+   "wiki": "https://en.wikipedia.org/wiki/Giovanni_Battista_Pergolesi"
+  },
+  {
+   "date": "01-04",
+   "year": 1654,
+   "text": "Lars Roberg, Swedish physician and academic (died 1742)",
+   "description": "Swedish physician and naturalist (1664–1742)",
+   "wiki": "https://en.wikipedia.org/wiki/Lars_Roberg"
+  },
+  {
+   "date": "01-06",
+   "year": 1971,
+   "text": "Irwin Thomas, American-Australian singer-songwriter and guitarist",
+   "description": "Australian singer, guitarist",
+   "wiki": "https://en.wikipedia.org/wiki/Irwin_Thomas"
+  },
+  {
+   "date": "01-06",
+   "year": 1968,
+   "text": "John Singleton, American director, producer, and screenwriter (died 2019)",
+   "description": "American filmmaker (1968–2019)",
+   "wiki": "https://en.wikipedia.org/wiki/John_Singleton"
+  },
+  {
+   "date": "01-06",
+   "year": 1967,
+   "text": "A. R. Rahman, Indian composer, singer-songwriter, music producer, musician, and philanthropist",
+   "description": "Indian composer and musician (born 1967)",
+   "wiki": "https://en.wikipedia.org/wiki/A._R._Rahman"
+  },
+  {
+   "date": "01-06",
+   "year": 1965,
+   "text": "Bjørn Lomborg, Danish author and academic",
+   "description": "Danish author (born 1965)",
+   "wiki": "https://en.wikipedia.org/wiki/Bj%C3%B8rn_Lomborg"
+  },
+  {
+   "date": "01-06",
+   "year": 1960,
+   "text": "Nigella Lawson, English chef and author",
+   "description": "English food writer and TV cook (born 1960)",
+   "wiki": "https://en.wikipedia.org/wiki/Nigella_Lawson"
+  },
+  {
+   "date": "01-06",
+   "year": 1957,
+   "text": "Michael Foale, British-American astrophysicist and astronaut",
+   "description": "British-American astrophysicist and astronaut (born 1957)",
+   "wiki": "https://en.wikipedia.org/wiki/Michael_Foale"
+  },
+  {
+   "date": "01-06",
+   "year": 1956,
+   "text": "Elizabeth Strout, American novelist and short story writer",
+   "description": "American writer (born 1956)",
+   "wiki": "https://en.wikipedia.org/wiki/Elizabeth_Strout"
+  },
+  {
+   "date": "01-06",
+   "year": 1955,
+   "text": "Rowan Atkinson, English actor, producer, and screenwriter",
+   "description": "English actor, comedian, and writer (born 1955)",
+   "wiki": "https://en.wikipedia.org/wiki/Rowan_Atkinson"
+  },
+  {
+   "date": "01-06",
+   "year": 1954,
+   "text": "Anthony Minghella, English director and screenwriter (died 2008)",
+   "description": "British filmmaker and playwright (1954–2008)",
+   "wiki": "https://en.wikipedia.org/wiki/Anthony_Minghella"
+  },
+  {
+   "date": "01-06",
+   "year": 1953,
+   "text": "Malcolm Young, Scottish-Australian singer-songwriter, guitarist, and producer (died 2017)",
+   "description": "Australian guitarist (1953–2017)",
+   "wiki": "https://en.wikipedia.org/wiki/Malcolm_Young"
+  },
+  {
+   "date": "01-06",
+   "year": 1951,
+   "text": "Kim Wilson, American singer-songwriter and harmonica player",
+   "description": "American blues singer and harmonica player (born 1951)",
+   "wiki": "https://en.wikipedia.org/wiki/Kim_Wilson"
+  },
+  {
+   "date": "01-06",
+   "year": 1949,
+   "text": "Carolyn D. Wright, American poet and academic (died 2016)",
+   "description": "American poet",
+   "wiki": "https://en.wikipedia.org/wiki/Carolyn_D._Wright"
+  },
+  {
+   "date": "01-06",
+   "year": 1948,
+   "text": "Guy Gardner, American colonel and astronaut",
+   "description": "American astronaut (born 1948)",
+   "wiki": "https://en.wikipedia.org/wiki/Guy_Gardner_(astronaut)"
+  },
+  {
+   "date": "01-06",
+   "year": 1947,
+   "text": "Sandy Denny, English folk-rock singer-songwriter (died 1978)",
+   "description": "British singer (1947–1978)",
+   "wiki": "https://en.wikipedia.org/wiki/Sandy_Denny"
+  },
+  {
+   "date": "01-06",
+   "year": 1946,
+   "text": "Syd Barrett, English singer-songwriter and guitarist (died 2006)",
+   "description": "English musician (1946–2006)",
+   "wiki": "https://en.wikipedia.org/wiki/Syd_Barrett"
+  },
+  {
+   "date": "01-06",
+   "year": 1944,
+   "text": "Alan Stivell, French singer-songwriter and harp player",
+   "description": "Breton musician (born 1944)",
+   "wiki": "https://en.wikipedia.org/wiki/Alan_Stivell"
+  },
+  {
+   "date": "01-06",
+   "year": 1940,
+   "text": "Van McCoy, American singer-songwriter and producer (died 1979)",
+   "description": "American musician, producer and songwriter (1940–1979)",
+   "wiki": "https://en.wikipedia.org/wiki/Van_McCoy"
+  },
+  {
+   "date": "01-06",
+   "year": 1938,
+   "text": "Adriano Celentano, Italian singer-songwriter, actor, and director",
+   "description": "Italian musician and actor (born 1938)",
+   "wiki": "https://en.wikipedia.org/wiki/Adriano_Celentano"
+  },
+  {
+   "date": "01-06",
+   "year": 1938,
+   "text": "Adrienne Clarke, Australian botanist and academic",
+   "description": "Australian botanist",
+   "wiki": "https://en.wikipedia.org/wiki/Adrienne_Clarke"
+  },
+  {
+   "date": "01-06",
+   "year": 1938,
+   "text": "Rajnikumar Pandya, Indian writer, journalist (died 2025)",
+   "description": "Indian Gujarati-language writer",
+   "wiki": "https://en.wikipedia.org/wiki/Rajnikumar_Pandya"
+  },
+  {
+   "date": "01-06",
+   "year": 1938,
+   "text": "Larisa Shepitko, Soviet film director, screenwriter, and actress (died 1979)",
+   "description": "Soviet filmmaker (1938–1979)",
+   "wiki": "https://en.wikipedia.org/wiki/Larisa_Shepitko"
+  },
+  {
+   "date": "01-06",
+   "year": 1937,
+   "text": "Doris Troy, American singer-songwriter (died 2004)",
+   "description": "American actress and singer (1937–2004)",
+   "wiki": "https://en.wikipedia.org/wiki/Doris_Troy"
+  },
+  {
+   "date": "01-06",
+   "year": 1935,
+   "text": "Nino Tempo, American musician, singer, and actor (died 2025)",
+   "description": "American musician, singer and actor (1935–2025)",
+   "wiki": "https://en.wikipedia.org/wiki/Nino_Tempo"
+  },
+  {
+   "date": "01-06",
+   "year": 1933,
+   "text": "John Clive, English actor and author (died 2012)",
+   "description": "British actor and author (1933–2012)",
+   "wiki": "https://en.wikipedia.org/wiki/John_Clive"
+  },
+  {
+   "date": "01-06",
+   "year": 1933,
+   "text": "Oleg Grigoryevich Makarov, Russian engineer and astronaut (died 2003)",
+   "description": "Soviet engineer and cosmonaut (1933–2003)",
+   "wiki": "https://en.wikipedia.org/wiki/Oleg_Makarov_(cosmonaut)"
+  },
+  {
+   "date": "01-06",
+   "year": 1932,
+   "text": "Stuart A. Rice, American chemist and academic (died 2024)",
+   "description": "American chemist (1932–2024)",
+   "wiki": "https://en.wikipedia.org/wiki/Stuart_A._Rice"
+  },
+  {
+   "date": "01-06",
+   "year": 1931,
+   "text": "E. L. Doctorow, American novelist, playwright, and short story writer (died 2015)",
+   "description": "American novelist and editor (1931–2015)",
+   "wiki": "https://en.wikipedia.org/wiki/E._L._Doctorow"
+  },
+  {
+   "date": "01-06",
+   "year": 1925,
+   "text": "John DeLorean, American engineer and businessman, founded the DeLorean Motor Company (died 2005)",
+   "description": "American automobile engineer and executive (1925–2005)",
+   "wiki": "https://en.wikipedia.org/wiki/John_DeLorean"
+  },
+  {
+   "date": "01-06",
+   "year": 1924,
+   "text": "Earl Scruggs, American banjo player (died 2012)",
+   "description": "American musician (1924–2012)",
+   "wiki": "https://en.wikipedia.org/wiki/Earl_Scruggs"
+  },
+  {
+   "date": "01-06",
+   "year": 1923,
+   "text": "Jacobo Timerman, Argentinian journalist and author (died 1999)",
+   "description": "Argentine publisher, journalist and author (1923–1999)",
+   "wiki": "https://en.wikipedia.org/wiki/Jacobo_Timerman"
+  },
+  {
+   "date": "01-06",
+   "year": 1921,
+   "text": "Marianne Grunberg-Manago, Russian-French biochemist and academic (died 2013)",
+   "description": "French biochemist (1921–2013)",
+   "wiki": "https://en.wikipedia.org/wiki/Marianne_Grunberg-Manago"
+  },
+  {
+   "date": "01-06",
+   "year": 1920,
+   "text": "John Maynard Smith, English biologist and geneticist (died 2004)",
+   "description": "English biologist and geneticist (1920–2004)",
+   "wiki": "https://en.wikipedia.org/wiki/John_Maynard_Smith"
+  },
+  {
+   "date": "01-06",
+   "year": 1916,
+   "text": "Park Mok-wol, influential Korean poet and academic (died 1978)",
+   "description": "Korean poet and academic (1916–1978)",
+   "wiki": "https://en.wikipedia.org/wiki/Pak_Mok-wol"
+  },
+  {
+   "date": "01-06",
+   "year": 1915,
+   "text": "John C. Lilly, American psychoanalyst, physician, and philosopher (died 2001)",
+   "description": "American physician, scientist, psychonaut, and philosopher",
+   "wiki": "https://en.wikipedia.org/wiki/John_C._Lilly"
+  },
+  {
+   "date": "01-06",
+   "year": 1915,
+   "text": "Alan Watts, English-American philosopher and author (died 1973)",
+   "description": "British and American writer and lecturer (1915–1973)",
+   "wiki": "https://en.wikipedia.org/wiki/Alan_Watts"
+  },
+  {
+   "date": "01-06",
+   "year": 1910,
+   "text": "Wright Morris, American author and photographer (died 1998)",
+   "description": "American photographer and novelist",
+   "wiki": "https://en.wikipedia.org/wiki/Wright_Morris"
+  },
+  {
+   "date": "01-06",
+   "year": 1899,
+   "text": "Heinrich Nordhoff, German engineer (died 1968)",
+   "description": "German engineer who led the rebuilding of Volkswagen (VW) after World War II",
+   "wiki": "https://en.wikipedia.org/wiki/Heinrich_Nordhoff"
+  },
+  {
+   "date": "01-06",
+   "year": 1883,
+   "text": "Kahlil Gibran, Lebanese-American poet, painter, and philosopher (died 1931)",
+   "description": "Lebanese American artist, poet, and writer (1883–1931)",
+   "wiki": "https://en.wikipedia.org/wiki/Kahlil_Gibran"
+  },
+  {
+   "date": "01-06",
+   "year": 1881,
+   "text": "Ion Minulescu, Romanian author, poet, and critic (died 1944)",
+   "description": "Romanian poet and writer (1881–1944)",
+   "wiki": "https://en.wikipedia.org/wiki/Ion_Minulescu"
+  },
+  {
+   "date": "01-06",
+   "year": 1878,
+   "text": "Carl Sandburg, American poet and historian (died 1967)",
+   "description": "American writer and editor (1878–1967)",
+   "wiki": "https://en.wikipedia.org/wiki/Carl_Sandburg"
+  },
+  {
+   "date": "01-06",
+   "year": 1872,
+   "text": "Alexander Scriabin, Russian pianist and composer (died 1915)",
+   "description": "Russian composer and pianist (1872–1915)",
+   "wiki": "https://en.wikipedia.org/wiki/Alexander_Scriabin"
+  },
+  {
+   "date": "01-06",
+   "year": 1861,
+   "text": "Victor Horta, Belgian architect, designed Hôtel van Eetvelde (died 1947)",
+   "description": "Belgian architect and designer (1861–1947)",
+   "wiki": "https://en.wikipedia.org/wiki/Victor_Horta"
+  },
+  {
+   "date": "01-06",
+   "year": 1856,
+   "text": "Giuseppe Martucci, Italian pianist, composer, and conductor (died 1909)",
+   "description": "Italian composer",
+   "wiki": "https://en.wikipedia.org/wiki/Giuseppe_Martucci"
+  },
+  {
+   "date": "01-06",
+   "year": 1838,
+   "text": "Max Bruch, German composer and conductor (died 1920)",
+   "description": "German composer (1838–1920)",
+   "wiki": "https://en.wikipedia.org/wiki/Max_Bruch"
+  },
+  {
+   "date": "01-06",
+   "year": 1832,
+   "text": "Gustave Doré, French painter and sculptor (died 1883)",
+   "description": "French illustrator and painter (1832–1883)",
+   "wiki": "https://en.wikipedia.org/wiki/Gustave_Dor%C3%A9"
+  },
+  {
+   "date": "01-06",
+   "year": 1807,
+   "text": "Joseph Petzval, German-Hungarian mathematician and physicist (died 1891)",
+   "description": "Slovak physicist, mathematician and inventor",
+   "wiki": "https://en.wikipedia.org/wiki/Joseph_Petzval"
+  },
+  {
+   "date": "01-06",
+   "year": 1803,
+   "text": "Henri Herz, Austrian pianist and composer (died 1888)",
+   "description": "19th-century Austrian musician",
+   "wiki": "https://en.wikipedia.org/wiki/Henri_Herz"
+  },
+  {
+   "date": "01-06",
+   "year": 1799,
+   "text": "Jedediah Smith, American hunter, explorer, and author (died 1831)",
+   "description": "American explorer (1799–1831)",
+   "wiki": "https://en.wikipedia.org/wiki/Jedediah_Smith"
+  },
+  {
+   "date": "01-06",
+   "year": 1795,
+   "text": "Anselme Payen, French chemist and academic (died 1871)",
+   "description": "French chemist (1795–1871)",
+   "wiki": "https://en.wikipedia.org/wiki/Anselme_Payen"
+  },
+  {
+   "date": "01-06",
+   "year": 1745,
+   "text": "Jacques-Etienne Montgolfier, French co-inventor of the hot air balloon (died 1799)",
+   "description": "18th-century French inventors",
+   "wiki": "https://en.wikipedia.org/wiki/Montgolfier_brothers"
+  },
+  {
+   "date": "01-06",
+   "year": 1702,
+   "text": "José de Nebra, Spanish composer (died 1768)",
+   "description": "Spanish composer and organist (1702–1768)",
+   "wiki": "https://en.wikipedia.org/wiki/Jos%C3%A9_de_Nebra"
+  },
+  {
+   "date": "01-06",
+   "year": 1695,
+   "text": "Giuseppe Sammartini, Italian oboe player and composer (died 1750)",
+   "description": "Italian composer and oboist (1695–1750)",
+   "wiki": "https://en.wikipedia.org/wiki/Giuseppe_Sammartini"
+  },
+  {
+   "date": "01-06",
+   "year": 1561,
+   "text": "Thomas Fincke, Danish mathematician and physicist (died 1656)",
+   "description": "Danish mathematician and physicist (1561–1656)",
+   "wiki": "https://en.wikipedia.org/wiki/Thomas_Fincke"
+  },
+  {
+   "date": "01-06",
+   "year": 1488,
+   "text": "Helius Eobanus Hessus, German poet (died 1540)",
+   "description": "German Latin poet and Lutheran humanist",
+   "wiki": "https://en.wikipedia.org/wiki/Helius_Eobanus_Hessus"
+  },
+  {
+   "date": "01-06",
+   "year": 1486,
+   "text": "Martin Agricola, German composer and theorist (died 1556)",
+   "description": "German Renaissance composer and music theorist (1486–1556)",
+   "wiki": "https://en.wikipedia.org/wiki/Martin_Agricola"
+  },
+  {
+   "date": "01-07",
+   "year": 1972,
+   "text": "Donald Brashear, American-Canadian ice hockey player and mixed martial artist",
+   "description": "American-born Canadian ice hockey player (born 1972)",
+   "wiki": "https://en.wikipedia.org/wiki/Donald_Brashear"
+  },
+  {
+   "date": "01-07",
+   "year": 1965,
+   "text": "Five for Fighting, American singer-songwriter and pianist",
+   "description": "American singer-songwriter",
+   "wiki": "https://en.wikipedia.org/wiki/Five_for_Fighting"
+  },
+  {
+   "date": "01-07",
+   "year": 1959,
+   "text": "Kathy Valentine, American bass player and songwriter",
+   "description": "American guitarist and bassist (born 1959)",
+   "wiki": "https://en.wikipedia.org/wiki/Kathy_Valentine"
+  },
+  {
+   "date": "01-07",
+   "year": 1957,
+   "text": "Nicholson Baker, American novelist and essayist",
+   "description": "Contemporary American novelist and writer (born 1957)",
+   "wiki": "https://en.wikipedia.org/wiki/Nicholson_Baker"
+  },
+  {
+   "date": "01-07",
+   "year": 1957,
+   "text": "Katie Couric, American television journalist, anchor, and author",
+   "description": "American journalist (born 1957)",
+   "wiki": "https://en.wikipedia.org/wiki/Katie_Couric"
+  },
+  {
+   "date": "01-07",
+   "year": 1953,
+   "text": "Robert Longo, American painter and sculptor",
+   "description": "New York-based artist, filmmaker, and musician",
+   "wiki": "https://en.wikipedia.org/wiki/Robert_Longo"
+  },
+  {
+   "date": "01-07",
+   "year": 1950,
+   "text": "Juan Gabriel, Mexican singer-songwriter (died 2016)",
+   "description": "Mexican singer and songwriter (1950–2016)",
+   "wiki": "https://en.wikipedia.org/wiki/Juan_Gabriel"
+  },
+  {
+   "date": "01-07",
+   "year": 1948,
+   "text": "Kenny Loggins, American singer-songwriter",
+   "description": "American musician (born 1948)",
+   "wiki": "https://en.wikipedia.org/wiki/Kenny_Loggins"
+  },
+  {
+   "date": "01-07",
+   "year": 1946,
+   "text": "Michele Elliott, author, psychologist and founder of child protection charity Kidscape",
+   "description": null,
+   "wiki": "https://en.wikipedia.org/wiki/Michele_Elliott"
+  },
+  {
+   "date": "01-07",
+   "year": 1944,
+   "text": "Mike McGear, British performing artist and rock photographer",
+   "description": "British musician and photographer (born 1944)",
+   "wiki": "https://en.wikipedia.org/wiki/Mike_McCartney"
+  },
+  {
+   "date": "01-07",
+   "year": 1941,
+   "text": "John E. Walker, English chemist and academic, Nobel Prize laureate",
+   "description": "British chemist (born 1941)",
+   "wiki": "https://en.wikipedia.org/wiki/John_E._Walker"
+  },
+  {
+   "date": "01-07",
+   "year": 1938,
+   "text": "Rory Storm, English singer-songwriter (died 1972)",
+   "description": "English musician (1938–1972)",
+   "wiki": "https://en.wikipedia.org/wiki/Rory_Storm"
+  },
+  {
+   "date": "01-07",
+   "year": 1936,
+   "text": "Hunter Davies, Scottish author and journalist",
+   "description": "British author, journalist and broadcaster (born 1936)",
+   "wiki": "https://en.wikipedia.org/wiki/Hunter_Davies"
+  },
+  {
+   "date": "01-07",
+   "year": 1935,
+   "text": "Valery Kubasov, Russian engineer and astronaut (died 2014)",
+   "description": "Soviet and Russian cosmonaut (1935–2014)",
+   "wiki": "https://en.wikipedia.org/wiki/Valery_Kubasov"
+  },
+  {
+   "date": "01-07",
+   "year": 1929,
+   "text": "Robert Juniper, Australian painter and sculptor (died 2012)",
+   "description": "Australian artist (1929–2012)",
+   "wiki": "https://en.wikipedia.org/wiki/Robert_Juniper"
+  },
+  {
+   "date": "01-07",
+   "year": 1928,
+   "text": "William Peter Blatty, American author and screenwriter (died 2017)",
+   "description": "American writer and filmmaker (1928–2017)",
+   "wiki": "https://en.wikipedia.org/wiki/William_Peter_Blatty"
+  },
+  {
+   "date": "01-07",
+   "year": 1925,
+   "text": "Gerald Durrell, Indian-English zookeeper, conservationist and author, founded Durrell Wildlife Park (died 1995)",
+   "description": "British naturalist and writer (1925–1995)",
+   "wiki": "https://en.wikipedia.org/wiki/Gerald_Durrell"
+  },
+  {
+   "date": "01-07",
+   "year": 1921,
+   "text": "Chester Kallman, American poet and translator (died 1975)",
+   "description": "American poet and librettist (1921–1975)",
+   "wiki": "https://en.wikipedia.org/wiki/Chester_Kallman"
+  },
+  {
+   "date": "01-07",
+   "year": 1912,
+   "text": "Charles Addams, American cartoonist, created The Addams Family (died 1988)",
+   "description": "American cartoonist (1912–1988)",
+   "wiki": "https://en.wikipedia.org/wiki/Charles_Addams"
+  },
+  {
+   "date": "01-07",
+   "year": 1899,
+   "text": "Francis Poulenc, French pianist and composer (died 1963)",
+   "description": "French composer and pianist (1899–1963)",
+   "wiki": "https://en.wikipedia.org/wiki/Francis_Poulenc"
+  },
+  {
+   "date": "01-07",
+   "year": 1899,
+   "text": "F. Orlin Tremaine, American magazine executive, writer, and magazine editor (Astounding Stories) (died 1956)",
+   "description": "American magazine editor (1899–1956)",
+   "wiki": "https://en.wikipedia.org/wiki/F._Orlin_Tremaine"
+  },
+  {
+   "date": "01-07",
+   "year": 1898,
+   "text": "Al Bowlly, Mozambican-English singer-songwriter (disputed; (died 1941)",
+   "description": "South African–British vocalist (1899–1941)",
+   "wiki": "https://en.wikipedia.org/wiki/Al_Bowlly"
+  },
+  {
+   "date": "01-07",
+   "year": 1891,
+   "text": "Zora Neale Hurston, American novelist, short story writer, and folklorist (died 1960)",
+   "description": "American author, anthropologist, filmmaker (1891–1960)",
+   "wiki": "https://en.wikipedia.org/wiki/Zora_Neale_Hurston"
+  },
+  {
+   "date": "01-07",
+   "year": 1890,
+   "text": "Malcolm Wheeler-Nicholson, American soldier, pulp magazine writer, and pioneer of the American comic book (died 1965)",
+   "description": "American writer, creator of DC Comics",
+   "wiki": "https://en.wikipedia.org/wiki/Malcolm_Wheeler-Nicholson"
+  },
+  {
+   "date": "01-07",
+   "year": 1889,
+   "text": "Vera de Bosset, Russian-American ballerina (died 1982)",
+   "description": "Artist and wife of Igor Stravinsky (1889–1982)",
+   "wiki": "https://en.wikipedia.org/wiki/Vera_de_Bosset"
+  },
+  {
+   "date": "01-07",
+   "year": 1876,
+   "text": "William Hurlstone, English pianist and composer (died 1906)",
+   "description": "English composer (1876–1906)",
+   "wiki": "https://en.wikipedia.org/wiki/William_Hurlstone"
+  },
+  {
+   "date": "01-07",
+   "year": 1873,
+   "text": "Charles Péguy, French poet and journalist (died 1914)",
+   "description": "French poet, essayist, and editor (1873–1914)",
+   "wiki": "https://en.wikipedia.org/wiki/Charles_P%C3%A9guy"
+  },
+  {
+   "date": "01-07",
+   "year": 1871,
+   "text": "Émile Borel, French mathematician and politician (died 1956)",
+   "description": "French mathematician (1871–1956)",
+   "wiki": "https://en.wikipedia.org/wiki/%C3%89mile_Borel"
+  },
+  {
+   "date": "01-07",
+   "year": 1863,
+   "text": "Anna Murray Vail, American botanist and first librarian of the New York Botanical Garden (died 1955)",
+   "description": "American botanist",
+   "wiki": "https://en.wikipedia.org/wiki/Anna_Murray_Vail"
+  },
+  {
+   "date": "01-07",
+   "year": 1834,
+   "text": "Johann Philipp Reis, German physicist and academic, invented the Reis telephone (died 1874)",
+   "description": "German scientist and inventor",
+   "wiki": "https://en.wikipedia.org/wiki/Johann_Philipp_Reis"
+  },
+  {
+   "date": "01-07",
+   "year": 1830,
+   "text": "Albert Bierstadt, American painter (died 1902)",
+   "description": "German-American landscape painter (1830–1902)",
+   "wiki": "https://en.wikipedia.org/wiki/Albert_Bierstadt"
+  },
+  {
+   "date": "01-07",
+   "year": 1827,
+   "text": "Sandford Fleming, Scottish-Canadian engineer, created Universal Standard Time (died 1915)",
+   "description": "Scottish-Canadian engineer and inventor (1827–1915)",
+   "wiki": "https://en.wikipedia.org/wiki/Sandford_Fleming"
+  },
+  {
+   "date": "01-07",
+   "year": 1815,
+   "text": "Elizabeth Louisa Foster Mather, American writer (died 1882)",
+   "description": "19th-century American writer",
+   "wiki": "https://en.wikipedia.org/wiki/E._Louisa_Mather"
+  },
+  {
+   "date": "01-07",
+   "year": 1814,
+   "text": "Robert Nicoll, Scottish poet (died 1837)",
+   "description": null,
+   "wiki": "https://en.wikipedia.org/wiki/Robert_Nicoll"
+  },
+  {
+   "date": "01-07",
+   "year": 1634,
+   "text": "Adam Krieger, German organist and composer (died 1666)",
+   "description": "German composer",
+   "wiki": "https://en.wikipedia.org/wiki/Adam_Krieger"
+  },
+  {
+   "date": "01-08",
+   "year": 1967,
+   "text": "R. Kelly, American singer-songwriter, producer, and sex offender",
+   "description": "American former singer (born 1967)",
+   "wiki": "https://en.wikipedia.org/wiki/R._Kelly"
+  },
+  {
+   "date": "01-08",
+   "year": 1966,
+   "text": "Andrew Wood, American singer-songwriter (died 1990)",
+   "description": "American rock musician (1966–1990)",
+   "wiki": "https://en.wikipedia.org/wiki/Andrew_Wood_(singer)"
+  },
+  {
+   "date": "01-08",
+   "year": 1964,
+   "text": "Ron Sexsmith, Canadian singer-songwriter",
+   "description": "Canadian musician (born 1964)",
+   "wiki": "https://en.wikipedia.org/wiki/Ron_Sexsmith"
+  },
+  {
+   "date": "01-08",
+   "year": 1959,
+   "text": "Paul Hester, Australian drummer (died 2005)",
+   "description": "Australian musician (1959–2005)",
+   "wiki": "https://en.wikipedia.org/wiki/Paul_Hester"
+  },
+  {
+   "date": "01-08",
+   "year": 1955,
+   "text": "Mike Reno, Canadian singer and drummer",
+   "description": "Musical artist",
+   "wiki": "https://en.wikipedia.org/wiki/Mike_Reno"
+  },
+  {
+   "date": "01-08",
+   "year": 1952,
+   "text": "Peter McCullagh, Irish mathematician and academic",
+   "description": "Irish statistician (born 1952)",
+   "wiki": "https://en.wikipedia.org/wiki/Peter_McCullagh"
+  },
+  {
+   "date": "01-08",
+   "year": 1948,
+   "text": "Gillies MacKinnon, Scottish director and screenwriter",
+   "description": "Scottish screenwriter and film director (born 1948)",
+   "wiki": "https://en.wikipedia.org/wiki/Gillies_MacKinnon"
+  },
+  {
+   "date": "01-08",
+   "year": 1947,
+   "text": "David Bowie, English singer-songwriter, producer, and actor (died 2016)",
+   "description": "English musician and actor (1947–2016)",
+   "wiki": "https://en.wikipedia.org/wiki/David_Bowie"
+  },
+  {
+   "date": "01-08",
+   "year": 1946,
+   "text": "Robby Krieger, American guitarist and songwriter",
+   "description": "American guitarist (born 1946)",
+   "wiki": "https://en.wikipedia.org/wiki/Robby_Krieger"
+  },
+  {
+   "date": "01-08",
+   "year": 1945,
+   "text": "Nancy Bond, American author and academic",
+   "description": "American author of children's literature",
+   "wiki": "https://en.wikipedia.org/wiki/Nancy_Bond"
+  },
+  {
+   "date": "01-08",
+   "year": 1944,
+   "text": "Terry Brooks, American lawyer and author",
+   "description": "American fantasy fiction writer (born 1944)",
+   "wiki": "https://en.wikipedia.org/wiki/Terry_Brooks"
+  },
+  {
+   "date": "01-08",
+   "year": 1942,
+   "text": "Stephen Hawking, English physicist and author (died 2018)",
+   "description": "English theoretical physicist (1942–2018)",
+   "wiki": "https://en.wikipedia.org/wiki/Stephen_Hawking"
+  },
+  {
+   "date": "01-08",
+   "year": 1941,
+   "text": "Graham Chapman, English actor and screenwriter (died 1989)",
+   "description": "English actor, comedian and writer (1941–1989)",
+   "wiki": "https://en.wikipedia.org/wiki/Graham_Chapman"
+  },
+  {
+   "date": "01-08",
+   "year": 1941,
+   "text": "Boris Vallejo, Peruvian-American painter",
+   "description": "Peruvian-American painter (born 1941)",
+   "wiki": "https://en.wikipedia.org/wiki/Boris_Vallejo"
+  },
+  {
+   "date": "01-08",
+   "year": 1933,
+   "text": "Jean-Marie Straub, French director and screenwriter (died 2022)",
+   "description": "Duo of French filmmakers active 1963–2006",
+   "wiki": "https://en.wikipedia.org/wiki/Straub%E2%80%93Huillet"
+  },
+  {
+   "date": "01-08",
+   "year": 1927,
+   "text": "Charles Tomlinson, English poet and academic (died 2015)",
+   "description": "English poet, translator, and illustrator (1927–2015)",
+   "wiki": "https://en.wikipedia.org/wiki/Charles_Tomlinson"
+  },
+  {
+   "date": "01-08",
+   "year": 1925,
+   "text": "Mohan Rakesh, Indian author and playwright (died 1972)",
+   "description": "Indian writer (1925–1972)",
+   "wiki": "https://en.wikipedia.org/wiki/Mohan_Rakesh"
+  },
+  {
+   "date": "01-08",
+   "year": 1924,
+   "text": "Benjamin Lees, Chinese-American soldier and composer (died 2010)",
+   "description": "American classical composer",
+   "wiki": "https://en.wikipedia.org/wiki/Benjamin_Lees"
+  },
+  {
+   "date": "01-08",
+   "year": 1923,
+   "text": "Joseph Weizenbaum, German-American computer scientist and author (died 2008)",
+   "description": "German-American computer scientist (1923–2008)",
+   "wiki": "https://en.wikipedia.org/wiki/Joseph_Weizenbaum"
+  },
+  {
+   "date": "01-08",
+   "year": 1922,
+   "text": "Dale D. Myers, American engineer (died 2015)",
+   "description": "American aerospace engineer (1922–2015)",
+   "wiki": "https://en.wikipedia.org/wiki/Dale_D._Myers"
+  },
+  {
+   "date": "01-08",
+   "year": 1917,
+   "text": "Peter Matthew Hillsman Taylor, American novelist, short story writer, and playwright (died 1994)",
+   "description": "American author (1917–1994)",
+   "wiki": "https://en.wikipedia.org/wiki/Peter_Taylor_(writer)"
+  },
+  {
+   "date": "01-08",
+   "year": 1911,
+   "text": "Gypsy Rose Lee, American actress, dancer, and author (died 1970)",
+   "description": "American burlesque performer, actress and writer (1911–1970)",
+   "wiki": "https://en.wikipedia.org/wiki/Gypsy_Rose_Lee"
+  },
+  {
+   "date": "01-08",
+   "year": 1909,
+   "text": "Ashapoorna Devi, Indian author and poet (died 1995)",
+   "description": "Indian writer (8 January 1909)",
+   "wiki": "https://en.wikipedia.org/wiki/Ashapurna_Devi"
+  },
+  {
+   "date": "01-08",
+   "year": 1905,
+   "text": "Carl Gustav Hempel, German philosopher from the Vienna and the Berlin Circle (died 1997)",
+   "description": "German writer and philosopher (1905–1997)",
+   "wiki": "https://en.wikipedia.org/wiki/Carl_Gustav_Hempel"
+  },
+  {
+   "date": "01-08",
+   "year": 1900,
+   "text": "Serge Poliakoff, Russian-French painter (died 1969)",
+   "description": "French painter (1900–1969)",
+   "wiki": "https://en.wikipedia.org/wiki/Serge_Poliakoff"
+  },
+  {
+   "date": "01-08",
+   "year": 1897,
+   "text": "Dennis Wheatley, English soldier and author (died 1977)",
+   "description": "British writer (1897–1977)",
+   "wiki": "https://en.wikipedia.org/wiki/Dennis_Wheatley"
+  },
+  {
+   "date": "01-08",
+   "year": 1896,
+   "text": "Jaromír Weinberger, Czech-American composer and academic (died 1967)",
+   "description": "Czechoslovak-American composer (1896–1967)",
+   "wiki": "https://en.wikipedia.org/wiki/Jarom%C3%ADr_Weinberger"
+  },
+  {
+   "date": "01-08",
+   "year": 1891,
+   "text": "Walther Bothe, German physicist and academic, Nobel Prize laureate (died 1957)",
+   "description": "German physicist (1891–1957)",
+   "wiki": "https://en.wikipedia.org/wiki/Walther_Bothe"
+  },
+  {
+   "date": "01-08",
+   "year": 1891,
+   "text": "Storm Jameson, English journalist and author (died 1986)",
+   "description": "English journalist and author",
+   "wiki": "https://en.wikipedia.org/wiki/Storm_Jameson"
+  },
+  {
+   "date": "01-08",
+   "year": 1888,
+   "text": "Richard Courant, German-American mathematician and academic (died 1972)",
+   "description": "German-American mathematician (1888–1972)",
+   "wiki": "https://en.wikipedia.org/wiki/Richard_Courant"
+  },
+  {
+   "date": "01-08",
+   "year": 1883,
+   "text": "Pavel Filonov, Russian painter and poet (died 1941)",
+   "description": "Russian painter",
+   "wiki": "https://en.wikipedia.org/wiki/Pavel_Filonov"
+  },
+  {
+   "date": "01-08",
+   "year": 1881,
+   "text": "Linnie Marsh Wolfe, American librarian and author (died 1945)",
+   "description": "American librarian (1881–1945)",
+   "wiki": "https://en.wikipedia.org/wiki/Linnie_Marsh_Wolfe"
+  },
+  {
+   "date": "01-08",
+   "year": 1867,
+   "text": "Emily Greene Balch, American economist and author, Nobel Prize laureate (died 1961)",
+   "description": "American economist, academic, and Nobel Laureate",
+   "wiki": "https://en.wikipedia.org/wiki/Emily_Greene_Balch"
+  },
+  {
+   "date": "01-08",
+   "year": 1852,
+   "text": "James Milton Carroll, American pastor and author (died 1931)",
+   "description": "American historian, writer and pastor (1852–1931)",
+   "wiki": "https://en.wikipedia.org/wiki/James_Milton_Carroll"
+  },
+  {
+   "date": "01-08",
+   "year": 1836,
+   "text": "Lawrence Alma-Tadema, Dutch-English painter and academic (died 1912)",
+   "description": "Dutch-born British painter (1836–1912)",
+   "wiki": "https://en.wikipedia.org/wiki/Lawrence_Alma-Tadema"
+  },
+  {
+   "date": "01-08",
+   "year": 1830,
+   "text": "Hans von Bülow, German pianist and composer (died 1894)",
+   "description": "German conductor and pianist (1830–1894)",
+   "wiki": "https://en.wikipedia.org/wiki/Hans_von_B%C3%BClow"
+  },
+  {
+   "date": "01-08",
+   "year": 1824,
+   "text": "Wilkie Collins, English novelist, playwright, and short story writer (died 1889)",
+   "description": "English novelist and playwright (1824–1889)",
+   "wiki": "https://en.wikipedia.org/wiki/Wilkie_Collins"
+  },
+  {
+   "date": "01-08",
+   "year": 1824,
+   "text": "Francisco González Bocanegra, Mexican poet and composer (died 1861)",
+   "description": "Mexican poet (1824–1861)",
+   "wiki": "https://en.wikipedia.org/wiki/Francisco_Gonz%C3%A1lez_Bocanegra"
+  },
+  {
+   "date": "01-08",
+   "year": 1823,
+   "text": "Alfred Russel Wallace, Welsh geographer, biologist, and explorer (died 1913)",
+   "description": "English naturalist (1823–1913)",
+   "wiki": "https://en.wikipedia.org/wiki/Alfred_Russel_Wallace"
+  },
+  {
+   "date": "01-08",
+   "year": 1812,
+   "text": "Sigismond Thalberg, Swiss pianist and composer (died 1871)",
+   "description": "Austrian composer and pianist (1812–1871)",
+   "wiki": "https://en.wikipedia.org/wiki/Sigismond_Thalberg"
+  },
+  {
+   "date": "01-08",
+   "year": 1792,
+   "text": "Lowell Mason, American composer and educator (died 1872)",
+   "description": "American composer; leading figure in American church music",
+   "wiki": "https://en.wikipedia.org/wiki/Lowell_Mason"
+  },
+  {
+   "date": "01-08",
+   "year": 1638,
+   "text": "Elisabetta Sirani, Italian painter (died 1665)",
+   "description": "Italian artist (1638–1665)",
+   "wiki": "https://en.wikipedia.org/wiki/Elisabetta_Sirani"
+  },
+  {
+   "date": "01-08",
+   "year": 1601,
+   "text": "Baltasar Gracián, Spanish priest and author (died 1658)",
+   "description": "Spanish Jesuit and baroque prose writer and philosopher (1601-1658)",
+   "wiki": "https://en.wikipedia.org/wiki/Baltasar_Graci%C3%A1n"
+  },
+  {
+   "date": "01-08",
+   "year": 1589,
+   "text": "Ivan Gundulić, Croatian poet and playwright (died 1638)",
+   "description": "Poet from Ragusa, in modern Croatia (1589–1638)",
+   "wiki": "https://en.wikipedia.org/wiki/Ivan_Gunduli%C4%87"
+  },
+  {
+   "date": "01-08",
+   "year": 1587,
+   "text": "Johannes Fabricius, German astronomer and academic (died 1616)",
+   "description": "German astronomer",
+   "wiki": "https://en.wikipedia.org/wiki/Johannes_Fabricius"
+  },
+  {
+   "date": "01-08",
+   "year": 1345,
+   "text": "Kadi Burhan al-Din, poet, kadi, and ruler of Sivas (died 1398)",
+   "description": "Poet and statesman (1345–1398)",
+   "wiki": "https://en.wikipedia.org/wiki/Kadi_Burhan_al-Din"
+  }
+ ]
+}

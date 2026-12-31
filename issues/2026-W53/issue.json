@@ -1,0 +1,918 @@
+{
+ "issue": "2026-W53",
+ "date": "2027-01-02",
+ "title": "The Caw, issue of January 2, 2027",
+ "status": "draft",
+ "stories": [
+  {
+   "rubric": "nature",
+   "country": "India",
+   "headline": "A Himalayan frog nobody had seen since 1985 just hopped back into view",
+   "dek": "Scientists in northern India found the Dehradun stream frog again after more than 40 years.",
+   "body": [
+    "Imagine losing track of something for forty years and then finding it again in the very same neighborhood. That is roughly what happened to scientists in northern India, who have spotted the Dehradun stream frog after nobody had recorded it since 1985.",
+    "Two researchers, Saurav Chaudhary and Amit Badola, checked 14 streams between 2023 and 2026, and they finally found the frog in a rocky stream near Maneri in the state of Uttarakhand. That is about 40 miles from Chakrata, the place where the only known 1985 specimen was collected.",
+    "To be sure it was the same kind of frog, the team compared its body with that old specimen, which is kept in a museum collection in Dehradun, and they also read its DNA from a mouth swab. That gave scientists the first genetic reference for the species, a bit like finally getting a fingerprint to match.",
+    "The happy news comes with a worry, because the frog is now listed as critically endangered and surveys near Chakrata in 2023 and 2024 found none. Plastic trash, new buildings and runoff from farms can harm streams like these, so the scientists suggest small protected areas, looked after together with the people who live nearby."
+   ],
+   "word_helper": [
+    {
+     "word": "specimen",
+     "meaning": "an animal kept in a collection so scientists can study it"
+    },
+    {
+     "word": "endangered",
+     "meaning": "in danger of disappearing forever"
+    }
+   ],
+   "crow_check": {
+    "q": "How did the team check the frog's species?",
+    "options": [
+     "They compared it with the 1985 specimen and read its DNA",
+     "They asked local villagers",
+     "They weighed it on a scale"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "quiz": {
+    "q": "How long had the frog gone unrecorded?",
+    "options": [
+     "More than 40 years",
+     "About 4 years",
+     "Exactly 1 year"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Mongabay",
+    "url": "https://news.mongabay.com/short-article/2026/12/a-himalayan-frog-last-seen-in-1985-makes-an-unexpected-reappearance/",
+    "title": "A Himalayan frog last seen in 1985 makes an unexpected reappearance"
+   },
+   "review_notes": [
+    "Photo: the Mongabay banner is courtesy of Saurav Chaudhary and Amit Badola (not a free license), so do not use it. Assets: search Commons for 'Amolops' or 'Himalayan stream frog' (CC) and use a caption saying it is not the same species if needed.",
+    "50 km converted to about 40 miles (the article says about 65 km from Chakrata)."
+   ],
+   "photo": {
+    "title": "File:Amolops attiguus.png",
+    "page": "https://commons.wikimedia.org/wiki/Amolops_attiguus.png",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Amolops_attiguus.png/330px-Amolops_attiguus.png",
+    "author": "Sheridan, Jennifer & Phimmachak, Somphouthone & Sivongxay, Niane & Stuart, Bryan. (2023)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "provider": "Wikimedia Commons",
+    "caption": "A stream frog from the same family of frogs. This is not the Dehradun frog.",
+    "local": "photos/s01.jpg"
+   }
+  },
+  {
+   "rubric": "space",
+   "country": "USA",
+   "headline": "A giant moon rocket takes a slow holiday road trip to its launch pad",
+   "dek": "NASA's Artemis III rocket rolled out to Launch Complex 39B in Florida for a big fueling test.",
+   "body": [
+    "Over the holidays a very tall rocket took a very slow trip. NASA's Artemis III rocket rolled out of the huge Vehicle Assembly Building at Kennedy Space Center in Florida and headed to Launch Complex 39B, and NASA took the photo on December 28, 2026.",
+    "It is not the whole rocket yet, because this is what engineers call a short stack. That means just the big core stage with one solid rocket booster on each side, a bit like a tall bottle with two sidekicks.",
+    "At the pad the team will run a tanking test, which means filling the rocket with fuel the way they will on launch day. They want to check redesigned equipment for loading propellant and practice the countdown, so think of it as a fire drill for rocket scientists.",
+    "Artemis III will carry four astronauts in NASA's Orion spacecraft, but this time they will stay in orbit around Earth. Their job is to practice meeting up and docking with test versions of the landers that companies are building, which gets everyone ready for future trips down to the Moon."
+   ],
+   "word_helper": [
+    {
+     "word": "propellant",
+     "meaning": "the fuel a rocket burns to move"
+    },
+    {
+     "word": "docking",
+     "meaning": "joining two spacecraft together in space"
+    }
+   ],
+   "crow_check": {
+    "q": "What will the team do at the launch pad?",
+    "options": [
+     "Fill the rocket with fuel and practice the countdown",
+     "Land on the Moon",
+     "Paint the rocket"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "quiz": {
+    "q": "Where will the Artemis III astronauts fly?",
+    "options": [
+     "In orbit around Earth",
+     "To the surface of the Moon",
+     "To Mars"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "NASA News",
+    "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
+    "title": "Artemis III SLS Short Stack Rolls Out"
+   },
+   "review_notes": [
+    "NASA page gives no rollout distance or speed, so none is stated. Photo: NASA image of the rollout, try photos.py nasa 'Artemis III short stack rollout'."
+   ],
+   "photo": {
+    "title": "Artemis III Space Launch System Short Stack Rollout",
+    "page": "https://images.nasa.gov/details/NHQ20261228_admin_0033",
+    "image": "https://images-assets.nasa.gov/image/NHQ20261228_admin_0033/NHQ20261228_admin_0033~medium.jpg",
+    "author": "NASA/John Kraus",
+    "license": "Public domain (NASA)",
+    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "provider": "NASA Image and Video Library",
+    "caption": "NASA's Artemis III rocket on its slow roll to the launch pad.",
+    "local": "photos/s02.jpg"
+   }
+  },
+  {
+   "rubric": "dinosaurs",
+   "country": "China",
+   "headline": "A cave in China gives up a rare bone from a mysterious human cousin",
+   "dek": "Scientists found the first confirmed Denisovan forearm bone, plus four more fossils.",
+   "body": [
+    "Deep in a cave in Yunnan Province in southwest China, scientists have found a bone from one of our mysterious ancient cousins, the Denisovans. It is a piece of a forearm, and it is the first Denisovan forearm bone anyone has ever confirmed.",
+    "Bianfu Cave held five Denisovan fossils in all: the forearm bone, two pieces of skull and two teeth. The forearm bone is about 140,000 years old, which is far older than any family tree you could ever draw.",
+    "Finding them took real patience. The team went through more than 60,000 bone fragments, narrowed them to 22 good candidates, and then read the proteins inside the bones, which work a bit like a fingerprint, to show that all five belonged to Denisovans.",
+    "The forearm bone is a mix of old and new, because its top end looks a lot like a Neanderthal's while its overall shape looks like ours. Scientists now think this cave is the richest place for Denisovan fossils outside Denisova Cave itself, and their study was published in the journal Nature."
+   ],
+   "word_helper": [
+    {
+     "word": "Denisovans",
+     "meaning": "an ancient group of humans related to us and to Neanderthals"
+    },
+    {
+     "word": "fossils",
+     "meaning": "the old remains of living things, kept in rock or soil"
+    }
+   ],
+   "crow_check": {
+    "q": "How many Denisovan fossils did the cave hold?",
+    "options": [
+     "Five",
+     "One",
+     "Fifty"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "How did scientists confirm the bones?",
+    "options": [
+     "By reading proteins inside them",
+     "With a metal detector",
+     "With old photographs"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/12/261220235624.htm",
+    "title": "Rare 140,000-year-old bone reveals new secrets of a mysterious human relative"
+   },
+   "review_notes": [
+    "Rubric 'dinosaurs' covers archaeology and ancient worlds. No photo of the real bone is free; use a stand-in (Commons: Denisova Cave or a Neanderthal/early human skull replica) with a caption saying it is not the Bianfu bone.",
+    "The ScienceDaily page says the bone is 'late Middle Pleistocene', layer dates 134,000-148,000 years; 'about 140,000' is the headline figure. Please keep an eye on the tone: ancient humans, no scary bits."
+   ],
+   "photo": {
+    "title": "File:Denisova Molar.jpg",
+    "page": "https://commons.wikimedia.org/wiki/Denisova_Molar.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Denisova_Molar.jpg/960px-Denisova_Molar.jpg",
+    "author": "Thilo Parg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "provider": "Wikimedia Commons",
+    "caption": "A Denisovan tooth from Denisova Cave. This is not the forearm bone from the story.",
+    "local": "photos/s03.jpg"
+   }
+  },
+  {
+   "rubric": "kid_heroes",
+   "country": "USA",
+   "headline": "Aiden, 17, has collected over 20,000 warm winter things for people who need them",
+   "dek": "It all began at age 7 with a hole in a stranger's sock and $40 from a paper route.",
+   "body": [
+    "When Aiden Silverton was seven, he noticed that a man who had no home was wearing a sock with a hole in it, and he could not stop thinking about it. Aiden, who lives in Fort Thomas, Kentucky, decided he would do something.",
+    "He spent $40 of the money he had saved from his paper route on socks, and his parents matched it. Then the family put a collection box on their front porch, and that first year Aiden gathered 396 pairs of socks.",
+    "The project grew into a yearly drive called Sock it to Winter, and it now collects hats, gloves, scarves and coats too. Donations have come from as far as New York, Kansas, Florida and England, and in 2018 alone people gave 1,879 pairs of socks plus hundreds of other items.",
+    "Now Aiden is 17 and in his last year of high school, and this tenth drive is his final one, with more than 6,000 items so far this year and over 20,000 in ten years. Everything goes to a soup kitchen in Newport and to students at local schools, and Aiden plans to keep helping, maybe by cheering on someone else's big idea."
+   ],
+   "word_helper": [
+    {
+     "word": "drive",
+     "meaning": "an organized effort to collect things for people who need them"
+    },
+    {
+     "word": "donations",
+     "meaning": "gifts given to help others"
+    }
+   ],
+   "crow_check": {
+    "q": "How much of his own money did Aiden spend at first?",
+    "options": [
+     "$40",
+     "$400",
+     "$4"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "Who gets the things Aiden collects?",
+    "options": [
+     "A soup kitchen and local students",
+     "A zoo",
+     "A bakery"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/sock-kid-aiden-silverton-20836-winter-items/",
+    "title": "17-Year-Old 'Sock Kid' Collects and Donates More than 20,000 Winter Items Over 10 Years"
+   },
+   "review_notes": [
+    "Published December 25, 2026 (updated December 26), so inside the last week. The story mentions a man without a home; I kept it gentle, please check the tone.",
+    "GNN page shows no photo credit, so its image cannot be used. Assets: stand-in photo of socks or mittens from Commons with a caption saying it is not Aiden. Video: a local TV report on Aiden may exist (the lead image looks like a YouTube thumbnail), not searched; check via oEmbed if wanted."
+   ],
+   "photo": {
+    "title": "File:Hand-knitted Himachali socks,4.jpg",
+    "page": "https://commons.wikimedia.org/wiki/Hand-knitted_Himachali_socks%2C4.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Hand-knitted_Himachali_socks%2C4.jpg/330px-Hand-knitted_Himachali_socks%2C4.jpg",
+    "author": "Rajani Gairshail",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "caption": "Hand-knitted wool socks like the warm ones Aiden collects. This is not Aiden.",
+    "local": "photos/s04.jpg"
+   }
+  },
+  {
+   "rubric": "invention",
+   "country": "Worldwide",
+   "headline": "A low-cost baby incubator built with 3D printing is now helping in 37 countries",
+   "dek": "IncuNest keeps tiny premature babies warm for about 350 euros in parts.",
+   "body": [
+    "Babies who are born too early, called premature babies, are tiny and need a warm, cozy spot to grow stronger, and that spot is called an incubator. Many hospitals around the world cannot afford the usual ones, so a team built a cheaper kind named IncuNest.",
+    "The team is a nonprofit called Medical Open World, led by Pablo Sanchez Bergasa. IncuNest is made from everyday electronic parts and 3D printing, which keeps the materials down to about 350 euros, and it is portable enough to move where it is needed.",
+    "It sips power too. The life-support parts use about 130 watts, so it can even run on a car battery, which is very handy if the lights go out at a hospital.",
+    "So far 305 units have been sent to 37 countries, among them Peru, Senegal, Lebanon and India. Together they have run for about 81,000 hours and helped more than 5,000 premature babies, which is a lot of tiny new people getting a good start."
+   ],
+   "word_helper": [
+    {
+     "word": "incubator",
+     "meaning": "a warm box that helps a tiny baby grow stronger"
+    },
+    {
+     "word": "portable",
+     "meaning": "easy to carry or move around"
+    }
+   ],
+   "crow_check": {
+    "q": "What can IncuNest run on if needed?",
+    "options": [
+     "A car battery",
+     "A bicycle",
+     "A wind-up key"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "quiz": {
+    "q": "How many countries use IncuNest?",
+    "options": [
+     "37",
+     "7",
+     "300"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/hundreds-of-new-low-cost-incubators-have-saved-thousands-of-newborns-in-37-countries/",
+    "title": "New, Low-Cost Incubators Have Saved Thousands of Newborns in 37 Countries"
+   },
+   "review_notes": [
+    "Published December 29, 2026. The article's home country of the nonprofit is not stated, so country is 'Worldwide'. I left out the 2025 award. Medical-topic: premature babies, but framed as good news; please judge tone. Photo: stand-in incubator or 3D printer from Commons, or GNN photo only if its credit allows (not checked)."
+   ],
+   "photo": {
+    "title": "File:Egg incubator.jpg",
+    "page": "https://commons.wikimedia.org/wiki/Egg_incubator.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Egg_incubator.jpg/960px-Egg_incubator.jpg",
+    "author": "Vyperx1",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "caption": "An egg incubator keeps eggs warm, like the IncuNest keeps babies warm. This is not an IncuNest.",
+    "local": "photos/s05.jpg"
+   }
+  },
+  {
+   "rubric": "good_news",
+   "country": "Worldwide",
+   "headline": "Bison, butterflies and green roofs: the year the world got a little better",
+   "dek": "A year-end list of cheerful news from around the world, with plenty of animals.",
+   "body": [
+    "At the end of every year a website called Reasons to Be Cheerful looks back at all the ways the world got a little better, and this year's list is packed with animals and plants.",
+    "In the Carpathian Mountains, wild European bison are back roaming free, a first in 100 years. Over in Vincios, Spain, 27 sturdy cows of a breed called Cachena graze in a forest and munch the dry brush that could otherwise fuel wildfires, so they are basically furry lawn mowers.",
+    "Monarch butterflies that spend the winter in Mexico were up 64 percent in the most recent winter. The city of Zurich in Switzerland has added about 54 million square feet of green rooftops, and buildings under them can be up to about 33 degrees Fahrenheit cooler.",
+    "And in Madison, Wisconsin, 62 electric buses kept running when it dropped to 4 degrees below zero Fahrenheit, thanks to new overhead chargers. Pick your favorite and see if you can spot some good news of your own this year."
+   ],
+   "word_helper": [
+    {
+     "word": "brush",
+     "meaning": "dry bushes and small plants that can catch fire easily"
+    },
+    {
+     "word": "bison",
+     "meaning": "a huge, shaggy wild cow-like animal"
+    }
+   ],
+   "crow_check": {
+    "q": "What do the Cachena cows eat to help stop wildfires?",
+    "options": [
+     "Dry brush",
+     "Pine cones",
+     "Snow"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "How much did the monarch butterfly count rise?",
+    "options": [
+     "64 percent",
+     "6 percent",
+     "600 percent"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Reasons to be Cheerful",
+    "url": "https://reasonstobecheerful.world/year-in-cheer-2026/",
+    "title": "The Year in Cheer"
+   },
+   "review_notes": [
+    "I used only 5 items from the long list (bison, cows, monarchs, Zurich roofs, Madison buses) and skipped the health and politics items. Zurich 5 million square meters converted to about 54 million square feet. The 'up to 33.3 F cooler' and the other numbers are as the page states them.",
+    "Photo: Commons CC photo of a European bison or a monarch butterfly."
+   ],
+   "photo": {
+    "title": "File:European bison (Bison bonasus) male Białowieza.jpg",
+    "page": "https://commons.wikimedia.org/wiki/European_bison_%28Bison_bonasus%29_male_Bia%C5%82owieza.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/European_bison_%28Bison_bonasus%29_male_Bia%C5%82owieza.jpg/960px-European_bison_%28Bison_bonasus%29_male_Bia%C5%82owieza.jpg",
+    "author": "Charles J Sharp",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "Wikimedia Commons",
+    "caption": "A European bison. This is not the herd in the story.",
+    "local": "photos/s06.jpg"
+   }
+  },
+  {
+   "rubric": "birthday",
+   "country": "France",
+   "headline": "Louis Braille, the boy who gave the world a way to read by touch",
+   "dek": "Born on January 4, 1809, he made a six-dot code at age fifteen that blind readers still use.",
+   "body": [
+    "Louis Braille was born on January 4, 1809, in the small French town of Coupvray, about 20 miles east of Paris. When he was three he hurt an eye with a tool in his father's leather workshop, and an infection spread to his other eye, so by about age five he could not see.",
+    "Louis was clever and curious, so he won a place at a school for blind boys in Paris, which he joined in February 1819. In 1821 he learned about a code of raised dots made by Charles Barbier, and he began to wonder how it could be made easier to use.",
+    "Barbier's code used up to twelve dots, which was too many for one fingertip to feel at once. Louis fixed that, and in 1825, when he was only fifteen, he shared a simpler system with his classmates, with six dots in a small cell for each letter, just the right size to read in a single touch.",
+    "He also adapted the dots for music and published a book about it in 1829. His school adopted his system in 1854, two years after he died, and now people all over the world read braille, and every January 4, on his birthday, World Braille Day celebrates it."
+   ],
+   "word_helper": [
+    {
+     "word": "cell",
+     "meaning": "a small block of up to six dots that stands for one letter"
+    },
+    {
+     "word": "raised",
+     "meaning": "sticking up from the page so you can feel it"
+    }
+   ],
+   "crow_check": {
+    "q": "How many dots does each braille cell use?",
+    "options": [
+     "Six",
+     "Twelve",
+     "Two"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "quiz": {
+    "q": "How old was Louis when he shared his system with classmates?",
+    "options": [
+     "Fifteen",
+     "Five",
+     "Fifty"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Louis_Braille",
+    "title": "Louis Braille"
+   },
+   "review_notes": [
+    "Birthday story: Louis Braille (born January 4, 1809), 218th birthday, not a round anniversary; Tolkien (January 3, 1892) and Bonestell (January 1, 1888) are not round either. Braille chosen as a great inventor and a teen hero. The text mentions his injury and his death in a matter-of-fact way; please check the tone for 7-year-olds. The 'sad' bits are brief.",
+    "Photo: Commons, Louis Braille engraving by Henri Thiriat 1877 (public domain), or a photo of a braille alphabet. Video: a braille explainer from a trusted 0+ source could be searched, none checked."
+   ],
+   "photo": {
+    "title": "File:Louis Braille.jpg",
+    "page": "https://commons.wikimedia.org/wiki/Louis_Braille.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Louis_Braille.jpg/500px-Louis_Braille.jpg",
+    "author": "unknown author",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "caption": "Louis Braille, the boy who made the six-dot code.",
+    "local": "photos/s07.jpg"
+   }
+  },
+  {
+   "rubric": "animals",
+   "country": "France",
+   "headline": "Two baboons chose the harder puzzle, just for the fun of it",
+   "dek": "Most baboons picked the easy touchscreen game, but Mako and Lome wanted a challenge.",
+   "body": [
+    "Would you rather do an easy puzzle and get a snack for sure, or a harder one that does not always pay off? Most of us would pick the easy one, and so did most of the baboons in a new study in France, but two of them did something surprising.",
+    "Twenty-two baboons at a primate station in Rousset-sur-Arc could walk into testing booths whenever they liked and play on touchscreens. Each puzzle asked them to find the right symbol among zero to three wrong ones, and a correct pick earned food.",
+    "Most of the baboons chose the easiest puzzle about two-thirds of the time. But two baboons named Mako and Lome kept choosing the harder ones, even though the easy ones paid off more reliably, and each baboon finished 1,500 trials, which is a lot of tapping.",
+    "The scientists think this could mean Mako and Lome enjoy learning for its own sake, which is a very human trait. They are careful, though, because the group was small and well trained, so they cannot yet say the baboons are tracking their own progress."
+   ],
+   "word_helper": [
+    {
+     "word": "trials",
+     "meaning": "single tries at a task in an experiment"
+    },
+    {
+     "word": "trait",
+     "meaning": "a quality or habit that belongs to someone"
+    }
+   ],
+   "crow_check": {
+    "q": "Which baboons kept choosing the harder puzzles?",
+    "options": [
+     "Mako and Lome",
+     "All 22 of them",
+     "None of them"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "quiz": {
+    "q": "How many trials did each baboon finish?",
+    "options": [
+     "1,500",
+     "15",
+     "150,000"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/12/261222065115.htm",
+    "title": "Scientists discover a surprisingly human trait in baboons"
+   },
+   "review_notes": [
+    "The study was published in PLOS One in December 2026. Photo: Commons CC photo of a guinea baboon (Papio papio) with a stand-in caption."
+   ],
+   "photo": {
+    "title": "File:Male Guinea Baboon in Nuremberg Zoo.jpg",
+    "page": "https://commons.wikimedia.org/wiki/Male_Guinea_Baboon_in_Nuremberg_Zoo.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Male_Guinea_Baboon_in_Nuremberg_Zoo.jpg/500px-Male_Guinea_Baboon_in_Nuremberg_Zoo.jpg",
+    "author": "Jakub Friedl from Prague, Czechia",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "provider": "Wikimedia Commons",
+    "caption": "A male guinea baboon in a zoo. This is not Mako or Lome.",
+    "local": "photos/s08.jpg"
+   }
+  }
+ ],
+ "reviews": [
+  {
+   "kind": "app",
+   "age": "10+",
+   "headline": "Animation & Drawing by Do Ink turns your iPad into a tiny cartoon studio",
+   "dek": "Draw your own pictures or use ready-made ones, then make them move.",
+   "verdict": "A powerful toolbox that grows with you, though the long text tutorial may test your patience.",
+   "body": [
+    "Animation & Drawing by Do Ink is an iPad app for making your own cartoons, and Common Sense Media recommends it for ages 10 and up. It is a paid app, and the review mentions no ads or in-app purchases.",
+    "You can drag in pictures from a big ready-made library or draw your own with colors, brushes, shapes and paths. Then you can make a flip-book style animation or slide your pictures along a path you draw, so a doodle can zoom across the screen.",
+    "The tools grow with you, which is great for beginners and bigger kids alike, but a blank screen full of buttons can feel overwhelming at first. The built-in tutorial is long and full of text, so the reviewer says the video tutorials on the maker's website are easier to follow.",
+    "When you finish, you can save your cartoon to the camera roll or share it through Dropbox or Google Drive once you give the app access, which is a good moment to ask a grown-up."
+   ],
+   "word_helper": [
+    {
+     "word": "animation",
+     "meaning": "drawings that seem to move when they play one after another"
+    },
+    {
+     "word": "library",
+     "meaning": "a big collection of ready-to-use things"
+    }
+   ],
+   "crow_check": {
+    "q": "What does the reviewer say is easier to follow than the built-in tutorial?",
+    "options": [
+     "The video tutorials on the maker's website",
+     "A printed manual",
+     "A podcast"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "quiz": {
+    "q": "What age does Common Sense Media suggest?",
+    "options": [
+     "10+",
+     "3+",
+     "18+"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/app-reviews/animation-drawing-by-do-ink",
+    "title": "Animation & Drawing by Do Ink App Review"
+   },
+   "review_notes": [
+    "Common Sense page shows no star rating and no price amount; I wrote 'paid'. iPad only (iOS 9.0 or later, version 4.5 per the page): check the current App Store version and price. Official art: search iTunes API for 'Animation & Drawing by Do Ink' (DK Pictures, Inc.), page = App Store listing; credit the store's copyright line."
+   ],
+   "photo": {}
+  },
+  {
+   "kind": "game",
+   "age": "8+",
+   "headline": "LEGO Builder's Journey is a quiet puzzle game about building your way across floating islands",
+   "dek": "No words, no fighting, just bricks and clever fixes.",
+   "verdict": "A calm, creative puzzler with no chat or ads, though a few timed puzzles can be tricky.",
+   "body": [
+    "LEGO Builder's Journey is a puzzle adventure played with virtual LEGO bricks, and Common Sense Media says it suits ages 8 and up. You can play it on Apple Arcade, which is paid, and it came out on December 18, 2019, from Light Brick Studios.",
+    "Your job is to fix floating islands that are missing pieces, by picking up bricks, moving them and clicking them into place so a little hero can cross. Nobody gives you instructions, so you learn by experimenting, and most puzzles have more than one answer.",
+    "The story is almost wordless and a little mysterious, and it follows a builder who grows from an eager learner into someone who solves problems alone. The review lists no scary parts and no fighting, and no ads or pushes to buy things, though you might start wishing for real LEGO sets.",
+    "A few puzzles use timing, with pieces that start to fall, and that can be frustrating, but failing just means trying again. The review mentions no online chat or social features."
+   ],
+   "word_helper": [
+    {
+     "word": "experimenting",
+     "meaning": "trying different things to see what happens"
+    },
+    {
+     "word": "puzzles",
+     "meaning": "games where you work out how to solve a problem"
+    }
+   ],
+   "crow_check": {
+    "q": "Does the game give you instructions?",
+    "options": [
+     "No, you learn by trying",
+     "Yes, long ones",
+     "Only a video"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "quiz": {
+    "q": "Which studio made the game?",
+    "options": [
+     "Light Brick Studios",
+     "Nintendo",
+     "NASA"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/game-reviews/lego-builders-journey",
+    "title": "Lego Builder's Journey Game Review"
+   },
+   "review_notes": [
+    "Apple Arcade is a subscription service; the page says only 'paid', and I kept that. The CSM page shows no star rating. Official art: Apple Arcade page / iTunes API for 'LEGO Builder's Journey' (rights holder: The LEGO Group / Light Brick Studios). Game may also exist on Steam, not checked."
+   ],
+   "photo": {
+    "kind": "product_art",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1544360/header.jpg",
+    "page": "https://store.steampowered.com/app/1544360/",
+    "author": "© 2021 The LEGO Group, developed by Light Brick Studio",
+    "license": "Official artwork, shown for review (via Steam)",
+    "caption": "Official art for LEGO Builder's Journey.",
+    "local": "photos/art-game.jpg"
+   }
+  },
+  {
+   "kind": "movie",
+   "age": "5+",
+   "headline": "Kiki's Delivery Service is a cozy movie about a young witch and her flying delivery job",
+   "dek": "A 13-year-old witch moves to a new city and starts delivering packages by broom.",
+   "verdict": "Sweet, warm and kind, with a few tense moments and a crow chase (yes, really).",
+   "body": [
+    "In Kiki's Delivery Service, a 13-year-old witch named Kiki moves to a new city for a year and starts a delivery business, flying her packages on a broom with her cat Jiji. It is rated G, runs 105 minutes, and Common Sense Media recommends it for ages 5 and up.",
+    "Along the way she makes friends with an artist named Ursula and with Tombo, a boy who loves airplanes. The review points out that Kiki helps people without expecting to be paid, and that the film is about staying true to what you love and valuing friends and family.",
+    "Hayao Miyazaki directed it, and a few moments are a bit tense. Kiki nearly falls through trees in a gust of wind, angry crows chase her because they think she is stealing their eggs, and Tombo almost falls from a great height before he is saved.",
+    "Kiki also loses her confidence for a while, which comes back as a theme, but in the end she finds her courage to help a friend. It is a good pick for a rainy afternoon, with a grown-up nearby for the tense bits."
+   ],
+   "word_helper": [
+    {
+     "word": "confidence",
+     "meaning": "believing that you can do something"
+    },
+    {
+     "word": "delivery",
+     "meaning": "bringing something to the person who needs it"
+    }
+   ],
+   "crow_check": {
+    "q": "Why do the crows chase Kiki?",
+    "options": [
+     "They think she is stealing their eggs",
+     "They want her broom",
+     "They like her cat"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "quiz": {
+    "q": "Who directed the movie?",
+    "options": [
+     "Hayao Miyazaki",
+     "Walt Disney",
+     "Nick Park"
+    ],
+    "answer": 0
+   },
+   "source": {
+    "name": "Common Sense Media",
+    "url": "https://www.commonsensemedia.org/movie-reviews/kikis-delivery-service",
+    "title": "Kiki's Delivery Service - Parents' Guide & Movie Review"
+   },
+   "review_notes": [
+    "The CSM page lists the studio as Buena Vista (US release); the Studio Ghibli credit was not on my source page, so I did not state it. The page names the cat Jiji and mentions a kitten subplot at the end, which I left out. Mild name-calling and a single hug skipped.",
+    "Official art: iTunes Lookup for 'Kiki's Delivery Service' (poster) or Studio Ghibli press art; credit rights holder (Studio Ghibli / Walt Disney)."
+   ],
+   "photo": {}
+  }
+ ],
+ "coming_up": [
+  {
+   "date": "2027-01-03",
+   "end": "2027-01-04",
+   "title": "Quadrantid meteor shower and Venus beside the Moon",
+   "text": "Shooting stars peak in the night between January 3 and 4, best in the hours before dawn on January 4, and on January 3 around 6 a.m. look southeast for bright Venus near the crescent Moon.",
+   "country": "Worldwide",
+   "kind": "space",
+   "link": {
+    "name": "NASA",
+    "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/"
+   }
+  },
+  {
+   "date": "2027-01-06",
+   "title": "Epiphany and La Befana",
+   "text": "Italy has a holiday, and the night before, a friendly witch called La Befana flies on a broomstick and leaves sweets or toys for kids.",
+   "country": "Italy",
+   "kind": "holiday",
+   "link": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Befana"
+   }
+  },
+  {
+   "date": "2027-01-22",
+   "title": "The closest full Moon of 2027",
+   "text": "This supermoon rises in the east as the evening sky gets dark, so ask a grown-up to step outside with you and watch it climb.",
+   "country": "Worldwide",
+   "kind": "nature",
+   "link": {
+    "name": "NASA",
+    "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/"
+   }
+  }
+ ],
+ "fun": [
+  {
+   "kind": "recipe",
+   "age": "6+",
+   "headline": "French toast: eggy, golden bread you can make in about 10 minutes",
+   "dek": "Dunk two slices in egg and milk, brown them in a pan, and breakfast is served.",
+   "time": "About 10 minutes",
+   "serves": "1 (2 slices)",
+   "ingredients": [
+    "1 egg",
+    "about 1/4 cup (60 ml) milk, more for softer toast or less for firmer toast",
+    "2 slices bread, ideally 1-inch slices of French bread",
+    "butter, margarine or cooking oil for the pan"
+   ],
+   "steps": [
+    "Wash your hands with soap and water.",
+    "Mix the egg and milk in a bowl.",
+    "Heat a frying pan, skillet or griddle to medium-low and grease it with butter, margarine or cooking spray.",
+    "Soak a slice of bread in the egg mixture, then place it on the pan.",
+    "Brown both sides.",
+    "Serve with your favorite toppings."
+   ],
+   "grown_up": "A grown-up handles the hot pan and the stove, and helps with flipping the toast.",
+   "allergens": [
+    "egg",
+    "milk (and butter)",
+    "wheat (gluten, in the bread)"
+   ],
+   "source": {
+    "name": "Wikibooks Cookbook",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:French_Toast",
+    "title": "Cookbook:French Toast"
+   },
+   "origin": "Recipe from the Wikibooks Cookbook (free, CC BY-SA, credit: Wikibooks contributors). Ingredients and steps as published, with a hand-washing step added by The Caw.",
+   "review_notes": [
+    "Page gives no difficulty. Tips on the page: hard-crust bread works best, medium-low heat stops the outside from scorching, lightly toasting the bread first helps it soak up the egg. Photo: Commons French toast photo (CC) with credit."
+   ],
+   "photo": {
+    "title": "File:FrenchToast.JPG",
+    "page": "https://commons.wikimedia.org/wiki/FrenchToast.JPG",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/FrenchToast.JPG/960px-FrenchToast.JPG",
+    "author": "Jonathunder",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "provider": "Wikimedia Commons",
+    "caption": "French toast, golden and eggy. Yours will look like this.",
+    "local": "photos/f01.jpg"
+   }
+  },
+  {
+   "kind": "on_this_day",
+   "age": "8+",
+   "date": "2004-01-02",
+   "year": "2004",
+   "headline": "On this day: a spacecraft flew through a comet's dust cloud to catch some",
+   "dek": "On January 2, 2004, NASA's Stardust zoomed past comet Wild 2 with a tray of super-light aerogel.",
+   "body": [
+    "On January 2, 2004, a NASA spacecraft named Stardust zoomed past a comet called Wild 2, passing about 147 miles from its center at roughly 3.8 miles every second. It had been launched from Florida on February 7, 1999.",
+    "Its job was to catch comet dust, and for that it carried a tray holding 90 blocks of aerogel, a super-light, sponge-like material that is about 99.8 percent empty space, a bit like a catcher's mitt made of almost nothing.",
+    "Then Stardust headed home, and on January 15, 2006, its sample capsule landed in the Utah desert near the Bonneville Salt Flats. The dust specks it caught were tiny, at least a million of them, and together they weighed only about one milligram.",
+    "Scientists studied them for years, and in 2009 NASA reported that comet material held glycine, an amino acid, for the first time ever. That is a small piece of the puzzle of how the ingredients of life travel around space."
+   ],
+   "word_helper": [
+    {
+     "word": "comet",
+     "meaning": "a ball of ice and dust that flies around the Sun"
+    },
+    {
+     "word": "aerogel",
+     "meaning": "a very light, sponge-like material that is almost all air"
+    }
+   ],
+   "crow_check": {
+    "q": "What did Stardust use to catch the comet dust?",
+    "options": [
+     "Blocks of aerogel",
+     "A giant net",
+     "A bucket of water"
+    ],
+    "answer": 0,
+    "para": 1
+   },
+   "source": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Stardust_(spacecraft)",
+    "title": "Stardust (spacecraft)"
+   },
+   "origin": "Real history, not made up: facts from Wikipedia's article 'Stardust (spacecraft)' and the January 2 list of events.",
+   "review_notes": [
+    "Distances converted: 237 km = about 147 miles; 6.1 km/s = about 3.8 miles per second (Wikipedia gives mi too). January 2 also has Luna 1 (1959), a Soviet launch, skipped on purpose. Photo: NASA/JPL public domain, try photos.py nasa 'Stardust comet Wild 2' (the famous Wild 2 image) or Stardust aerogel collector."
+   ],
+   "photo": {
+    "title": "Comet Wild 2 Up Close and Personal",
+    "page": "https://images.nasa.gov/details/PIA05571",
+    "image": "https://images-assets.nasa.gov/image/PIA05571/PIA05571~medium.jpg",
+    "author": "NASA/JPL-Caltech",
+    "license": "Public domain (NASA)",
+    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "provider": "NASA Image and Video Library",
+    "caption": "Comet Wild 2, the comet that Stardust visited. This is the comet, not the spacecraft.",
+    "error": "empty image download"
+   }
+  },
+  {
+   "kind": "story",
+   "age": "6+",
+   "headline": "The Lion and the Mouse",
+   "dek": "One of Aesop's best-loved fables: a tiny mouse and a mighty lion, and a favor that came back.",
+   "body": [
+    "Once upon a time a big lion was taking a nap in the warm sun when a little mouse ran right across his nose. The lion woke up with a roar, caught the mouse under his huge paw, and was about to gobble him up.",
+    "\"Please let me go!\" squeaked the mouse. \"If you spare me, I will help you one day.\" The lion laughed so hard his belly shook, because the idea of a tiny mouse helping a lion was the silliest thing he had ever heard. But he was in a good mood, so he lifted his paw and let the mouse scamper away.",
+    "A few days later the lion was walking through the forest when hunters caught him in a strong net, and he roared and roared but could not get free. The little mouse heard him from far away and came running as fast as his little legs could go.",
+    "He nibbled and nibbled at the ropes until they snapped, and the lion stepped out of the net, free at last. \"You laughed at me,\" said the mouse with a grin, \"but now you see that even a small friend can be a big help.\""
+   ],
+   "crow_check": {
+    "q": "How did the mouse free the lion?",
+    "options": [
+     "He chewed through the ropes",
+     "He opened a gate",
+     "He called the hunters"
+    ],
+    "answer": 0,
+    "para": 2
+   },
+   "source": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Lion_and_the_Mouse",
+    "title": "The Lion and the Mouse"
+   },
+   "origin": "One of Aesop's Fables (number 150 in the Perry Index), thousands of years old and in the public domain. Retold by The Caw in simpler words, keeping the plot the same.",
+   "review_notes": [
+    "Classic fable. I softened 'threatens to kill' to the lion about to gobble him up; check the tone. The quoted lines are my retelling, not Aesop's exact words (fables have no single text). Photo: Commons illustration (e.g. Milo Winter 1919 or Walter Crane), public domain."
+   ],
+   "photo": {
+    "title": "File:The Lion and the Mouse - Project Gutenberg etext 19994.jpg",
+    "page": "https://commons.wikimedia.org/wiki/The_Lion_and_the_Mouse_-_Project_Gutenberg_etext_19994.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/The_Lion_and_the_Mouse_-_Project_Gutenberg_etext_19994.jpg/500px-The_Lion_and_the_Mouse_-_Project_Gutenberg_etext_19994.jpg",
+    "author": "unknown author",
+    "license": "Public domain",
+    "license_url": null,
+    "provider": "Wikimedia Commons",
+    "caption": "An old book picture of the lion and the mouse.",
+    "local": "photos/f03.jpg"
+   }
+  },
+  {
+   "kind": "prank",
+   "age": "7+",
+   "year": "1962",
+   "where": "Swedish national television, Sweden",
+   "headline": "The TV show that told Sweden a stocking could turn the picture to color",
+   "dek": "On April 1, 1962, a five-minute broadcast made thousands of Swedes try a very odd trick.",
+   "body": [
+    "In 1962 almost every TV in Sweden showed only black and white, so color on the screen sounded like magic. On April 1 that year, Swedish national television ran a special of about five minutes that said you could get color just by putting a nylon stocking over your TV.",
+    "The show did not stop at saying it. It gave a fairly detailed explanation of the supposed science behind the trick, in the same serious voice real science programs use, so it sounded like something a smart grown-up had worked out.",
+    "Thousands of people reportedly tried it, which means a lot of living rooms in Sweden had a stocking stretched over the screen while the family squinted for colors. Spoiler: the picture stayed black and white.",
+    "It was a classic April Fools' Day joke, and a kind one, since the worst that happened was a funny sight and a stocking that needed washing. If you ever hear that something sounds too magical, check the date on the calendar first."
+   ],
+   "word_helper": [
+    {
+     "word": "nylon",
+     "meaning": "a smooth, stretchy fabric used for things like stockings"
+    },
+    {
+     "word": "supposed",
+     "meaning": "believed or claimed to be true, even though it is not"
+    }
+   ],
+   "crow_check": {
+    "q": "What did the show say would turn the TV picture to color?",
+    "options": [
+     "A nylon stocking over the screen",
+     "A magic remote",
+     "A new antenna"
+    ],
+    "answer": 0,
+    "para": 3
+   },
+   "source": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/List_of_April_Fools%27_Day_jokes",
+    "title": "List of April Fools' Day jokes"
+   },
+   "origin": "A real, documented prank, not made up: facts from Wikipedia's 'List of April Fools' Day jokes'. Second source confirming the same facts (April 1, 1962, SVT, nylon stocking over the screen, thousands fooled, Swedish color TV began in 1970): Museum of Hoaxes, 'Instant Color TV', https://hoaxes.org/archive/permalink/instant_color_tv. Retold by The Caw.",
+   "review_notes": [
+    "'World's Best Pranks' card. The Wikipedia list has only a short entry (about 5 minutes, nylon stocking, detailed physics explanation, thousands reportedly tried). I added no names or extra facts; 'almost every TV showed only black and white' and 'the picture stayed black and white' are common-sense inference (color TV did not start in Sweden until later), Checker: confirmed by the Museum of Hoaxes page (SVT, April 1, 1962, regular color broadcasts only from 1970), which does not give the 5-minute length (Wikipedia does). Museum of Hoaxes is not on the whitelist, so it is cited in origin only and is not a card link. 'Squinted for colors' and the stocking washing are playful flourishes. Not a repeat of an earlier prank. Photo: Commons CC photo of a 1960s TV or a nylon stocking (stand-in) with a caption saying so."
+   ],
+   "photo": {
+    "title": "File:Crochet stocking in green with red heel toe, and white ankle band.jpg",
+    "page": "https://commons.wikimedia.org/wiki/Crochet_stocking_in_green_with_red_heel_toe%2C_and_white_ankle_band.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Crochet_stocking_in_green_with_red_heel_toe%2C_and_white_ankle_band.jpg/960px-Crochet_stocking_in_green_with_red_heel_toe%2C_and_white_ankle_band.jpg",
+    "author": "marci.terrett",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "Wikimedia Commons",
+    "caption": "A stocking like the one in the prank. This is not the 1962 TV show.",
+    "local": "photos/f04.jpg"
+   }
+  }
+ ],
+ "order": [
+  "s1",
+  "r1",
+  "s2",
+  "f1",
+  "s3",
+  "s4",
+  "f2",
+  "s5",
+  "r2",
+  "s6",
+  "f3",
+  "s7",
+  "r3",
+  "s8",
+  "f4"
+ ],
+ "review_notes": [
+  "AUTHOR NOTES (W53). The shortlist was thin and BBC Newsround pages (c118 wave clouds, c119 spacewalks, c120 Kilauea, c122 Honours) could not be opened (site blocked), so I did not use them. I used from the shortlist: c002 Artemis III, c076 Denisovans, c117 Year in Cheer. I found 5 more by web search/fetch on whitelisted sites: Mongabay frog (Dec 14), GNN Sock Kid (Dec 25, the kid_heroes story), GNN IncuNest (Dec 29), ScienceDaily baboons (Dec 22) and Wikipedia for Braille.",
+  "kid_heroes: Sock Kid (Aiden, 17) is a teen hero from Dec 25, inside the last week. Not used: Hera (c011), Webb (c064), skywatching c001 (used as coming_up), Kilauea (volcano, tone).",
+  "Reviews rotation for ISO week 53: app, game, movie (formula output). Official art for the three reviews is not yet downloaded: see each review_notes. No in-app purchases noted for the app and no chat for the game (the pages do not mention any).",
+  "Fun: recipe = Wikibooks French toast; on this day = Stardust at comet Wild 2 (January 2, 2004); story = Aesop's Lion and the Mouse; prank = Swedish TV nylon-stocking color TV (April 1, 1962), the Wikipedia entry is short, please have the Researcher find a second source. coming_up: Quadrantids/Venus (Jan 3-4), Epiphany/La Befana (Jan 6), supermoon (Jan 22), taken from NASA's January What's Up and Wikipedia; coming_up.py listed only satellite launches and holidays.",
+  "Skipped: Starliner-1 launch (Jan 19) as it is only 'planned'; Hera CubeSats (second half of January, no exact date). Photos and video are left to the Assets step: hints are in each card's review_notes.",
+  "Reviews 0 (Do Ink app) and 2 (Kiki's Delivery Service) have NO official art yet: itunes.apple.com and Common Sense are blocked in the cloud session. Editor: add art by hand (iTunes lookup) or swap the card."
+ ]
+}

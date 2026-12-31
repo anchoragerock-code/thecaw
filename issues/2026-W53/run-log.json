@@ -1,0 +1,72 @@
+[
+ {
+  "at": "2026-12-31T18:48:40+00:00",
+  "role": "orchestrator",
+  "tier": "M",
+  "model": "sonnet-5-5",
+  "tokens_in": 60000,
+  "tokens_out": 3000,
+  "minutes": 8.0,
+  "note": ""
+ },
+ {
+  "at": "2026-12-31T19:13:04+00:00",
+  "role": "scout",
+  "tier": "S",
+  "model": "haiku-5-5",
+  "tokens_in": 60000,
+  "tokens_out": 2000,
+  "minutes": 1.0,
+  "note": ""
+ },
+ {
+  "at": "2026-12-31T19:13:04+00:00",
+  "role": "author",
+  "tier": "L",
+  "model": "sonnet",
+  "tokens_in": 118000,
+  "tokens_out": 25000,
+  "minutes": 6.0,
+  "note": ""
+ },
+ {
+  "at": "2026-12-31T19:13:04+00:00",
+  "role": "checker",
+  "tier": "M",
+  "model": "sonnet",
+  "tokens_in": 67000,
+  "tokens_out": 3000,
+  "minutes": 1.0,
+  "note": ""
+ },
+ {
+  "at": "2026-12-31T19:13:04+00:00",
+  "role": "translator+editor",
+  "tier": "M",
+  "model": "sonnet",
+  "tokens_in": 106000,
+  "tokens_out": 40000,
+  "minutes": 5.0,
+  "note": ""
+ },
+ {
+  "at": "2026-12-31T19:13:04+00:00",
+  "role": "assets",
+  "tier": "S",
+  "model": "haiku-5-5",
+  "tokens_in": 83000,
+  "tokens_out": 6000,
+  "minutes": 4.0,
+  "note": ""
+ },
+ {
+  "at": "2026-12-31T19:13:04+00:00",
+  "role": "visual-tester",
+  "tier": "M",
+  "model": "sonnet",
+  "tokens_in": 47000,
+  "tokens_out": 2000,
+  "minutes": 1.0,
+  "note": ""
+ }
+]

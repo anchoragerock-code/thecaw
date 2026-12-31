@@ -1,0 +1,123 @@
+{
+ "from": "2027-01-02",
+ "to": "2027-01-23",
+ "launches": [
+  {
+   "date": "2027-01-07",
+   "name": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
+   "provider": "SpaceX",
+   "mission": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n",
+   "type": "Communications",
+   "crewed": false,
+   "pad": "Cape Canaveral SFS, FL, USA",
+   "status": "Go"
+  },
+  {
+   "date": "2027-01-10",
+   "name": "H3-30 | IGS Optical Time Diversification 1",
+   "provider": "Mitsubishi Heavy Industries",
+   "mission": "The IGS Optical Time Diversification 1 is a Japanese optical reconnaissance satellite. The satellite is operated by the Cabinet Satellite Information Center. The satellite serves both Japan's national defense and civil natural disaster monitoring.\r\n\r\nThe Time Diversification series include reconnaissance satellites in medium inclination LEO to improve revisiting time for specific locations.",
+   "type": "Government/Top Secret",
+   "crewed": false,
+   "pad": "Tanegashima Space Center, Japan",
+   "status": "Go"
+  },
+  {
+   "date": "2027-01-16",
+   "name": "Long March 12 | SatNet LEO Group TBD?",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "mission": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
+   "type": "Communications",
+   "crewed": false,
+   "pad": "Wenchang Space Launch Site, People's Republic of China",
+   "status": "TBC"
+  },
+  {
+   "date": "2027-01-19",
+   "name": "Atlas V N22 | Starliner-1",
+   "provider": "United Launch Alliance",
+   "mission": "Starliner-1 is the first operational flight of a Starliner spacecraft to the International Space Station as part of NASA's Commercial Crew Program. Due to problems with the Starliner spacecraft's RCS attitude control system during the Crew Flight Test mission in 2024, this mission has been re-scoped to not carry a crew by NASA. It will instead deliver necessary cargo to the orbital laboratory and ",
+   "type": "Human Exploration",
+   "crewed": true,
+   "pad": "Cape Canaveral SFS, FL, USA",
+   "status": "Go"
+  }
+ ],
+ "holidays": [
+  {
+   "date": "2027-01-02",
+   "name": "2 January",
+   "countries": [
+    "GB"
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "name": "New Year's Day",
+   "countries": [
+    "RS"
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "name": "Day after New Year's Day",
+   "countries": [
+    "NZ"
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "name": "Isra and Mi'raj",
+   "countries": [
+    "ID"
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "name": "Epiphany",
+   "countries": [
+    "DE",
+    "IT",
+    "ES",
+    "SE",
+    "FI",
+    "PL",
+    "GR"
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "name": "Christmas Day",
+   "countries": [
+    "RS"
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "name": "Christmas Day (Orthodox)",
+   "countries": [
+    "EG"
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "name": "Coming of Age Day",
+   "countries": [
+    "JP"
+   ]
+  },
+  {
+   "date": "2027-01-18",
+   "name": "Martin Luther King, Jr. Day",
+   "countries": [
+    "US"
+   ]
+  }
+ ],
+ "sky_page": [
+  "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/"
+ ],
+ "errors": [
+  "holidays IN: Expecting value: line 1 column 1 (char 0)"
+ ]
+}
