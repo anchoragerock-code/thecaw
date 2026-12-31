@@ -462,3 +462,62 @@ body{line-height:1.5}
 #feed .xcard::after{background:color-mix(in srgb,var(--xb) 10%,transparent)}
 #feed .xcard h3,#feed .xcard .xd,#feed .xcard .xm,#feed .xcard .xk{text-shadow:0 0 3px var(--paper),0 0 6px var(--paper),0 0 9px var(--paper)}
 #feed .xcard .xd,#feed .xcard .xm{opacity:1;color:var(--ink)}
+
+/* round 6 (2026-12-31): reader and inner screens, every border, chip and button is a pen drawing, no CSS shapes */
+.rbar .dark,.safe,#s-read .row .chip{border:4px solid transparent;border-radius:0;background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box}
+.rbar .dark{background-color:var(--leaf);background-image:url(../img/ui/pc2-o.webp);-webkit-mask:url(../img/ui/pc2-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pc2-m.webp) center/100% 100% no-repeat;transform:rotate(-.6deg);color:var(--paper);font-family:'Pangolin','PT Serif',serif;font-weight:400;font-size:16px;padding:0 16px 0 10px;height:46px;display:inline-flex;align-items:center;gap:6px}
+.rbar .dark::before{content:"";width:14px;height:20px;margin:0;top:0;background:url(../img/ui/chev-l.webp) center/contain no-repeat;display:inline-block}
+.safe{background-color:var(--ok);background-image:url(../img/ui/pc4-o.webp);-webkit-mask:url(../img/ui/pc4-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pc4-m.webp) center/100% 100% no-repeat;transform:rotate(.8deg);padding:5px 10px;font-family:'Pangolin','PT Serif',serif;font-weight:400;font-size:14px}
+#s-read .row .chip{background-image:url(../img/ui/pc3-o.webp);-webkit-mask:url(../img/ui/pc3-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pc3-m.webp) center/100% 100% no-repeat;padding:3px 12px;font-family:'Pangolin','PT Serif',serif;font-weight:400;font-size:14px;transform:rotate(-.5deg)}
+.sq{border:0;border-radius:0;background:url(../img/ui/ring.webp) center/100% 100% no-repeat;width:54px;height:54px;font-weight:400;font-size:20px}
+.rbar,.rnav{border:0}
+.rbar{padding-bottom:16px;background:var(--paper) url(../img/ui/rule-3.webp) 0 100%/100% 12px no-repeat}
+.rnav{padding-top:18px;background:var(--paper) url(../img/ui/rule-1.webp) 0 0/100% 10px no-repeat}
+#rcrow{font-size:0;line-height:0}
+#rcrow::after{content:"";display:inline-block;width:84px;height:30px;background:url(../img/ui/masthead.webp) center/contain no-repeat;vertical-align:middle}
+#rcrow .rlogo{height:36px}
+.hero{position:relative;margin-bottom:6px;padding:18px 16px 0}
+.hero img{border-radius:0;height:226px}
+.hero::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:250px;background:url(../img/ui/frame-b.webp) 0 0/100% 100% no-repeat;pointer-events:none;z-index:1}
+.word,.orig{border:14px solid transparent;border-image:url(../img/ui/fr-2.webp) 36/14px/0 stretch;border-radius:0;background:var(--mint);background-clip:padding-box;padding:6px 8px}
+.orig{border-image-source:url(../img/ui/fr-3.webp)}
+.wh{position:relative;z-index:0;background:none;border:0;border-radius:0;padding:0 5px;margin:0 -2px}
+.wh::before{content:"";position:absolute;inset:-4px -3px -2px;background:url(../img/ui/blob-2.webp) 0 0/100% 100% no-repeat;opacity:.5;z-index:-1;pointer-events:none}
+.wh[aria-expanded="true"]{background:none}
+.wh[aria-expanded="true"]::before{opacity:.95}
+.wh::after{content:"";position:absolute;left:1px;right:1px;bottom:-3px;height:7px;background:url(../img/ui/rule-2.webp) 0 0/100% 100% no-repeat}
+.sheet{border-top:0;border-radius:0;background:var(--paper) url(../img/ui/rule-3.webp) 0 0/100% 12px no-repeat;padding-top:24px}
+.ck{border:14px solid transparent;border-image:url(../img/ui/fr-1.webp) 36/10px/0 stretch;border-radius:0;min-height:50px;padding:4px 8px;background-clip:padding-box}
+.hero img{margin-bottom:16px}
+.hero figcaption{padding-top:0}
+.nextb{border:12px solid transparent;border-image:url(../img/ui/fr-4.webp) 36/10px/0 stretch;border-radius:0;background-clip:padding-box;padding:2px 6px}
+.stage2{border:14px solid transparent;border-image:url(../img/ui/fr-1.webp) 36/14px/0 stretch;border-radius:0;box-shadow:none;background-clip:padding-box}
+.q{border:14px solid transparent;border-image:url(../img/ui/fr-3.webp) 36/14px/0 stretch;border-radius:0;box-shadow:none;background-clip:padding-box}
+.bnick,.purse{border:4px solid transparent;border-radius:0;background-color:var(--sun);background-image:url(../img/ui/pc5-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;-webkit-mask:url(../img/ui/pc5-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pc5-m.webp) center/100% 100% no-repeat}
+.purse{background-color:var(--paper);background-image:url(../img/ui/pc2-o.webp);-webkit-mask-image:url(../img/ui/pc2-m.webp);mask-image:url(../img/ui/pc2-m.webp)}
+#map{border:12px solid transparent;border-image:url(../img/ui/fr-2.webp) 36/10px/0 stretch;border-radius:0;background-clip:padding-box}
+.crcall{border:14px solid transparent;border-image:url(../img/ui/fr-1.webp) 36/12px/0 stretch;border-radius:0;background-clip:padding-box}
+.crprev,.crnext{border:4px solid transparent;border-radius:0;box-shadow:none;background-color:var(--paper);background-image:url(../img/ui/pc3-o.webp);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;-webkit-mask:url(../img/ui/pc3-m.webp) center/100% 100% no-repeat;mask:url(../img/ui/pc3-m.webp) center/100% 100% no-repeat}
+/* round 6b: filled buttons are scribbled marker pills drawn in Recraft */
+.rbar .dark,.safe,#s-read .row .chip{background:url(../img/ui/pill-green.webp) center/100% 100% no-repeat!important;-webkit-mask:none!important;mask:none!important;border:0;color:var(--paper)!important;text-shadow:0 0 3px var(--ink)}
+.rbar .dark{padding:0 20px 0 14px}.safe{padding:6px 14px}#s-read .row .chip{padding:5px 16px}
+.next:not([disabled]),.open{background:url(../img/ui/pill-yellow.webp) center/100% 100% no-repeat!important;-webkit-mask:none!important;mask:none!important;border:0!important;padding-left:22px;padding-right:22px}
+.rbar .dark,.safe,#s-read .row .chip{background:url(../img/ui/pill-green.webp) center/100% 100% no-repeat,var(--leaf)!important;-webkit-mask:url(../img/ui/pc2-m.webp) center/100% 100% no-repeat!important;mask:url(../img/ui/pc2-m.webp) center/100% 100% no-repeat!important}
+.safe{background-color:var(--ok)!important}
+/* round 6c: last dashed CSS boxes, progress bars, chips */
+.cr .crcall,.end,.gate,.draft,.xtra,.snone,details.grown{border:14px solid transparent!important;border-image:url(../img/ui/fr-1.webp) 36/12px/0 stretch!important;border-radius:0!important;background-clip:padding-box}
+.end{border-image-source:url(../img/ui/fr-3.webp)!important}.xtra{border-image-source:url(../img/ui/fr-4.webp)!important}
+.draft{border-width:10px!important;border-image-width:8px!important}
+.badge .pb{height:14px;border:0;border-radius:0;background:url(../img/ui/rule-1.webp) 0 50%/100% 8px no-repeat;position:relative}
+.badge .pb i{height:100%;border-radius:0;background:url(../img/ui/rule-3.webp) 0 50%/100% 100% no-repeat}
+.how b,.how li b{font-family:'Pangolin','PT Serif',serif;font-weight:400}
+.how li.big{border:12px solid transparent!important;border-image:url(../img/ui/fr-2.webp) 36/10px/0 stretch!important;border-radius:0!important;background-clip:padding-box}
+/* round 6d: heavier pen outlines from the existing pc templates, darker small print */
+.rnav .next,.rnav .next[disabled]{background-image:url(../img/ui/pc4-o.webp)!important;-webkit-mask:url(../img/ui/pc4-m.webp) center/100% 100% no-repeat!important;mask:url(../img/ui/pc4-m.webp) center/100% 100% no-repeat!important;transform:rotate(.6deg)}
+.rnav .next:not([disabled]){background:url(../img/ui/pill-yellow.webp) center/100% 100% no-repeat!important;-webkit-mask:none!important;mask:none!important}
+.rbar{background-image:url(../img/ui/rule-4.webp);background-size:100% 16px}
+.rnav{background-image:url(../img/ui/rule-4.webp);background-size:100% 14px}
+.hero figcaption,.badge p,.badge small,.pick span,.word small,.orig small,.place,.how li,.by,.whint,.note,.secsub{color:var(--ink);font-size:max(13.5px,1em)}
+.hero figcaption,.pick span,.word small,.orig small{font-size:13.5px}
+.slots button:nth-child(odd),.seg button:nth-child(odd){transform:rotate(-.9deg)}.slots button:nth-child(even),.seg button:nth-child(even){transform:rotate(.7deg)}
+.orig .open{padding-top:4px;padding-bottom:4px}
