@@ -512,3 +512,12 @@ body{line-height:1.5}
 .badge .pb i{height:100%;border-radius:0;background:url(../img/ui/rule-3.webp) 0 50%/100% 100% no-repeat}
 .how b,.how li b{font-family:'Pangolin','PT Serif',serif;font-weight:400}
 .how li.big{border:12px solid transparent!important;border-image:url(../img/ui/fr-2.webp) 36/10px/0 stretch!important;border-radius:0!important;background-clip:padding-box}
+/* round 6d: heavier pen outlines from the existing pc templates, darker small print */
+.rnav .next,.rnav .next[disabled]{background-image:url(../img/ui/pc4-o.webp)!important;-webkit-mask:url(../img/ui/pc4-m.webp) center/100% 100% no-repeat!important;mask:url(../img/ui/pc4-m.webp) center/100% 100% no-repeat!important;transform:rotate(.6deg)}
+.rnav .next:not([disabled]){background:url(../img/ui/pill-yellow.webp) center/100% 100% no-repeat!important;-webkit-mask:none!important;mask:none!important}
+.rbar{background-image:url(../img/ui/rule-4.webp);background-size:100% 16px}
+.rnav{background-image:url(../img/ui/rule-4.webp);background-size:100% 14px}
+.hero figcaption,.badge p,.badge small,.pick span,.word small,.orig small,.place,.how li,.by,.whint,.note,.secsub{color:var(--ink);font-size:max(13.5px,1em)}
+.hero figcaption,.pick span,.word small,.orig small{font-size:13.5px}
+.slots button:nth-child(odd),.seg button:nth-child(odd){transform:rotate(-.9deg)}.slots button:nth-child(even),.seg button:nth-child(even){transform:rotate(.7deg)}
+.orig .open{padding-top:4px;padding-bottom:4px}
