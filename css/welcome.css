@@ -160,7 +160,7 @@ h2.sec{color:var(--ink);font-size:19px}
 /* flight: wings up / middle / down (three Recraft frames) flap in a loop while the whole crow swoops in on an arc */
 .nw2 .nwfly{position:absolute;opacity:0;transform-origin:50% 60%;animation:nw2fly 1.6s cubic-bezier(.35,.1,.3,1) both,nw2out .1s linear 1.5s forwards}
 .nw2 .nwfly img{inset:0;width:100%;height:100%;opacity:0;animation:nw2fl .3s steps(1,end) infinite}
-.nw2 .nwfly .f1{animation-name:nw2f1}.nw2 .nwfly .f2{animation-name:nw2f2}.nw2 .nwfly .f3{animation-name:nw2f3}
+.nw2 .nwfly img.fh{opacity:1;animation:none}.nw2 .nwfly .f1{animation-name:nw2f1}.nw2 .nwfly .f2{animation-name:nw2f2}.nw2 .nwfly .f3{animation-name:nw2f3}
 @keyframes nw2f1{0%,24.9%{opacity:1}25%,100%{opacity:0}}
 @keyframes nw2f2{0%,24.9%{opacity:0}25%,49.9%{opacity:1}50%,74.9%{opacity:0}75%,100%{opacity:1}}
 @keyframes nw2f3{0%,49.9%{opacity:0}50%,74.9%{opacity:1}75%,100%{opacity:0}}
