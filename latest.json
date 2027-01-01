@@ -1,43 +1,43 @@
 {
- "issue": "2026-W51",
- "number": 2,
- "date": "2026-12-19",
- "next_date": "2026-12-26",
+ "issue": "2026-W53",
+ "number": null,
+ "date": "2027-01-02",
+ "next_date": "2027-01-09",
  "headline": {
-  "en": "Meet the tiny \"tiger cat\" that scientists just discovered",
-  "ru": "Учёные нашли новую дикую кошку размером с котёнка",
-  "sr": "Naučnici otkrili sićušnu „tigrastu mačku“"
+  "en": "A Himalayan frog nobody had seen since 1985 just hopped back into view",
+  "ru": "В Гималаях нашли лягушку, которую никто не видел с 1985 года",
+  "sr": "Na Himalajima pronađena žaba koju niko nije video od 1985. godine"
  },
  "dek": {
-  "en": "It's the first brand-new kind of wild cat found in more than 100 years.",
-  "ru": "Новый вид диких кошек учёные не открывали больше ста лет.",
-  "sr": "To je prva potpuno nova vrsta divlje mačke pronađena za više od 100 godina."
+  "en": "Scientists in northern India found the Dehradun stream frog again after more than 40 years.",
+  "ru": "Учёные в северной Индии снова встретили дехрадунскую ручьевую лягушку, о которой не было вестей больше 40 лет.",
+  "sr": "Naučnici u severnoj Indiji ponovo su srele dehradunsku potočnu žabu, o kojoj nije bilo glasa više od 40 godina."
  },
- "photo": "issues/2026-W51/photos/s01.jpg",
- "photo_credit": "Groumfy69 CC BY-SA 3.0",
+ "photo": "issues/2026-W53/photos/s01.jpg",
+ "photo_credit": "Sheridan, Jennifer & Phimmachak, Somphouthone & Sivongxay, Niane & Stuart, Bryan. (2023) CC BY 4.0",
  "coming_up": [
   {
-   "date": "2026-12-21",
+   "date": "2027-01-03",
    "title": {
-    "en": "Winter solstice",
-    "ru": "Зимнее солнцестояние",
-    "sr": "Zimska kratkodnevica"
+    "en": "Quadrantid meteor shower and Venus beside the Moon",
+    "ru": "Квадрантиды и Венера рядом с Луной",
+    "sr": "Kvadrantidi i Venera pored Meseca"
    }
   },
   {
-   "date": "2026-12-25",
+   "date": "2027-01-06",
    "title": {
-    "en": "Christmas Day",
-    "ru": "Католическое Рождество",
-    "sr": "Božić po gregorijanskom kalendaru"
+    "en": "Epiphany and La Befana",
+    "ru": "Богоявление и Бефана",
+    "sr": "Bogojavljenje i Befana"
    }
   },
   {
-   "date": "2027-01-01",
+   "date": "2027-01-22",
    "title": {
-    "en": "New Year's Day",
-    "ru": "Новый год",
-    "sr": "Nova godina"
+    "en": "The closest full Moon of 2027",
+    "ru": "Самое близкое полнолуние 2027 года",
+    "sr": "Najbliži pun Mesec u 2027."
    }
   }
  ]
