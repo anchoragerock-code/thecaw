@@ -903,7 +903,7 @@ function giftHash(){const m=/[#&]gift=([A-Za-z0-9]+)/.exec(location.hash);if(!m)
 giftHash();addEventListener('hashchange',giftHash);
 if(!IS){document.querySelector('.phone').innerHTML='<p style="padding:24px">'+_t('noIssue')+'</p>'}
 else{render();let r=null;try{r=JSON.parse(localStorage.getItem(VKEY))}catch(e){}
-  if(r&&Date.now()-r.t<6*36e5){const I=ISSUES.find(x=>x.id===r.is);if(I&&I!==IS){IS=I;render()}
+  if(r&&Date.now()-r.t<6*36e5&&r.is===CURRENT.id){
     show(['today','badges','shop','radio','about'].includes(r.tab)?r.tab:'today');
     if(r.v==='read'&&r.k){try{open(r.k);const y=r.y||0;requestAnimationFrame(()=>{$('s-read').scrollTop=y;setTimeout(()=>{$('s-read').scrollTop=y},300)})}catch(e){show('today')}}}
   else show('today');
