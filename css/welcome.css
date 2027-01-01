@@ -157,16 +157,23 @@ h2.sec{color:var(--ink);font-size:19px}
 .nw2 .nwstage{position:relative;width:min(78vw,300px);height:min(78vw,300px);flex:none;margin:4px 0 0}
 .nw2 .nwstage img{position:absolute;display:block;pointer-events:none}
 .nw2 .nwfly,.nw2 .nwland,.nw2 .nwland img{inset:0;width:100%;height:100%}
-.nw2 .nwland{position:absolute;transform-origin:50% 94%;opacity:0;animation:nw2land .35s ease-out .55s forwards}
-.nw2 .nwfly{opacity:1;transform-origin:50% 60%;animation:nw2fly .6s cubic-bezier(.3,.6,.4,1) both,nw2out .1s linear .55s forwards}
-.nw2 .nwbub{position:absolute;left:-2%;top:-6%;width:44%;opacity:0;transform-origin:85% 100%;animation:nw2pop .35s cubic-bezier(.3,1.6,.5,1) .85s both}
+.nw2 .nwland{position:absolute;transform-origin:50% 94%;opacity:0;animation:nw2land .6s ease-out 1.5s forwards}
+/* flight: wings up / middle / down (three Recraft frames) flap in a loop while the whole crow swoops in on an arc */
+.nw2 .nwfly{position:absolute;opacity:0;transform-origin:50% 60%;animation:nw2fly 1.6s cubic-bezier(.35,.1,.3,1) both,nw2out .1s linear 1.5s forwards}
+.nw2 .nwfly img{inset:0;width:100%;height:100%;opacity:0;animation:nw2fl .3s steps(1,end) infinite}
+.nw2 .nwfly img.fh{opacity:1;animation:none}.nw2 .nwfly .f1{animation-name:nw2f1}.nw2 .nwfly .f2{animation-name:nw2f2}.nw2 .nwfly .f3{animation-name:nw2f3}
+@keyframes nw2f1{0%,24.9%{opacity:1}25%,100%{opacity:0}}
+@keyframes nw2f2{0%,24.9%{opacity:0}25%,49.9%{opacity:1}50%,74.9%{opacity:0}75%,100%{opacity:1}}
+@keyframes nw2f3{0%,49.9%{opacity:0}50%,74.9%{opacity:1}75%,100%{opacity:0}}
+.nw2 .nwbub{position:absolute;left:-2%;top:-6%;width:44%;opacity:0;transform-origin:85% 100%;animation:nw2pop .35s cubic-bezier(.3,1.6,.5,1) 1.95s both}
 .nw2 .nwbub img{position:static;width:100%;transform:scaleX(-1)}
 .nw2 .nwbub b.x{position:absolute;inset:0 0 14% 0;display:flex;align-items:center;justify-content:center;font:700 26px/1 'Pangolin','PT Serif',serif;color:var(--ink)}
 .nw2 h1,.nw2 .wtxt,.nw2 .wgo{opacity:0;animation:nwsin .6s ease-out both}
-#welcome.nws .nw2 h1{animation-delay:.9s}#welcome.nws .nw2 .wtxt{animation-delay:.95s}#welcome.nws .nw2 .wgo{animation-delay:1s}
-@keyframes nw2fly{0%{transform:translate(-90%,-85%) rotate(-24deg) scale(.45)}35%{transform:translate(-45%,-30%) rotate(-12deg) scale(.7,.62)}50%{transform:translate(-30%,-34%) rotate(-8deg) scale(.78,.86)}65%{transform:translate(-14%,-12%) rotate(-4deg) scale(.88,.8)}80%{transform:translate(-5%,-8%) rotate(-2deg) scale(.96,.9)}100%{transform:translate(0,-4%) rotate(0) scale(1,.98)}}
+#welcome.nws .nw2 h1{animation-delay:2s}#welcome.nws .nw2 .wtxt{animation-delay:2.05s}#welcome.nws .nw2 .wgo{animation-delay:2.1s}
+@keyframes nw2fly{0%{opacity:0;transform:translate(-95vw,18%) rotate(-14deg) scale(.45)}8%{opacity:1}25%{transform:translate(-55vw,38%) rotate(-8deg) scale(.62)}45%{transform:translate(-26vw,10%) rotate(-10deg) scale(.78)}65%{transform:translate(-8vw,24%) rotate(-4deg) scale(.92)}85%{transform:translate(-1%,8%) rotate(1deg) scale(1,.99)}100%{opacity:1;transform:translate(0,2%) rotate(0) scale(1,.98)}}
+@keyframes nw2feath{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:1}35%{transform:translate(-22%,70%) rotate(-40deg)}65%{opacity:1;transform:translate(14%,170%) rotate(30deg)}100%{opacity:0;transform:translate(-8%,260%) rotate(-30deg)}}
 @keyframes nw2out{to{opacity:0}}
-@keyframes nw2land{0%{opacity:1;transform:translateY(-3%) scale(1.03,.94)}45%{opacity:1;transform:scale(.97,1.05)}100%{opacity:1;transform:none}}
+@keyframes nw2land{0%{opacity:1;transform:translateY(-5%) scale(1.03,.94)}25%{transform:scale(.96,1.06)}45%{transform:translateY(-7%) scale(1,1)}70%{transform:scale(1.03,.96)}100%{opacity:1;transform:none}}
 @keyframes nw2pop{from{opacity:0;transform:scale(.2) rotate(-8deg)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.nw2 .nwfly{display:none}.nw2 .nwland,.nw2 .nwbub,.nw2 h1,.nw2 .wtxt,.nw2 .wgo{animation:none;opacity:1}}
 
