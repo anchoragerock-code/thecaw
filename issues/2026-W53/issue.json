@@ -540,7 +540,15 @@
    "review_notes": [
     "Common Sense page shows no star rating and no price amount; I wrote 'paid'. iPad only (iOS 9.0 or later, version 4.5 per the page): check the current App Store version and price. Official art: search iTunes API for 'Animation & Drawing by Do Ink' (DK Pictures, Inc.), page = App Store listing; credit the store's copyright line."
    ],
-   "photo": {}
+   "photo": {
+    "kind": "product_art",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Purple122/v4/fe/9c/58/fe9c584f-f894-f9b7-6035-dbae774ceb06/AppIcon-0-0-1x_U007emarketing-0-0-0-4-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/600x600bb.jpg",
+    "page": "https://apps.apple.com/us/app/do-ink/id364762290",
+    "author": "© 2022 DK Pictures, Inc.",
+    "license": "Official artwork, shown for review (via App Store)",
+    "caption": "Official icon of Animation & Drawing by Do Ink.",
+    "local": "photos/art-app.jpg"
+   }
   },
   {
    "kind": "game",
@@ -651,7 +659,15 @@
     "The CSM page lists the studio as Buena Vista (US release); the Studio Ghibli credit was not on my source page, so I did not state it. The page names the cat Jiji and mentions a kitten subplot at the end, which I left out. Mild name-calling and a single hug skipped.",
     "Official art: iTunes Lookup for 'Kiki's Delivery Service' (poster) or Studio Ghibli press art; credit rights holder (Studio Ghibli / Walt Disney)."
    ],
-   "photo": {}
+   "photo": {
+    "kind": "product_art",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/f7/ed/56/f7ed56f1-57d4-ccff-319d-03aac3faab48/KikisDeliveryService_iTunes_Cover_3840x2160.jpg/1200x675.jpg",
+    "page": "https://tv.apple.com/movie/umc.cmc.5w5rol5j2y9kaxsrrtbfme7dh",
+    "author": "© 2019 Studio Ghibli/GKIDS under exclusive license to Shout Factory LLC",
+    "license": "Official artwork, shown for review (via Apple TV)",
+    "caption": "Official art for Kiki's Delivery Service.",
+    "local": "photos/art-movie.jpg"
+   }
   }
  ],
  "coming_up": [
@@ -790,7 +806,7 @@
     "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
     "provider": "NASA Image and Video Library",
     "caption": "Comet Wild 2, the comet that Stardust visited. This is the comet, not the spacecraft.",
-    "error": "empty image download"
+    "local": "photos/f02.jpg"
    }
   },
   {

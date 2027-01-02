@@ -274,5 +274,9 @@
  "fun.2.photo.caption": "Stara slika iz knjige o lavu i mišu.",
  "fun.3.photo.caption": "Čarapa kao ona iz šale. Ovo nije emisija iz 1962.",
  "reviews.1.photo.caption": "Zvanična slika igre LEGO Builder's Journey.",
- "reviews.1.photo.license": "Zvanična ilustracija, prikazana za recenziju (preko Steam-a)"
+ "reviews.1.photo.license": "Zvanična ilustracija, prikazana za recenziju (preko Steam-a)",
+ "reviews.0.photo.caption": "Zvanična ikonica aplikacije Animation & Drawing by Do Ink.",
+ "reviews.0.photo.license": "Zvanična grafika, prikazana radi recenzije",
+ "reviews.2.photo.caption": "Zvanična slika za film Kiki's Delivery Service.",
+ "reviews.2.photo.license": "Zvanična grafika, prikazana radi recenzije"
 }
