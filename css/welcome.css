@@ -171,7 +171,7 @@ h2.sec{color:var(--ink);font-size:19px}
 .nw2 .nwbub b.x{position:absolute;inset:0 0 14% 0;display:flex;align-items:center;justify-content:center;font:700 26px/1 'Pangolin','PT Serif',serif;color:var(--ink)}
 .nw2 h1,.nw2 .wtxt,.nw2 .wgo{opacity:0;animation:nwsin .6s ease-out both}
 #welcome.nws .nw2 h1{animation-delay:2.6s}#welcome.nws .nw2 .wtxt{animation-delay:2.65s}#welcome.nws .nw2 .wgo{animation-delay:2.7s}
-@keyframes nw2fly{0%{opacity:1;transform:translate(-34%,-40%) rotate(-14deg) scale(.32)}25%{transform:translate(-22%,-24%) rotate(-10deg) scale(.55)}50%{transform:translate(-11%,-20%) rotate(-4deg) scale(.76)}75%{transform:translate(-3%,-10%) rotate(2deg) scale(.92)}100%{opacity:1;transform:translate(0,-5%) rotate(0) scale(1)}}
+@keyframes nw2fly{0%{opacity:1;transform:translate(-32%,-38%) rotate(-14deg) scale(.4)}25%{transform:translate(-22%,-24%) rotate(-10deg) scale(.58)}50%{transform:translate(-11%,-20%) rotate(-4deg) scale(.76)}75%{transform:translate(-3%,-10%) rotate(2deg) scale(.92)}100%{opacity:1;transform:translate(0,-5%) rotate(0) scale(1)}}
 @keyframes nw2bob{0%,100%{transform:translateY(2.5%)}50%{transform:translateY(-2.5%)}}
 @keyframes nw2breathe{0%,100%{transform:none}50%{transform:scale(1.008,.992)}}
 @keyframes nw2feath{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:1}35%{transform:translate(-22%,70%) rotate(-40deg)}65%{opacity:1;transform:translate(14%,170%) rotate(30deg)}100%{opacity:0;transform:translate(-8%,260%) rotate(-30deg)}}
@@ -567,9 +567,9 @@ body{line-height:1.5}
 #feed .card.lead .thumb{width:calc(100% - 20px);margin:0 10px 0 6px;height:200px}
 .phone.xmas .quizcard{background:color-mix(in srgb,var(--red) 14%,var(--paper))!important}
 
-.nw2 .nwland>img:first-child{transform-origin:50% 94%;animation:nw2idle 1.6s steps(1,end) 2.6s infinite}
+.nw2 .nwland>img:first-child{transform-origin:50% 94%;animation:nw2idle 1.2s steps(1,end) 2.6s infinite}
 @media(prefers-reduced-motion:reduce){.nw2 .nwland>img:first-child{animation:none}}
-@keyframes nw2idle{0%,100%{transform:none}25%{transform:rotate(-2.2deg) translateY(-1%)}50%{transform:scale(1.02,.98)}75%{transform:rotate(2.2deg) translateY(-1%)}}
+@keyframes nw2idle{0%,100%{transform:none}25%{transform:rotate(-3deg) translateY(-2%)}50%{transform:scale(1.03,.97)}75%{transform:rotate(3deg) translateY(-2%)}}
 @keyframes nw2bob1{0%,100%{transform:translateY(2.5%) scale(.9)}50%{transform:translateY(-2.5%) scale(.9)}}
 .nw2 .nwfly .f1{animation:nw2f1 1.7s linear both,nw2bob1 .34s ease-in-out 5}
 @keyframes nw2in{0%{opacity:0;transform:translateY(8px) rotate(-1.5deg)}18%{opacity:1}100%{opacity:1;transform:none}}
@@ -579,6 +579,6 @@ body{line-height:1.5}
 /* landing: first a crouch pose (Recraft), then the standing crow */
 .nw2 .nwland>img.lc{opacity:0;animation:nw2lcOn .9s linear 1.66s both}
 @keyframes nw2lcOn{0%,30%{opacity:1}30.01%,100%{opacity:0}}
-.nw2 .nwland>img:first-child{animation:nw2lcOff .9s linear 1.66s both,nw2idle 1.6s steps(1,end) 2.6s infinite}
+.nw2 .nwland>img:first-child{animation:nw2lcOff .9s linear 1.66s both,nw2idle 1.2s steps(1,end) 2.6s infinite}
 @keyframes nw2lcOff{0%,30%{opacity:0}30.01%,100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.nw2 .nwland>img.lc{display:none}.nw2 .nwland>img:first-child{animation:none;opacity:1}}
