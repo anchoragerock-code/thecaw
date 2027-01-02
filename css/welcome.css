@@ -157,24 +157,27 @@ h2.sec{color:var(--ink);font-size:19px}
 .nw2 .nwstage{position:relative;width:min(78vw,300px);height:min(78vw,300px);flex:none;margin:4px 0 0}
 .nw2 .nwstage img{position:absolute;display:block;pointer-events:none}
 .nw2 .nwfly,.nw2 .nwland,.nw2 .nwland img{inset:0;width:100%;height:100%}
-.nw2 .nwland{position:absolute;transform-origin:50% 94%;opacity:0;animation:nw2land .6s ease-out 1.5s forwards}
-/* flight: wings up / middle / down (three Recraft frames) flap in a loop while the whole crow swoops in on an arc */
-.nw2 .nwfly{position:absolute;opacity:0;transform-origin:50% 60%;animation:nw2fly 1.6s cubic-bezier(.35,.1,.3,1) both,nw2out .1s linear 1.5s forwards}
-.nw2 .nwfly img{inset:0;width:100%;height:100%;opacity:0;animation:nw2fl .3s steps(1,end) infinite}
-.nw2 .nwfly img.fh{opacity:1;animation:none}.nw2 .nwfly .f1{animation-name:nw2f1}.nw2 .nwfly .f2{animation-name:nw2f2}.nw2 .nwfly .f3{animation-name:nw2f3}
-@keyframes nw2f1{0%,24.9%{opacity:1}25%,100%{opacity:0}}
-@keyframes nw2f2{0%,24.9%{opacity:0}25%,49.9%{opacity:1}50%,74.9%{opacity:0}75%,100%{opacity:1}}
-@keyframes nw2f3{0%,49.9%{opacity:0}50%,74.9%{opacity:1}75%,100%{opacity:0}}
-.nw2 .nwbub{position:absolute;left:-2%;top:-6%;width:44%;opacity:0;transform-origin:85% 100%;animation:nw2pop .35s cubic-bezier(.3,1.6,.5,1) 1.95s both}
+.nw2 .nwland{position:absolute;transform-origin:50% 94%;opacity:0;animation:nw2land .7s ease-out 1.66s forwards}
+/* flight: three Recraft frames (wings up / middle / down) crossfade quickly; last beat holds wings-down, then the landed crow drops in with a squash */
+.nw2 .nwfly{position:absolute;opacity:0;transform-origin:50% 60%;animation:nw2fly 1.7s cubic-bezier(.3,.05,.35,1) both,nw2out .01s linear 1.66s forwards}
+.nw2 .nwfly img{inset:0;width:100%;height:100%;opacity:0}
+.nw2 .nwfly img.fh{opacity:1;animation:none}
+.nw2 .nwfly .f1{animation:nw2f1 1.7s linear both,nw2bob .34s ease-in-out 5}.nw2 .nwfly .f2{animation:nw2f2 1.7s linear both,nw2bob .34s ease-in-out 5}.nw2 .nwfly .f3{animation:nw2f3 1.7s linear both,nw2bob .34s ease-in-out 5}
+@keyframes nw2f1{0%{opacity:1} 4.999%{opacity:1} 5.0%{opacity:0} 19.999%{opacity:0} 20.0%{opacity:1} 24.999%{opacity:1} 25.0%{opacity:0} 39.999%{opacity:0} 40.0%{opacity:1} 44.999%{opacity:1} 45.0%{opacity:0} 59.999%{opacity:0} 60.0%{opacity:1} 64.999%{opacity:1} 65.0%{opacity:0}}
+@keyframes nw2f2{0%{opacity:0} 4.999%{opacity:0} 5.0%{opacity:1} 9.999%{opacity:1} 10.0%{opacity:0} 14.999%{opacity:0} 15.0%{opacity:1} 19.999%{opacity:1} 20.0%{opacity:0} 24.999%{opacity:0} 25.0%{opacity:1} 29.999%{opacity:1} 30.0%{opacity:0} 34.999%{opacity:0} 35.0%{opacity:1} 39.999%{opacity:1} 40.0%{opacity:0} 44.999%{opacity:0} 45.0%{opacity:1} 49.999%{opacity:1} 50.0%{opacity:0} 54.999%{opacity:0} 55.0%{opacity:1} 59.999%{opacity:1} 60.0%{opacity:0} 64.999%{opacity:0} 65.0%{opacity:1} 69.999%{opacity:1} 70.0%{opacity:0} 74.999%{opacity:0} 75.0%{opacity:1} 79.999%{opacity:1} 80.0%{opacity:0}}
+@keyframes nw2f3{0%{opacity:0} 9.999%{opacity:0} 10.0%{opacity:1} 14.999%{opacity:1} 15.0%{opacity:0} 29.999%{opacity:0} 30.0%{opacity:1} 34.999%{opacity:1} 35.0%{opacity:0} 49.999%{opacity:0} 50.0%{opacity:1} 54.999%{opacity:1} 55.0%{opacity:0} 69.999%{opacity:0} 70.0%{opacity:1} 74.999%{opacity:1} 75.0%{opacity:0} 79.999%{opacity:0} 80.0%{opacity:1} 100%{opacity:1}}
+.nw2 .nwbub{position:absolute;left:-2%;top:-6%;width:44%;opacity:0;transform-origin:85% 100%;animation:nw2pop .55s ease-out 1.95s forwards}
 .nw2 .nwbub img{position:static;width:100%;transform:scaleX(-1)}
 .nw2 .nwbub b.x{position:absolute;inset:0 0 14% 0;display:flex;align-items:center;justify-content:center;font:700 26px/1 'Pangolin','PT Serif',serif;color:var(--ink)}
 .nw2 h1,.nw2 .wtxt,.nw2 .wgo{opacity:0;animation:nwsin .6s ease-out both}
-#welcome.nws .nw2 h1{animation-delay:2s}#welcome.nws .nw2 .wtxt{animation-delay:2.05s}#welcome.nws .nw2 .wgo{animation-delay:2.1s}
-@keyframes nw2fly{0%{opacity:0;transform:translate(-95vw,18%) rotate(-14deg) scale(.45)}8%{opacity:1}25%{transform:translate(-55vw,38%) rotate(-8deg) scale(.62)}45%{transform:translate(-26vw,10%) rotate(-10deg) scale(.78)}65%{transform:translate(-8vw,24%) rotate(-4deg) scale(.92)}85%{transform:translate(-1%,8%) rotate(1deg) scale(1,.99)}100%{opacity:1;transform:translate(0,2%) rotate(0) scale(1,.98)}}
+#welcome.nws .nw2 h1{animation-delay:2.2s}#welcome.nws .nw2 .wtxt{animation-delay:2.25s}#welcome.nws .nw2 .wgo{animation-delay:2.3s}
+@keyframes nw2fly{0%{opacity:1;transform:translate(-30%,-42%) rotate(-14deg) scale(.2)}22%{transform:translate(-22%,-18%) rotate(-10deg) scale(.42)}48%{transform:translate(-12%,-16%) rotate(-5deg) scale(.68)}70%{transform:translate(-5%,-11%) rotate(3deg) scale(.9)}88%{transform:translate(-1%,-7%) rotate(-2deg) scale(1)}100%{opacity:1;transform:translate(0,-5%) rotate(0) scale(1)}}
+@keyframes nw2bob{0%,100%{transform:translateY(2.5%)}50%{transform:translateY(-2.5%)}}
+@keyframes nw2breathe{0%,100%{transform:none}50%{transform:scale(1.008,.992)}}
 @keyframes nw2feath{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:1}35%{transform:translate(-22%,70%) rotate(-40deg)}65%{opacity:1;transform:translate(14%,170%) rotate(30deg)}100%{opacity:0;transform:translate(-8%,260%) rotate(-30deg)}}
 @keyframes nw2out{to{opacity:0}}
-@keyframes nw2land{0%{opacity:1;transform:translateY(-5%) scale(1.03,.94)}25%{transform:scale(.96,1.06)}45%{transform:translateY(-7%) scale(1,1)}70%{transform:scale(1.03,.96)}100%{opacity:1;transform:none}}
-@keyframes nw2pop{from{opacity:0;transform:scale(.2) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes nw2land{0%{opacity:1;transform:translateY(-5%) rotate(-2deg)}16%{transform:translateY(1%) scale(1.09,.86) rotate(1deg)}34%{transform:translateY(-6%) scale(.96,1.07) rotate(-1deg)}52%{transform:translateY(0) scale(1.05,.94)}70%{transform:translateY(-1.5%) scale(.99,1.02)}85%{transform:scale(1.01,.99)}100%{opacity:1;transform:none}}
+@keyframes nw2pop{0%{opacity:0;transform:scale(.15) rotate(-10deg)}45%{opacity:1;transform:scale(1.22) rotate(3deg)}70%{transform:scale(.92) rotate(-2deg)}88%{transform:scale(1.04)}100%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.nw2 .nwfly{display:none}.nw2 .nwland,.nw2 .nwbub,.nw2 h1,.nw2 .wtxt,.nw2 .wgo{animation:none;opacity:1}}
 
 /* launch screen words are drawn, not typed */
@@ -563,3 +566,7 @@ body{line-height:1.5}
 #s-today>.mast .cnt>span{display:block;margin-top:3px;position:relative;top:3px}
 #feed .card.lead .thumb{width:calc(100% - 20px);margin:0 10px 0 6px;height:200px}
 .phone.xmas .quizcard{background:color-mix(in srgb,var(--red) 14%,var(--paper))!important}
+
+.nw2 .nwland>img:first-child{transform-origin:50% 94%;animation:nw2idle 2.4s steps(1,end) 2.5s infinite}
+@media(prefers-reduced-motion:reduce){.nw2 .nwland>img:first-child{animation:none}}
+@keyframes nw2idle{0%,100%{transform:none}25%{transform:rotate(-1deg)}50%{transform:scale(1.008,.992)}75%{transform:rotate(1deg)}}
